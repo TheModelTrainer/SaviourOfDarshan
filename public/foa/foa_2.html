@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 – Recording of Business Transactions | FA Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --bg3: #1e2535;
+    --card: #1a2033;
+    --border: #2a3450;
+    --accent: #4f8ef7;
+    --accent2: #f7c94f;
+    --accent3: #4fffa0;
+    --accent4: #f74f7a;
+    --accent5: #af4fff;
+    --text: #e8edf8;
+    --text2: #9aa5c0;
+    --text3: #6b7a9a;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 32px rgba(0,0,0,0.4);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15.5px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, #0d1525 0%, #1a2547 50%, #0d1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 40px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(79,142,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(79,142,247,0.12);
+    border: 1px solid rgba(79,142,247,0.3);
+    border-radius: 50px;
+    padding: 5px 18px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--accent2); }
+  .hero p {
+    color: var(--text2);
+    font-size: 16px;
+    max-width: 580px;
+    margin: 0 auto 28px;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .hero-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 50px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+
+  /* ---- LAYOUT ---- */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .main-content { padding: 48px 0 80px; }
+
+  /* ---- TOC ---- */
+  .toc-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+  .toc-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent2);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px; }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .toc-item:hover {
+    background: var(--bg3);
+    border-color: var(--border);
+    color: var(--text);
+    transform: translateX(4px);
+  }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(79,142,247,0.1);
+    border-radius: 4px;
+    padding: 2px 7px;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  /* ---- SECTION ---- */
+  .section { margin-bottom: 52px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .section-header .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-left: auto;
+  }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+  .card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p { color: var(--text2); font-size: 14.5px; }
+
+  /* ---- HIGHLIGHT BOXES ---- */
+  .box { border-radius: var(--radius-sm); padding: 16px 20px; margin: 14px 0; }
+  .box-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .box p, .box ul li { font-size: 14px; }
+  .box-def   { background: rgba(79,142,247,0.08); border-left: 3px solid var(--accent); }
+  .box-def .box-label { color: var(--accent); }
+  .box-tip   { background: rgba(247,201,79,0.08); border-left: 3px solid var(--accent2); }
+  .box-tip .box-label { color: var(--accent2); }
+  .box-memory{ background: rgba(79,255,160,0.08); border-left: 3px solid var(--accent3); }
+  .box-memory .box-label { color: var(--accent3); }
+  .box-warn  { background: rgba(247,79,122,0.08); border-left: 3px solid var(--accent4); }
+  .box-warn .box-label { color: var(--accent4); }
+  .box-analogy{ background: rgba(175,79,255,0.08); border-left: 3px solid var(--accent5); }
+  .box-analogy .box-label { color: var(--accent5); }
+
+  /* ---- KEYWORDS ---- */
+  .kw {
+    display: inline;
+    font-weight: 600;
+    color: var(--accent2);
+    background: rgba(247,201,79,0.1);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  .kw-blue { color: var(--accent); background: rgba(79,142,247,0.1); }
+  .kw-green { color: var(--accent3); background: rgba(79,255,160,0.1); }
+  .kw-red { color: var(--accent4); background: rgba(247,79,122,0.1); }
+  .kw-purple { color: var(--accent5); background: rgba(175,79,255,0.1); }
+
+  /* ---- TABLE ---- */
+  .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead { background: var(--bg3); }
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  tbody tr { border-top: 1px solid var(--border); }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  tbody td { padding: 9px 14px; color: var(--text2); vertical-align: top; }
+  tbody td:first-child { color: var(--text); font-weight: 500; }
+
+  /* ---- JOURNAL FORMAT ---- */
+  .journal-format {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .journal-head {
+    background: rgba(79,142,247,0.15);
+    padding: 10px 16px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .journal-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 50px 90px 90px;
+    border-top: 1px solid var(--border);
+  }
+  .journal-col {
+    padding: 8px 12px;
+    border-right: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .journal-col:last-child { border-right: none; }
+  .journal-col.header { color: var(--accent2); font-weight: 600; font-size: 11px; background: rgba(247,201,79,0.06); }
+  .dr { color: var(--accent3); }
+  .cr { color: var(--accent4); }
+
+  /* ---- ENTRY EXAMPLES ---- */
+  .entry-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .entry-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .entry-line { display: flex; justify-content: space-between; padding: 3px 0; }
+  .entry-line .debit { color: var(--accent3); font-family: 'JetBrains Mono', monospace; }
+  .entry-line .credit { color: var(--accent4); font-family: 'JetBrains Mono', monospace; }
+  .entry-dr { color: var(--text); padding-left: 0; }
+  .entry-to { color: var(--text2); padding-left: 24px; }
+  .entry-narr {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+    font-style: italic;
+  }
+
+  /* ---- STEP LIST ---- */
+  .step-list { list-style: none; padding: 0; }
+  .step-list li {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 14.5px;
+    color: var(--text2);
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(79,142,247,0.15);
+    border: 1px solid rgba(79,142,247,0.3);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ---- GRID 2 ---- */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:600px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* ---- SUBSIDIARY BOOK CARDS ---- */
+  .book-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .book-card h4 {
+    font-weight: 700;
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .book-card .aka { font-size: 12px; color: var(--accent2); font-weight: 500; margin-bottom: 8px; }
+  .book-card ul { list-style: none; }
+  .book-card ul li { font-size: 13.5px; color: var(--text2); padding: 2px 0; display: flex; gap: 7px; align-items: flex-start; }
+  .book-card ul li::before { content: '›'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  /* ---- REVISION CARDS ---- */
+  .revision-section {
+    background: linear-gradient(135deg, #0d1525, #1a2547);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-top: 52px;
+  }
+  .revision-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent2);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .rev-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .rev-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+  }
+  .rev-card h4 { color: var(--accent); font-size: 13px; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .rev-card ul { list-style: none; }
+  .rev-card ul li { font-size: 13px; color: var(--text2); padding: 3px 0; display: flex; gap: 7px; }
+  .rev-card ul li::before { content: '✓'; color: var(--accent3); flex-shrink: 0; }
+
+  /* ---- MISC ---- */
+  .two-type { display: flex; gap: 14px; margin: 12px 0; flex-wrap: wrap; }
+  .type-pill {
+    flex: 1;
+    min-width: 180px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .type-pill h5 { font-weight: 700; color: var(--accent3); font-size: 14px; margin-bottom: 5px; }
+  .type-pill p { font-size: 13px; color: var(--text2); }
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+  .progress-bar { background: var(--border); border-radius: 50px; height: 4px; margin-top: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, var(--accent), var(--accent3)); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tag {
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+  }
+  .tag-blue { background: rgba(79,142,247,0.15); color: var(--accent); border: 1px solid rgba(79,142,247,0.25); }
+  .tag-yellow { background: rgba(247,201,79,0.15); color: var(--accent2); border: 1px solid rgba(247,201,79,0.25); }
+  .tag-green { background: rgba(79,255,160,0.15); color: var(--accent3); border: 1px solid rgba(79,255,160,0.25); }
+  .tag-red { background: rgba(247,79,122,0.15); color: var(--accent4); border: 1px solid rgba(247,79,122,0.25); }
+  .sub-book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+  .formula-box {
+    background: var(--bg3);
+    border: 1px solid rgba(79,255,160,0.3);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--accent3);
+    margin: 10px 0;
+    text-align: center;
+  }
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,17,23,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sticky-nav::-webkit-scrollbar { display: none; }
+  .nav-item {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 50px;
+    color: var(--text3);
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-item:hover { color: var(--text); background: var(--bg3); border-color: var(--border); }
+  .nav-logo { font-weight: 700; color: var(--accent2); font-size: 13px; margin-right: 8px; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <span class="nav-logo">📒 FA Unit 2</span>
+  <a href="#s1" class="nav-item">Journal</a>
+  <a href="#s2" class="nav-item">Journal Entries</a>
+  <a href="#s3" class="nav-item">Special Entries</a>
+  <a href="#s4" class="nav-item">Subsidiary Books</a>
+  <a href="#s5" class="nav-item">Cash Book</a>
+  <a href="#s6" class="nav-item">Ledger</a>
+  <a href="#s7" class="nav-item">⚡ Quick Revision</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Financial Accounting — DU #2501MN601</div>
+  <h1>Unit 2: <span>Recording of Business</span> Transactions</h1>
+  <p>Your complete exam prep guide — from zero to exam-ready. Everything explained simply, with real examples and memory tricks.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">📖 Journal & Journalising</span>
+    <span class="hero-tag">📚 Subsidiary Books</span>
+    <span class="hero-tag">🏦 Cash Book</span>
+    <span class="hero-tag">📒 Ledger Posting</span>
+    <span class="hero-tag">⚖️ Balancing</span>
+    <span class="hero-tag">Theory Exam</span>
+  </div>
+</div>
+
+<div class="container">
+<div class="main-content">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc-box">
+    <h2>📋 Table of Contents</h2>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num">01</span> What is a Journal?</a>
+      <a href="#s1b" class="toc-item"><span class="toc-num">02</span> Format of Journal</a>
+      <a href="#s2" class="toc-item"><span class="toc-num">03</span> Simple vs Compound Entries</a>
+      <a href="#s3" class="toc-item"><span class="toc-num">04</span> Basic Journal Entry Rules</a>
+      <a href="#s3b" class="toc-item"><span class="toc-num">05</span> Special Transactions</a>
+      <a href="#s3c" class="toc-item"><span class="toc-num">06</span> Discounts & Bad Debts</a>
+      <a href="#s4" class="toc-item"><span class="toc-num">07</span> Subsidiary Books</a>
+      <a href="#s5" class="toc-item"><span class="toc-num">08</span> Cash Book Types</a>
+      <a href="#s6" class="toc-item"><span class="toc-num">09</span> Ledger & Posting</a>
+      <a href="#s6b" class="toc-item"><span class="toc-num">10</span> Balancing of Accounts</a>
+      <a href="#s7" class="toc-item"><span class="toc-num">⚡</span> Quick Revision Section</a>
+    </div>
+  </div>
+
+  <!-- SECTION 1: JOURNAL -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(79,142,247,0.15);">📖</div>
+      <h2>The Journal — Book of Original Entry</h2>
+      <span class="badge tag-blue">Basics First</span>
+    </div>
+
+    <div class="box box-analogy">
+      <div class="box-label">🎭 Real-life Analogy</div>
+      <p>Think of a <strong>Journal</strong> like a <strong>daily diary</strong> of your business. Every time something financial happens — money comes in, goes out, goods bought/sold — you write it in your diary <em>in the order it happened</em>. That diary is the Journal.</p>
+    </div>
+
+    <div class="card">
+      <h3>📌 What is a Journal?</h3>
+      <p>A <span class="kw">Journal</span> is a book where all business transactions are recorded in <span class="kw">chronological order</span> (i.e., date-wise, in the sequence they happen).</p>
+    </div>
+
+    <div class="box box-def">
+      <div class="box-label">📘 Exam-Ready Definition</div>
+      <p>A Journal is a <strong>book of original entry</strong> in which business transactions are recorded in chronological order for the first time. The process of recording in a journal is called <span class="kw">Journalising</span>.</p>
+    </div>
+
+    <div class="box box-tip">
+      <div class="box-label">💡 Key Points</div>
+      <ul style="list-style:none;padding:0;">
+        <li>→ Journal = <strong>Book of Original Entry</strong> (very important exam phrase)</li>
+        <li>→ Transactions are recorded in <strong>chronological order</strong></li>
+        <li>→ Every transaction affects <strong>at least 2 accounts</strong> — one Debited, one Credited</li>
+        <li>→ Process of writing in journal = <span class="kw">Journalising</span></li>
+        <li>→ Short explanation after each entry = <span class="kw">Narration</span></li>
+      </ul>
+    </div>
+
+    <div class="box box-memory">
+      <div class="box-label">🧠 Memory Trick</div>
+      <p><strong>J</strong>ournal = <strong>J</strong>ot it down first! (Journal is always the FIRST book where any transaction is recorded)</p>
+    </div>
+
+    <div id="s1b"></div>
+    <div class="divider"></div>
+
+    <h3 style="color:#fff;font-size:1.1rem;margin-bottom:14px;font-weight:700;">📐 Format of Journal — Columns Explained</h3>
+
+    <div class="journal-format">
+      <div class="journal-head">📋 Journal Format</div>
+      <div class="journal-row">
+        <div class="journal-col header">Date</div>
+        <div class="journal-col header">Particulars</div>
+        <div class="journal-col header">L.F.</div>
+        <div class="journal-col header">Debit (₹)</div>
+        <div class="journal-col header">Credit (₹)</div>
+      </div>
+      <div class="journal-row">
+        <div class="journal-col">2025 June 1</div>
+        <div class="journal-col">Account Name Dr.<br>&nbsp;&nbsp;To Account Name<br><em style="color:var(--text3);font-size:12px;">(Being: narration)</em></div>
+        <div class="journal-col">—</div>
+        <div class="journal-col dr">√√√√</div>
+        <div class="journal-col cr">√√√√</div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>What to Write</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="kw-blue">Date</span></td>
+            <td>Year at top, then Month, then Day</td>
+            <td>Chronological order</td>
+          </tr>
+          <tr>
+            <td><span class="kw-blue">Particulars</span></td>
+            <td>Name of Dr account, name of Cr account, then narration</td>
+            <td>At least 1 Dr and 1 Cr per entry</td>
+          </tr>
+          <tr>
+            <td><span class="kw-blue">L.F. (Ledger Folio)</span></td>
+            <td>Page number of the Ledger account</td>
+            <td>Filled at the time of posting</td>
+          </tr>
+          <tr>
+            <td><span class="kw-blue">Debit (₹)</span></td>
+            <td>Amount being debited</td>
+            <td>Goes on left side (Dr side)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-blue">Credit (₹)</span></td>
+            <td>Amount being credited</td>
+            <td>Goes on right side (Cr side)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-blue">Narration</span></td>
+            <td>Brief explanation e.g. <em>"Being: salary paid in cash"</em></td>
+            <td>Written in brackets after entry</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 2: SIMPLE vs COMPOUND -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(247,201,79,0.15);">⚖️</div>
+      <h2>Simple vs Compound Journal Entry</h2>
+      <span class="badge tag-yellow">Entry Types</span>
+    </div>
+
+    <div class="grid2">
+      <div class="card" style="border-color:rgba(79,255,160,0.3);">
+        <h3>✅ Simple Journal Entry</h3>
+        <p>Only <span class="kw-green">ONE account debited</span> and <span class="kw-red">ONE account credited</span>. Involves exactly 2 accounts.</p>
+        <div class="entry-card" style="margin-top:12px;">
+          <div class="entry-title">Example: Salary paid in cash ₹50,000</div>
+          <div class="entry-line">
+            <span class="entry-dr">Salary A/c &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dr.</span>
+            <span class="debit">50,000</span>
+          </div>
+          <div class="entry-line">
+            <span class="entry-to">To Cash A/c</span>
+            <span class="credit">50,000</span>
+          </div>
+          <div class="entry-narr">(Being: Salary paid in cash)</div>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(175,79,255,0.3);">
+        <h3>🔀 Compound Journal Entry</h3>
+        <p><span class="kw-purple">Multiple debits</span> or <span class="kw-purple">multiple credits</span> (or both) in one single entry. Combines related entries.</p>
+        <div class="box box-tip" style="margin-top:12px;font-size:13px;">
+          <div class="box-label">3 Types</div>
+          <p>1. Multiple Dr + One Cr<br>2. One Dr + Multiple Cr<br>3. Multiple Dr + Multiple Cr</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box box-tip">
+      <div class="box-label">💡 Exam Tip</div>
+      <p>In a compound entry, the <strong>total of all debits must equal the total of all credits</strong>. This is the fundamental rule of double-entry bookkeeping.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: BASIC JOURNAL ENTRIES -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(79,255,160,0.15);">💰</div>
+      <h2>Basic Journal Entry Rules</h2>
+      <span class="badge tag-green">Core Rules</span>
+    </div>
+
+    <div class="box box-analogy">
+      <div class="box-label">🎭 The Golden Rule to Remember</div>
+      <p><strong>Debit = Receiver / What comes IN / Expenses / Assets increase</strong><br>
+      <strong>Credit = Giver / What goes OUT / Income / Assets decrease</strong></p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Transaction Type</th><th>Account Debited</th><th>Account Credited</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Business started with cash</td><td>Cash A/c</td><td>Capital A/c</td><td>Cash comes in, owner gave capital</td></tr>
+          <tr><td>Drawings (cash withdrawn)</td><td>Drawings A/c</td><td>Cash A/c</td><td>Owner takes out, cash goes out</td></tr>
+          <tr><td>Expense paid in cash</td><td>Expense A/c</td><td>Cash A/c</td><td>Expense incurred, cash out</td></tr>
+          <tr><td>Expense by cheque</td><td>Expense A/c</td><td>Bank A/c</td><td>Expense incurred, bank out</td></tr>
+          <tr><td>Income received in cash</td><td>Cash A/c</td><td>Income A/c</td><td>Cash in, income earned</td></tr>
+          <tr><td>Income received by cheque</td><td>Bank A/c</td><td>Income A/c</td><td>Bank in, income earned</td></tr>
+          <tr><td>Goods purchased (cash)</td><td>Purchase A/c</td><td>Cash A/c</td><td>Goods in, cash out</td></tr>
+          <tr><td>Goods purchased (credit)</td><td>Purchase A/c</td><td>Supplier's A/c</td><td>Goods in, owe supplier</td></tr>
+          <tr><td>Goods sold (cash)</td><td>Cash A/c</td><td>Sales A/c</td><td>Cash in, goods out</td></tr>
+          <tr><td>Goods sold (credit)</td><td>Customer's A/c</td><td>Sales A/c</td><td>Customer owes us, goods out</td></tr>
+          <tr><td>Purchase return</td><td>Supplier's A/c</td><td>Purchase Return A/c</td><td>We returned goods to supplier</td></tr>
+          <tr><td>Sales return</td><td>Sales Return A/c</td><td>Customer's A/c</td><td>Customer returned goods to us</td></tr>
+          <tr><td>Asset purchased (cash)</td><td>Asset A/c</td><td>Cash A/c</td><td>Asset in, cash out</td></tr>
+          <tr><td>Asset purchased (credit)</td><td>Asset A/c</td><td>Party's A/c</td><td>Asset in, owe party</td></tr>
+          <tr><td>Asset sold (cash)</td><td>Cash A/c</td><td>Asset A/c</td><td>Cash in, asset out</td></tr>
+          <tr><td>Depreciation</td><td>Depreciation A/c</td><td>Asset A/c</td><td>Expense charged, asset reduced</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-warn">
+      <div class="box-label">⚠️ Important Distinction — Goods vs Assets</div>
+      <p>When <strong>goods</strong> (items the business deals in/trades) are purchased → use <span class="kw-green">Purchase A/c</span><br>
+      When <strong>assets</strong> (machinery, building, etc.) are purchased → use <span class="kw-blue">Asset Name A/c</span> (e.g., Machinery A/c)<br>
+      <strong>NEVER</strong> write "Purchase A/c" for buying machinery!</p>
+    </div>
+
+    <!-- SPECIAL TRANSACTIONS -->
+    <div id="s3b" style="margin-top:32px;">
+      <h3 style="color:#fff;font-size:1.1rem;margin-bottom:16px;font-weight:700;">🔥 Special / Tricky Transactions (Exam Favourites)</h3>
+
+      <div class="card" style="border-color:rgba(247,201,79,0.3);">
+        <h3>🏗️ Depreciation</h3>
+        <p><span class="kw">Depreciation</span> = Decrease in value of an asset due to use, wear & tear, or passage of time.</p>
+        <div class="entry-card" style="margin-top:10px;">
+          <div class="entry-title">Entry: Depreciation on Machinery ₹10,000</div>
+          <div class="entry-line"><span class="entry-dr">Depreciation A/c &nbsp;&nbsp;Dr.</span><span class="debit">10,000</span></div>
+          <div class="entry-line"><span class="entry-to">To Machinery A/c</span><span class="credit">10,000</span></div>
+          <div class="entry-narr">(Being: Depreciation charged on machinery)</div>
+        </div>
+        <div class="formula-box" style="margin-top:10px;">Depreciation = Asset Value × Rate% × (Months/12)</div>
+      </div>
+
+      <div class="card" style="margin-top:14px;border-color:rgba(247,79,122,0.3);">
+        <h3>🔥 Loss of Insured Goods/Assets — 3 Cases</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>Case</th><th>Debit</th><th>Credit</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="kw-red">Claim NOT accepted</span></td>
+                <td>Loss by Fire A/c (full loss)</td>
+                <td>Purchase A/c / Asset A/c</td>
+                <td>Goods ₹10,000 lost, no claim → Loss ₹10,000 Dr</td>
+              </tr>
+              <tr>
+                <td><span class="kw-yellow">Claim PARTLY accepted</span></td>
+                <td>Loss by Fire A/c (actual loss) + Insurance Co. A/c (covered amount)</td>
+                <td>Purchase A/c / Asset A/c</td>
+                <td>Goods ₹10,000 lost, 50% accepted → Ins Co. ₹5,000 + Loss ₹5,000</td>
+              </tr>
+              <tr>
+                <td><span class="kw-green">Claim FULLY accepted</span></td>
+                <td>Insurance Co. A/c (full amount)</td>
+                <td>Purchase A/c / Asset A/c</td>
+                <td>Goods ₹10,000 lost, full claim → Ins Co. ₹10,000 Dr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:14px;">
+        <div class="card" style="border-color:rgba(79,142,247,0.3);">
+          <h3>📅 Outstanding Expenses</h3>
+          <p><span class="kw">Outstanding</span> = Expense belonging to <strong>this period</strong> but <strong>NOT yet paid</strong>.</p>
+          <div class="entry-card" style="margin-top:8px;">
+            <div class="entry-title">Salary due but not paid ₹10,000</div>
+            <div class="entry-line"><span class="entry-dr">Salary A/c &nbsp;Dr.</span><span class="debit">10,000</span></div>
+            <div class="entry-line"><span class="entry-to">To Outstanding Salary A/c</span><span class="credit">10,000</span></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(79,255,160,0.3);">
+          <h3>📅 Prepaid / Advance Expenses</h3>
+          <p><span class="kw">Prepaid</span> = Expense for <strong>next period</strong> paid in <strong>advance this period</strong>.</p>
+          <div class="entry-card" style="margin-top:8px;">
+            <div class="entry-title">Salary paid in advance ₹10,000</div>
+            <div class="entry-line"><span class="entry-dr">Prepaid Salary A/c &nbsp;Dr.</span><span class="debit">10,000</span></div>
+            <div class="entry-line"><span class="entry-to">To Cash A/c</span><span class="credit">10,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISCOUNT & BAD DEBTS -->
+    <div id="s3c" style="margin-top:32px;">
+      <h3 style="color:#fff;font-size:1.1rem;margin-bottom:16px;font-weight:700;">🏷️ Discounts — Trade vs Cash</h3>
+
+      <div class="two-type">
+        <div class="type-pill">
+          <h5>Trade Discount</h5>
+          <p>Deducted from list price upfront (e.g., bulk buying). <strong>NOT recorded</strong> in journal — just enter the net amount.</p>
+        </div>
+        <div class="type-pill">
+          <h5>Cash Discount</h5>
+          <p>Incentive for early/quick payment. <strong>IS recorded</strong> in journal as Discount Allowed (Dr) or Discount Received (Cr).</p>
+        </div>
+      </div>
+
+      <div class="box box-memory">
+        <div class="box-label">🧠 Memory Trick — Trade vs Cash Discount</div>
+        <p><strong>T</strong>rade discount = <strong>T</strong>acit (silent, not written)<br>
+        <strong>C</strong>ash discount = <strong>C</strong>aptured in books (recorded)</p>
+      </div>
+
+      <div class="grid2" style="margin-top:14px;">
+        <div class="card" style="border-color:rgba(247,79,122,0.3);">
+          <h3>💸 Discount Allowed</h3>
+          <p>We give concession to customer (from our side). It's an <strong>expense</strong> for us.</p>
+          <div class="entry-card" style="margin-top:8px;font-size:13px;">
+            <div class="entry-line"><span class="entry-dr">Cash A/c &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dr.</span><span class="debit">90,000</span></div>
+            <div class="entry-line"><span class="entry-dr">Discount A/c &nbsp;Dr.</span><span class="debit">10,000</span></div>
+            <div class="entry-line"><span class="entry-to">To Sales A/c</span><span class="credit">1,00,000</span></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(79,255,160,0.3);">
+          <h3>🎁 Discount Received</h3>
+          <p>We get concession from supplier (from supplier's side). It's an <strong>income</strong> for us.</p>
+          <div class="entry-card" style="margin-top:8px;font-size:13px;">
+            <div class="entry-line"><span class="entry-dr">Purchase A/c &nbsp;Dr.</span><span class="debit">1,00,000</span></div>
+            <div class="entry-line"><span class="entry-to">To Cash A/c</span><span class="credit">90,000</span></div>
+            <div class="entry-line"><span class="entry-to">To Discount A/c</span><span class="credit">10,000</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:14px;">
+        <div class="card" style="border-color:rgba(247,79,122,0.3);">
+          <h3>💔 Bad Debts</h3>
+          <p><span class="kw">Bad Debt</span> = Amount owed by debtor that <strong>cannot be recovered</strong> (debtor became insolvent). It's a <strong>loss</strong>.</p>
+          <div class="entry-card" style="margin-top:8px;font-size:13px;">
+            <div class="entry-title">Rahul can't pay ₹10,000</div>
+            <div class="entry-line"><span class="entry-dr">Bad Debts A/c &nbsp;Dr.</span><span class="debit">10,000</span></div>
+            <div class="entry-line"><span class="entry-to">To Debtor's A/c</span><span class="credit">10,000</span></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(79,255,160,0.3);">
+          <h3>🎉 Bad Debt Recovered</h3>
+          <p><span class="kw">Bad Debt Recovered</span> = Old bad debt <strong>unexpectedly recovered</strong> later. It's an <strong>income</strong>.</p>
+          <div class="entry-card" style="margin-top:8px;font-size:13px;">
+            <div class="entry-title">Rahul now pays ₹10,000</div>
+            <div class="entry-line"><span class="entry-dr">Cash A/c &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dr.</span><span class="debit">10,000</span></div>
+            <div class="entry-line"><span class="entry-to">To Bad Debts Recovered A/c</span><span class="credit">10,000</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box box-tip" style="margin-top:14px;">
+        <div class="box-label">💡 Tricky Entries to Know</div>
+        <ul style="list-style:none;padding:0;font-size:14px;">
+          <li>→ <strong>Rent paid, half building used personally:</strong> Rent A/c Dr + Drawings A/c Dr | To Cash A/c (split 50-50)</li>
+          <li>→ <strong>Life insurance premium / income tax paid:</strong> These are personal expenses → <span class="kw">Drawings A/c Dr</span></li>
+          <li>→ <strong>Goods given as charity:</strong> Charity A/c Dr | To Purchase A/c</li>
+          <li>→ <strong>Goods distributed as free sample:</strong> Advertising A/c Dr | To Purchase A/c</li>
+          <li>→ <strong>Wages for installing machinery:</strong> Add to Machinery A/c (capital expense, not expense A/c)</li>
+          <li>→ <strong>Interest on Capital:</strong> Interest on Capital A/c Dr | To Capital A/c</li>
+          <li>→ <strong>Interest on Drawings:</strong> Capital A/c Dr | To Interest on Drawings A/c</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: SUBSIDIARY BOOKS -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(175,79,255,0.15);">📚</div>
+      <h2>Subsidiary Books (Special Journals)</h2>
+      <span class="badge tag-red">Important</span>
+    </div>
+
+    <div class="box box-analogy">
+      <div class="box-label">🎭 Analogy</div>
+      <p>If the main Journal is a <strong>big general register</strong> at a hospital, Subsidiary Books are like <strong>separate registers for each department</strong> — one for OPD, one for pharmacy, one for surgery. Easier and faster to manage!</p>
+    </div>
+
+    <div class="box box-def">
+      <div class="box-label">📘 Exam-Ready Definition</div>
+      <p><span class="kw">Subsidiary Books</span> are special books that record transactions of a <strong>similar nature</strong> separately. Also called <span class="kw">Special Journals</span> or <span class="kw">Daybooks</span>. They are sub-divisions of the main journal.</p>
+    </div>
+
+    <div class="sub-book-grid">
+      <div class="book-card">
+        <h4>🛒 Purchases Book</h4>
+        <div class="aka">Also: Invoice Book / Brought Book</div>
+        <ul>
+          <li>Records <strong>credit purchases of merchandise</strong> only</li>
+          <li>Based on invoices received from suppliers</li>
+          <li>Amount recorded = <strong>net of trade discount</strong></li>
+          <li>Cash purchases → NOT recorded here (goes in Cash Book)</li>
+        </ul>
+      </div>
+
+      <div class="book-card">
+        <h4>💰 Sales Book</h4>
+        <div class="aka">Also: Day Book / Sales Journal</div>
+        <ul>
+          <li>Records <strong>credit sales of merchandise</strong> only</li>
+          <li>Based on invoices issued to customers</li>
+          <li>Amount recorded = <strong>net of trade discount</strong></li>
+          <li>Cash sales → NOT recorded here (goes in Cash Book)</li>
+        </ul>
+      </div>
+
+      <div class="book-card">
+        <h4>↩️ Purchases Returns Book</h4>
+        <div class="aka">Also: Return Outwards Book/Journal</div>
+        <ul>
+          <li>Records <strong>returns of goods purchased on credit</strong></li>
+          <li>Based on <span class="kw-blue">Debit Notes</span> issued to suppliers</li>
+          <li>We return to supplier → <em>outward</em> movement</li>
+        </ul>
+      </div>
+
+      <div class="book-card">
+        <h4>↩️ Sales Returns Book</h4>
+        <div class="aka">Also: Return Inwards Book/Journal</div>
+        <ul>
+          <li>Records <strong>returns of goods sold on credit</strong></li>
+          <li>Based on <span class="kw-green">Credit Notes</span> issued to customers</li>
+          <li>Customer returns to us → <em>inward</em> movement</li>
+        </ul>
+      </div>
+
+      <div class="book-card">
+        <h4>📒 Journal Proper</h4>
+        <div class="aka">Residuary Book</div>
+        <ul>
+          <li>Records transactions <strong>not fitting any other book</strong></li>
+          <li>Opening Entry, Closing Entries</li>
+          <li>Purchase/Sale of Assets on credit</li>
+          <li>Adjusting, Rectifying, Transfer Entries</li>
+          <li>Abnormal Loss (fire, theft)</li>
+          <li>Writing off Bad Debts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box box-tip" style="margin-top:16px;">
+      <div class="box-label">💡 Key Exam Points</div>
+      <ul style="list-style:none;padding:0;font-size:14px;">
+        <li>→ Subsidiary books record only <strong>similar</strong> transactions together</li>
+        <li>→ Purchase Book / Sales Book = <strong>credit transactions only</strong> (not cash)</li>
+        <li>→ Debit Note → issued when <strong>we return goods</strong> to supplier (Purchases Returns)</li>
+        <li>→ Credit Note → issued when <strong>customer returns goods</strong> to us (Sales Returns)</li>
+      </ul>
+    </div>
+
+    <div class="box box-memory" style="margin-top:10px;">
+      <div class="box-label">🧠 Memory Trick — Debit Note vs Credit Note</div>
+      <p><strong>D</strong>ebit Note = <strong>D</strong>epart (goods depart from us back to supplier) → WE issue it<br>
+      <strong>C</strong>redit Note = <strong>C</strong>ome back (goods come back to us) → WE issue to customer</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5: CASH BOOK -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(247,201,79,0.15);">💵</div>
+      <h2>Cash Book — Types & Formats</h2>
+      <span class="badge tag-yellow">Special Book</span>
+    </div>
+
+    <div class="card">
+      <h3>What is a Cash Book?</h3>
+      <p>A <span class="kw">Cash Book</span> is a special journal that records all <strong>cash and bank receipts and payments</strong>. It works as both a subsidiary book AND a ledger (because it's in the format of a cash account).</p>
+    </div>
+
+    <div class="box box-def">
+      <div class="box-label">📘 Key Features</div>
+      <p>→ Cash receipts → <span class="kw-green">Debit side (Dr)</span><br>
+      → Cash payments → <span class="kw-red">Credit side (Cr)</span><br>
+      → It can <strong>never show a credit balance</strong> (can't pay more cash than you have!)</p>
+    </div>
+
+    <div class="table-wrap" style="margin-top:16px;">
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Columns on Each Side</th><th>What It Records</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="kw-blue">Single Column</span></td>
+            <td>Only 1 column: <strong>Cash</strong></td>
+            <td>Only cash receipts and payments. Basically a Cash Account.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-yellow">Double Column (with Discount)</span></td>
+            <td>2 columns: <strong>Discount + Cash</strong></td>
+            <td>Cash + discount allowed (Dr) / discount received (Cr)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-green">Three Column</span></td>
+            <td>3 columns: <strong>Discount + Cash + Bank</strong></td>
+            <td>All cash, all bank, all discounts. Most comprehensive.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-purple">Petty Cash Book</span></td>
+            <td>Receipts (left) + Multiple expense columns (right)</td>
+            <td>Small/petty expenses (postage, conveyance, stationery, etc.)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2" style="margin-top:16px;">
+      <div class="box box-tip">
+        <div class="box-label">💡 Three-Column Cash Book — Contra Entries</div>
+        <p>When cash is deposited into bank or withdrawn from bank, <strong>both columns are affected</strong>. These are called <span class="kw">Contra Entries</span> and marked with "C" in L.F. column.</p>
+        <p style="margin-top:8px;font-size:13px;"><strong>Cash → Bank:</strong> Bank (Dr) | Cash (Cr)<br><strong>Bank → Cash:</strong> Cash (Dr) | Bank (Cr)</p>
+      </div>
+      <div class="card" style="border-color:rgba(175,79,255,0.3);">
+        <h3>🪙 Petty Cash Book</h3>
+        <p><span class="kw-purple">Petty Cashier</span> manages small expenses. Receives a fixed amount from main cashier. Records all small payments in different category columns. <strong>Can never show credit balance.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: LEDGER -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(79,255,160,0.15);">📒</div>
+      <h2>Ledger — Book of Final Entry</h2>
+      <span class="badge tag-green">Posting & Balancing</span>
+    </div>
+
+    <div class="box box-analogy">
+      <div class="box-label">🎭 Analogy</div>
+      <p>If Journal is your daily diary, Ledger is your <strong>organized filing cabinet</strong> — each drawer for one account (Cash, Sales, Salary, etc.). The final record of every account lives here.</p>
+    </div>
+
+    <div class="box box-def">
+      <div class="box-label">📘 Exam-Ready Definition</div>
+      <p>A <span class="kw">Ledger</span> is the <strong>principal book / Book of Final Entry</strong> that contains all accounts (Assets, Liabilities, Capital, Revenue, Expenses) to which journal entries are transferred (posted).</p>
+    </div>
+
+    <div class="journal-format">
+      <div class="journal-head">Ledger Account Format</div>
+      <div class="journal-row" style="background:rgba(79,142,247,0.06);">
+        <div class="journal-col header" style="text-align:center;grid-column:1/-1;">Dr. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Account Name] A/c &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cr.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;">
+        <div style="border-right:1px solid var(--border);">
+          <div style="display:grid;grid-template-columns:70px 1fr 60px 80px;border-bottom:1px solid var(--border);">
+            <div class="journal-col header">Date</div>
+            <div class="journal-col header">Particulars</div>
+            <div class="journal-col header">J.F.</div>
+            <div class="journal-col header">Amt ₹</div>
+          </div>
+          <div style="display:grid;grid-template-columns:70px 1fr 60px 80px;">
+            <div class="journal-col" style="font-size:12px;">April 1</div>
+            <div class="journal-col" style="color:var(--accent3);font-size:12px;">To Capital A/c</div>
+            <div class="journal-col" style="font-size:12px;">1</div>
+            <div class="journal-col dr" style="font-size:12px;">1,50,000</div>
+          </div>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:70px 1fr 60px 80px;border-bottom:1px solid var(--border);">
+            <div class="journal-col header">Date</div>
+            <div class="journal-col header">Particulars</div>
+            <div class="journal-col header">J.F.</div>
+            <div class="journal-col header">Amt ₹</div>
+          </div>
+          <div style="display:grid;grid-template-columns:70px 1fr 60px 80px;">
+            <div class="journal-col" style="font-size:12px;">April 2</div>
+            <div class="journal-col" style="color:var(--accent4);font-size:12px;">By Drawings A/c</div>
+            <div class="journal-col" style="font-size:12px;">2</div>
+            <div class="journal-col cr" style="font-size:12px;">25,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box box-tip" style="margin-top:16px;">
+      <div class="box-label">💡 To vs By — Very Important!</div>
+      <p>In Ledger:<br>→ <strong>Debit (Dr) side Particulars</strong> column: Write <span class="kw-green">"To [Name of Account Credited]"</span><br>
+      → <strong>Credit (Cr) side Particulars</strong> column: Write <span class="kw-red">"By [Name of Account Debited]"</span></p>
+    </div>
+
+    <div class="box box-memory">
+      <div class="box-label">🧠 Memory Trick</div>
+      <p><strong>Dr side → "To"</strong> (think: TO receive something, you're on the debit side)<br>
+      <strong>Cr side → "By"</strong> (think: BY giving something, you're on the credit side)</p>
+    </div>
+
+    <!-- POSTING PROCEDURE -->
+    <h3 style="color:#fff;font-size:1rem;margin:20px 0 14px;font-weight:700;">📝 Posting Procedure</h3>
+
+    <div class="grid2">
+      <div>
+        <div class="box box-def" style="height:auto;">
+          <div class="box-label">For Account DEBITED in Journal</div>
+          <ol class="step-list">
+            <li><span class="step-num">1</span>Open the debited account in Ledger</li>
+            <li><span class="step-num">2</span>Enter date in Date column on <strong>Debit side</strong></li>
+            <li><span class="step-num">3</span>Write "To [Credited Account name]" in Particulars</li>
+            <li><span class="step-num">4</span>Enter Journal page no. in J.F. column</li>
+            <li><span class="step-num">5</span>Enter amount in Amount column (Dr side)</li>
+          </ol>
+        </div>
+      </div>
+      <div>
+        <div class="box box-warn" style="height:auto;">
+          <div class="box-label">For Account CREDITED in Journal</div>
+          <ol class="step-list">
+            <li><span class="step-num">1</span>Open the credited account in Ledger</li>
+            <li><span class="step-num">2</span>Enter date in Date column on <strong>Credit side</strong></li>
+            <li><span class="step-num">3</span>Write "By [Debited Account name]" in Particulars</li>
+            <li><span class="step-num">4</span>Enter Journal page no. in J.F. column</li>
+            <li><span class="step-num">5</span>Enter amount in Amount column (Cr side)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- BALANCING -->
+    <div id="s6b" style="margin-top:28px;">
+      <h3 style="color:#fff;font-size:1.1rem;margin-bottom:14px;font-weight:700;">⚖️ Balancing of Accounts</h3>
+
+      <div class="box box-def">
+        <div class="box-label">📘 What is Balancing?</div>
+        <p><span class="kw">Balancing</span> means finding the <strong>difference between the total of the Debit side and Credit side</strong> of a ledger account. This difference = Balance.</p>
+      </div>
+
+      <ol class="step-list" style="margin-top:14px;">
+        <li><span class="step-num">1</span>Add up both the Debit column and Credit column totals separately</li>
+        <li><span class="step-num">2</span>Note the higher total — write it on BOTH sides</li>
+        <li><span class="step-num">3</span>Find the difference (higher − lower) on the smaller side</li>
+        <li><span class="step-num">4</span>On Debit side: write <span class="kw-red">"By Balance C/F"</span> | On Credit side: write <span class="kw-green">"To Balance C/F"</span></li>
+      </ol>
+
+      <div class="table-wrap" style="margin-top:16px;">
+        <table>
+          <thead><tr><th>Balance Type</th><th>When?</th><th>Type of Account</th><th>Written As</th></tr></thead>
+          <tbody>
+            <tr><td><span class="kw-green">Debit Balance</span></td><td>Dr total > Cr total</td><td>Assets, Expenses</td><td>"By Balance C/F" on Cr side</td></tr>
+            <tr><td><span class="kw-red">Credit Balance</span></td><td>Cr total > Dr total</td><td>Liabilities, Income, Capital</td><td>"To Balance C/F" on Dr side</td></tr>
+            <tr><td><span class="kw-blue">Nil Balance</span></td><td>Dr total = Cr total</td><td>Settled accounts</td><td>No balance carried forward</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REVISION SECTION -->
+  <div class="revision-section" id="s7">
+    <h2>⚡ Quick Revision Section</h2>
+    <p style="color:var(--text2);text-align:center;margin-bottom:28px;font-size:14px;">Read this 10 minutes before your exam. Everything you need to remember at a glance.</p>
+
+    <div class="rev-cards">
+      <div class="rev-card">
+        <h4>📖 Journal Basics</h4>
+        <ul>
+          <li>Journal = Book of Original Entry</li>
+          <li>Transactions in Chronological Order</li>
+          <li>Process = Journalising</li>
+          <li>Every entry: min 1 Dr, 1 Cr</li>
+          <li>Brief explanation = Narration</li>
+          <li>L.F. = Ledger Folio (page no.)</li>
+        </ul>
+      </div>
+
+      <div class="rev-card">
+        <h4>⚖️ Entry Types</h4>
+        <ul>
+          <li>Simple Entry = 1 Dr + 1 Cr (2 accounts)</li>
+          <li>Compound = Multiple Dr/Cr</li>
+          <li>Total Dr must = Total Cr always</li>
+          <li>Goods → Purchase/Sales A/c</li>
+          <li>Assets → Asset Name A/c</li>
+          <li>Personal expenses → Drawings A/c</li>
+        </ul>
+      </div>
+
+      <div class="rev-card">
+        <h4>🏷️ Discounts</h4>
+        <ul>
+          <li>Trade Discount → NOT recorded</li>
+          <li>Cash Discount → IS recorded</li>
+          <li>Discount Allowed → expense (Dr)</li>
+          <li>Discount Received → income (Cr)</li>
+          <li>TD = deduct from list price first</li>
+          <li>CD = recorded after TD deduction</li>
+        </ul>
+      </div>
+
+      <div class="rev-card">
+        <h4>📚 Subsidiary Books</h4>
+        <ul>
+          <li>= Special Journals / Daybooks</li>
+          <li>Purchase Book → credit purchases only</li>
+          <li>Sales Book → credit sales only</li>
+          <li>Purchase Return → Debit Note issued</li>
+          <li>Sales Return → Credit Note issued</li>
+          <li>Journal Proper = residuary book</li>
+        </ul>
+      </div>
+
+      <div class="rev-card">
+        <h4>💵 Cash Book</h4>
+        <ul>
+          <li>Records ALL cash + bank transactions</li>
+          <li>Single = Cash only</li>
+          <li>Double = Cash + Discount</li>
+          <li>Three Column = Cash + Bank + Discount</li>
+          <li>Petty = small/petty expenses</li>
+          <li>Can NEVER show credit balance</li>
+        </ul>
+      </div>
+
+      <div class="rev-card">
+        <h4>📒 Ledger</h4>
+        <ul>
+          <li>= Book of Final Entry</li>
+          <li>Posting = transferring from Journal</li>
+          <li>Dr side → "To [Credited A/c]"</li>
+          <li>Cr side → "By [Debited A/c]"</li>
+          <li>Balance = difference of Dr & Cr totals</li>
+          <li>Debit balance → Assets/Expenses</li>
+        </ul>
+      </div>
+
+      <div class="rev-card">
+        <h4>🔥 Tricky Entries</h4>
+        <ul>
+          <li>LIP & Income Tax → Drawings A/c Dr</li>
+          <li>Charity → Charity A/c Dr | Purchase Cr</li>
+          <li>Free sample → Advertising A/c Dr</li>
+          <li>Installation wages → Add to Asset A/c</li>
+          <li>Fire loss (partial claim) → Loss A/c + Ins A/c Dr</li>
+          <li>Interest on drawings → Capital A/c Dr</li>
+        </ul>
+      </div>
+
+      <div class="rev-card">
+        <h4>💡 Must-Know Terms</h4>
+        <ul>
+          <li>Journalising = recording in journal</li>
+          <li>Posting = journal → ledger</li>
+          <li>Narration = explanation in journal</li>
+          <li>Bad Debt = unrecoverable debtor amount</li>
+          <li>Depreciation = asset value decrease</li>
+          <li>Outstanding = due but unpaid expense</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box box-memory" style="margin-top:24px;">
+      <div class="box-label">🧠 Final Memory Cheat Sheet</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:10px;font-size:13.5px;">
+        <div><strong style="color:var(--accent2);">J</strong>ournal → <strong>J</strong>ot down first (Original Entry)<br><strong>L</strong>edger → <strong>L</strong>ast stop (Final Entry)</div>
+        <div><strong style="color:var(--accent2);">T</strong>rade discount → <strong>T</strong>acit (silent, not recorded)<br><strong>C</strong>ash discount → <strong>C</strong>aptured in books</div>
+        <div><strong style="color:var(--accent2);">D</strong>ebit Note → <strong>D</strong>epart goods (to supplier)<br><strong>C</strong>redit Note → <strong>C</strong>ome back goods (from customer)</div>
+        <div><strong style="color:var(--accent2);">Dr side</strong> → "To..." in particulars<br><strong>Cr side</strong> → "By..." in particulars</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:28px;padding-top:24px;border-top:1px solid var(--border);">
+      <p style="color:var(--accent3);font-weight:700;font-size:16px;">🎯 You've got this! Good luck with your exam tomorrow! 🚀</p>
+      <p style="color:var(--text3);font-size:13px;margin-top:6px;">FA Unit 2 — Recording of Business Transactions | Prof. Javed S. Nathani</p>
+    </div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>

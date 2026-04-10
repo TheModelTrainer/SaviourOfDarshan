@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 – I/O & File Management | OS Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #141728;
+    --surface2: #1c2035;
+    --surface3: #222640;
+    --border: #2d3258;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43d9a2;
+    --accent4: #ffb347;
+    --accent5: #56cfe1;
+    --text: #e8eaf6;
+    --text-muted: #8b90b8;
+    --text-dim: #555a80;
+    --mark3: #1a3a2a;
+    --mark4: #1a1a3a;
+    --mark7: #3a1a1a;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d0f1a 0%, #141728 40%, #1a1040 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 70px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(108,99,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.4);
+    color: #a89dff;
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #fff 0%, #a89dff 50%, #56cfe1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 28px;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .tag {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .tag-purple { background: rgba(108,99,255,0.12); border-color: rgba(108,99,255,0.4); color: #a89dff; }
+  .tag-green  { background: rgba(67,217,162,0.10); border-color: rgba(67,217,162,0.4); color: #43d9a2; }
+  .tag-red    { background: rgba(255,101,132,0.10); border-color: rgba(255,101,132,0.4); color: #ff8fa3; }
+  .tag-yellow { background: rgba(255,179,71,0.10);  border-color: rgba(255,179,71,0.4);  color: #ffb347; }
+  .tag-blue   { background: rgba(86,207,225,0.10);  border-color: rgba(86,207,225,0.4);  color: #56cfe1; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── TOC ── */
+  .toc-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 36px auto;
+    max-width: 960px;
+    padding: 28px 32px;
+  }
+  .toc-wrap h2 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .toc-grid a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .toc-grid a:hover {
+    color: var(--text);
+    background: var(--surface2);
+    border-color: var(--border);
+  }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: rgba(108,99,255,0.2);
+    color: var(--accent);
+    padding: 1px 7px;
+    border-radius: 4px;
+    min-width: 26px;
+    text-align: center;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 52px 0 24px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--accent);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .section-header h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-divider {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+  .card ul { padding-left: 18px; margin-top: 6px; }
+  .card li { margin-bottom: 4px; }
+
+  /* ── HIGHLIGHT BOXES ── */
+  .box {
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-left: 4px solid;
+    font-size: 14px;
+  }
+  .box-def {
+    background: rgba(108,99,255,0.08);
+    border-color: var(--accent);
+  }
+  .box-def .box-label { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .box-tip {
+    background: rgba(67,217,162,0.08);
+    border-color: var(--accent3);
+  }
+  .box-tip .box-label { color: var(--accent3); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .box-warn {
+    background: rgba(255,179,71,0.08);
+    border-color: var(--accent4);
+  }
+  .box-warn .box-label { color: var(--accent4); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .box-analogy {
+    background: rgba(86,207,225,0.08);
+    border-color: var(--accent5);
+  }
+  .box-analogy .box-label { color: var(--accent5); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .box-mem {
+    background: rgba(255,101,132,0.08);
+    border-color: var(--accent2);
+  }
+  .box-mem .box-label { color: var(--accent2); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* ── EXAM QUESTION BADGES ── */
+  .qbadge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin: 4px 4px 4px 0;
+  }
+  .q3  { background: var(--mark3); color: #43d9a2; border: 1px solid rgba(67,217,162,0.3); }
+  .q4  { background: var(--mark4); color: #a89dff; border: 1px solid rgba(108,99,255,0.3); }
+  .q7  { background: var(--mark7); color: #ff8fa3; border: 1px solid rgba(255,101,132,0.3); }
+
+  .exam-box {
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 20px 0;
+    border: 1px solid;
+  }
+  .exam-3 { background: rgba(67,217,162,0.05);  border-color: rgba(67,217,162,0.25); }
+  .exam-4 { background: rgba(108,99,255,0.05); border-color: rgba(108,99,255,0.25); }
+  .exam-7 { background: rgba(255,101,132,0.06); border-color: rgba(255,101,132,0.25); }
+  .exam-box h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .exam-3 h4 { color: #43d9a2; }
+  .exam-4 h4 { color: #a89dff; }
+  .exam-7 h4 { color: #ff8fa3; }
+  .exam-box ol { padding-left: 18px; }
+  .exam-box li { font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px; }
+
+  /* ── KEYWORDS ── */
+  .kw {
+    background: rgba(108,99,255,0.15);
+    color: #c5bfff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 18px 0; border-radius: var(--radius); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 11px 16px; color: var(--text-muted); border-bottom: 1px solid rgba(45,50,88,0.5); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(108,99,255,0.04); }
+
+  /* ── STEPS ── */
+  .steps { list-style: none; padding: 0; margin: 12px 0; }
+  .steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(45,50,88,0.4);
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    min-width: 26px; height: 26px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #0a0c15;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #a8b5e0;
+    overflow-x: auto;
+    margin: 12px 0;
+    white-space: pre;
+  }
+
+  /* ── QUICK REVISION ── */
+  .revision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .rev-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border-top: 3px solid;
+  }
+  .rev-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .rev-card ul { list-style: none; padding: 0; }
+  .rev-card li {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(45,50,88,0.3);
+  }
+  .rev-card li:last-child { border-bottom: none; }
+  .rev-card li::before { content: "›  "; color: var(--accent); }
+
+  .rc-purple { border-top-color: var(--accent); }
+  .rc-purple h4 { color: var(--accent); }
+  .rc-green  { border-top-color: var(--accent3); }
+  .rc-green h4  { color: var(--accent3); }
+  .rc-red    { border-top-color: var(--accent2); }
+  .rc-red h4    { color: var(--accent2); }
+  .rc-yellow { border-top-color: var(--accent4); }
+  .rc-yellow h4 { color: var(--accent4); }
+  .rc-blue   { border-top-color: var(--accent5); }
+  .rc-blue h4   { color: var(--accent5); }
+
+  /* ── ALGO CARD ── */
+  .algo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .algo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .algo-card h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .algo-card p  { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .algo-result  {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent3);
+    background: rgba(67,217,162,0.08);
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-top: 6px;
+  }
+  .algo-dis { color: var(--accent2); font-size: 12px; margin-top: 6px; }
+
+  /* ── RAID TABLE ── */
+  .raid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .raid-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border-left: 4px solid var(--accent);
+  }
+  .raid-card h4 { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .raid-card ul { list-style: disc; padding-left: 16px; }
+  .raid-card li { font-size: 13px; color: var(--text-muted); margin-bottom: 3px; }
+
+  /* ── 7-MARK ANSWER ── */
+  .answer-7 {
+    background: rgba(255,101,132,0.05);
+    border: 1px solid rgba(255,101,132,0.2);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin: 20px 0;
+  }
+  .answer-7 .part { margin-bottom: 16px; }
+  .answer-7 .part-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ff8fa3;
+    margin-bottom: 6px;
+  }
+  .answer-7 .part p { font-size: 14px; color: var(--text-muted); }
+  .answer-7 h4 { font-size: 16px; font-weight: 700; color: #ff8fa3; margin-bottom: 14px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-dim);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  /* ── SCROLL TOP ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--accent);
+    color: white;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+    z-index: 100;
+    transition: transform 0.2s;
+  }
+  .scroll-top:hover { transform: translateY(-3px); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px 40px; }
+    .container { padding: 0 16px; }
+    .toc-wrap { margin: 20px 16px; }
+    .section-header h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">OS · Unit 5 · Exam Prep</div>
+  <h1>I/O Management &amp;<br>File Management</h1>
+  <p class="hero-sub">Complete exam-ready guide — from zero basics to 7-mark answers. Covers every concept, definition, analogy &amp; question type.</p>
+  <div class="hero-tags">
+    <span class="tag tag-purple">I/O Devices</span>
+    <span class="tag tag-blue">Buffering</span>
+    <span class="tag tag-green">Disk Scheduling</span>
+    <span class="tag tag-red">RAID</span>
+    <span class="tag tag-yellow">File System</span>
+    <span class="tag tag-purple">Allocation Methods</span>
+    <span class="tag tag-blue">Free-Space Mgmt</span>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc-wrap container">
+  <h2>📋 Table of Contents</h2>
+  <div class="toc-grid">
+    <a href="#io-devices"><span class="toc-num">01</span> I/O Devices</a>
+    <a href="#io-org"><span class="toc-num">02</span> I/O Functions Organization</a>
+    <a href="#design-issues"><span class="toc-num">03</span> OS Design Issues</a>
+    <a href="#buffering"><span class="toc-num">04</span> I/O Buffering</a>
+    <a href="#disk-scheduling"><span class="toc-num">05</span> Disk Arm Scheduling</a>
+    <a href="#raid"><span class="toc-num">06</span> RAID</a>
+    <a href="#disk-cache"><span class="toc-num">07</span> Disk Cache</a>
+    <a href="#file-concept"><span class="toc-num">08</span> File Concept &amp; Attributes</a>
+    <a href="#access"><span class="toc-num">09</span> Access Methods &amp; File Types</a>
+    <a href="#operations"><span class="toc-num">10</span> File &amp; Directory Operations</a>
+    <a href="#dir-structure"><span class="toc-num">11</span> Directory Structure</a>
+    <a href="#fs-structure"><span class="toc-num">12</span> File System Structure</a>
+    <a href="#allocation"><span class="toc-num">13</span> Allocation Methods</a>
+    <a href="#freespace"><span class="toc-num">14</span> Free-Space Management</a>
+    <a href="#dir-impl"><span class="toc-num">15</span> Directory Implementation</a>
+    <a href="#revision"><span class="toc-num">🔥</span> Quick Revision</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 1: I/O DEVICES -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="io-devices">
+  <span class="section-num">01</span>
+  <h2>I/O Devices</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 Exam Definition</div>
+  <b>I/O Devices (External/Peripheral Devices)</b> are hardware components that allow a computer system to communicate with the outside world. They perform input, output, or both, and are classified into three categories based on their communication type.
+</div>
+
+<div class="box box-analogy">
+  <div class="box-label">💡 Analogy</div>
+  Think of a computer as a human body. <b>Input devices</b> = eyes &amp; ears (sensing the world). <b>Output devices</b> = mouth &amp; hands (communicating back). <b>Communication devices</b> = phone (talking to others over distance).
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>🧑 Human-Readable Devices</h3>
+    <p>For direct interaction between humans and computers.</p>
+    <ul>
+      <li>Keyboard – enters commands/text</li>
+      <li>Mouse – pointing &amp; selecting</li>
+      <li>Monitor – visual output (text/images)</li>
+      <li>Printer – hard copy output</li>
+    </ul>
+    <div style="margin-top:10px; font-size:13px; color:#56cfe1;">💡 Example: You type → keyboard → monitor shows it</div>
+  </div>
+  <div class="card">
+    <h3>⚙️ Machine-Readable Devices</h3>
+    <p>Communicate directly with other electronic equipment.</p>
+    <ul>
+      <li>Hard Disk / SSD – permanent storage</li>
+      <li>USB Flash Drive – portable transfer</li>
+      <li>Sensors – measure temperature/pressure</li>
+      <li>Controllers – manage hardware components</li>
+    </ul>
+    <div style="margin-top:10px; font-size:13px; color:#56cfe1;">💡 Example: Temperature sensor → data → computer</div>
+  </div>
+  <div class="card">
+    <h3>📡 Communication Devices</h3>
+    <p>Enable communication between computers over networks.</p>
+    <ul>
+      <li>Modem – converts digital ↔ analog</li>
+      <li>NIC (Network Interface Card) – connects to network</li>
+      <li>Router / Switch – directs data packets</li>
+      <li>Digital Line Drivers – boosts signals</li>
+    </ul>
+    <div style="margin-top:10px; font-size:13px; color:#56cfe1;">💡 Example: Sending email uses Modem/NIC</div>
+  </div>
+</div>
+
+<div class="box box-mem">
+  <div class="box-label">🧠 Memory Trick</div>
+  <b>HMC = H</b>uman-readable, <b>M</b>achine-readable, <b>C</b>ommunication — "Humans Meet Computers"
+</div>
+
+<div class="exam-3">
+  <div class="exam-box">
+    <h4>✅ 3-Mark Questions</h4>
+    <ol>
+      <li>What are I/O devices? List the three categories with one example each.</li>
+      <li>Define peripheral devices and give two examples of human-readable devices.</li>
+      <li>Differentiate between machine-readable and communication devices.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 2: ORGANIZATION OF I/O FUNCTIONS -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="io-org">
+  <span class="section-num">02</span>
+  <h2>Organization of I/O Functions</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 Core Idea</div>
+  Three main techniques exist for performing I/O operations: <span class="kw">Programmed I/O</span>, <span class="kw">Interrupt-Driven I/O</span>, and <span class="kw">DMA (Direct Memory Access)</span>. Each is an evolution to reduce CPU waste.
+</div>
+
+<div class="box box-analogy">
+  <div class="box-label">💡 Real-Life Analogy</div>
+  Imagine you ordered pizza: <b>Programmed I/O</b> = you stand at the door staring at the street, not doing anything else. <b>Interrupt I/O</b> = you watch TV, doorbell rings, you answer. <b>DMA</b> = your robot opens the door &amp; brings the pizza in; you only check that it's done.
+</div>
+
+<!-- Programmed I/O -->
+<div class="card">
+  <h3>1️⃣ Programmed I/O (Polling / Busy Waiting)</h3>
+  <p><b>How it works:</b></p>
+  <ol class="steps">
+    <li><span class="step-num">1</span>Process requests I/O (e.g., read from keyboard)</li>
+    <li><span class="step-num">2</span>CPU sends command to I/O module</li>
+    <li><span class="step-num">3</span>CPU <b>continuously checks</b> (polls) the status register</li>
+    <li><span class="step-num">4</span>When done, CPU transfers the data</li>
+  </ol>
+  <div class="box box-warn" style="margin-top:12px; margin-bottom:0;">
+    <div class="box-label">⚠️ Problem</div>
+    CPU wastes time in <span class="kw">busy waiting</span> (polling). Cannot perform other tasks. Very <b>inefficient for slow devices</b> (printers, disks).
+  </div>
+</div>
+
+<!-- Interrupt-Driven I/O -->
+<div class="card">
+  <h3>2️⃣ Interrupt-Driven I/O</h3>
+  <p>CPU initiates I/O, continues doing other work. Device sends an <span class="kw">interrupt signal</span> when done. CPU runs <span class="kw">ISR (Interrupt Service Routine)</span> to complete data transfer.</p>
+  <div class="tbl-wrap" style="margin-top:12px;">
+    <table>
+      <tr><th>Type</th><th>What happens to the process?</th><th>Example</th></tr>
+      <tr><td><b>Non-Blocking I/O</b></td><td>Process continues executing during I/O</td><td>Print command → process does calculations</td></tr>
+      <tr><td><b>Blocking I/O</b></td><td>Process goes to <span class="kw">Blocked state</span>; OS schedules another process</td><td>Reading from slow disk</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- DMA -->
+<div class="card">
+  <h3>3️⃣ DMA – Direct Memory Access</h3>
+  <p>A dedicated <span class="kw">DMA Controller</span> handles data transfer between I/O device and main memory — <b>without CPU involvement</b> for each byte.</p>
+  <ol class="steps">
+    <li><span class="step-num">1</span>CPU programs the DMA controller (tells it: where, how much)</li>
+    <li><span class="step-num">2</span>DMA requests data transfer from disk controller</li>
+    <li><span class="step-num">3</span>Data transferred directly to main memory</li>
+    <li><span class="step-num">4</span>Disk controller sends ACK to DMA; DMA increments address, decrements count</li>
+    <li><span class="step-num">5</span>When count = 0, DMA interrupts CPU → transfer complete</li>
+  </ol>
+  <div class="box box-tip" style="margin-top:12px; margin-bottom:0;">
+    <div class="box-label">✅ Advantage</div>
+    Reduces CPU workload · Faster for large data blocks · CPU is only interrupted once (at end), not once per byte
+  </div>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <tr><th>Feature</th><th>Programmed I/O</th><th>Interrupt-Driven I/O</th><th>DMA</th></tr>
+    <tr><td>CPU busy during transfer?</td><td>Yes (polling)</td><td>No</td><td>No</td></tr>
+    <tr><td>Interrupt used?</td><td>No</td><td>Yes (per transfer)</td><td>Yes (only at end)</td></tr>
+    <tr><td>Suitable for large data?</td><td>No</td><td>Moderate</td><td>Yes</td></tr>
+    <tr><td>Efficiency</td><td>Poor</td><td>Good</td><td>Best</td></tr>
+  </table>
+</div>
+
+<div class="exam-box exam-7">
+  <h4>🔴 7-Mark Answer: Explain the three I/O techniques with DMA in detail</h4>
+</div>
+
+<div class="answer-7">
+  <h4>Model 7-Mark Answer: Organization of I/O Functions</h4>
+  <div class="part">
+    <div class="part-label">Introduction</div>
+    <p>Input/Output operations transfer data between CPU, memory, and external devices. Since I/O devices are much slower than the CPU (milliseconds vs. nanoseconds), efficient I/O handling is critical. There are three main techniques.</p>
+  </div>
+  <div class="part">
+    <div class="part-label">1. Programmed I/O</div>
+    <p>The CPU is fully responsible for every I/O operation. It sends a command and then continuously checks (polls/busy waits) the status register until the operation is complete. This is wasteful as CPU cannot perform other tasks. <b>Problem: Busy Waiting.</b></p>
+  </div>
+  <div class="part">
+    <div class="part-label">2. Interrupt-Driven I/O</div>
+    <p>The CPU initiates I/O and continues executing other tasks. When the device finishes, it sends an interrupt signal. The CPU suspends its current task and executes the ISR (Interrupt Service Routine). Two variants: Blocking I/O (process waits in blocked state) and Non-Blocking I/O (process continues). <b>Improvement: No busy waiting.</b></p>
+  </div>
+  <div class="part">
+    <div class="part-label">3. Direct Memory Access (DMA)</div>
+    <p>A DMA Controller manages the transfer between I/O device and memory without CPU involvement per byte. Steps: (1) CPU programs DMA, (2) DMA requests transfer, (3) Data flows to memory, (4) DMA receives ACK, increments address/decrements count, (5) DMA interrupts CPU only when complete. <b>Best for large data blocks.</b></p>
+  </div>
+  <div class="part">
+    <div class="part-label">Conclusion</div>
+    <p>DMA is the most efficient technique as it frees the CPU for other tasks during large data transfers, only requiring CPU attention at the beginning (programming) and end (interrupt) of the operation.</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 3: OS DESIGN ISSUES -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="design-issues">
+  <span class="section-num">03</span>
+  <h2>OS Design Issues for I/O</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>⚡ Efficiency</h3>
+    <p>The I/O system should use CPU, memory, and bus resources as efficiently as possible.</p>
+    <ul>
+      <li>I/O devices are <b>much slower</b> than CPU</li>
+      <li>CPU speed: nanoseconds; Disk: milliseconds</li>
+      <li>Slow devices create <span class="kw">bottleneck</span></li>
+    </ul>
+    <br>
+    <p><b>Goals:</b> Reduce CPU idle time, reduce memory usage, increase <span class="kw">throughput</span> (I/O ops per unit time)</p>
+  </div>
+  <div class="card">
+    <h3>🌐 Generality</h3>
+    <p>The I/O system should support many different devices in a <b>uniform way</b>.</p>
+    <ul>
+      <li>Many device types exist (keyboard, disk, network...)</li>
+      <li>OS provides a <span class="kw">uniform interface</span></li>
+      <li>Applications use common operations for all devices</li>
+    </ul>
+    <br>
+    <p><b>Common calls:</b> <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code> — work for keyboard, disk, network alike</p>
+  </div>
+</div>
+
+<div class="exam-box exam-3">
+  <h4>✅ 3-Mark Question</h4>
+  <ol><li>Explain the two main design objectives of an I/O system in an OS.</li></ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 4: I/O BUFFERING -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="buffering">
+  <span class="section-num">04</span>
+  <h2>I/O Buffering</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 Exam Definition</div>
+  <b>Buffering</b> is a technique where data is temporarily stored in a <span class="kw">buffer</span> (memory area) before being processed or transferred. It handles the <b>speed mismatch</b> between fast CPU/memory and slow I/O devices.
+</div>
+
+<div class="box box-analogy">
+  <div class="box-label">💡 Analogy</div>
+  A <b>buffer</b> is like a loading dock at a warehouse. Trucks (slow I/O) unload at the dock (buffer) at their own pace. Workers (fast CPU) take from the dock without waiting for each truck.
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>📦 Block-Oriented Devices</h3>
+    <ul>
+      <li>Data stored/transferred in <b>fixed-size blocks</b></li>
+      <li>Each block has a block number</li>
+      <li>Supports <span class="kw">random access</span></li>
+      <li><b>Examples:</b> HDD, SSD, CD-ROM, DVD</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🔄 Stream-Oriented Devices</h3>
+    <ul>
+      <li>Data flows as continuous <b>byte stream</b></li>
+      <li>No fixed block structure</li>
+      <li>Supports <span class="kw">sequential access</span> only</li>
+      <li><b>Examples:</b> Keyboard, Mouse, Printer, Modem</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <tr><th>Buffer Type</th><th>How it works</th><th>Use case</th></tr>
+    <tr><td><b>No Buffer</b></td><td>OS directly accesses device on every request</td><td>Very slow; not practical</td></tr>
+    <tr><td><b>Single Buffer</b></td><td>OS assigns one buffer; device fills it, CPU processes it</td><td>Basic I/O</td></tr>
+    <tr><td><b>Double Buffer</b> (Buffer Swapping)</td><td>Two buffers; CPU processes one while device fills the other simultaneously</td><td>Improved throughput</td></tr>
+    <tr><td><b>Circular Buffer</b></td><td>Two or more buffers in a circular arrangement; used when I/O must keep up with process</td><td>High-speed I/O streams</td></tr>
+  </table>
+</div>
+
+<div class="box box-mem">
+  <div class="box-label">🧠 Memory Trick</div>
+  <b>N-S-D-C</b> = No buffer → Single → Double → Circular. "<b>Never Stop Doubting Circles</b>"
+</div>
+
+<div class="exam-box exam-4">
+  <h4>🟣 4-Mark Questions</h4>
+  <ol>
+    <li>Explain Single Buffer and Double Buffer with diagram concept.</li>
+    <li>Differentiate Block-Oriented and Stream-Oriented devices with examples.</li>
+    <li>What is buffering? Why is it needed in I/O systems?</li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 5: DISK ARM SCHEDULING -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="disk-scheduling">
+  <span class="section-num">05</span>
+  <h2>Disk Arm Scheduling Algorithms</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 Key Terms</div>
+  <ul style="list-style:none;padding:0;">
+    <li>• <span class="kw">Seek Time</span> — Time to move disk arm to required track</li>
+    <li>• <span class="kw">Rotational Latency</span> — Delay waiting for disk to rotate correct sector under head</li>
+    <li>• <span class="kw">Access Time</span> = Seek Time + Rotational Latency</li>
+    <li>• <span class="kw">Track/Cylinder</span> — Concentric rings on disk; disk arm moves between them</li>
+  </ul>
+</div>
+
+<div class="box box-tip">
+  <div class="box-label">📌 Standard Example (Used in Slides)</div>
+  <b>Disk:</b> 51 cylinders (0–50) | <b>Current head:</b> 11 | <b>Requests:</b> 1, 36, 16, 34, 9, 12
+</div>
+
+<div class="algo-grid">
+  <div class="algo-card">
+    <h4>FCFS / FIFO</h4>
+    <p><b>Rule:</b> Serve requests in the order they arrive.</p>
+    <p>Order: 11 → 1 → 36 → 16 → 34 → 9 → 12</p>
+    <div class="algo-result">Total movement: 111 cylinders</div>
+    <div class="algo-dis">⚠️ Simple but may cause large head movements (no optimization)</div>
+  </div>
+  <div class="algo-card">
+    <h4>SSTF (Shortest Seek Time First)</h4>
+    <p><b>Rule:</b> Always serve the request closest to current head position.</p>
+    <p>Order: 11 → 12 → 9 → 16 → 1 → 34 → 36</p>
+    <div class="algo-result">Total movement: 61 cylinders</div>
+    <div class="algo-dis">⚠️ May cause starvation of far requests</div>
+  </div>
+  <div class="algo-card">
+    <h4>LOOK (Elevator)</h4>
+    <p><b>Rule:</b> Move in one direction serving requests; reverse when no more in that direction (no need to go to disk end).</p>
+    <p>Order (UP first): 11 → 12 → 16 → 34 → 36 → 9 → 1</p>
+    <div class="algo-result">Total movement: 60 cylinders</div>
+    <div class="algo-dis">✅ Efficient; like a real elevator that stops at last floor needed</div>
+  </div>
+  <div class="algo-card">
+    <h4>C-LOOK (Circular LOOK)</h4>
+    <p><b>Rule:</b> Move in one direction, serve all. At end, jump to <b>lowest</b> pending request (not disk end) and continue upward.</p>
+    <p>Order: 11 → 12 → 16 → 34 → 36 → 1 → 9</p>
+    <div class="algo-result">Total movement: 68 cylinders</div>
+    <div class="algo-dis">✅ More uniform wait times than LOOK</div>
+  </div>
+  <div class="algo-card">
+    <h4>SCAN (Elevator + End)</h4>
+    <p><b>Rule:</b> Move to disk end, serving all requests. Reverse at the physical end and serve going back.</p>
+    <p>Order: 11 → 12 → 16 → 34 → 36 → <b>50</b> → 9 → 1</p>
+    <div class="algo-result">Total movement: 88 cylinders</div>
+    <div class="algo-dis">⚠️ Goes all the way to track 50 even if no request there</div>
+  </div>
+  <div class="algo-card">
+    <h4>C-SCAN (Circular SCAN)</h4>
+    <p><b>Rule:</b> Move to disk end serving requests, then jump back to track 0, then move upward again (only serves in one direction).</p>
+    <p>Order: 11 → 12 → 16 → 34 → 36 → <b>50</b> → <b>0</b> → 1 → 9</p>
+    <div class="algo-result">Total movement: 98 cylinders</div>
+    <div class="algo-dis">✅ Most uniform waiting time for all cylinders</div>
+  </div>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <tr><th>Algorithm</th><th>Movement (51-cyl example)</th><th>Key Property</th></tr>
+    <tr><td>FCFS</td><td>111</td><td>Order of arrival; simple, worst performance</td></tr>
+    <tr><td>SSTF</td><td>61</td><td>Closest first; possible starvation</td></tr>
+    <tr><td>LOOK</td><td>60</td><td>Best movement; reverses at last request</td></tr>
+    <tr><td>C-LOOK</td><td>68</td><td>Circular; uniform waits</td></tr>
+    <tr><td>SCAN</td><td>88</td><td>Goes to disk end; elevator-like</td></tr>
+    <tr><td>C-SCAN</td><td>98</td><td>Goes to end, resets to 0; most uniform</td></tr>
+  </table>
+</div>
+
+<div class="box box-mem">
+  <div class="box-label">🧠 Memory Trick for order of efficiency (movement)</div>
+  <b>LOOK < SSTF < C-LOOK < SCAN < C-SCAN < FCFS</b> (least to most movement in this example)
+</div>
+
+<div class="exam-box exam-7">
+  <h4>🔴 7-Mark: Describe all Disk Arm Scheduling Algorithms with example</h4>
+</div>
+
+<div class="answer-7">
+  <h4>Model 7-Mark Answer: Disk Arm Scheduling Algorithms</h4>
+  <div class="part">
+    <div class="part-label">Introduction</div>
+    <p>Disk scheduling algorithms determine the order in which disk I/O requests are serviced to minimize seek time and maximize throughput. The key time measures are: Seek Time (arm movement), Rotational Latency (waiting for sector), and Access Time = Seek Time + Rotational Latency.</p>
+  </div>
+  <div class="part">
+    <div class="part-label">Example Setup</div>
+    <p>Disk: 51 cylinders | Head at: 11 | Requests: 1, 36, 16, 34, 9, 12</p>
+  </div>
+  <div class="part">
+    <div class="part-label">Algorithms</div>
+    <p><b>1. FCFS:</b> Serve in arrival order. Total: 111. Simple but inefficient.<br>
+    <b>2. SSTF:</b> Serve closest request first. Total: 61. May starve distant requests.<br>
+    <b>3. LOOK:</b> Move up serving requests, reverse at last request in that direction. Total: 60. Most efficient.<br>
+    <b>4. C-LOOK:</b> Like LOOK but jumps to lowest pending request (not 0) on reverse. Total: 68. More uniform.<br>
+    <b>5. SCAN:</b> Move to physical disk end, serve all, then reverse. Total: 88. Also called Elevator Algorithm.<br>
+    <b>6. C-SCAN:</b> Move to end, jump to track 0, move up again. Total: 98. Most uniform wait times.</p>
+  </div>
+  <div class="part">
+    <div class="part-label">Conclusion</div>
+    <p>LOOK and SSTF provide minimum seek time; C-SCAN provides the most uniform response time. Choice depends on the workload: SSTF for low load, C-SCAN/LOOK for heavy uniform access patterns.</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 6: RAID -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="raid">
+  <span class="section-num">06</span>
+  <h2>RAID</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 Exam Definition</div>
+  <b>RAID (Redundant Array of Independent Disks)</b> is a data storage virtualization technology that combines multiple physical disk drives into a single logical unit for data redundancy, performance improvement, and/or large storage capacity.
+</div>
+
+<div class="box box-mem">
+  <div class="box-label">🧠 Memory Trick</div>
+  RAID levels 0-5 (6 levels). Think: <b>"S-M-BH-By-BK-BD"</b> = <b>S</b>triping, <b>M</b>irroring, <b>B</b>it+<b>H</b>amming, <b>By</b>te parity, <b>BK</b>-level dedicated, <b>BD</b>-level distributed
+</div>
+
+<div class="raid-grid">
+  <div class="raid-card">
+    <h4>RAID 0 — Striping</h4>
+    <ul>
+      <li>Splits data into blocks across multiple disks</li>
+      <li>No parity, no redundancy</li>
+      <li>Best read/write performance</li>
+      <li>One disk failure = ALL data lost</li>
+      <li>Min. 2 drives required</li>
+    </ul>
+  </div>
+  <div class="raid-card" style="border-left-color: var(--accent3);">
+    <h4>RAID 1 — Mirroring</h4>
+    <ul>
+      <li>Exact copy on second disk</li>
+      <li>Complete redundancy</li>
+      <li>Read: faster (parallel); Write: slower (twice)</li>
+      <li>Most expensive; 50% storage efficiency</li>
+      <li>No rebuild needed on failure</li>
+    </ul>
+  </div>
+  <div class="raid-card" style="border-left-color: var(--accent4);">
+    <h4>RAID 2 — Bit-level + Hamming</h4>
+    <ul>
+      <li>Strips at bit level</li>
+      <li>Uses ECC (Error Correcting Code / Hamming code)</li>
+      <li>All drives must be synchronized</li>
+      <li>Performance issue: must read ECC from other disks</li>
+    </ul>
+  </div>
+  <div class="raid-card" style="border-left-color: var(--accent2);">
+    <h4>RAID 3 — Byte + Dedicated Parity</h4>
+    <ul>
+      <li>Byte-level striping</li>
+      <li>One dedicated parity drive</li>
+      <li>ECC embedded for error detection</li>
+      <li>All drives must be synchronized</li>
+    </ul>
+  </div>
+  <div class="raid-card" style="border-left-color: var(--accent5);">
+    <h4>RAID 4 — Block + Dedicated Parity</h4>
+    <ul>
+      <li>Block-level striping (no sync needed)</li>
+      <li>One dedicated parity drive</li>
+      <li>Heavy load on parity drive (bottleneck)</li>
+      <li>Poor performance for small updates</li>
+    </ul>
+  </div>
+  <div class="raid-card" style="border-left-color: #a89dff;">
+    <h4>RAID 5 — Block + Distributed Parity</h4>
+    <ul>
+      <li>Block-level striping</li>
+      <li>Parity <b>distributed</b> across all drives</li>
+      <li>Eliminates parity drive bottleneck of RAID 4</li>
+      <li>Most commonly used in practice</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <tr><th>Level</th><th>Technique</th><th>Redundancy?</th><th>Min Drives</th><th>Key Feature</th></tr>
+    <tr><td>0</td><td>Striping</td><td>No</td><td>2</td><td>Best performance, no fault tolerance</td></tr>
+    <tr><td>1</td><td>Mirroring</td><td>Yes (100%)</td><td>2</td><td>Full copy; expensive</td></tr>
+    <tr><td>2</td><td>Bit + Hamming ECC</td><td>Yes</td><td>7</td><td>Hamming code error correction</td></tr>
+    <tr><td>3</td><td>Byte + dedicated parity</td><td>Yes</td><td>3</td><td>Synchronized drives</td></tr>
+    <tr><td>4</td><td>Block + dedicated parity</td><td>Yes</td><td>3</td><td>Parity drive bottleneck</td></tr>
+    <tr><td>5</td><td>Block + distributed parity</td><td>Yes</td><td>3</td><td>No bottleneck; most popular</td></tr>
+  </table>
+</div>
+
+<div class="exam-box exam-4">
+  <h4>🟣 4-Mark Question</h4>
+  <ol>
+    <li>Explain RAID 0 and RAID 1 with advantages and disadvantages.</li>
+    <li>What is RAID? Explain RAID 4 and RAID 5.</li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 7: DISK CACHE -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="disk-cache">
+  <span class="section-num">07</span>
+  <h2>Disk Cache</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 Exam Definition</div>
+  A <span class="kw">Disk Cache</span> is a mechanism to improve the speed of reading/writing to a hard disk. It is a portion of RAM (or the disk controller's buffer) that holds recently read disk sectors. If the required sector is in cache, no disk access is needed.
+</div>
+
+<div class="box box-analogy">
+  <div class="box-label">💡 Analogy</div>
+  Disk cache = a librarian's desk. Instead of going to the stacks (slow disk) every time, frequently used books are kept on the desk (RAM). If the book is there, you get it instantly!
+</div>
+
+<ol class="steps">
+  <li><span class="step-num">1</span>I/O request is made for a particular sector</li>
+  <li><span class="step-num">2</span>Check: Is the sector in the disk cache? <b>YES</b> → Serve from cache immediately ✅</li>
+  <li><span class="step-num">3</span><b>NO</b> → Read sector from disk into disk cache</li>
+  <li><span class="step-num">4</span>Serve the request from cache; keep in cache for future access</li>
+</ol>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 8: FILE CONCEPT & ATTRIBUTES -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="file-concept">
+  <span class="section-num">08</span>
+  <h2>File Concept &amp; Attributes</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 Exam Definition</div>
+  A <span class="kw">File</span> is a named unit of data stored on a secondary storage device (HDD, etc.). It contains user or system data, and the OS associates <span class="kw">attributes (metadata)</span> with each file describing its properties.
+</div>
+
+<div class="card">
+  <h3>📋 File Attributes (Metadata)</h3>
+  <div class="tbl-wrap" style="margin-top:10px;">
+    <table>
+      <tr><th>Category</th><th>Attribute</th><th>Description</th></tr>
+      <tr><td rowspan="4"><b>Access Control</b></td><td>Protection</td><td>Who can access and in what way</td></tr>
+      <tr><td>Password</td><td>Password required to access</td></tr>
+      <tr><td>Creator</td><td>ID of person who created the file</td></tr>
+      <tr><td>Owner</td><td>Current owner of the file</td></tr>
+      <tr><td rowspan="7"><b>Flags (bits)</b></td><td>Read-only</td><td>0=read/write, 1=read only</td></tr>
+      <tr><td>Hidden</td><td>0=visible, 1=do not display</td></tr>
+      <tr><td>System</td><td>0=normal, 1=system file</td></tr>
+      <tr><td>Archive</td><td>0=backed up, 1=needs backup</td></tr>
+      <tr><td>Random access</td><td>0=sequential only, 1=random OK</td></tr>
+      <tr><td>Temporary</td><td>0=normal, 1=delete on exit</td></tr>
+      <tr><td>Lock</td><td>0=unlocked, 1=locked</td></tr>
+      <tr><td rowspan="3"><b>Time Tracking</b></td><td>Creation time</td><td>When file was created</td></tr>
+      <tr><td>Last access time</td><td>When file was last read</td></tr>
+      <tr><td>Last change time</td><td>When file was last modified</td></tr>
+      <tr><td rowspan="2"><b>Size</b></td><td>Current size</td><td>Number of bytes in file</td></tr>
+      <tr><td>Maximum size</td><td>Maximum bytes file can grow to</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="exam-box exam-4">
+  <h4>🟣 4-Mark Question</h4>
+  <ol><li>List and explain different attributes of a file.</li></ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 9: ACCESS METHODS & FILE TYPES -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="access">
+  <span class="section-num">09</span>
+  <h2>Access Methods &amp; File Types</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>🎞️ Sequential File Access</h3>
+    <p>Data processed in order from first to last. Like a tape reel — must go through all preceding data to reach middle.</p>
+    <ul>
+      <li>Must read from beginning to reach any point</li>
+      <li><b>Example:</b> Magnetic tape</li>
+    </ul>
+    <div style="margin-top:8px; font-size:13px; color:#56cfe1;">💡 Like reading a book page by page</div>
+  </div>
+  <div class="card">
+    <h3>🎲 Random (Direct) File Access</h3>
+    <p>Data accessed in any order directly. Like a box of chocolates — pick any one without going through others.</p>
+    <ul>
+      <li>Can jump to any position directly</li>
+      <li><b>Example:</b> Semiconductor memories, HDDs</li>
+    </ul>
+    <div style="margin-top:8px; font-size:13px; color:#56cfe1;">💡 Like a dictionary — jump to any page</div>
+  </div>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <tr><th>File Type</th><th>Description</th><th>Examples</th></tr>
+    <tr><td><b>Regular File</b></td><td>Contains user information; treated as random sequence of bytes; app responsible for structure</td><td>Text files, data files</td></tr>
+    <tr><td><b>Directory</b></td><td>System files for maintaining file system structure</td><td>Folders, subdirectories</td></tr>
+    <tr><td><b>ASCII File</b></td><td>Lines of text; displayable/editable with any text editor; easy to pipe between programs</td><td>.c, .html, .txt, .py files</td></tr>
+    <tr><td><b>Binary File</b></td><td>Formatted data; only specific apps can interpret it; not human-readable directly</td><td>.exe, .jpg, .xlsx, .zip</td></tr>
+    <tr><td><b>Character Special File</b></td><td>Device file; communicates 1 byte at a time; models serial I/O devices</td><td>Terminals, printers, serial ports</td></tr>
+    <tr><td><b>Block Special File</b></td><td>Device file; communicates 1 block at a time (512B to 32KB); models block devices</td><td>Disks, DVD, CD-ROM</td></tr>
+  </table>
+</div>
+
+<div class="exam-box exam-3">
+  <h4>✅ 3-Mark Questions</h4>
+  <ol>
+    <li>Differentiate Sequential File Access and Random File Access.</li>
+    <li>Explain any three types of files.</li>
+    <li>What is a device file? Explain Character Special and Block Special files.</li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 10: FILE & DIRECTORY OPERATIONS -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="operations">
+  <span class="section-num">10</span>
+  <h2>File &amp; Directory Operations</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>📂 File Operations</h3>
+    <ul>
+      <li><span class="kw">Create</span> – Announce the file, set attributes</li>
+      <li><span class="kw">Delete</span> – Remove file, free disk space</li>
+      <li><span class="kw">Open</span> – Fetch attributes into memory</li>
+      <li><span class="kw">Close</span> – Free table space, save attributes</li>
+      <li><span class="kw">Read</span> – Read data from current position</li>
+      <li><span class="kw">Write</span> – Write data at current position</li>
+      <li><span class="kw">Append</span> – Add data only to end of file</li>
+      <li><span class="kw">Seek</span> – Reposition file pointer to specific location</li>
+      <li><span class="kw">Get Attributes</span> – Read file's metadata</li>
+      <li><span class="kw">Set Attributes</span> – Change user-settable metadata</li>
+      <li><span class="kw">Rename</span> – Change name of existing file</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>📁 Directory Operations</h3>
+    <ul>
+      <li><span class="kw">Create</span> – Creates empty directory (with . and ..)</li>
+      <li><span class="kw">Delete</span> – Deletes empty directory only</li>
+      <li><span class="kw">Opendir</span> – Opens directory for reading</li>
+      <li><span class="kw">Closedir</span> – Closes directory, frees space</li>
+      <li><span class="kw">Readdir</span> – Returns next entry in standard format</li>
+      <li><span class="kw">Rename</span> – Renames directory like a file</li>
+      <li><span class="kw">Link</span> – Makes file appear in multiple directories</li>
+      <li><span class="kw">Unlink</span> – Removes a directory entry; deletes file if only one link</li>
+    </ul>
+  </div>
+</div>
+
+<div class="exam-box exam-4">
+  <h4>🟣 4-Mark Questions</h4>
+  <ol>
+    <li>List and explain different file operations. (Typically: Create, Delete, Open, Close, Read, Write, Seek)</li>
+    <li>Explain Link and Unlink directory operations.</li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 11: DIRECTORY STRUCTURE -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="dir-structure">
+  <span class="section-num">11</span>
+  <h2>Directory Structure</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>📄 Single-Level Directory</h3>
+    <p>One directory contains ALL files. Also called <span class="kw">root directory</span>.</p>
+    <ul>
+      <li>✅ Simple; easy to locate files</li>
+      <li>❌ Not scalable; name conflicts for many users</li>
+      <li>Used in simple/dedicated systems</li>
+    </ul>
+    <div class="code-block">Root/ 
+  ├── file1.txt
+  ├── file2.txt
+  └── file3.txt</div>
+  </div>
+  <div class="card">
+    <h3>🌲 Hierarchical Directory</h3>
+    <p>Tree-like structure with nested subdirectories. Users can create any number of subdirectories.</p>
+    <ul>
+      <li>✅ Organized; supports many users</li>
+      <li>Path names used to identify files</li>
+      <li>Used in all modern OS (Windows, Linux, Mac)</li>
+    </ul>
+    <div class="code-block">Root/
+  ├── usr/
+  │   └── ast/
+  │       └── mailbox
+  └── bin/</div>
+  </div>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <tr><th>Path Type</th><th>Description</th><th>Example</th></tr>
+    <tr><td><b>Absolute Path</b></td><td>Full path from root directory to the file</td><td>/usr/ast/mailbox</td></tr>
+    <tr><td><b>Relative Path</b></td><td>Path relative to current working directory</td><td>mailbox (if CWD is /usr/ast)</td></tr>
+  </table>
+</div>
+
+<div class="box box-tip">
+  <div class="box-label">📌 Special Directory Entries</div>
+  <b>"." (dot)</b> — refers to the current directory<br>
+  <b>".." (dotdot)</b> — refers to the parent directory
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 12: FILE SYSTEM STRUCTURE -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="fs-structure">
+  <span class="section-num">12</span>
+  <h2>File System Structure</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 MBR — Master Boot Record</div>
+  Located in the <b>first sector (sector 0)</b> of the hard disk. Contains the <span class="kw">bootstrap loader</span> program and the <span class="kw">partition table</span> (start/end addresses of each partition). Used to boot the computer.
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>🟢 Boot Block</h3>
+    <ul>
+      <li>Represents the beginning of file system</li>
+      <li>Contains the <span class="kw">bootstrap loader</span> program</li>
+      <li>Executed when computer boots</li>
+      <li>Every file system has one boot block</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🟡 Super Block</h3>
+    <ul>
+      <li>Describes the <b>state</b> of the file system</li>
+      <li>How large the file system is</li>
+      <li>Maximum number of files it can hold</li>
+      <li>Number of files that can still be created</li>
+      <li>List of free and allocated blocks</li>
+      <li>Modification time of the file system</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🔵 Inode Table</h3>
+    <ul>
+      <li>Stores info about ALL files (not actual content)</li>
+      <li>One inode entry per file (64 bytes each)</li>
+      <li>Contains: owner, group, file type, size, permissions, timestamps, block addresses</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🔴 Data Block</h3>
+    <ul>
+      <li>Contains the <b>actual file content</b></li>
+      <li>One block can belong to only one file</li>
+      <li>Block cannot be reused until original file is deleted</li>
+    </ul>
+  </div>
+</div>
+
+<div class="box box-mem">
+  <div class="box-label">🧠 Memory Trick</div>
+  <b>B-S-I-D = "Big Smart Index Data"</b> — Boot block, Super block, Inode table, Data block
+</div>
+
+<div class="exam-box exam-4">
+  <h4>🟣 4-Mark Question</h4>
+  <ol><li>Explain Boot Block, Super Block, Inode Table, and Data Block of a file system.</li></ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 13: ALLOCATION METHODS -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="allocation">
+  <span class="section-num">13</span>
+  <h2>File Allocation Methods</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card">
+  <h3>1️⃣ Contiguous Allocation</h3>
+  <p>Each file stored as a contiguous run of disk blocks. Only need to know <b>first block</b> and <b>number of blocks</b>.</p>
+  <ul>
+    <li>✅ Simple to implement; excellent read performance (one seek)</li>
+    <li>✅ Entire file read in one operation</li>
+    <li>❌ Fragmentation over time (holes appear)</li>
+    <li>❌ Must know final file size in advance</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>2️⃣ Linked List Allocation</h3>
+  <p>File stored as a linked list of disk blocks. Each block has a <b>pointer</b> to the next block.</p>
+  <ul>
+    <li>✅ No space lost to fragmentation</li>
+    <li>❌ Reading is extremely slow (must follow pointers)</li>
+    <li>❌ Each block wastes space on pointer</li>
+    <li>❌ No random access</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>3️⃣ Linked List + FAT (File Allocation Table)</h3>
+  <p>Pointers stored in a separate table in memory (FAT) instead of inside each block.</p>
+  <ul>
+    <li>✅ Random access is faster (traverse table in memory)</li>
+    <li>❌ Entire FAT must always be in memory (can be large)</li>
+    <li><b>Example:</b> FAT32 file system (used in Windows/USB drives)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>4️⃣ I-node (Index Node)</h3>
+  <p>An <span class="kw">i-node</span> stores file attributes + disk block addresses. Only the i-node of the open file needs to be in memory.</p>
+  <ul>
+    <li>✅ Memory efficient — only open file's i-node loaded</li>
+    <li>✅ Supports both sequential and random access</li>
+    <li>Used in Unix/Linux file systems (ext4)</li>
+  </ul>
+</div>
+
+<div class="tbl-wrap">
+  <table>
+    <tr><th>Method</th><th>Memory Needed</th><th>Random Access</th><th>Fragmentation</th><th>Key Issue</th></tr>
+    <tr><td>Contiguous</td><td>Low</td><td>✅ Yes</td><td>External</td><td>Must know file size</td></tr>
+    <tr><td>Linked List</td><td>Low</td><td>❌ No</td><td>None</td><td>Very slow access</td></tr>
+    <tr><td>Linked + FAT</td><td>Entire FAT</td><td>✅ Faster</td><td>None</td><td>FAT must be in RAM</td></tr>
+    <tr><td>I-node</td><td>Only open i-nodes</td><td>✅ Yes</td><td>None</td><td>Complex implementation</td></tr>
+  </table>
+</div>
+
+<div class="exam-box exam-7">
+  <h4>🔴 7-Mark: Explain various methods to implement files</h4>
+</div>
+
+<div class="answer-7">
+  <h4>Model 7-Mark Answer: File Allocation Methods</h4>
+  <div class="part">
+    <div class="part-label">Introduction</div>
+    <p>File allocation methods determine how files are stored on disk. The OS must manage disk space efficiently to ensure fast access and minimize waste. Four main methods exist.</p>
+  </div>
+  <div class="part">
+    <div class="part-label">1. Contiguous Allocation</div>
+    <p>Each file occupies a consecutive set of disk blocks. Simple to implement — only first block number and count are needed. Excellent performance as only one seek required to read entire file. Drawback: external fragmentation over time and need to know final file size before creation.</p>
+  </div>
+  <div class="part">
+    <div class="part-label">2. Linked List Allocation</div>
+    <p>File blocks are linked by pointers; the first word of each block points to the next. No fragmentation. However, reading is slow due to pointer traversal, and random access is impossible. Each block wastes space on the pointer.</p>
+  </div>
+  <div class="part">
+    <div class="part-label">3. Linked List with FAT (File Allocation Table)</div>
+    <p>Instead of storing pointers in blocks, they are stored in a table in memory (FAT). Random access is faster since traversal happens in RAM. Drawback: the entire FAT must always remain in memory, which can be large for big disks.</p>
+  </div>
+  <div class="part">
+    <div class="part-label">4. I-node (Index Node)</div>
+    <p>Each file has an i-node containing attributes and disk block addresses. Only the i-node of an open file needs to be in memory, making this memory-efficient. Supports both sequential and random access. Used in Unix/Linux (ext4) file systems.</p>
+  </div>
+  <div class="part">
+    <div class="part-label">Conclusion</div>
+    <p>Contiguous allocation is fast but wasteful. Linked allocation solves fragmentation but slows access. FAT improves random access but uses RAM. I-nodes offer the best balance of efficiency and flexibility, used in modern OS.</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 14: FREE-SPACE MANAGEMENT -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="freespace">
+  <span class="section-num">14</span>
+  <h2>Free-Space Management</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>🗺️ Bit Vector (Bit Map)</h3>
+    <p>Each disk block is represented by one bit.</p>
+    <ul>
+      <li>Bit = <b>1</b>: block is <b>free</b></li>
+      <li>Bit = <b>0</b>: block is <b>allocated</b></li>
+      <li>✅ Simple, efficient, easy to find contiguous blocks</li>
+      <li>❌ Requires extra storage for the bitmap itself</li>
+    </ul>
+    <div class="code-block">Blocks: 0  1  2  3  4  5
+Bits:   0  0  1  1  1  0
+(1=free, blocks 2,3,4 are free)</div>
+  </div>
+  <div class="card">
+    <h3>🔗 Linked List</h3>
+    <p>All free blocks are linked together.</p>
+    <ul>
+      <li>Each block contains a pointer to the next free block</li>
+      <li>✅ No wasted space</li>
+      <li>❌ Cannot easily get contiguous space</li>
+      <li>❌ Not efficient for fast access (must traverse)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>📦 Grouping</h3>
+    <p>Stores addresses of <b>n free blocks</b> in the first free block.</p>
+    <ul>
+      <li>First (n−1) entries are addresses of free blocks</li>
+      <li>Last entry points to another block with more free block addresses</li>
+      <li>✅ Large number of free blocks found quickly</li>
+    </ul>
+  </div>
+</div>
+
+<div class="exam-box exam-4">
+  <h4>🟣 4-Mark Questions</h4>
+  <ol>
+    <li>Explain techniques to manage free space: Bit Vector, Linked List, and Grouping.</li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- SECTION 15: DIRECTORY IMPLEMENTATION -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="dir-impl">
+  <span class="section-num">15</span>
+  <h2>Directory Implementation</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>📋 Linear List</h3>
+    <ul>
+      <li>Simple list of file names + pointers to data blocks</li>
+      <li>✅ Simple to program</li>
+      <li>❌ Time-consuming to search (O(n) linear search)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>#️⃣ Hash Table</h3>
+    <ul>
+      <li>Linear list + hash data structure</li>
+      <li>✅ Decreases directory search time (O(1) average)</li>
+      <li>❌ May cause <span class="kw">collisions</span> (two filenames hash to same location)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="exam-box exam-3">
+  <h4>✅ 3-Mark Question</h4>
+  <ol><li>Explain Linear List and Hash Table methods for directory implementation.</li></ol>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- QUICK REVISION SECTION -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="section-header" id="revision">
+  <span class="section-num">🔥</span>
+  <h2>Quick Revision — Last Night Summary</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="box box-warn">
+  <div class="box-label">⚡ Exam Night Essentials — Read These First!</div>
+  Everything you need in one glance before walking into the exam hall.
+</div>
+
+<div class="revision-grid">
+  <div class="rev-card rc-purple">
+    <h4>I/O Organization</h4>
+    <ul>
+      <li>Programmed I/O = Busy Waiting (inefficient)</li>
+      <li>Interrupt I/O = CPU notified when done</li>
+      <li>DMA = Hardware manages transfer; CPU only at start/end</li>
+      <li>Blocking = process goes to Blocked state</li>
+      <li>Non-Blocking = process continues during I/O</li>
+      <li>DMA steps: Program → Request → Transfer → ACK → Interrupt</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-green">
+    <h4>Disk Scheduling</h4>
+    <ul>
+      <li>FCFS = arrival order; total = 111</li>
+      <li>SSTF = closest first; total = 61; starvation risk</li>
+      <li>LOOK = best efficiency = 60; reverses at last request</li>
+      <li>C-LOOK = circular LOOK; jumps to lowest pending = 68</li>
+      <li>SCAN = goes to disk end = 88</li>
+      <li>C-SCAN = goes to end, resets to 0 = 98</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-red">
+    <h4>RAID Summary</h4>
+    <ul>
+      <li>RAID 0 = Striping; no fault tolerance</li>
+      <li>RAID 1 = Mirroring; full redundancy</li>
+      <li>RAID 2 = Bit-level + Hamming ECC</li>
+      <li>RAID 3 = Byte + dedicated parity</li>
+      <li>RAID 4 = Block + dedicated parity (bottleneck)</li>
+      <li>RAID 5 = Block + distributed parity (best/popular)</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-yellow">
+    <h4>Buffering</h4>
+    <ul>
+      <li>Buffer = temp memory to handle speed mismatch</li>
+      <li>No buffer → Single → Double → Circular</li>
+      <li>Double buffer = buffer swapping</li>
+      <li>Block device = fixed-size blocks (HDD, SSD)</li>
+      <li>Stream device = byte-by-byte (keyboard, modem)</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-blue">
+    <h4>File System</h4>
+    <ul>
+      <li>Boot block = bootstrap loader</li>
+      <li>Super block = file system state info</li>
+      <li>Inode = metadata + block addresses (64 bytes)</li>
+      <li>Data block = actual file content</li>
+      <li>MBR = first sector of disk; has partition table</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-purple">
+    <h4>Allocation Methods</h4>
+    <ul>
+      <li>Contiguous = fast, fragmentation issue</li>
+      <li>Linked = no fragmentation, slow sequential</li>
+      <li>FAT = linked in memory, whole table in RAM</li>
+      <li>I-node = best; only open file's inode in memory</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-green">
+    <h4>Free-Space Management</h4>
+    <ul>
+      <li>Bit vector: 1=free, 0=allocated</li>
+      <li>Linked list: free blocks chained together</li>
+      <li>Grouping: n free block addresses in first block</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-red">
+    <h4>File Attributes &amp; Operations</h4>
+    <ul>
+      <li>Attributes: Protection, Owner, Flags, Timestamps, Size</li>
+      <li>Operations: Create, Delete, Open, Close, Read, Write, Seek, Append</li>
+      <li>Dir ops: Create, Delete, Opendir, Readdir, Link, Unlink</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-yellow">
+    <h4>I/O Devices Categories</h4>
+    <ul>
+      <li>Human-Readable: Keyboard, Mouse, Monitor, Printer</li>
+      <li>Machine-Readable: HDD, USB, Sensors, Controllers</li>
+      <li>Communication: Modem, NIC, Router, Switch</li>
+    </ul>
+  </div>
+  <div class="rev-card rc-blue">
+    <h4>Directory Structure</h4>
+    <ul>
+      <li>Single-level = one root dir; simple; not scalable</li>
+      <li>Hierarchical = tree structure; modern OS</li>
+      <li>Absolute path = from root: /usr/ast/file</li>
+      <li>Relative path = from CWD: just "file"</li>
+      <li>. = current dir, .. = parent dir</li>
+    </ul>
+  </div>
+</div>
+
+<!-- IMPORTANT QUESTIONS FROM SLIDES -->
+<div class="section-header" style="margin-top:40px;">
+  <span class="section-num">⭐</span>
+  <h2>Important Questions from Slides</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>📌 Part A – I/O Management</h3>
+    <ol style="padding-left:16px; color:var(--text-muted); font-size:13.5px;">
+      <li style="margin-bottom:8px;">Write a short note on DMA.</li>
+      <li style="margin-bottom:8px;">Briefly describe all Disk Arm Scheduling Algorithms.</li>
+      <li style="margin-bottom:8px;">Write short note on RAID.</li>
+      <li style="margin-bottom:8px;">Define seek time and rotational latency. Calculate for FCFS and SSTF (given: 200 cylinders, head at 100, requests: 23, 89, 132, 42, 189).</li>
+      <li style="margin-bottom:8px;">Disk: 5000 cylinders, head at 143, requests: 86, 1470, 913, 1774, 948, 1509, 1022, 1750, 130. Calculate FCFS and SSTF.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>📌 Part B – File Management</h3>
+    <ol style="padding-left:16px; color:var(--text-muted); font-size:13.5px;">
+      <li style="margin-bottom:8px;">Differentiate Sequential File Access and Random File Access.</li>
+      <li style="margin-bottom:8px;">List and explain different file operations.</li>
+      <li style="margin-bottom:8px;">List and explain different attributes of file.</li>
+      <li style="margin-bottom:8px;">Explain different types of files.</li>
+      <li style="margin-bottom:8px;">Differentiate Absolute path name and Relative path name.</li>
+      <li style="margin-bottom:8px;">Explain Boot block, Super block, Inode table and Data block.</li>
+      <li style="margin-bottom:8px;">Explain various methods to implement files.</li>
+      <li style="margin-bottom:8px;">Explain techniques to manage free space.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- FORMULA CHEAT SHEET -->
+<div class="section-header" style="margin-top:40px;">
+  <span class="section-num">📐</span>
+  <h2>Numeric Problem Cheat Sheet</h2>
+  <div class="section-divider"></div>
+</div>
+
+<div class="card">
+  <h3>How to Solve Disk Scheduling Problems</h3>
+  <ol class="steps">
+    <li><span class="step-num">1</span>Note current head position and list all requests</li>
+    <li><span class="step-num">2</span>Apply the algorithm to determine order of service</li>
+    <li><span class="step-num">3</span>For each consecutive pair (from, to): compute |to − from|</li>
+    <li><span class="step-num">4</span>Sum all absolute differences = total cylinder movement</li>
+  </ol>
+  <div class="box box-tip" style="margin-top:14px; margin-bottom:0;">
+    <div class="box-label">💡 SSTF Quick Tip</div>
+    At each step, find which pending request is closest to the <b>current head</b> position. Process it. Update current position. Repeat. Be careful — closest distance may be in either direction!
+  </div>
+</div>
+
+<div class="box box-mem" style="margin-top:20px;">
+  <div class="box-label">🧠 Final Memory Tricks Summary</div>
+  <b>I/O Techniques:</b> P-I-D = "Pizza Is Delivered" (Programmed → Interrupt → DMA)<br>
+  <b>Disk Algos order:</b> "FiSSLCS" = FIFO, SSTF, SCAN, LOOK, C-SCAN, C-LOOK<br>
+  <b>RAID:</b> 0=Speed, 1=Mirror, 5=Best practical<br>
+  <b>File System:</b> B-S-I-D = "Big Smart Index Data"<br>
+  <b>Buffering:</b> N-S-D-C = "Never Stop Doubting Circles"
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>Unit 5 – I/O Management &amp; File Management | Operating Systems (2301CS601)</p>
+  <p style="margin-top:6px;">Study Guide generated for exam preparation. Good luck! 🎯</p>
+</footer>
+
+<a href="#" class="scroll-top" title="Back to top">↑</a>
+
+</body>
+</html>

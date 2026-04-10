@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATCC Unit 3 – Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --card: #13162a;
+    --border: #1f2545;
+    --accent1: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --accent4: #10b981;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --highlight: #fbbf24;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse at center, rgba(124,58,237,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(124,58,237,0.2);
+    border: 1px solid var(--accent1);
+    color: #c4b5fd;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #c4b5fd, #67e8f9, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.6rem;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .timer-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid var(--accent3);
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.88rem;
+    color: var(--accent3);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .toc {
+    max-width: 860px;
+    margin: 2rem auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+  }
+
+  .toc h2 { font-size: 1rem; color: var(--accent2); margin-bottom: 1rem; letter-spacing: 0.05em; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem; }
+  .toc-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; color: var(--muted);
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .toc-item:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+  .toc-item span.num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    background: rgba(124,58,237,0.2);
+    color: #c4b5fd;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+  }
+  .s1::before { background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+  .s2::before { background: linear-gradient(90deg, var(--accent2), var(--accent4)); }
+  .s3::before { background: linear-gradient(90deg, var(--accent3), var(--accent1)); }
+  .s4::before { background: linear-gradient(90deg, var(--accent4), var(--accent2)); }
+  .s5::before { background: linear-gradient(90deg, var(--accent1), var(--accent3)); }
+  .s6::before { background: linear-gradient(90deg, var(--accent2), var(--accent3)); }
+
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .sec-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .sec-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .sec-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.06);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-left: auto;
+  }
+
+  p { color: var(--text); margin-bottom: 0.9rem; font-size: 0.97rem; }
+
+  .highlight-box {
+    background: rgba(124,58,237,0.1);
+    border-left: 3px solid var(--accent1);
+    border-radius: 0 10px 10px 0;
+    padding: 0.9rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.93rem;
+  }
+
+  .info-box {
+    background: rgba(6,182,212,0.08);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 10px 10px 0;
+    padding: 0.9rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.93rem;
+  }
+
+  .warn-box {
+    background: rgba(245,158,11,0.08);
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 10px 10px 0;
+    padding: 0.9rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.93rem;
+  }
+
+  .success-box {
+    background: rgba(16,185,129,0.08);
+    border-left: 3px solid var(--accent4);
+    border-radius: 0 10px 10px 0;
+    padding: 0.9rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.93rem;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #c4b5fd;
+    margin: 1.4rem 0 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent2);
+    margin: 1rem 0 0.4rem;
+  }
+
+  ul, ol { padding-left: 1.4rem; margin-bottom: 0.9rem; }
+  li { margin-bottom: 0.4rem; font-size: 0.95rem; color: var(--text); }
+
+  code {
+    font-family: 'Space Mono', monospace;
+    background: rgba(255,255,255,0.08);
+    padding: 0.1rem 0.45rem;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    color: #fde68a;
+  }
+
+  .codeblock {
+    background: #0a0c18;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    color: #a5f3fc;
+    margin: 0.9rem 0;
+    overflow-x: auto;
+    line-height: 1.9;
+  }
+
+  .codeblock .op { color: #f9a8d4; }
+  .codeblock .kw { color: #86efac; }
+  .codeblock .num { color: #fde68a; }
+  .codeblock .cm { color: #64748b; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+
+  th {
+    background: rgba(124,58,237,0.2);
+    color: #c4b5fd;
+    font-weight: 700;
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  td {
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+  }
+
+  .tag-syn { background: rgba(124,58,237,0.2); color: #c4b5fd; border: 1px solid rgba(124,58,237,0.4); }
+  .tag-inh { background: rgba(6,182,212,0.15); color: #67e8f9; border: 1px solid rgba(6,182,212,0.4); }
+  .tag-key { background: rgba(245,158,11,0.15); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .card-mini {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+  }
+
+  .card-mini h4 { margin-top: 0; }
+
+  .comparison-table { margin: 1rem 0; }
+  .comparison-table th:nth-child(1) { background: rgba(124,58,237,0.25); }
+  .comparison-table th:nth-child(2) { background: rgba(6,182,212,0.2); }
+  .comparison-table th:nth-child(3) { background: rgba(245,158,11,0.15); }
+
+  .key-diff {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: 0.8rem 0;
+  }
+
+  .key-diff-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mcq-tip {
+    background: linear-gradient(135deg, rgba(251,191,36,0.08), rgba(124,58,237,0.08));
+    border: 1px solid rgba(251,191,36,0.3);
+    border-radius: 12px;
+    padding: 1rem 1.3rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  .mcq-tip strong { color: var(--highlight); }
+
+  .footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+  }
+
+  strong { color: #f0f9ff; }
+  em { color: var(--accent3); font-style: normal; font-weight: 600; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">DU #2501CS602 · ATCC · Unit 3</div>
+  <h1>Syntax-Directed Translation<br>&amp; Intermediate Code Generation</h1>
+  <p class="subtitle">MCQ Exam Prep · Complete Study Guide</p>
+  <div class="timer-note">⏰ You have 2 hours — let's cover everything!</div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc container">
+  <h2>📋 TOPICS COVERED</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><span class="num">01</span> Syntax-Directed Definitions</div>
+    <div class="toc-item"><span class="num">02</span> Synthesized Attributes</div>
+    <div class="toc-item"><span class="num">03</span> Inherited Attributes</div>
+    <div class="toc-item"><span class="num">04</span> L-Attributed Definitions</div>
+    <div class="toc-item"><span class="num">05</span> Translation Schemes</div>
+    <div class="toc-item"><span class="num">06</span> Intermediate Code Forms</div>
+    <div class="toc-item"><span class="num">07</span> Syntax Tree &amp; DAG</div>
+    <div class="toc-item"><span class="num">08</span> Postfix Notation</div>
+    <div class="toc-item"><span class="num">09</span> Three-Address Code</div>
+    <div class="toc-item"><span class="num">10</span> Quadruples, Triples &amp; Indirect Triples</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: SDD -->
+  <div class="section s1">
+    <div class="sec-header">
+      <span class="sec-icon">🧩</span>
+      <span class="sec-title">Syntax-Directed Definitions (SDD)</span>
+      <span class="sec-num">01</span>
+    </div>
+
+    <p>A <strong>Syntax-Directed Definition (SDD)</strong> is a generalization of a <em>Context-Free Grammar (CFG)</em> where each grammar symbol has an associated set of <strong>attributes</strong>.</p>
+
+    <div class="highlight-box">
+      💡 Think of it as: CFG + attributes + semantic rules = SDD. The parser not only recognizes syntax but also <strong>computes values</strong> at each node.
+    </div>
+
+    <h3>📦 What can attributes represent?</h3>
+    <div class="key-diff">
+      <div class="key-diff-item">🔢 A Number/Value</div>
+      <div class="key-diff-item">🏷️ A Type</div>
+      <div class="key-diff-item">📍 Memory Location</div>
+      <div class="key-diff-item">↩️ Return Type</div>
+    </div>
+
+    <h3>🎯 Two Types of Attributes</h3>
+    <div class="grid2">
+      <div class="card-mini">
+        <h4>⬆️ Synthesized Attribute</h4>
+        <p>Value computed from <strong>children</strong> of the node in the parse tree. Flows <em>bottom-up</em>.</p>
+        <span class="tag tag-syn">S-Attribute</span>
+      </div>
+      <div class="card-mini">
+        <h4>⬇️ Inherited Attribute</h4>
+        <p>Value computed from <strong>parent and/or siblings</strong>. Flows <em>top-down</em>.</p>
+        <span class="tag tag-inh">I-Attribute</span>
+      </div>
+    </div>
+
+    <div class="mcq-tip">
+      🎓 <strong>MCQ Tip:</strong> "S-attribute definition" = uses ONLY synthesized attributes. "Annotating/Decorating" a parse tree = computing attribute values at nodes. An <strong>Annotated Parse Tree</strong> shows attribute values at every node.
+    </div>
+  </div>
+
+  <!-- SECTION 2: Synthesized -->
+  <div class="section s2">
+    <div class="sec-header">
+      <span class="sec-icon">⬆️</span>
+      <span class="sec-title">Synthesized Attributes (Deep Dive)</span>
+      <span class="sec-num">02</span>
+    </div>
+
+    <p>The most common type. A node's synthesized attribute gets its value from its <strong>children's attributes</strong> — like a calculator bubbling results upward.</p>
+
+    <h3>📐 Classic Example: Desk Calculator Grammar</h3>
+    <table>
+      <tr><th>Production</th><th>Semantic Rule</th></tr>
+      <tr><td><code>L → E n</code></td><td>Print(E.val)</td></tr>
+      <tr><td><code>E → E₁ + T</code></td><td>E.val = E₁.val + T.val</td></tr>
+      <tr><td><code>E → T</code></td><td>E.val = T.val</td></tr>
+      <tr><td><code>T → T₁ * F</code></td><td>T.val = T₁.val × F.val</td></tr>
+      <tr><td><code>T → F</code></td><td>T.val = F.val</td></tr>
+      <tr><td><code>F → (E)</code></td><td>F.val = E.val</td></tr>
+      <tr><td><code>F → digit</code></td><td>F.val = digit.lexval</td></tr>
+    </table>
+
+    <h3>🌳 Annotated Parse Tree for <code>3 * 5 + 4</code></h3>
+    <div class="codeblock">
+<span class="cm">// Tree builds bottom-up: leaf → parent</span>
+digit.lexval = 3 → F.val = 3 → T.val = 3
+digit.lexval = 5 → F.val = 5
+T.val = <span class="num">3</span> <span class="op">*</span> <span class="num">5</span> = <span class="num">15</span>
+digit.lexval = 4 → F.val = 4 → T.val = 4
+E.val = <span class="num">15</span> <span class="op">+</span> <span class="num">4</span> = <span class="num">19</span>
+L → Print(<span class="num">19</span>)
+    </div>
+
+    <h3>🔄 Infix to Prefix SDD</h3>
+    <p>Same idea but instead of computing a number, we <strong>build a string</strong>:</p>
+    <div class="info-box">
+      Rule: <code>E → E + T</code> → <code>E.val = '+' + E.val + T.val</code><br>
+      The operator is placed <em>before</em> the operands → <strong>Prefix notation</strong>
+    </div>
+
+    <div class="mcq-tip">
+      🎓 <strong>MCQ Tip:</strong> "Annotated Parse Tree" = parse tree WITH attribute values at every node. The process of computing these values is called <strong>annotating</strong> or <strong>decorating</strong> the parse tree.
+    </div>
+  </div>
+
+  <!-- SECTION 3: Inherited -->
+  <div class="section s3">
+    <div class="sec-header">
+      <span class="sec-icon">⬇️</span>
+      <span class="sec-title">Inherited Attributes</span>
+      <span class="sec-num">03</span>
+    </div>
+
+    <p>Inherited attributes flow <strong>top-down</strong>: from parent to child (or between siblings). Used when info from higher in the tree needs to be passed down.</p>
+
+    <h3>📘 Classic Example: Type Propagation</h3>
+    <p>Pass the data type (<code>int</code> or <code>real</code>) to all identifiers in a declaration like <code>real id1, id2, id3</code></p>
+
+    <table>
+      <tr><th>Production</th><th>Semantic Rule</th></tr>
+      <tr><td><code>D → T L</code></td><td>L.in = T.type <span class="tag tag-inh">inherited</span></td></tr>
+      <tr><td><code>T → int</code></td><td>T.type = integer <span class="tag tag-syn">synthesized</span></td></tr>
+      <tr><td><code>T → real</code></td><td>T.type = real <span class="tag tag-syn">synthesized</span></td></tr>
+      <tr><td><code>L → L₁, id</code></td><td>L₁.in = L.in, addtype(id.entry, L.in)</td></tr>
+      <tr><td><code>L → id</code></td><td>addtype(id.entry, L.in)</td></tr>
+    </table>
+
+    <div class="highlight-box">
+      🔍 Here, <strong>T.type</strong> is synthesized (computed from children), but <strong>L.in</strong> is inherited (passed down from parent D through L). The <code>addtype()</code> function records the type in the symbol table.
+    </div>
+
+    <div class="mcq-tip">
+      🎓 <strong>MCQ Tip:</strong> Inherited attributes travel from <strong>parent → child</strong> or <strong>sibling → sibling</strong>. Synthesized travel from <strong>child → parent</strong>. A definition using ONLY synthesized attributes = <strong>S-attributed definition</strong>.
+    </div>
+  </div>
+
+  <!-- SECTION 4: L-Attributed -->
+  <div class="section s4">
+    <div class="sec-header">
+      <span class="sec-icon">📐</span>
+      <span class="sec-title">L-Attributed Definitions</span>
+      <span class="sec-num">04</span>
+    </div>
+
+    <p>An SDD is <strong>L-attributed</strong> if each inherited attribute of a symbol on the right-hand side of a production depends only on:</p>
+
+    <div class="grid2">
+      <div class="card-mini">
+        <h4>✅ Allowed</h4>
+        <ul>
+          <li>Attributes of symbols to its <strong>left</strong> in the production</li>
+          <li>Inherited attributes of the <strong>head (LHS)</strong> of the production</li>
+        </ul>
+      </div>
+      <div class="card-mini">
+        <h4>❌ Not Allowed</h4>
+        <ul>
+          <li>Attributes of symbols to its <strong>right</strong> in the same production</li>
+          <li>Values that would create a <strong>circular dependency</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🔑 Key Rule for Production <code>A → X Y Z</code></h3>
+    <div class="info-box">
+      For Z's inherited attribute, it can depend on attributes of A, X, and Y (things to the left).<br>
+      It <strong>cannot</strong> depend on attributes computed by Z itself in a circular way.
+    </div>
+
+    <div class="mcq-tip">
+      🎓 <strong>MCQ Tip:</strong> Every <strong>S-attributed definition</strong> is also <strong>L-attributed</strong> (since it uses no inherited attributes at all). But not every L-attributed is S-attributed. L-attributed ⊃ S-attributed.
+    </div>
+  </div>
+
+  <!-- SECTION 5: Translation Scheme -->
+  <div class="section s5">
+    <div class="sec-header">
+      <span class="sec-icon">🔁</span>
+      <span class="sec-title">Translation Schemes</span>
+      <span class="sec-num">05</span>
+    </div>
+
+    <p>A <strong>Translation Scheme</strong> is a CFG where semantic actions are embedded <em>inside</em> the right-hand side of productions using <code>{ }</code> braces.</p>
+
+    <div class="highlight-box">
+      💡 Key difference from SDD: In a Translation Scheme, actions are <strong>ordered</strong> and executed at specific positions during parsing (not just at the end).
+    </div>
+
+    <h3>⚙️ How it works</h3>
+    <ul>
+      <li>Actions are inserted within productions: <code>E → T { print('+') } + E</code></li>
+      <li>Uses <strong>depth-first traversal</strong> of the parse tree</li>
+      <li>Actions execute in the order they are encountered during traversal</li>
+    </ul>
+
+    <h3>🧮 Example: Infix <code>9 - 5 + 2</code> → Postfix</h3>
+    <div class="codeblock">
+Depth-first traversal visits nodes:
+  Visit 9 → <span class="kw">Print(9)</span>
+  Visit 5 → <span class="kw">Print(5)</span>
+  Visit - → <span class="kw">Print(-)</span>
+  Visit 2 → <span class="kw">Print(2)</span>
+  Visit + → <span class="kw">Print(+)</span>
+
+<span class="cm">// Result: Postfix = 9 5 - 2 +</span>
+    </div>
+
+    <div class="mcq-tip">
+      🎓 <strong>MCQ Tip:</strong> Translation schemes use <strong>depth-first traversal</strong>. The semantic actions are the <strong>{ }</strong> blocks inside productions. Output depends on WHERE in the production the action is placed.
+    </div>
+  </div>
+
+  <!-- SECTION 6: Intermediate Code Forms -->
+  <div class="section s6">
+    <div class="sec-header">
+      <span class="sec-icon">🏗️</span>
+      <span class="sec-title">Intermediate Code Forms</span>
+      <span class="sec-num">06</span>
+    </div>
+
+    <p>Compilers use an <strong>intermediate representation (IR)</strong> between the source code and machine code. There are <strong>3 main forms</strong>:</p>
+
+    <div class="key-diff">
+      <div class="key-diff-item">🌲 Abstract Syntax Tree (AST)</div>
+      <div class="key-diff-item">📝 Postfix Notation</div>
+      <div class="key-diff-item">📊 Three-Address Code (TAC)</div>
+    </div>
+
+    <hr>
+
+    <!-- AST & DAG -->
+    <h3>🌲 Abstract Syntax Tree (AST) &amp; DAG</h3>
+
+    <div class="grid2">
+      <div class="card-mini">
+        <h4>🌳 Syntax Tree (AST)</h4>
+        <p>Natural <strong>hierarchical structure</strong> of the source program. May have <em>duplicate subtrees</em> for repeated expressions.</p>
+      </div>
+      <div class="card-mini">
+        <h4>📊 DAG (Directed Acyclic Graph)</h4>
+        <p>Same info as AST but <strong>more compact</strong>. Common subexpressions are <em>identified and shared</em> — no duplication!</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      🔍 Example: <code>a = b * -c + b * -c</code><br>
+      In AST: <code>b * -c</code> appears <strong>twice</strong> (two separate subtrees).<br>
+      In DAG: <code>b * -c</code> appears <strong>once</strong> (both uses point to the same node). 💡 DAG saves memory!
+    </div>
+
+    <hr>
+
+    <!-- Postfix -->
+    <h3>📝 Postfix Notation</h3>
+    <p>A <strong>linearization</strong> of the syntax tree. Operands come first, then the operator.</p>
+
+    <table>
+      <tr><th>Infix Expression</th><th>Postfix Notation</th></tr>
+      <tr><td><code>(A + B) * (C + D)</code></td><td><code>A B + C D + *</code></td></tr>
+      <tr><td><code>(A + B) * C</code></td><td><code>A B + C *</code></td></tr>
+      <tr><td><code>(A * B) + (C * D)</code></td><td><code>A B * C D * +</code></td></tr>
+    </table>
+
+    <div class="mcq-tip">
+      🎓 <strong>MCQ Tip:</strong> In postfix, <strong>operator comes AFTER operands</strong>. It's like a stack-based evaluation — push operands, apply operator when you see it.
+    </div>
+
+    <hr>
+
+    <!-- Three Address Code -->
+    <h3>📊 Three-Address Code (TAC)</h3>
+
+    <p>A sequence of statements in the form: <code>result := arg1 op arg2</code></p>
+    <p>Each statement has <strong>at most 3 addresses</strong> (2 operands + 1 result). Complex expressions are broken into <strong>temporary variables</strong>.</p>
+
+    <div class="warn-box">
+      Example: <code>a = b + c + d</code><br>
+      <strong>t1 = b + c</strong><br>
+      <strong>t2 = t1 + d</strong><br>
+      <strong>a = t2</strong><br>
+      <em>t1, t2</em> are compiler-generated temporaries.
+    </div>
+
+    <h4>📋 Common TAC Examples</h4>
+    <table>
+      <tr><th>Expression</th><th>Three-Address Code</th></tr>
+      <tr><td><code>x = a + b*c</code></td><td>t1 = b*c; t2 = a+t1; x = t2</td></tr>
+      <tr><td><code>y = (a+b)*(c-d)</code></td><td>t1 = a+b; t2 = c-d; t3 = t1*t2; y = t3</td></tr>
+      <tr><td><code>x = a * -(b+c)</code></td><td>t1 = b+c; t2 = -t1; t3 = a*t2; x = t3</td></tr>
+    </table>
+  </div>
+
+  <!-- SECTION 7: Representations of TAC -->
+  <div class="section s1">
+    <div class="sec-header">
+      <span class="sec-icon">📦</span>
+      <span class="sec-title">Representations of Three-Address Code</span>
+      <span class="sec-num">07</span>
+    </div>
+
+    <p>Three-Address Code can be stored/represented in <strong>3 different internal formats</strong>:</p>
+
+    <div class="key-diff">
+      <div class="key-diff-item">🟣 Quadruples</div>
+      <div class="key-diff-item">🔵 Triples</div>
+      <div class="key-diff-item">🟡 Indirect Triples</div>
+    </div>
+
+    <p>Working example throughout: <code>x = -a * b + -a * b</code></p>
+    <div class="codeblock">
+Three-address code:
+  t1 = -a       <span class="cm">// uminus</span>
+  t2 = t1 * b
+  t3 = -a       <span class="cm">// uminus again</span>
+  t4 = t3 * b
+  t5 = t2 + t4
+  x  = t5
+    </div>
+
+    <hr>
+
+    <h3>🟣 1. Quadruples</h3>
+    <p>A record with <strong>4 fields</strong>: <code>op | arg1 | arg2 | result</code></p>
+
+    <table class="comparison-table">
+      <tr><th>No.</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+      <tr><td>(0)</td><td>uminus</td><td>a</td><td>—</td><td>t1</td></tr>
+      <tr><td>(1)</td><td>*</td><td>t1</td><td>b</td><td>t2</td></tr>
+      <tr><td>(2)</td><td>uminus</td><td>a</td><td>—</td><td>t3</td></tr>
+      <tr><td>(3)</td><td>*</td><td>t3</td><td>b</td><td>t4</td></tr>
+      <tr><td>(4)</td><td>+</td><td>t2</td><td>t4</td><td>t5</td></tr>
+      <tr><td>(5)</td><td>=</td><td>t5</td><td>—</td><td>x</td></tr>
+    </table>
+
+    <div class="success-box">✅ Pros: Easy to rearrange (result is explicit). ❌ Cons: Temporaries clutter the symbol table.</div>
+
+    <hr>
+
+    <h3>🔵 2. Triples</h3>
+    <p>Only <strong>3 fields</strong>: <code>op | arg1 | arg2</code>. Instead of naming temporaries, we <strong>refer to them by statement number</strong>.</p>
+
+    <table class="comparison-table">
+      <tr><th>No.</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+      <tr><td>(0)</td><td>uminus</td><td>a</td><td>—</td></tr>
+      <tr><td>(1)</td><td>*</td><td>(0)</td><td>b</td></tr>
+      <tr><td>(2)</td><td>uminus</td><td>a</td><td>—</td></tr>
+      <tr><td>(3)</td><td>*</td><td>(2)</td><td>b</td></tr>
+      <tr><td>(4)</td><td>+</td><td>(1)</td><td>(3)</td></tr>
+      <tr><td>(5)</td><td>=</td><td>x</td><td>(4)</td></tr>
+    </table>
+
+    <div class="info-box">✅ Pros: No temp names needed. ❌ Cons: Hard to reorder — renumbering references breaks everything!</div>
+
+    <hr>
+
+    <h3>🟡 3. Indirect Triples</h3>
+    <p>Stores triples in a <strong>separate table</strong> and uses a <strong>pointer/listing table</strong> to reference them. Gives the compactness of triples but allows reordering!</p>
+
+    <div class="grid2">
+      <div class="card-mini">
+        <h4>📋 Statement Listing</h4>
+        <table>
+          <tr><th>No.</th><th>Statement (ptr)</th></tr>
+          <tr><td>(0)</td><td>→ (14)</td></tr>
+          <tr><td>(1)</td><td>→ (15)</td></tr>
+          <tr><td>(2)</td><td>→ (16)</td></tr>
+          <tr><td>(3)</td><td>→ (17)</td></tr>
+          <tr><td>(4)</td><td>→ (18)</td></tr>
+          <tr><td>(5)</td><td>→ (19)</td></tr>
+        </table>
+      </div>
+      <div class="card-mini">
+        <h4>📊 Triple Table</h4>
+        <table>
+          <tr><th>No.</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+          <tr><td>(14)</td><td>uminus</td><td>a</td><td>—</td></tr>
+          <tr><td>(15)</td><td>*</td><td>(14)</td><td>b</td></tr>
+          <tr><td>(16)</td><td>uminus</td><td>a</td><td>—</td></tr>
+          <tr><td>(17)</td><td>*</td><td>(16)</td><td>b</td></tr>
+          <tr><td>(18)</td><td>+</td><td>(15)</td><td>(17)</td></tr>
+          <tr><td>(19)</td><td>=</td><td>x</td><td>(18)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="success-box">✅ Pros: Compact like triples + easy to reorder (just rearrange the listing). Best of both worlds!</div>
+
+    <hr>
+
+    <h3>⚖️ Quick Comparison: Quadruples vs Triples vs Indirect Triples</h3>
+    <table class="comparison-table">
+      <tr><th>Feature</th><th>Quadruples</th><th>Triples</th><th>Indirect Triples</th></tr>
+      <tr><td>Fields</td><td>4 (op, a1, a2, result)</td><td>3 (op, a1, a2)</td><td>3 + pointer table</td></tr>
+      <tr><td>Temporaries</td><td>Named (t1, t2…)</td><td>Statement #</td><td>Statement # via ptr</td></tr>
+      <tr><td>Reordering</td><td>✅ Easy</td><td>❌ Hard</td><td>✅ Easy</td></tr>
+      <tr><td>Symbol Table</td><td>Cluttered</td><td>Clean</td><td>Clean</td></tr>
+      <tr><td>Memory</td><td>More</td><td>Less</td><td>Medium</td></tr>
+    </table>
+
+    <div class="mcq-tip">
+      🎓 <strong>MCQ Tips for TAC Representations:</strong><br>
+      • Quadruples: 4 fields, result is <strong>explicit</strong><br>
+      • Triples: refer to temps by <strong>position number (0), (1)…</strong><br>
+      • Indirect Triples: uses a <strong>pointer/listing table</strong> → solves reordering problem of triples<br>
+      • Triples are <strong>harder to optimize</strong> because reordering changes all references
+    </div>
+  </div>
+
+  <!-- FINAL QUICK REVISION -->
+  <div class="section s4">
+    <div class="sec-header">
+      <span class="sec-icon">⚡</span>
+      <span class="sec-title">Quick Revision Cheatsheet</span>
+      <span class="sec-num">🎯</span>
+    </div>
+
+    <h3>🔑 Key Definitions to Remember</h3>
+    <table>
+      <tr><th>Term</th><th>One-Line Definition</th></tr>
+      <tr><td><strong>SDD</strong></td><td>CFG + attributes + semantic rules</td></tr>
+      <tr><td><strong>Synthesized Attr.</strong></td><td>Computed from children (bottom-up)</td></tr>
+      <tr><td><strong>Inherited Attr.</strong></td><td>Computed from parent/siblings (top-down)</td></tr>
+      <tr><td><strong>S-Attributed</strong></td><td>SDD using ONLY synthesized attributes</td></tr>
+      <tr><td><strong>L-Attributed</strong></td><td>Inherited attrs depend only on left siblings / parent</td></tr>
+      <tr><td><strong>Annotated Parse Tree</strong></td><td>Parse tree with attribute values at every node</td></tr>
+      <tr><td><strong>Translation Scheme</strong></td><td>CFG + semantic actions in { } within productions</td></tr>
+      <tr><td><strong>Postfix Notation</strong></td><td>Operands first, then operator</td></tr>
+      <tr><td><strong>TAC</strong></td><td>a := b op c (max 3 addresses per statement)</td></tr>
+      <tr><td><strong>DAG</strong></td><td>Like AST but shares common subexpressions</td></tr>
+      <tr><td><strong>Quadruple</strong></td><td>(op, arg1, arg2, result) — 4 fields</td></tr>
+      <tr><td><strong>Triple</strong></td><td>(op, arg1, arg2) — uses statement # for temps</td></tr>
+      <tr><td><strong>Indirect Triple</strong></td><td>Triples + separate pointer/listing table</td></tr>
+    </table>
+
+    <div class="mcq-tip">
+      🏆 <strong>Most Common MCQ Traps:</strong><br>
+      ➤ "Annotating" a tree = computing attribute values — NOT drawing it<br>
+      ➤ S-attributed ⊂ L-attributed (every S-attributed is also L-attributed)<br>
+      ➤ DAG is more <strong>compact</strong> than AST (shares common subexpressions)<br>
+      ➤ In Triples, you reference a temp using its <strong>statement number</strong>, not a name<br>
+      ➤ Indirect Triples fix the <strong>reordering problem</strong> of Triples<br>
+      ➤ Translation scheme uses <strong>depth-first traversal</strong>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  📚 ATCC Unit 3 · Syntax-Directed Translation &amp; Intermediate Code Generation<br>
+  Good luck on your exam! You've got this 🚀
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 – Final Accounts of Companies Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:   #16a34a; --green-l: #dcfce7;
+    --blue:    #2563eb; --blue-l:  #dbeafe;
+    --amber:   #d97706; --amber-l: #fef3c7;
+    --red:     #dc2626; --red-l:   #fee2e2;
+    --purple:  #7c3aed; --purple-l:#ede9fe;
+    --teal:    #0d9488; --teal-l:  #ccfbf1;
+    --orange:  #ea580c; --orange-l:#ffedd5;
+    --pink:    #db2777; --pink-l:  #fce7f3;
+    --ink:     #0f172a; --muted:   #64748b;
+    --line:    #e2e8f0; --bg:      #f8fafc; --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.75; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1a2f50 50%, #0f2d47 100%); color: white; padding: 60px 24px 50px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 60%, rgba(22,163,74,0.2) 0%, transparent 55%), radial-gradient(ellipse at 75% 25%, rgba(234,88,12,0.18) 0%, transparent 50%); }
+  .hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 6px 18px; font-size: 13px; letter-spacing: 0.05em; margin-bottom: 20px; backdrop-filter: blur(8px); }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem,6vw,3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 14px; }
+  .hero h1 span { color: #4ade80; }
+  .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 540px; margin: 0 auto 28px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .hero-tag { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 4px 12px; font-size: 13px; color: rgba(255,255,255,0.85); }
+
+  /* TOC */
+  .toc { max-width: 880px; margin: 32px auto 0; padding: 0 20px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 10px; }
+  .toc-item { background: var(--white); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .toc-item:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(22,163,74,0.15); }
+  .toc-num { width: 26px; height: 26px; background: var(--green-l); color: var(--green); border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+  /* LAYOUT */
+  .page { max-width: 880px; margin: 0 auto; padding: 20px 20px 80px; }
+
+  /* SECTION HEADER */
+  .sec-header { display: flex; align-items: center; gap: 14px; margin: 52px 0 24px; padding-bottom: 16px; border-bottom: 2px solid var(--line); }
+  .sec-icon { font-size: 2rem; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+  .sec-header h2 { font-family: 'Syne', sans-serif; font-size: 1.55rem; font-weight: 800; line-height: 1.2; }
+  .sec-header p { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+  /* CARDS */
+  .card { background: var(--white); border: 1.5px solid var(--line); border-radius: 16px; padding: 24px 26px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card p { color: #334155; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* HIGHLIGHTS */
+  .hl { border-left: 4px solid; padding: 16px 20px; border-radius: 0 12px 12px 0; margin-bottom: 16px; }
+  .hl-green  { background: var(--green-l);  border-color: var(--green);  }
+  .hl-blue   { background: var(--blue-l);   border-color: var(--blue);   }
+  .hl-amber  { background: var(--amber-l);  border-color: var(--amber);  }
+  .hl-red    { background: var(--red-l);    border-color: var(--red);    }
+  .hl-purple { background: var(--purple-l); border-color: var(--purple); }
+  .hl-teal   { background: var(--teal-l);   border-color: var(--teal);   }
+  .hl-orange { background: var(--orange-l); border-color: var(--orange); }
+  .hl-pink   { background: var(--pink-l);   border-color: var(--pink);   }
+  .hl strong { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.95rem; }
+
+  /* GRIDS */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  @media(max-width:620px){ .grid2,.grid3 { grid-template-columns: 1fr; } }
+
+  /* PILLS */
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 600; margin-right: 4px; margin-bottom: 4px; }
+  .pill-green  { background: var(--green-l);  color: var(--green);  }
+  .pill-blue   { background: var(--blue-l);   color: var(--blue);   }
+  .pill-amber  { background: var(--amber-l);  color: var(--amber);  }
+  .pill-red    { background: var(--red-l);    color: var(--red);    }
+  .pill-purple { background: var(--purple-l); color: var(--purple); }
+  .pill-orange { background: var(--orange-l); color: var(--orange); }
+  .pill-teal   { background: var(--teal-l);   color: var(--teal);   }
+
+  /* FORMULA */
+  .formula { background: #0f172a; color: #e2e8f0; font-family: 'DM Mono', monospace; font-size: 0.88rem; padding: 14px 20px; border-radius: 10px; margin: 12px 0; }
+  .formula .var { color: #60a5fa; } .formula .op { color: #f59e0b; } .formula .eq { color: #34d399; }
+
+  /* TABLES */
+  .t-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1.5px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: #f1f5f9; }
+  th { padding: 11px 14px; text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: 0.03em; }
+  td { padding: 10px 14px; border-top: 1px solid var(--line); color: #334155; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .dark-head { background: var(--ink) !important; }
+  .dark-head th { color: white !important; }
+
+  /* STEP LIST */
+  .steps { list-style: none; }
+  .steps li { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+  .step-n { width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: white; font-size: 13px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+  .steps li p { margin: 0; }
+  .steps li strong { display: block; font-weight: 600; }
+
+  /* BULLET LIST */
+  .blist { list-style: none; }
+  .blist li { padding: 6px 0; padding-left: 22px; position: relative; color: #334155; }
+  .blist li::before { content: '→'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+  /* MCQ BOX */
+  .mcq-box { background: linear-gradient(135deg,#fef3c7,#fff7ed); border: 2px solid var(--amber); border-radius: 14px; padding: 18px 22px; margin: 20px 0; }
+  .mcq-box .mcq-title { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--amber); font-size: 0.95rem; margin-bottom: 8px; }
+  .mcq-box p, .mcq-box li { color: #92400e; font-size: 0.93rem; }
+
+  /* BIG STAT CARDS */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 12px; margin: 16px 0; }
+  .stat-card { border-radius: 14px; padding: 18px 16px; text-align: center; }
+  .stat-card .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; display: block; }
+  .stat-card .stat-label { font-size: 13px; margin-top: 4px; display: block; }
+
+  /* TAX SLAB TABLE CUSTOM */
+  .slab-old td:first-child { background: #fee2e2; color: #991b1b; font-weight: 600; }
+  .slab-old td:last-child  { background: #fef2f2; font-weight: 600; text-align: center; }
+  .slab-new td:first-child { background: #dcfce7; color: #14532d; font-weight: 600; }
+  .slab-new td:last-child  { background: #f0fdf4; font-weight: 600; text-align: center; }
+
+  /* GST FLOW */
+  .gst-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .gst-box { padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; text-align: center; min-width: 110px; }
+  .gst-arrow { font-size: 1.4rem; color: var(--muted); }
+
+  /* REVISION */
+  .revision-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 14px; }
+  .rev-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .rev-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 10px; font-size: 1rem; }
+
+  footer { text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">📚 Fundamentals of Accounting · DU #2501MN601</div>
+    <h1>Unit 5 — <span>Final Accounts of Companies</span></h1>
+    <p>Everything you need for tomorrow's exam — plain language, real examples, zero confusion 🎯</p>
+    <div class="hero-tags">
+      <span class="hero-tag">💸 Expenditure Types</span>
+      <span class="hero-tag">🏦 Assets & Liabilities</span>
+      <span class="hero-tag">⚠️ Contingent Liability</span>
+      <span class="hero-tag">🏦 Provisions vs Reserves</span>
+      <span class="hero-tag">📋 Companies Act 2013</span>
+      <span class="hero-tag">💰 Income Tax</span>
+      <span class="hero-tag">🧾 GST</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOC ════════════════════════════════════════════════ -->
+<div class="toc">
+  <div class="toc-grid">
+    <a href="#s1" class="toc-item"><div class="toc-num">1</div>Types of Expenditure</a>
+    <a href="#s2" class="toc-item"><div class="toc-num">2</div>Types of Income</a>
+    <a href="#s3" class="toc-item"><div class="toc-num">3</div>Assets & Liabilities</a>
+    <a href="#s4" class="toc-item"><div class="toc-num">4</div>Contingent Liability</a>
+    <a href="#s5" class="toc-item"><div class="toc-num">5</div>Provisions vs Reserves</a>
+    <a href="#s6" class="toc-item"><div class="toc-num">6</div>Final Accounts Format</a>
+    <a href="#s7" class="toc-item"><div class="toc-num">7</div>Direct & Indirect Taxes</a>
+    <a href="#s8" class="toc-item"><div class="toc-num">8</div>Income Tax Slabs</a>
+    <a href="#s9" class="toc-item"><div class="toc-num">9</div>GST — CGST/SGST/IGST</a>
+    <a href="#s10" class="toc-item"><div class="toc-num">10</div>Quick Revision</a>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ══ SECTION 1: TYPES OF EXPENDITURE ══════════════════ -->
+<div class="sec-header" id="s1">
+  <div class="sec-icon" style="background:#ffedd5;">💸</div>
+  <div>
+    <h2>Section 1: Types of Expenditure</h2>
+    <p>How does a company spend money — and where does each type go in the accounts?</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is an Expenditure? (And how is it different from an Expense?)</div>
+  <p>These two words sound the same but are actually different — and this is a classic exam trap! 🪤</p>
+  <div class="grid2">
+    <div class="hl hl-blue" style="margin:0">
+      <strong>💰 Expenditure</strong>
+      The <em>total purchase price</em> of something. Recorded at the time of purchase. Example: You buy machinery for ₹30 lakh → that full ₹30 lakh is the <strong>Expenditure</strong>.
+    </div>
+    <div class="hl hl-green" style="margin:0">
+      <strong>📉 Expense</strong>
+      The portion charged to profit each year. Example: That same ₹30 lakh machine lasts 6 years → ₹5 lakh per year is the <strong>Expense</strong> (called Depreciation).
+    </div>
+  </div>
+  <p style="margin-top:12px;font-size:14px;color:var(--muted)">Think of it like buying a 6-month gym membership for ₹6,000. The expenditure is ₹6,000 (paid once). The expense is ₹1,000/month (benefit used each month).</p>
+</div>
+
+<div class="card">
+  <div class="card-title">📦 The 3 Types of Expenditure</div>
+
+  <div class="hl hl-blue">
+    <strong>1️⃣ Capital Expenditure — The "Big Buy" 🏗️</strong>
+    <p style="margin:6px 0 0;color:#1e3a8a">When a company buys something that will last <strong>more than 1 year</strong> (a long-term asset). The cost is NOT fully deducted in one year — it's spread over the asset's life as depreciation.</p>
+    <p style="margin:6px 0 0;color:#1e3a8a"><strong>Where it goes:</strong> Balance Sheet → Non-Current Assets (Fixed Assets) side</p>
+    <p style="margin:6px 0 0;color:#1e3a8a"><strong>Examples:</strong> Buying land, building, machinery, vehicles, acquiring another company.</p>
+  </div>
+
+  <div class="hl hl-green">
+    <strong>2️⃣ Revenue Expenditure — The "Running Cost" 🔄</strong>
+    <p style="margin:6px 0 0;color:#14532d">When a company spends money for a <strong>short-term benefit (less than 1 year)</strong>. These are the day-to-day operating costs. Fully deducted in the year they occur.</p>
+    <p style="margin:6px 0 0;color:#14532d"><strong>Where it goes:</strong> Profit & Loss Account → Debit side (as an expense)</p>
+    <p style="margin:6px 0 0;color:#14532d"><strong>Examples:</strong> Salary, rent, electricity, printing, telephone bills, property taxes, business travel.</p>
+  </div>
+
+  <div class="hl hl-purple">
+    <strong>3️⃣ Deferred Revenue Expenditure — The "Pay Now, Benefit Later" ⏳</strong>
+    <p style="margin:6px 0 0;color:#4c1d95">A payment made NOW for something whose benefit is received <strong>over multiple future years</strong>. Treated as an asset temporarily, then written off over time.</p>
+    <p style="margin:6px 0 0;color:#4c1d95"><strong>Where it goes:</strong> First shown as an asset, then written off to P&L Account over multiple years.</p>
+    <p style="margin:6px 0 0;color:#4c1d95"><strong>Examples:</strong> Cost of a big advertising campaign, Research & Development costs, Employee training programs, Brokerage on issue of shares/debentures.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Capital vs Revenue — Key Differences Table</div>
+  <div class="t-wrap">
+    <table>
+      <thead class="dark-head"><tr><th>Parameter</th><th>Revenue Expenditure</th><th>Capital Expenditure</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Meaning</strong></td><td>Does NOT create an asset or reduce a liability</td><td>Creates an asset OR reduces a liability</td></tr>
+        <tr><td><strong>Nature</strong></td><td>Regular and recurring (happens every year)</td><td>Irregular and non-recurring (one-time big spend)</td></tr>
+        <tr><td><strong>Duration</strong></td><td>Short-term (benefit within 1 year)</td><td>Long-term (benefit over many years)</td></tr>
+        <tr><td><strong>Where recorded</strong></td><td>P&L Account (as expense)</td><td>Balance Sheet (as fixed asset)</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Salaries, rent, maintenance</td><td>Buy machinery, repayment of loan</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧠 Quick Examples — Test Yourself!</div>
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>Transaction</th><th>Type</th><th>Why?</th></tr></thead>
+      <tbody>
+        <tr><td>Salary paid to employees</td><td><span class="pill pill-green">Revenue</span></td><td>Does not create any asset; just a running cost</td></tr>
+        <tr><td>Loan given to someone</td><td><span class="pill pill-blue">Capital</span></td><td>Creates an asset (the loan receivable)</td></tr>
+        <tr><td>Pension paid to retired employees</td><td><span class="pill pill-green">Revenue</span></td><td>Neither creates asset nor reduces liability</td></tr>
+        <tr><td>Interest paid on loan</td><td><span class="pill pill-green">Revenue</span></td><td>Neither creates asset nor reduces liability — it's a finance cost</td></tr>
+        <tr><td>Repayment of bank loan</td><td><span class="pill pill-blue">Capital</span></td><td>Reduces a liability (the loan owed to the bank)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 MCQ Trap Alert!</div>
+  <p><strong>Repayment of loan = Capital Expenditure</strong> (because it reduces the liability). Don't confuse this with Interest paid on loan, which is a Revenue Expenditure. This is a super common mistake!</p>
+</div>
+
+<!-- ══ SECTION 2: TYPES OF INCOME ════════════════════════ -->
+<div class="sec-header" id="s2">
+  <div class="sec-icon" style="background:#dcfce7;">💰</div>
+  <div>
+    <h2>Section 2: Types of Income</h2>
+    <p>All the different ways money can come in</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is Income?</div>
+  <p>Income is money received in exchange for providing labor, selling a good or service, or investing capital. Most income is taxable! The government takes a cut via income tax.</p>
+</div>
+
+<div class="grid3">
+  <div class="hl hl-blue" style="margin:0">
+    <strong>⏰ Wages</strong>
+    Paid hourly. More hours worked = more money earned. Common for factory/daily workers.
+  </div>
+  <div class="hl hl-green" style="margin:0">
+    <strong>📅 Salary</strong>
+    Fixed monthly/annual amount set in a contract. Same every month regardless of extra hours.
+  </div>
+  <div class="hl hl-purple" style="margin:0">
+    <strong>🎯 Commission</strong>
+    Earned for completing tasks (like sales). % of sale value. Based on results, not time.
+  </div>
+  <div class="hl hl-amber" style="margin:0">
+    <strong>🏦 Interest</strong>
+    Money your savings/deposits earn at the bank. Expressed as % per year (per annum).
+  </div>
+  <div class="hl hl-teal" style="margin:0">
+    <strong>📈 Investment Income</strong>
+    From shares (dividends), property (rent), or art/assets (capital growth = value increase).
+  </div>
+  <div class="hl hl-orange" style="margin:0">
+    <strong>🛍️ Selling Things</strong>
+    Selling skills, things you make, or old items you own. Classic side hustle income!
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 Key Point for Exam</div>
+  <p><strong>Wages</strong> = paid hourly (variable). <strong>Salary</strong> = fixed annual amount, paid regularly. <strong>Commission</strong> = results-based, no fixed amount. <strong>Dividend</strong> = income from shares (portion of company profit distributed to shareholders).</p>
+</div>
+
+<!-- ══ SECTION 3: ASSETS & LIABILITIES ═══════════════════ -->
+<div class="sec-header" id="s3">
+  <div class="sec-icon" style="background:#dbeafe;">🏦</div>
+  <div>
+    <h2>Section 3: Classification of Assets & Liabilities</h2>
+    <p>What a company owns vs what it owes — and all the types</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is an Asset? Simple Explanation!</div>
+  <p>An asset is anything a business <strong>owns or controls</strong> that has economic value — it can be used to produce goods/services or generate cash. Think of it as everything on the "we own this" list.</p>
+  <div class="hl hl-blue" style="margin-top:12px">
+    <strong>Physical vs Non-Physical Assets</strong>
+    Some assets you can touch (land, machinery, vehicles). Some you can't see or touch but they still have value (goodwill, patents, copyrights). Both count as assets!
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📦 5 Types of Assets — Explained Simply</div>
+  <ul class="steps">
+    <li>
+      <div class="step-n" style="background:var(--blue)">1</div>
+      <div>
+        <strong>🔄 Current Assets — "Will convert to cash within 1 year"</strong>
+        <p>Assets that the business expects to turn into cash during normal operations. Short-lived.</p>
+        <p><span class="pill pill-blue">Debtors (money owed to us)</span> <span class="pill pill-blue">Stock/Inventory</span> <span class="pill pill-blue">Bills Receivable</span> <span class="pill pill-blue">Bank Balance</span> <span class="pill pill-blue">Cash in Hand</span></p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n" style="background:var(--teal)">2</div>
+      <div>
+        <strong>💧 Liquid Assets — "Cash or almost cash"</strong>
+        <p>Assets that can be <em>immediately</em> converted into cash with little or no loss in value. The most liquid asset is cash itself.</p>
+        <p><span class="pill pill-teal">Cash</span> <span class="pill pill-teal">Bank Balance</span> <span class="pill pill-teal">Short-term Investments</span></p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n" style="background:var(--green)">3</div>
+      <div>
+        <strong>🏭 Fixed Assets — "Long-term, used in the business"</strong>
+        <p>Assets acquired for the long term to run the business. Not meant for sale — used to produce goods/services.</p>
+        <p><span class="pill pill-green">Land & Building</span> <span class="pill pill-green">Machinery</span> <span class="pill pill-green">Furniture</span> <span class="pill pill-green">Vehicles</span></p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n" style="background:var(--purple)">4</div>
+      <div>
+        <strong>🧠 Intangible Assets — "You can't touch it, but it has value"</strong>
+        <p>Non-physical assets. You can't see or touch them, but they have real economic value.</p>
+        <p><span class="pill pill-purple">Goodwill</span> <span class="pill pill-purple">Patent</span> <span class="pill pill-purple">Trademark</span> <span class="pill pill-purple">Copyright</span></p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n" style="background:var(--amber)">5</div>
+      <div>
+        <strong>👻 Fictitious Assets — "Not really a real asset!"</strong>
+        <p>These are NOT real assets — they're just expenses that haven't been fully written off yet. Shown as assets temporarily until fully charged to P&L.</p>
+        <p><span class="pill pill-amber">Preliminary Expenses</span> <span class="pill pill-amber">Promotional Expenses</span> <span class="pill pill-amber">Discount on Issue of Shares</span></p>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">⚖️ What is a Liability? Simple Explanation!</div>
+  <p>A liability is anything the business <strong>owes to others</strong> — creditors, banks, suppliers. It's a claim against the business's assets arising from past transactions.</p>
+  <div class="grid2">
+    <div class="hl hl-red" style="margin:0">
+      <strong>⚡ Current Liabilities — "Due within 1 year"</strong>
+      Must be paid off within the current accounting period (1 year).<br>
+      Examples: Bills Payable, Outstanding Expenses, Bank Overdraft, Creditors.
+    </div>
+    <div class="hl hl-orange" style="margin:0">
+      <strong>🏗️ Fixed (Non-Current) Liabilities — "Due after 1 year"</strong>
+      Obligations that don't need to be paid within one year. Long-term debts.<br>
+      Examples: Long-term bank loans, Debentures, Mortgage.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🟰 What is Equity?</div>
+  <p>Equity is what's left over for the owners after paying all liabilities. It's the owner's claim on the business. Also called "shareholders' funds" or "net worth."</p>
+  <div class="formula">
+    <span class="var">Equity</span> <span class="eq">=</span> <span class="var">Assets</span> <span class="op">−</span> <span class="var">Liabilities</span>
+  </div>
+  <p>In India, equity for companies is classified as:</p>
+  <p><span class="pill pill-blue">Share Capital</span> <span class="pill pill-green">Reserves & Surplus</span></p>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 Asset Classification Quick Recap</div>
+  <ul class="blist" style="color:#92400e">
+    <li><strong>Current Assets</strong> → Convert to cash within 1 year (debtors, stock, bank)</li>
+    <li><strong>Fixed Assets</strong> → Long-term, used in business (machinery, land)</li>
+    <li><strong>Intangible Assets</strong> → Can't touch them (goodwill, patent, trademark)</li>
+    <li><strong>Fictitious Assets</strong> → Not real assets! Just unwritten-off expenses (preliminary expense)</li>
+    <li><strong>Liquid Assets</strong> → Immediately convertible to cash (cash, bank balance)</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 4: CONTINGENT LIABILITY ═══════════════════ -->
+<div class="sec-header" id="s4">
+  <div class="sec-icon" style="background:#fee2e2;">⚠️</div>
+  <div>
+    <h2>Section 4: Contingent Liability</h2>
+    <p>The "maybe we'll have to pay" liability</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is a Contingent Liability? Super Easy Explanation!</div>
+  <p>Imagine your company is being sued by a customer for ₹5 lakh for delayed delivery. You might have to pay — or you might win the case. <strong>You don't know yet.</strong> This uncertain, possible future payment is called a <strong>Contingent Liability</strong>.</p>
+  <p>"Contingent" means <em>"depending on something uncertain happening."</em> It only becomes a real liability IF a future event actually occurs.</p>
+</div>
+
+<div class="hl hl-red">
+  <strong>⭐ Official Definition (Write this in exam!)</strong>
+  A Contingent Liability is a <strong>possible obligation</strong> arising from past events whose existence will be confirmed only by the occurrence or non-occurrence of one or more <strong>uncertain future events</strong> not wholly within the control of the enterprise.
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Key Features of Contingent Liability</div>
+  <ul class="blist">
+    <li><strong>Not shown INSIDE the Balance Sheet</strong> — shown as a <strong>footnote</strong> outside the balance sheet</li>
+    <li>The amount and date of payment are uncertain</li>
+    <li>Recorded only when the organization is sure it will have to pay</li>
+    <li>Even if not recorded, it affects long-term decisions of those reading the financial statement</li>
+    <li>It does NOT affect the current profit/loss figures if not recorded</li>
+  </ul>
+
+  <div style="margin-top:16px">
+    <p style="font-weight:600;margin-bottom:8px">📌 Real-Life Examples:</p>
+    <p><span class="pill pill-red">Customer lawsuit for delayed delivery</span> <span class="pill pill-red">Pending court cases</span> <span class="pill pill-red">Disputed tax demands</span> <span class="pill pill-red">Guarantees given for others' loans</span></p>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 The Key Exam Point</div>
+  <p>Contingent Liability is shown <strong>outside the Balance Sheet as a footnote/note</strong>. It is NOT recorded as a regular liability. This is the most important thing to remember about contingent liabilities!</p>
+</div>
+
+<!-- ══ SECTION 5: PROVISIONS VS RESERVES ══════════════════ -->
+<div class="sec-header" id="s5">
+  <div class="sec-icon" style="background:#ede9fe;">🏦</div>
+  <div>
+    <h2>Section 5: Provisions vs Reserves</h2>
+    <p>Two ways to set money aside — but very different in purpose</p>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card" style="margin-bottom:0;border-left:4px solid var(--red)">
+    <div class="card-title" style="color:var(--red)">🔴 Provisions — "Setting aside for known future loss"</div>
+    <p>A Provision is a <strong>charge against profit</strong> — meaning it's deducted from profit <em>before</em> you calculate net profit. It's created for expenses/losses that are <strong>likely or certain</strong> to happen, even if the exact amount isn't known yet.</p>
+    <p style="font-size:14px;color:var(--muted)">Think: "I know I'll have some bad debts, so let me set aside ₹10,000 just in case."</p>
+    <p style="margin-top:8px"><span class="pill pill-red">Provision for Bad Debts</span> <span class="pill pill-red">Provision for Tax</span> <span class="pill pill-red">Provision for Depreciation</span></p>
+  </div>
+  <div class="card" style="margin-bottom:0;border-left:4px solid var(--purple)">
+    <div class="card-title" style="color:var(--purple)">🟣 Reserves — "Setting aside profit for the future"</div>
+    <p>A Reserve is an <strong>appropriation (allocation) of profit</strong> — meaning it's taken OUT of net profit AFTER calculating it. Created to strengthen the business or for specific future purposes.</p>
+    <p style="font-size:14px;color:var(--muted)">Think: "We made ₹1 crore profit this year. Let's keep ₹20 lakh aside for expansion next year."</p>
+    <p style="margin-top:8px"><span class="pill pill-purple">General Reserve</span> <span class="pill pill-purple">Capital Reserve</span> <span class="pill pill-purple">Specific Reserve</span></p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <div class="card-title">📋 Types of Reserves</div>
+  <div class="grid2">
+    <div class="hl hl-purple" style="margin:0">
+      <strong>💼 Capital Reserve</strong>
+      Created from capital profits (not from regular business). CANNOT be distributed as dividends to shareholders. Example: Profit on sale of fixed assets, profit on issue of shares at premium (above face value).
+    </div>
+    <div class="hl hl-blue" style="margin:0">
+      <strong>💵 Revenue Reserve</strong>
+      Created from regular business profits. CAN be distributed as dividends. Two types:
+      <br>• <strong>General Reserve</strong> — for any future purpose (no specific purpose)
+      <br>• <strong>Specific Reserve</strong> — for a specific purpose (e.g., Dividend Equalization Reserve)
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Provisions vs Reserves — Complete Comparison</div>
+  <div class="t-wrap">
+    <table>
+      <thead class="dark-head"><tr><th>Point</th><th>Provision 🔴</th><th>Reserve 🟣</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Nature</strong></td><td>Charge against profit (reduces profit)</td><td>Appropriation of profit (from profit)</td></tr>
+        <tr><td><strong>When created</strong></td><td>Before calculating net profit</td><td>After calculating net profit</td></tr>
+        <tr><td><strong>Distributed as dividend?</strong></td><td>❌ NO — cannot be distributed</td><td>✅ YES (except Capital Reserve)</td></tr>
+        <tr><td><strong>Depends on profit?</strong></td><td>No — created even if there's a loss</td><td>Yes — can only be created from profit</td></tr>
+        <tr><td><strong>Purpose</strong></td><td>For specific known future losses/liabilities</td><td>For safeguarding against unforeseen losses</td></tr>
+        <tr><td><strong>Where shown in Balance Sheet?</strong></td><td>Liabilities side OR deducted from Asset</td><td>Always on Liabilities side</td></tr>
+        <tr><td><strong>Specific/General?</strong></td><td>Always specific purpose</td><td>Can be general or specific</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Provision for bad debts, provision for tax</td><td>General reserve, capital reserve, dividend reserve</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 The Single Most Important Difference!</div>
+  <p><strong>Provision = Charge against profit</strong> (deducted BEFORE net profit is calculated). <strong>Reserve = Appropriation of profit</strong> (taken FROM net profit AFTER it's calculated). This is the #1 exam question about this topic!</p>
+</div>
+
+<!-- ══ SECTION 6: FORMAT OF FINAL ACCOUNTS ═══════════════ -->
+<div class="sec-header" id="s6">
+  <div class="sec-icon" style="background:#fce7f3;">📋</div>
+  <div>
+    <h2>Section 6: Format of Final Accounts as per Companies Act, 2013</h2>
+    <p>How companies officially present their financial statements</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 Why is there a special format for Companies?</div>
+  <p>For a sole proprietorship, the owner can prepare accounts in any format they like. But companies (Pvt Ltd, Public Ltd) have millions of investors/shareholders who read these accounts. So the government made it <strong>mandatory</strong> to follow a specific format under the <strong>Companies Act, 2013</strong> — so everyone understands it the same way.</p>
+  <p>There are two main documents in a company's Final Accounts:</p>
+  <div class="grid2">
+    <div style="background:var(--green-l);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:1.8rem">💹</div>
+      <strong style="display:block;color:var(--green)">Statement of Profit & Loss</strong>
+      <span style="font-size:13px;color:#15803d">Shows Revenue, Expenses & Net Profit/Loss</span>
+    </div>
+    <div style="background:var(--blue-l);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:1.8rem">⚖️</div>
+      <strong style="display:block;color:var(--blue)">Balance Sheet</strong>
+      <span style="font-size:13px;color:#1d4ed8">Shows Assets, Liabilities & Equity</span>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📊 Statement of Profit & Loss — Structure</div>
+  <p>Unlike sole proprietorship, companies don't use a Trading Account separately. Everything is combined into one "Statement of Profit & Loss."</p>
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>Particulars</th><th>What it Means</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Revenue from Operations (I)</strong></td><td>Main business income — money from selling goods/services</td></tr>
+        <tr><td><strong>Other Income (II)</strong></td><td>Non-main income — interest received, rent received, dividends</td></tr>
+        <tr><td style="color:var(--green);font-weight:700">TOTAL REVENUE = I + II</td><td>Total money coming into the company</td></tr>
+        <tr><td><strong>Cost of materials consumed</strong></td><td>Raw materials used up during the year</td></tr>
+        <tr><td><strong>Purchase of stock-in-trade</strong></td><td>Goods bought for resale</td></tr>
+        <tr><td><strong>Change in inventories</strong></td><td>Difference in opening vs closing stock</td></tr>
+        <tr><td><strong>Employee benefit expenses</strong></td><td>Salaries, wages, bonuses, PF contributions</td></tr>
+        <tr><td><strong>Finance cost</strong></td><td>Interest on loans, bank charges</td></tr>
+        <tr><td><strong>Depreciation & amortization</strong></td><td>Wearing out of fixed assets over time</td></tr>
+        <tr><td><strong>Other expenses</strong></td><td>All other running costs (rent, utilities, etc.)</td></tr>
+        <tr><td style="color:var(--red);font-weight:700">TOTAL EXPENSES (IV)</td><td>Total money going out of the company</td></tr>
+        <tr><td><strong>Profit Before Tax</strong></td><td>Total Revenue − Total Expenses (before paying taxes)</td></tr>
+        <tr><td><strong>Tax Expenses</strong></td><td>Income Tax the company must pay to government</td></tr>
+        <tr><td style="color:var(--green);font-weight:700">PROFIT/LOSS FOR THE PERIOD</td><td>The final bottom line — what the company actually made/lost</td></tr>
+        <tr><td><strong>Earnings Per Share (EPS)</strong></td><td>Profit divided by number of shares — how much each share earned</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">⚖️ Balance Sheet — Structure (Companies Act 2013)</div>
+  <div class="grid2">
+    <div>
+      <div style="background:var(--red-l);border-radius:10px;padding:16px">
+        <strong style="color:var(--red);display:block;margin-bottom:10px">EQUITY & LIABILITIES SIDE</strong>
+        <p style="font-size:13px;font-weight:600;color:#7f1d1d">Shareholders' Funds:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Share Capital</li>
+          <li>Reserves & Surplus</li>
+          <li>Money received against share warrants</li>
+        </ul>
+        <p style="font-size:13px;font-weight:600;color:#7f1d1d;margin-top:8px">Non-Current Liabilities:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Long-term borrowings</li>
+          <li>Deferred tax liabilities</li>
+          <li>Long-term provisions</li>
+        </ul>
+        <p style="font-size:13px;font-weight:600;color:#7f1d1d;margin-top:8px">Current Liabilities:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Short-term borrowings</li>
+          <li>Trade Payables (Creditors)</li>
+          <li>Short-term provisions</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--green-l);border-radius:10px;padding:16px">
+        <strong style="color:var(--green);display:block;margin-bottom:10px">ASSETS SIDE</strong>
+        <p style="font-size:13px;font-weight:600;color:#14532d">Non-Current Assets:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Tangible Assets (machinery, land, building)</li>
+          <li>Intangible Assets (goodwill, patents)</li>
+          <li>Capital Work-in-Progress</li>
+          <li>Non-Current Investments</li>
+          <li>Long-term loans & advances</li>
+        </ul>
+        <p style="font-size:13px;font-weight:600;color:#14532d;margin-top:8px">Current Assets:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Current Investments</li>
+          <li>Trade Receivables (Debtors)</li>
+          <li>Cash & cash equivalents</li>
+          <li>Short-term loans & advances</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 Key Differences from Sole Proprietorship Format</div>
+  <ul class="blist" style="color:#92400e">
+    <li>Companies don't make a <strong>Trading Account</strong> — just one Statement of Profit & Loss</li>
+    <li>Companies show figures for <strong>current year AND previous year</strong> side by side</li>
+    <li>Companies show <strong>Note No.</strong> for each item (details in separate notes)</li>
+    <li>Companies have <strong>Share Capital & Reserves</strong> instead of Capital Account</li>
+    <li>Companies report <strong>Earnings Per Share (EPS)</strong> — sole proprietors don't</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 7: DIRECT & INDIRECT TAXES ════════════════ -->
+<div class="sec-header" id="s7">
+  <div class="sec-icon" style="background:#fef3c7;">🧾</div>
+  <div>
+    <h2>Section 7: Introduction to Direct & Indirect Taxes</h2>
+    <p>The two big categories of how the government collects money</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is a Tax? And why do we pay it?</div>
+  <p>A tax is a <strong>mandatory payment</strong> (you can't say no!) imposed by the Central or State Government on individuals and businesses. The money collected is used for public needs — defence, schools, hospitals, roads, dams. Without taxes, the government can't function!</p>
+</div>
+
+<div class="grid2">
+  <div class="card" style="margin-bottom:0;border-left:4px solid var(--blue)">
+    <div class="card-title" style="color:var(--blue)">🎯 Direct Tax — You pay it directly</div>
+    <p>Levied directly on a person's <strong>income or wealth</strong>. The person who earns the income pays the tax directly to the government. <strong>Cannot be passed on to someone else.</strong></p>
+    <p style="margin-top:8px"><strong>Governed by:</strong> CBDT (Central Board of Direct Taxes)</p>
+    <p style="margin-top:6px"><span class="pill pill-blue">Income Tax</span> <span class="pill pill-blue">Corporate Tax</span> <span class="pill pill-blue">Capital Gains Tax</span> <span class="pill pill-blue">Securities Transaction Tax (STT)</span></p>
+    <div class="hl hl-blue" style="margin-top:12px;margin-bottom:0">
+      <strong>🧑‍💼 Example</strong>
+      Raj earns ₹10 lakh salary. He pays income tax directly to the government. He cannot ask his employer to pay it for him.
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:0;border-left:4px solid var(--orange)">
+    <div class="card-title" style="color:var(--orange)">🔄 Indirect Tax — Collected via middlemen</div>
+    <p>Levied on <strong>goods and services</strong> (not on income). The tax can be <strong>passed on</strong> from one person to the next — manufacturer → retailer → customer. The end consumer ultimately bears the burden.</p>
+    <p style="margin-top:8px"><strong>Governed by:</strong> CBIC (Central Board of Indirect Taxes and Customs)</p>
+    <p style="margin-top:6px"><span class="pill pill-orange">GST</span> <span class="pill pill-orange">Customs Duty</span> <span class="pill pill-orange">VAT (old)</span> <span class="pill pill-orange">Excise Duty (old)</span></p>
+    <div class="hl hl-orange" style="margin-top:12px;margin-bottom:0">
+      <strong>🛒 Example</strong>
+      A biscuit company pays GST on biscuits → adds it to the price → retailer adds more → you (the customer) pay GST in the final price. Tax shifted all the way!
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <div class="card-title">📋 Direct Tax vs Indirect Tax — Full Comparison</div>
+  <div class="t-wrap">
+    <table>
+      <thead class="dark-head"><tr><th>Basis</th><th>Direct Tax</th><th>Indirect Tax</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Levied on</strong></td><td>Income or wealth of a person</td><td>Goods and services (consumption)</td></tr>
+        <tr><td><strong>Governed by</strong></td><td>CBDT</td><td>CBIC</td></tr>
+        <tr><td><strong>Who ultimately pays?</strong></td><td>Individuals, HUF, Companies</td><td>Final consumer bears the burden</td></tr>
+        <tr><td><strong>Can burden be shifted?</strong></td><td>❌ No — same person pays</td><td>✅ Yes — can be passed on</td></tr>
+        <tr><td><strong>Incidence & Impact</strong></td><td>Falls on the SAME person</td><td>Falls on DIFFERENT persons</td></tr>
+        <tr><td><strong>Nature</strong></td><td>Progressive (rich pay more %)</td><td>Regressive (flat rate, hits poor harder)</td></tr>
+        <tr><td><strong>Effect on inflation</strong></td><td>Helps REDUCE inflation</td><td>PROMOTES inflation (adds to prices)</td></tr>
+        <tr><td><strong>Taxable event</strong></td><td>When income reaches taxable limit</td><td>Purchase/sale/manufacture of goods/services</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Income tax, Corporate tax, STT</td><td>GST, Customs duty, VAT</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Types of Direct Taxes — Explained</div>
+  <ul class="blist">
+    <li><strong>Income Tax:</strong> Tax on individual earnings. Based on tax slabs. Must file ITR (Income Tax Return) every year. Either pay tax or get a refund.</li>
+    <li><strong>Corporate Tax:</strong> Tax on company profits. Unlike individuals (slab rates), companies pay at flat rates prescribed by government.</li>
+    <li><strong>Securities Transaction Tax (STT):</strong> Tax levied when you buy/sell shares on a stock exchange. Added over and above the trade value.</li>
+    <li><strong>Estate & Wealth Tax:</strong> Now <strong>abolished</strong> in India (don't write these as current taxes!)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Types of Indirect Taxes (Historical — now mostly replaced by GST)</div>
+  <ul class="blist">
+    <li><strong>Customs Duty:</strong> Tax on goods imported from outside India. Paid by importers but passed on to consumers.</li>
+    <li><strong>Central Excise Duty:</strong> Tax on goods manufactured in India. Paid by manufacturers, passed to retailers/consumers.</li>
+    <li><strong>Service Tax:</strong> Tax on services provided. Paid by service provider, charged to customer.</li>
+    <li><strong>Sales Tax:</strong> Tax on sale of goods. Paid by retailer, passed to customers.</li>
+    <li><strong>VAT (Value Added Tax):</strong> Tax collected at each stage of manufacturing/distribution — each stage paid tax on value added. All of these were replaced by GST in 2017.</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 8: INCOME TAX SLABS ════════════════════════ -->
+<div class="sec-header" id="s8">
+  <div class="sec-icon" style="background:#dbeafe;">💼</div>
+  <div>
+    <h2>Section 8: Income Tax — New & Old Regime</h2>
+    <p>How much tax do individuals pay? FY 2025-26</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What are Tax Slabs? Easy Explanation!</div>
+  <p>India uses a <strong>slab system</strong> — you don't pay the same % on all your income. Different portions of your income are taxed at different rates. The more you earn, the higher rate applies to the extra portion.</p>
+  <p>Example: Under the new regime, if you earn ₹10 lakh — the first ₹4 lakh is tax-free, the next ₹4 lakh is taxed at 5%, and the next ₹2 lakh at 10%.</p>
+  <div class="hl hl-blue" style="margin-top:12px">
+    <strong>👥 3 Categories of Individual Taxpayers</strong>
+    • <strong>Regular</strong>: Below 60 years (born on/after 01-04-1965)<br>
+    • <strong>Senior Citizen</strong>: 60–79 years (born 01-04-1945 to 31-03-1965)<br>
+    • <strong>Super Senior Citizen</strong>: 80+ years (born before 01-04-1945)
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📊 Tax Slabs — New Regime vs Old Regime (FY 2025-26)</div>
+  <div class="grid2">
+    <div>
+      <p style="font-weight:700;color:var(--red);margin-bottom:10px;text-align:center">🏛️ Old Tax Regime</p>
+      <div class="t-wrap" style="margin:0">
+        <table>
+          <thead><tr><th>Income Slab</th><th>Tax Rate</th></tr></thead>
+          <tbody class="slab-old">
+            <tr><td>Up to ₹2.5 lakh</td><td>NIL 🎉</td></tr>
+            <tr><td>₹2.5L – ₹5L</td><td>5%</td></tr>
+            <tr><td>₹5L – ₹10L</td><td>20%</td></tr>
+            <tr><td>Above ₹10L</td><td>30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px;text-align:center">Allows deductions (80C, HRA, etc.)</p>
+    </div>
+    <div>
+      <p style="font-weight:700;color:var(--green);margin-bottom:10px;text-align:center">🆕 New Tax Regime</p>
+      <div class="t-wrap" style="margin:0">
+        <table>
+          <thead><tr><th>Income Slab</th><th>Tax Rate</th></tr></thead>
+          <tbody class="slab-new">
+            <tr><td>Up to ₹4 lakh</td><td>NIL 🎉</td></tr>
+            <tr><td>₹4L – ₹8L</td><td>5%</td></tr>
+            <tr><td>₹8L – ₹12L</td><td>10%</td></tr>
+            <tr><td>₹12L – ₹16L</td><td>15%</td></tr>
+            <tr><td>₹16L – ₹20L</td><td>20%</td></tr>
+            <tr><td>₹20L – ₹24L</td><td>25%</td></tr>
+            <tr><td>Above ₹24L</td><td>30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px;text-align:center">Lower rates but NO deductions</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🆚 New Regime vs Old Regime — Which is better?</div>
+  <div class="grid2">
+    <div class="hl hl-red" style="margin:0">
+      <strong>🏛️ Old Regime — Better if you have lots of deductions</strong>
+      Higher rates BUT you can claim deductions (80C investments, HRA, home loan interest, etc.). If you invest heavily in PPF, LIC, home loan, etc. — old regime might save more tax.
+    </div>
+    <div class="hl hl-green" style="margin:0">
+      <strong>🆕 New Regime — Better if you have few deductions</strong>
+      Lower rates BUT almost NO deductions allowed. Simpler to calculate. Higher tax-free limit (₹4L vs ₹2.5L). Mostly better for salaried people who don't invest much.
+    </div>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 Key Numbers to Remember for Exam!</div>
+  <ul class="blist" style="color:#92400e">
+    <li><strong>Old Regime:</strong> Free up to ₹2.5 lakh | Max rate 30% above ₹10 lakh</li>
+    <li><strong>New Regime:</strong> Free up to ₹4 lakh | Max rate 30% above ₹24 lakh</li>
+    <li>Both regimes have the <strong>same maximum rate of 30%</strong></li>
+    <li>New regime has <strong>7 tax slabs</strong>, Old regime has <strong>4 slabs</strong></li>
+    <li>Tax is <strong>progressive</strong> — higher income = higher rate on THAT portion only</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 9: GST ══════════════════════════════════════ -->
+<div class="sec-header" id="s9">
+  <div class="sec-icon" style="background:#ccfbf1;">🧾</div>
+  <div>
+    <h2>Section 9: GST — CGST, SGST & IGST</h2>
+    <p>India's biggest tax reform — "One Nation, One Tax"</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is GST? Why was it introduced?</div>
+  <p>Before GST (Goods and Services Tax), India had a confusing mess of taxes — VAT, Excise Duty, Service Tax, Octroi, etc. There was also the <strong>"cascading effect"</strong> — tax on top of tax, which made goods unnecessarily expensive.</p>
+  <div class="hl hl-red">
+    <strong>🤯 The "Tax on Tax" Problem (Before GST)</strong>
+    Manufacturer makes a product → pays Excise Duty. Sells to retailer → retailer pays VAT on full price (which already included excise duty). The end customer pays tax on a price that already had tax in it. GST fixed this!
+  </div>
+  <p style="margin-top:12px"><strong>GST came into effect on:</strong> <span class="pill pill-green">1st July 2017</span> &nbsp; <strong>Parliament passed:</strong> <span class="pill pill-blue">29th March 2017</span></p>
+  <p><strong>Slogan:</strong> <em>"One Nation, One Tax, One Market"</em> 🇮🇳</p>
+</div>
+
+<div class="card">
+  <div class="card-title">🎯 Objectives of GST</div>
+  <div class="grid2">
+    <ul class="blist">
+      <li>Achieve "One Nation, One Tax" ideology</li>
+      <li>Replace/subsume most indirect taxes</li>
+      <li>Eliminate the cascading (tax-on-tax) effect</li>
+      <li>Curb tax evasion</li>
+    </ul>
+    <ul class="blist">
+      <li>Increase taxpayer base</li>
+      <li>Online procedures → ease of doing business</li>
+      <li>Improved logistics & distribution</li>
+      <li>Promote competitive pricing</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">✅ Advantages of GST</div>
+  <div class="grid2">
+    <ul class="blist">
+      <li>Removed cascading tax effect</li>
+      <li>Higher threshold for registration</li>
+      <li>Composition scheme for small businesses</li>
+      <li>Simple online compliance</li>
+    </ul>
+    <ul class="blist">
+      <li>Zero-rated exports (exporters don't pay GST)</li>
+      <li>Increased logistics efficiency</li>
+      <li>Regulated unorganized sectors</li>
+      <li>Defined treatment for e-commerce</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🗺️ The 3 Types of GST — This is the MOST IMPORTANT Part!</div>
+  <p>GST is not one single tax — it's split between the Central and State governments. Which type applies depends on <strong>whether the sale is within one state or between two states</strong>:</p>
+
+  <div style="margin:16px 0">
+    <div class="gst-flow">
+      <div class="gst-box" style="background:#dbeafe;color:#1e3a8a">Seller (MP)</div>
+      <div class="gst-arrow">→ sells within MP →</div>
+      <div class="gst-box" style="background:#dbeafe;color:#1e3a8a">Buyer (MP)</div>
+      <div class="gst-arrow">=</div>
+      <div class="gst-box" style="background:#dcfce7;color:#14532d">CGST + SGST</div>
+    </div>
+    <div class="gst-flow">
+      <div class="gst-box" style="background:#ede9fe;color:#4c1d95">Seller (MP)</div>
+      <div class="gst-arrow">→ sells to UP →</div>
+      <div class="gst-box" style="background:#ede9fe;color:#4c1d95">Buyer (UP)</div>
+      <div class="gst-arrow">=</div>
+      <div class="gst-box" style="background:#ffedd5;color:#7c2d12">IGST only</div>
+    </div>
+  </div>
+
+  <div class="hl hl-blue">
+    <strong>🏛️ CGST — Central Goods and Services Tax</strong>
+    <p style="margin:6px 0 0;color:#1e3a8a">Collected by the <strong>Central Government</strong> on sales happening <strong>within the same state</strong> (intra-state). Always collected alongside SGST in equal portions.</p>
+    <p style="margin:6px 0 0;color:#1e3a8a"><strong>Example:</strong> Sale within Madhya Pradesh. GST = 18% → CGST = 9% (goes to Centre) + SGST = 9% (goes to MP state). On ₹5,000 sale: total GST = ₹900 → CGST ₹450 + SGST ₹450.</p>
+  </div>
+
+  <div class="hl hl-green">
+    <strong>🏙️ SGST — State Goods and Services Tax</strong>
+    <p style="margin:6px 0 0;color:#14532d">Collected by the <strong>State Government</strong> on sales happening <strong>within the same state</strong> (intra-state). Collected alongside CGST in equal portions. Money stays with that state government only.</p>
+    <p style="margin:6px 0 0;color:#14532d"><strong>Example:</strong> Same as above — the ₹450 SGST collected stays with Madhya Pradesh government.</p>
+  </div>
+
+  <div class="hl hl-orange">
+    <strong>🌐 IGST — Integrated Goods and Services Tax</strong>
+    <p style="margin:6px 0 0;color:#7c2d12">Collected by the <strong>Central Government</strong> on sales happening <strong>between two different states</strong> (inter-state) AND on imports/exports. There's no CGST+SGST split here — only IGST.</p>
+    <p style="margin:6px 0 0;color:#7c2d12"><strong>Example:</strong> Sale from Madhya Pradesh to Uttar Pradesh. GST = 18% → IGST = 18% (all ₹900 goes to Centre, which then distributes to states).</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 CGST vs SGST vs IGST — Quick Comparison</div>
+  <div class="t-wrap">
+    <table>
+      <thead class="dark-head"><tr><th>Feature</th><th>CGST</th><th>SGST</th><th>IGST</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Full form</strong></td><td>Central GST</td><td>State GST</td><td>Integrated GST</td></tr>
+        <tr><td><strong>Collected by</strong></td><td>Central Govt</td><td>State Govt</td><td>Central Govt</td></tr>
+        <tr><td><strong>Applies to</strong></td><td>Intra-state (within same state)</td><td>Intra-state (within same state)</td><td>Inter-state (between different states) + imports/exports</td></tr>
+        <tr><td><strong>Rate split</strong></td><td>Half of total GST rate</td><td>Half of total GST rate</td><td>Full GST rate</td></tr>
+        <tr><td><strong>Example (18% GST)</strong></td><td>9% to Centre</td><td>9% to State</td><td>18% to Centre</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 GST vs Income Tax — Key Differences</div>
+  <div class="t-wrap">
+    <table>
+      <thead class="dark-head"><tr><th>Point</th><th>GST</th><th>Income Tax</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Type of tax</strong></td><td>Indirect tax</td><td>Direct tax</td></tr>
+        <tr><td><strong>Levied on</strong></td><td>Consumption of goods & services</td><td>Income or profit in a financial year</td></tr>
+        <tr><td><strong>Who bears burden?</strong></td><td>Final consumer (passed along supply chain)</td><td>The same taxpayer (cannot be passed)</td></tr>
+        <tr><td><strong>Registration threshold</strong></td><td>₹20 lakh annual turnover (some exceptions)</td><td>Based on income slabs</td></tr>
+        <tr><td><strong>Payment to govt</strong></td><td>Indirectly (via supply chain)</td><td>Directly by taxpayer</td></tr>
+        <tr><td><strong>Returns</strong></td><td>Quarterly + Annual returns</td><td>Annual return (advance tax quarterly)</td></tr>
+        <tr><td><strong>Scope</strong></td><td>Broad (entire supply chain taxed)</td><td>Narrow (only the one taxpayer)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 GST Key Numbers & Dates — Memorize These!</div>
+  <ul class="blist" style="color:#92400e">
+    <li>GST Act passed in Parliament: <strong>29th March 2017</strong></li>
+    <li>GST came into effect: <strong>1st July 2017</strong></li>
+    <li>GST Registration threshold: <strong>₹20 lakh</strong> annual turnover</li>
+    <li><strong>Intra-state</strong> = within same state = <strong>CGST + SGST</strong></li>
+    <li><strong>Inter-state</strong> = between different states = <strong>IGST only</strong></li>
+    <li>CBIC = Central Board of Indirect Taxes and Customs (governs GST)</li>
+    <li>GST replaced: VAT, Excise Duty, Service Tax, Sales Tax, Octroi and more</li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 10: QUICK REVISION ════════════════════════ -->
+<div class="sec-header" id="s10">
+  <div class="sec-icon" style="background:#fef3c7;">⚡</div>
+  <div>
+    <h2>Section 10: Quick Revision — Must-Know Points</h2>
+    <p>Last-minute summary before the exam! ☕</p>
+  </div>
+</div>
+
+<div class="revision-grid">
+  <div class="rev-card">
+    <h4 style="color:var(--orange)">💸 Types of Expenditure</h4>
+    <ul class="blist" style="font-size:14px">
+      <li><strong>Capital</strong>: Creates asset or reduces liability. Long-term. Goes to Balance Sheet.</li>
+      <li><strong>Revenue</strong>: No asset created. Short-term, recurring. Goes to P&L.</li>
+      <li><strong>Deferred Revenue</strong>: Paid now, benefit over many years. (Ad campaigns, R&D)</li>
+      <li>Repayment of loan = Capital (reduces liability!)</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:var(--green)">💰 Types of Income</h4>
+    <ul class="blist" style="font-size:14px">
+      <li><strong>Wages</strong>: Hourly pay</li>
+      <li><strong>Salary</strong>: Fixed monthly/annual</li>
+      <li><strong>Commission</strong>: Results-based, % of sales</li>
+      <li><strong>Interest</strong>: Earned on bank deposits</li>
+      <li><strong>Dividend</strong>: From shares (investment income)</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:var(--blue)">🏦 Asset Classification</h4>
+    <ul class="blist" style="font-size:14px">
+      <li><strong>Current</strong>: Convert to cash within 1 year (debtors, stock)</li>
+      <li><strong>Liquid</strong>: Immediately = cash (cash, bank)</li>
+      <li><strong>Fixed</strong>: Long-term use (machinery, land)</li>
+      <li><strong>Intangible</strong>: Can't touch (goodwill, patent)</li>
+      <li><strong>Fictitious</strong>: Not real assets! (preliminary expense)</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:var(--red)">⚠️ Contingent Liability</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Possible (uncertain) future obligation</li>
+      <li>Shown as <strong>footnote OUTSIDE Balance Sheet</strong></li>
+      <li>Doesn't affect current financial figures</li>
+      <li>Examples: lawsuits, disputed tax claims, guarantees given</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:var(--purple)">🏦 Provisions vs Reserves</h4>
+    <ul class="blist" style="font-size:14px">
+      <li><strong>Provision = Charge against profit</strong> (before net profit)</li>
+      <li><strong>Reserve = Appropriation of profit</strong> (after net profit)</li>
+      <li>Provision: Cannot be distributed as dividend</li>
+      <li>Revenue Reserve: CAN be distributed as dividend</li>
+      <li>Capital Reserve: Cannot be distributed</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:var(--pink)">📋 Companies Act 2013 Format</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>No separate Trading Account for companies</li>
+      <li>One Statement of Profit & Loss</li>
+      <li>Shows current year + previous year figures</li>
+      <li>EPS (Earnings Per Share) must be reported</li>
+      <li>Balance Sheet: Equity+Liabilities | Assets</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:var(--blue)">💼 Direct vs Indirect Tax</h4>
+    <ul class="blist" style="font-size:14px">
+      <li><strong>Direct</strong>: On income. Cannot be shifted. CBDT governs.</li>
+      <li><strong>Indirect</strong>: On goods/services. CAN be shifted. CBIC governs.</li>
+      <li>Direct = progressive. Indirect = regressive.</li>
+      <li>Direct reduces inflation. Indirect promotes inflation.</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:var(--amber)">💰 Income Tax Slabs (FY 2025-26)</h4>
+    <ul class="blist" style="font-size:14px">
+      <li><strong>Old Regime</strong>: Free ≤ ₹2.5L | 5% | 20% | 30%</li>
+      <li><strong>New Regime</strong>: Free ≤ ₹4L | 5% | 10% | 15% | 20% | 25% | 30%</li>
+      <li>Both have max rate of 30%</li>
+      <li>Old = deductions allowed. New = no deductions, simpler.</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:var(--teal)">🧾 GST — CGST / SGST / IGST</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Passed 29 March 2017, effective 1 July 2017</li>
+      <li>Intra-state → CGST + SGST (equal split)</li>
+      <li>Inter-state → IGST only (full rate)</li>
+      <li>Registration threshold: ₹20 lakh turnover</li>
+      <li>Replaced: VAT, Excise, Service Tax, Sales Tax</li>
+    </ul>
+  </div>
+</div>
+
+<div class="mcq-box" style="margin-top:24px">
+  <div class="mcq-title">🔥 Last-Minute MCQ Traps to Watch Out For!</div>
+  <ul class="blist" style="color:#92400e">
+    <li><strong>Repayment of loan = Capital Expenditure</strong> (reduces a liability). Interest on loan = Revenue Expenditure. Very common trap!</li>
+    <li><strong>Contingent liability is shown outside the Balance Sheet as a footnote</strong> — NOT as a regular liability.</li>
+    <li><strong>Provision = CHARGE against profit</strong> (reduces profit before net profit is calculated). Reserve = APPROPRIATION from profit (after net profit).</li>
+    <li>Fictitious assets are <strong>NOT real assets</strong> — they're deferred expenses (preliminary expense, discount on shares).</li>
+    <li>CBDT governs <strong>Direct Tax</strong>. CBIC governs <strong>Indirect Tax</strong> (including GST). Don't mix these up!</li>
+    <li>GST on <strong>intra-state</strong> transactions = CGST + SGST. On <strong>inter-state</strong> = IGST only. <em>No mix of CGST and IGST!</em></li>
+    <li>Companies prepare a <strong>Statement of P&L</strong> — NOT a Trading Account separately. Sole proprietorships do Trading + P&L + Balance Sheet.</li>
+    <li>Wealth Tax and Estate Tax are <strong>abolished</strong> in India. Don't list them as active taxes!</li>
+    <li>New Regime: tax-free income up to <strong>₹4 lakh</strong>. Old Regime: tax-free up to <strong>₹2.5 lakh</strong>.</li>
+  </ul>
+</div>
+
+</div><!-- end .page -->
+
+<footer>
+  <p>📚 Unit 5 — Final Accounts of Companies · Fundamentals of Accounting (DU #2501MN601)</p>
+  <p style="margin-top:6px">You've got this! Go crush that exam! 🚀🎉</p>
+</footer>
+
+</body>
+</html>

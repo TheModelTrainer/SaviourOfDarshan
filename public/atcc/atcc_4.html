@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit 4 – ATCC | Exam Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d0f18;
+    --bg2: #13162a;
+    --bg3: #1a1e35;
+    --card: #1e2340;
+    --card2: #232848;
+    --border: #2e3460;
+    --accent: #6c8eff;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --accent5: #f472b6;
+    --warn: #fbbf24;
+    --text: #e8ecff;
+    --text2: #9aa3c8;
+    --text3: #6370a0;
+    --mark: #6c8eff22;
+    --mark2: #a78bfa22;
+    --code-bg: #0a0c17;
+    --r: 14px;
+    --r2: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ───── NAV ───── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,15,24,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 24px; flex-wrap: wrap;
+  }
+  nav span { color: var(--text3); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 6px; }
+  nav a {
+    color: var(--text2); text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--accent); border-color: var(--accent); background: var(--mark); }
+
+  /* ───── HERO ───── */
+  .hero {
+    background: linear-gradient(135deg, #0d0f18 0%, #1a1040 50%, #0d1830 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 40px 56px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -20%, #6c8eff18 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 6px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px); font-weight: 800; line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, #a0aeff 50%, #c4b5fd 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: var(--text2); font-size: 17px; max-width: 600px; margin: 0 auto 28px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .tag {
+    padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.04em; border: 1px solid;
+  }
+  .tag-blue { background: #6c8eff18; border-color: #6c8eff55; color: #a0b8ff; }
+  .tag-purple { background: #a78bfa18; border-color: #a78bfa55; color: #c4b5fd; }
+  .tag-green { background: #34d39918; border-color: #34d39955; color: #6ee7b7; }
+  .tag-orange { background: #fb923c18; border-color: #fb923c55; color: #fda97c; }
+
+  /* ───── LAYOUT ───── */
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+
+  /* ───── SECTION HEADER ───── */
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px; margin-top: 56px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .section-header:first-child { margin-top: 0; }
+  .sec-num {
+    width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; letter-spacing: 0;
+  }
+  .sec-num-blue { background: #6c8eff22; color: var(--accent); border: 1px solid #6c8eff44; }
+  .sec-num-purple { background: #a78bfa22; color: var(--accent2); border: 1px solid #a78bfa44; }
+  .sec-num-green { background: #34d39922; color: var(--accent3); border: 1px solid #34d39944; }
+  .sec-num-orange { background: #fb923c22; color: var(--accent4); border: 1px solid #fb923c44; }
+  .sec-num-pink { background: #f472b622; color: var(--accent5); border: 1px solid #f472b644; }
+  .section-header h2 { font-size: 22px; font-weight: 700; }
+
+  /* ───── CARDS ───── */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 24px; margin-bottom: 20px;
+  }
+  .card h3 { font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+  .card h4 { font-size: 14px; font-weight: 600; color: var(--text2); margin: 14px 0 8px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media(max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ───── HIGHLIGHT BOXES ───── */
+  .box { border-radius: var(--r2); padding: 18px 20px; margin: 16px 0; border-left: 4px solid; }
+  .box-def { background: #6c8eff0d; border-color: var(--accent); }
+  .box-def .box-label { color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .box-tip { background: #34d3990d; border-color: var(--accent3); }
+  .box-tip .box-label { color: var(--accent3); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .box-analogy { background: #a78bfa0d; border-color: var(--accent2); }
+  .box-analogy .box-label { color: var(--accent2); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .box-warn { background: #fbbf240d; border-color: var(--warn); }
+  .box-warn .box-label { color: var(--warn); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .box-exam { background: #fb923c0d; border-color: var(--accent4); }
+  .box-exam .box-label { color: var(--accent4); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .box-memory { background: #f472b60d; border-color: var(--accent5); }
+  .box-memory .box-label { color: var(--accent5); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+
+  /* ───── CODE ───── */
+  pre, code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: var(--r2); padding: 18px 20px;
+    overflow-x: auto; margin: 14px 0; line-height: 1.6;
+    color: #9aa3c8;
+  }
+  code { color: #a78bfa; background: #a78bfa1a; padding: 2px 7px; border-radius: 5px; }
+
+  /* ───── KEYWORDS ───── */
+  .kw { color: var(--accent); font-weight: 700; }
+  .kw2 { color: var(--accent2); font-weight: 700; }
+  .kw3 { color: var(--accent3); font-weight: 700; }
+  .kw4 { color: var(--accent4); font-weight: 700; }
+
+  /* ───── LISTS ───── */
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 7px; color: var(--text2); }
+  li strong { color: var(--text); }
+
+  /* ───── TABLE ───── */
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+  th { background: var(--card2); color: var(--accent); font-weight: 700; padding: 11px 14px; text-align: left; border: 1px solid var(--border); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  td { padding: 10px 14px; border: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+  tr:hover td { background: var(--bg3); }
+
+  /* ───── QUESTION BADGES ───── */
+  .q-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    margin-bottom: 10px; margin-right: 6px;
+  }
+  .q3 { background: #34d39918; border: 1px solid #34d39955; color: #6ee7b7; }
+  .q4 { background: #6c8eff18; border: 1px solid #6c8eff55; color: #a0b8ff; }
+  .q7 { background: #fb923c18; border: 1px solid #fb923c55; color: #fda97c; }
+
+  /* ───── STEP LIST ───── */
+  .step-list { counter-reset: steps; list-style: none; padding-left: 0; }
+  .step-list li { counter-increment: steps; display: flex; gap: 14px; margin-bottom: 14px; }
+  .step-list li::before {
+    content: counter(steps);
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 12px;
+    min-width: 26px; height: 26px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .step-list li div strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+  /* ───── REVISION CARDS ───── */
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .rev-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: var(--r2); padding: 18px; border-top: 3px solid;
+  }
+  .rev-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .rev-card p, .rev-card li { font-size: 13px; color: var(--text2); }
+
+  /* ───── DIVIDER ───── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+  /* ───── 7-MARK STRUCTURED ───── */
+  .structured { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin: 16px 0; }
+  .structured-part { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .structured-part:last-child { border-bottom: none; }
+  .s-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 7px; }
+  .s-intro .s-label { color: var(--accent3); }
+  .s-body .s-label { color: var(--accent); }
+  .s-conc .s-label { color: var(--accent2); }
+
+  p { margin-bottom: 10px; }
+  .mt-2 { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span>Unit 4</span>
+  <a href="#s1">Code Optimization</a>
+  <a href="#s2">Storage Allocation</a>
+  <a href="#s3">Code Generation</a>
+  <a href="#s4">Basic Blocks</a>
+  <a href="#s5">Data Flow</a>
+  <a href="#s6">Code Generator</a>
+  <a href="#s7">Quick Revision</a>
+  <a href="#s8">Exam Questions</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📘 ATCC · DU # 2501CS602 · Unit 4</div>
+  <h1>Code Optimization, Runtime Environments<br>&amp; Code Generation</h1>
+  <p>Zero-to-exam crash guide. Every concept explained from scratch with analogies, exam answers, and quick revision.</p>
+  <div class="tags">
+    <span class="tag tag-blue">Code Optimization</span>
+    <span class="tag tag-purple">Storage Allocation</span>
+    <span class="tag tag-green">Basic Blocks &amp; CFG</span>
+    <span class="tag tag-orange">Code Generation</span>
+    <span class="tag tag-blue">Data Flow Analysis</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 1: CODE OPTIMIZATION -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-header" id="s1">
+  <div class="sec-num sec-num-blue">01</div>
+  <h2>Code Optimization Techniques</h2>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">📖 What is Code Optimization?</div>
+  <p><strong>Code Optimization</strong> is a program transformation technique that improves code by <span class="kw">eliminating unnecessary instructions</span> and rearranging statements to speed up execution <strong>without changing the program's output</strong>.</p>
+</div>
+
+<div class="box box-analogy">
+  <div class="box-label">🧠 Real-Life Analogy</div>
+  <p>Think of code optimization like planning a road trip. Instead of driving from A→B→A→C separately, you plan A→B→C to avoid revisiting the same place. Same result — less fuel and time wasted.</p>
+</div>
+
+<div class="card">
+  <h3>✅ Why Optimize?</h3>
+  <div class="grid-2">
+    <div>
+      <ul>
+        <li><strong>Faster execution</strong> – fewer instructions</li>
+        <li><strong>Better performance</strong> – efficient use of CPU</li>
+        <li><strong>Improves efficiency</strong> – less memory usage</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box box-tip" style="margin:0">
+        <div class="box-label">🔑 Key Rule</div>
+        <p>Optimization <strong>must NOT change the meaning</strong> of the program. Output should remain identical.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>🗂️ Types of Optimization</h3>
+  <table>
+    <tr><th>Type</th><th>When Applied</th><th>Depends on Machine?</th></tr>
+    <tr><td><strong>Machine Independent</strong></td><td>Before target code generation</td><td>❌ No</td></tr>
+    <tr><td><strong>Machine Dependent</strong></td><td>After target code generation</td><td>✅ Yes</td></tr>
+  </table>
+</div>
+
+<!-- MACHINE INDEPENDENT -->
+<div class="section-header" style="margin-top:32px; padding-bottom: 10px; border-bottom: none;">
+  <div class="sec-num sec-num-blue" style="width:34px;height:34px;font-size:12px;border-radius:9px">1A</div>
+  <h2 style="font-size:18px">Machine Independent Techniques</h2>
+</div>
+
+<div class="box box-memory">
+  <div class="box-label">🧩 Memory Trick – 5 Techniques</div>
+  <p><strong>C C C R D</strong> → <em>Compiler Constantly Cuts Redundant Dead-code</em><br>
+  <strong>C</strong>ompile-time Eval · <strong>C</strong>ommon Subexpression · <strong>C</strong>ode Motion · <strong>R</strong>eduction in Strength · <strong>D</strong>ead Code Elimination</p>
+</div>
+
+<!-- 1. Compile Time Evaluation -->
+<div class="card">
+  <h3>1. Compile Time Evaluation</h3>
+  <p>Shifts computations from <span class="kw">runtime → compile time</span>. Saves time every time the program runs.</p>
+  <div class="grid-2">
+    <div>
+      <h4>📌 Folding</h4>
+      <p>Constants are computed at compile time, not runtime.</p>
+      <pre>// Before
+length = (22/7) * d;
+
+// After (compiler computes 22/7 = 3.14)
+length = 3.14 * d;</pre>
+    </div>
+    <div>
+      <h4>📌 Constant Propagation</h4>
+      <p>Known variable values are substituted directly.</p>
+      <pre>pi = 3.14; r = 5;
+// After propagation:
+Area = 3.14 * 5 * 5; // = 78.5</pre>
+    </div>
+  </div>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>Compile time evaluation means shifting computations from run time to compile time using <strong>folding</strong> (constant arithmetic) and <strong>constant propagation</strong> (substituting known values).</p>
+  </div>
+  <div class="q-badge q3">3-mark Q</div>
+  <div class="q-badge q4">4-mark Q</div>
+</div>
+
+<!-- 2. Common Sub-expression -->
+<div class="card">
+  <h3>2. Common Sub-expression Elimination (CSE)</h3>
+  <p>If an expression is computed <span class="kw">multiple times</span> and its operands haven't changed, store the result and reuse it.</p>
+  <div class="box box-analogy">
+    <div class="box-label">Analogy</div>
+    <p>Like caching: if you've already searched Google Maps for a route, don't recalculate — use the saved result.</p>
+  </div>
+  <pre>// Before
+t1 = a * b;
+t2 = a * b + c;    ← a*b computed AGAIN
+
+// After CSE
+t1 = a * b;
+t2 = t1 + c;       ← reuse t1</pre>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>An expression is a <strong>common sub-expression</strong> if it appears more than once with the same operands (unchanged between uses). CSE eliminates recomputation by storing and reusing the result.</p>
+  </div>
+  <div class="q-badge q3">3-mark Q</div><div class="q-badge q4">4-mark Q</div>
+</div>
+
+<!-- 3. Code Motion -->
+<div class="card">
+  <h3>3. Code Motion (Loop Invariant Computation)</h3>
+  <p>Move code that doesn't change across loop iterations to <span class="kw">outside the loop</span>. Executes once instead of N times.</p>
+  <pre>// Before (computed every iteration)
+for(i=0; i&lt;n; i++) {
+  x = 10 * 20;   ← same every time!
+  a[i] = x + i;
+}
+
+// After
+x = 10 * 20;       ← moved OUTSIDE
+for(i=0; i&lt;n; i++) {
+  a[i] = x + i;
+}</pre>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>Code Motion (Loop Invariant Computation) moves expressions that produce the same result in every iteration to <strong>just before the loop</strong>, reducing repeated computation.</p>
+  </div>
+  <div class="q-badge q3">3-mark Q</div><div class="q-badge q4">4-mark Q</div>
+</div>
+
+<!-- 4. Reduction in Strength -->
+<div class="card">
+  <h3>4. Reduction in Strength</h3>
+  <p>Replace <span class="kw">expensive (high-strength) operators</span> with cheaper (low-strength) equivalents.</p>
+  <table>
+    <tr><th>Before (Expensive)</th><th>After (Cheaper)</th></tr>
+    <tr><td><code>A = A * 2</code></td><td><code>A = A + A</code></td></tr>
+    <tr><td><code>A = A * 4</code></td><td><code>A = A &lt;&lt; 2</code> (bit shift)</td></tr>
+    <tr><td><code>x = x ^ 2</code></td><td><code>x = x * x</code></td></tr>
+  </table>
+  <div class="box box-tip">
+    <div class="box-label">Strength Order (Highest → Lowest)</div>
+    <p>Power &gt; Multiplication &gt; Division &gt; Addition/Subtraction</p>
+  </div>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>Reduction in Strength replaces <strong>costly operators</strong> with equivalent but less expensive alternatives (e.g., multiplication replaced by addition or bit shifts).</p>
+  </div>
+  <div class="q-badge q3">3-mark Q</div>
+</div>
+
+<!-- 5. Dead Code Elimination -->
+<div class="card">
+  <h3>5. Dead Code Elimination</h3>
+  <p>Remove code that will <span class="kw">never execute</span> or whose result is never used.</p>
+  <pre>i = 0;
+if(i == 1) {       ← DEAD: condition never true
+  a = x + 5;
+}</pre>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>A variable is <strong>dead</strong> if its value is never used. Code containing dead variables (dead code) can be safely removed without affecting output.</p>
+  </div>
+  <div class="q-badge q3">3-mark Q</div>
+</div>
+
+<!-- MACHINE DEPENDENT -->
+<div class="section-header" style="margin-top:32px; padding-bottom: 10px; border-bottom: none;">
+  <div class="sec-num sec-num-purple" style="width:34px;height:34px;font-size:12px;border-radius:9px">1B</div>
+  <h2 style="font-size:18px">Machine Dependent Techniques</h2>
+</div>
+
+<div class="box box-warn">
+  <div class="box-label">📌 When is it applied?</div>
+  <p>Machine dependent optimization is applied <strong>after target code generation</strong>, when the code is tailored to a specific machine architecture. It varies machine to machine (e.g., register count, 32-bit vs 64-bit).</p>
+</div>
+
+<div class="card">
+  <h3>Peephole Optimization</h3>
+  <p>Examines a small, sliding window (<span class="kw2">"peephole"</span>) of consecutive target instructions and replaces them with shorter/faster sequences.</p>
+  <div class="box box-analogy">
+    <div class="box-label">Analogy</div>
+    <p>Like a proofreader who reads sentence by sentence — spotting local redundancies, not the full document at once.</p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h4>🔴 Redundant Loads &amp; Stores</h4>
+      <pre>MOV R0, x
+MOV x, R0  ← REDUNDANT! x already in R0
+// Eliminate 2nd instruction</pre>
+    </div>
+    <div>
+      <h4>🔴 Algebraic Simplification</h4>
+      <pre>x = x + 0  ← USELESS, remove
+x = x * 1  ← USELESS, remove</pre>
+    </div>
+    <div>
+      <h4>🔴 Reduction in Strength</h4>
+      <pre>x^2  →  x * x  (cheaper)
+x*2  →  x + x  (cheaper)</pre>
+    </div>
+    <div>
+      <h4>🔴 Machine Idioms</h4>
+      <pre>i = i + 1  →  INC i
+// Use hardware auto-increment</pre>
+    </div>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p><strong>Peephole optimization</strong> locally improves target code by examining short sequences of instructions (the "peephole") and replacing them with shorter or faster equivalents.</p>
+  </div>
+  <div class="q-badge q4">4-mark Q</div><div class="q-badge q7">7-mark Q</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 2: STORAGE ALLOCATION -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-header" id="s2">
+  <div class="sec-num sec-num-purple">02</div>
+  <h2>Storage Allocation Strategies</h2>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">Overview</div>
+  <p>A compiler must decide <strong>when and where</strong> to allocate memory for variables and data. Three strategies exist: <span class="kw">Static</span>, <span class="kw2">Stack</span>, and <span class="kw3">Heap</span>.</p>
+</div>
+
+<div class="box box-memory">
+  <div class="box-label">🧩 Memory Trick</div>
+  <p><strong>SSH</strong> = Static (compile-time) → Stack (function calls) → Heap (dynamic, runtime)</p>
+</div>
+
+<table>
+  <tr><th>Strategy</th><th>Allocation Time</th><th>Deallocation</th><th>Use Case</th></tr>
+  <tr><td><strong>Static</strong></td><td>Compile time</td><td>Never during runtime</td><td>Global vars, fixed-size data</td></tr>
+  <tr><td><strong>Stack</strong></td><td>Function call (runtime)</td><td>Function return</td><td>Local vars, function calls</td></tr>
+  <tr><td><strong>Heap</strong></td><td>Explicit request (runtime)</td><td>Explicit free/GC</td><td>Dynamic structures (linked list, etc.)</td></tr>
+</table>
+
+<!-- Static Allocation -->
+<div class="card">
+  <h3>1. Static Allocation</h3>
+  <p>Names are bound to storage <span class="kw">at compile time</span>. No runtime support needed. Same storage location used every time procedure activates.</p>
+  <div class="box box-analogy">
+    <div class="box-label">Analogy</div>
+    <p>Like a fixed office desk — your name is on it from day one, and you always sit at the same desk. No dynamism.</p>
+  </div>
+  <h4>Limitations:</h4>
+  <ul>
+    <li>Size of data object must be known at compile time</li>
+    <li>Recursive procedures are <strong>restricted</strong></li>
+    <li>Data structures cannot be created dynamically</li>
+  </ul>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>In <strong>static allocation</strong>, names are bound to storage at compile time. Each procedure's data occupies a fixed memory location throughout program execution.</p>
+  </div>
+  <div class="q-badge q3">3-mark Q</div><div class="q-badge q4">4-mark Q</div>
+</div>
+
+<!-- Stack Allocation -->
+<div class="card">
+  <h3>2. Stack Allocation</h3>
+  <p>Memory is managed as a <span class="kw2">stack</span>. When a function is called → push an <strong>activation record</strong>. When it returns → pop it. Supports recursion.</p>
+  <div class="box box-analogy">
+    <div class="box-label">Analogy</div>
+    <p>Like a stack of plates in a canteen. Each function call adds a plate (activation record). When it returns, you remove the top plate. Last-In-First-Out (LIFO).</p>
+  </div>
+  <h4>Activation Record contains:</h4>
+  <ul>
+    <li>Return address</li>
+    <li>Local variables</li>
+    <li>Saved registers</li>
+    <li>Parameters</li>
+    <li>Control link (pointer to caller's record)</li>
+  </ul>
+
+  <h4>Calling Sequence (Caller's job):</h4>
+  <ol class="step-list">
+    <li><div><strong>Evaluate actual parameters</strong><br>Caller computes argument values</div></li>
+    <li><div><strong>Store return address + old top_sp</strong><br>Caller saves where to return and stack pointer</div></li>
+    <li><div><strong>Increment top_sp</strong><br>Caller allocates callee's activation record</div></li>
+  </ol>
+
+  <h4>Calling Sequence (Callee's job):</h4>
+  <ol class="step-list">
+    <li><div><strong>Save registers and status info</strong></div></li>
+    <li><div><strong>Initialize local data, begin execution</strong></div></li>
+    <li><div><strong>On return</strong>: place return value, restore top_sp, branch to return address</div></li>
+  </ol>
+
+  <div class="box box-warn">
+    <div class="box-label">⚠️ Dangling Reference</div>
+    <p>A <strong>dangling reference</strong> occurs when a pointer points to memory that has already been deallocated (popped off the stack). Using it is a logical error because the value is undefined.</p>
+    <pre>int* dangling() {
+  int i = 10;
+  return &i;   // WRONG: i is deallocated after return!
+}</pre>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p><strong>Stack allocation</strong> manages runtime memory as a stack. Each function call pushes an activation record; the return pops it. Supports recursion. Local variables exist only during the activation.</p>
+  </div>
+  <div class="q-badge q4">4-mark Q</div><div class="q-badge q7">7-mark Q</div>
+</div>
+
+<!-- Heap Allocation -->
+<div class="card">
+  <h3>3. Heap Allocation</h3>
+  <p>Memory is allocated/deallocated at runtime from a <span class="kw3">heap</span> — an unstructured pool. Used when data must survive the function that created it.</p>
+  <div class="box box-analogy">
+    <div class="box-label">Analogy</div>
+    <p>Like a parking lot with no fixed spots — you take any free space when needed and free it when done. Contrast with stack (reserved valet parking — same spot, reserved for your function).</p>
+  </div>
+  <h4>When to use Heap:</h4>
+  <ul>
+    <li>Values of local names must be <strong>retained after activation ends</strong></li>
+    <li>A called activation <strong>outlives the caller</strong></li>
+    <li>Dynamic data structures (linked lists, trees)</li>
+  </ul>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p><strong>Heap allocation</strong> dynamically allocates/deallocates memory at runtime from a data area called the heap. Records for live activations need not be adjacent; they can exist scattered in the heap.</p>
+  </div>
+  <div class="q-badge q3">3-mark Q</div><div class="q-badge q4">4-mark Q</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 3: CODE GENERATION ISSUES -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-header" id="s3">
+  <div class="sec-num sec-num-green">03</div>
+  <h2>Issues in Design of a Code Generator</h2>
+</div>
+
+<div class="box box-def">
+  <div class="box-label">What is a Code Generator?</div>
+  <p>A <strong>code generator</strong> translates intermediate representation (IR) of source code into <span class="kw">target machine code</span>. The most important criterion is producing <strong>correct code</strong>.</p>
+</div>
+
+<div class="box box-memory">
+  <div class="box-label">🧩 Memory Trick – 6 Issues</div>
+  <p><strong>I T M I R C</strong> → <em>I Think My Instructions Require Care</em><br>
+  <strong>I</strong>nput · <strong>T</strong>arget Program · <strong>M</strong>emory Management · <strong>I</strong>nstruction Selection · <strong>R</strong>egister Allocation · <strong>C</strong>hoice of Evaluation</p>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>1. Input to Code Generator</h3>
+    <p>Input is the <span class="kw">intermediate representation</span> of the source program. Must be <strong>error-free</strong> (all semantic errors detected before).</p>
+    <p>Types of IR: Postfix notation, Three-address code, Syntax trees / DAGs</p>
+  </div>
+  <div class="card">
+    <h3>2. Target Program</h3>
+    <p>Output can be:</p>
+    <ul>
+      <li><strong>Absolute machine language</strong> – directly executable</li>
+      <li><strong>Relocatable machine language</strong> – can be linked and loaded</li>
+      <li><strong>Assembly language</strong> – human-readable, needs assembler</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>3. Memory Management</h3>
+    <p>Mapping <span class="kw">source names → runtime addresses</span>. Done cooperatively by the front-end and code generator using the symbol table.</p>
+  </div>
+  <div class="card">
+    <h3>4. Instruction Selection</h3>
+    <p>Choose the best machine instruction for each IR statement. Poor selection leads to redundant code.</p>
+    <pre style="font-size:12px">a := b + c
+d := a + e
+// Without optimization: 6 instructions
+// Eliminate redundant MOV a, R0</pre>
+  </div>
+  <div class="card">
+    <h3>5. Register Allocation</h3>
+    <p>Two sub-problems:</p>
+    <ul>
+      <li><strong>Register allocation</strong> – which variables go in registers</li>
+      <li><strong>Register assignment</strong> – which specific register</li>
+    </ul>
+    <div class="box box-warn" style="margin:10px 0 0">
+      <div class="box-label">NP-Complete</div>
+      <p>Finding optimal register assignment is NP-complete.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>6. Choice of Evaluation Order</h3>
+    <p>The order of computation affects <span class="kw">register usage efficiency</span>. Some orders need fewer registers for intermediate results. Also NP-complete to optimize.</p>
+  </div>
+</div>
+
+<div class="box box-def" style="margin-top: 10px">
+  <div class="box-label">Exam Definition</div>
+  <p>Issues in code generation include: input representation, target output format, memory management, instruction selection, register allocation (NP-complete), and choice of evaluation order (NP-complete). The primary criterion is <strong>correctness</strong>.</p>
+</div>
+<div class="q-badge q7">7-mark Q</div><div class="q-badge q4">4-mark Q</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 4: BASIC BLOCKS & FLOW GRAPHS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-header" id="s4">
+  <div class="sec-num sec-num-orange">04</div>
+  <h2>Basic Blocks and Control Flow Graphs</h2>
+</div>
+
+<div class="card">
+  <h3>What is a Basic Block?</h3>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>A <strong>basic block</strong> is a maximal sequence of consecutive statements where control flow enters at the beginning and exits at the end <strong>without any branching in between</strong>.</p>
+  </div>
+  <div class="box box-analogy">
+    <div class="box-label">Analogy</div>
+    <p>Like a one-way street with no side exits — once you enter, you go through all statements one by one until you reach the end/turn.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Algorithm: Partition into Basic Blocks</h3>
+  <p><strong>Step 1</strong> – Find all <span class="kw">leaders</span> (starting points of blocks):</p>
+  <ol class="step-list">
+    <li><div><strong>First statement is always a leader</strong></div></li>
+    <li><div><strong>Target of any conditional/unconditional goto is a leader</strong><br>e.g., "goto L1" → statement at L1 is a leader</div></li>
+    <li><div><strong>Statement immediately after a goto is a leader</strong></div></li>
+  </ol>
+  <p class="mt-2"><strong>Step 2</strong> – Each leader starts a new basic block, ending just before the next leader.</p>
+
+  <h4>Example:</h4>
+  <pre>(1)  prod := 0         ← LEADER (first stmt)   → Block B1
+(2)  i := 1
+
+(3)  t1 := 4*i         ← LEADER (target of goto line 12) → Block B2
+(4)  t2 := a[t1]
+...
+(12) if i&lt;=20 goto (3)
+
+Block B1 = lines 1-2
+Block B2 = lines 3-12</pre>
+  <div class="q-badge q4">4-mark Q</div><div class="q-badge q7">7-mark Q</div>
+</div>
+
+<!-- 7-MARK STRUCTURED -->
+<div class="card">
+  <h3>📝 7-Mark Answer: Basic Blocks and Control Flow Graph</h3>
+  <div class="structured">
+    <div class="structured-part s-intro">
+      <div class="s-label">INTRODUCTION (1 mark)</div>
+      <p>In compiler design, code optimization is performed on a <strong>Control Flow Graph (CFG)</strong> which is built from <strong>basic blocks</strong> — the fundamental units of intermediate code.</p>
+    </div>
+    <div class="structured-part s-body">
+      <div class="s-label">EXPLANATION (5 marks)</div>
+      <p><strong>Basic Block:</strong> A maximal sequence of consecutive three-address statements where control enters at the beginning and exits without branching, except at the end.</p>
+      <p><strong>Identifying Leaders:</strong> (1) The first statement (2) Any goto target (3) Statement after a goto. A basic block = leader + all statements until next leader.</p>
+      <p><strong>Control Flow Graph (CFG):</strong> A directed graph where each node is a basic block. Edges represent possible flow of control. If block B1 is followed by B2, draw an edge B1→B2. If B1 ends with "if ... goto B3", draw edges to both B2 and B3.</p>
+      <p><strong>Uses of CFG:</strong> Data flow analysis (liveness, reaching definitions), loop detection, optimization.</p>
+    </div>
+    <div class="structured-part s-conc">
+      <div class="s-label">CONCLUSION (1 mark)</div>
+      <p>Basic blocks and CFGs form the structural backbone for most code optimizations. They allow compilers to analyze and improve code locally (within a block) and globally (across blocks).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 5: DATA FLOW ANALYSIS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-header" id="s5">
+  <div class="sec-num sec-num-pink">05</div>
+  <h2>Data Flow Analysis – Liveness Analysis</h2>
+</div>
+
+<div class="card">
+  <h3>Key Program Points</h3>
+  <table>
+    <tr><th>Term</th><th>Definition</th><th>Example</th></tr>
+    <tr><td><span class="kw">Definition Point</span></td><td>Where a variable is assigned a value</td><td><code>x = 3</code></td></tr>
+    <tr><td><span class="kw2">Reference Point</span></td><td>Where a variable's value is read/used</td><td><code>y = x</code></td></tr>
+    <tr><td><span class="kw3">Evaluation Point</span></td><td>Where an expression is evaluated</td><td><code>z = a*b</code></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Available Expression</h3>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>An expression <code>x+y</code> is <strong>available</strong> at point <em>w</em> if along <strong>all paths</strong> leading to <em>w</em>, the expression has been evaluated and neither operand has been modified since.</p>
+  </div>
+  <div class="box box-analogy">
+    <div class="box-label">Analogy</div>
+    <p>Like a cached web page — it's "available" if it hasn't been modified since last cached. If someone edits it, the cache is stale (not available).</p>
+  </div>
+  <div class="q-badge q3">3-mark Q</div>
+</div>
+
+<div class="card">
+  <h3>Reaching Definition</h3>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>A definition <strong>D</strong> of variable <em>x</em> <strong>reaches</strong> point <em>P</em> if there exists a path from D to P where <em>x</em> is <strong>not redefined</strong> (not killed) along the way.</p>
+  </div>
+  <pre>D1: y = 2       ← Definition 1
+D2: y = y + 2   ← Definition 2 (KILLS D1)
+D3: x = y + 2
+
+D1 reaches D2 ✅
+D1 does NOT reach D3 ❌ (killed by D2)</pre>
+  <div class="q-badge q3">3-mark Q</div><div class="q-badge q4">4-mark Q</div>
+</div>
+
+<div class="card">
+  <h3>Live Variable Analysis</h3>
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>A variable <em>x</em> is <strong>live</strong> at point <em>p</em> if there exists a path from <em>p</em> to the exit along which the value of <em>x</em> is <strong>used before being redefined</strong>. Otherwise, it is <strong>dead</strong>.</p>
+  </div>
+  <pre>1  a = 5        ← a is live (used in line 2)
+2  b = a + 3    ← a becomes dead; b is live (used in line 3)
+3  c = b * 2    ← b becomes dead; c is live (used in line 4)
+4  print(c)     ← c becomes dead after use</pre>
+  <div class="box box-tip">
+    <div class="box-label">Use of Liveness</div>
+    <p>Liveness analysis tells the register allocator which variables are in use at each point, so it can safely reuse registers for dead variables.</p>
+  </div>
+  <div class="q-badge q4">4-mark Q</div><div class="q-badge q7">7-mark Q</div>
+</div>
+
+<!-- 7-mark structured answer for Data Flow -->
+<div class="card">
+  <h3>📝 7-Mark Answer: Data Flow Analysis / Liveness Analysis</h3>
+  <div class="structured">
+    <div class="structured-part s-intro">
+      <div class="s-label">INTRODUCTION (1 mark)</div>
+      <p><strong>Data flow analysis</strong> is a technique to gather information about how data (variables) flow through a program. It enables optimizations like dead code elimination, CSE, and register allocation.</p>
+    </div>
+    <div class="structured-part s-body">
+      <div class="s-label">EXPLANATION (5 marks)</div>
+      <p><strong>Program Points:</strong> Definition point (where a variable is assigned), Reference point (where it is used), Evaluation point (where an expression is evaluated).</p>
+      <p><strong>Available Expressions:</strong> An expression x+y is available at point w if, along all paths to w, it has been computed and its operands not modified. Used in CSE.</p>
+      <p><strong>Reaching Definitions:</strong> A definition D reaches P if D is not "killed" (variable not redefined) on any path from D to P. Used to track variable definitions.</p>
+      <p><strong>Liveness Analysis:</strong> A variable is live at point p if its current value will be used in the future (before redefinition). Dead variables can have their registers freed. The algorithm traverses the flow graph backward — a variable is live if it is used downstream.</p>
+    </div>
+    <div class="structured-part s-conc">
+      <div class="s-label">CONCLUSION (1 mark)</div>
+      <p>Data flow analysis is fundamental to optimizing compilers. Liveness analysis in particular enables efficient register allocation by identifying exactly when variables' values are still needed.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 6: SIMPLE CODE GENERATOR -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-header" id="s6">
+  <div class="sec-num sec-num-blue">06</div>
+  <h2>A Simple Code Generator</h2>
+</div>
+
+<div class="card">
+  <h3>Overview</h3>
+  <p>Generates target code for a sequence of <span class="kw">three-address statements</span>. Uses <strong>descriptors</strong> to track register contents.</p>
+
+  <div class="grid-2">
+    <div class="box box-def" style="margin:0">
+      <div class="box-label">Address Descriptor</div>
+      <p>Stores the <strong>current location</strong> (register or memory address) where a variable's value can be found at runtime.</p>
+    </div>
+    <div class="box box-def" style="margin:0">
+      <div class="box-label">Register Descriptor</div>
+      <p>Tracks what value is <strong>currently in each register</strong>. Initially all registers are empty.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Code Generation Algorithm</h3>
+  <p>For each three-address statement of the form <code>x := y op z</code>:</p>
+  <ol class="step-list">
+    <li><div><strong>Call getReg()</strong><br>Find location L to store result of <code>y op z</code></div></li>
+    <li><div><strong>Locate y</strong><br>If y not in L, emit <code>MOV y', L</code> to copy y into L</div></li>
+    <li><div><strong>Generate operation</strong><br>Emit <code>OP z', L</code> for the operation</div></li>
+    <li><div><strong>Update descriptors</strong><br>If L is a register, update register descriptor to say it holds x. Update address descriptor for x.</div></li>
+    <li><div><strong>Clean up</strong><br>If y or z have no next uses or are dead, free their registers in the register descriptor</div></li>
+  </ol>
+
+  <h4>Example: <code>d := (a-b) + (a-c) + (a-c)</code></h4>
+  <pre>Three-address code:
+t := a - b
+u := a - c
+v := t + u
+d := v + u
+
+Generated target code (assembly-like):
+MOV a, R0
+SUB b, R0     ; R0 = a - b (t)
+MOV a, R1
+SUB c, R1     ; R1 = a - c (u)
+ADD R1, R0    ; R0 = t + u (v)
+ADD R1, R0    ; R0 = v + u (d)
+MOV R0, d</pre>
+
+  <div class="box box-def">
+    <div class="box-label">Exam Definition</div>
+    <p>A <strong>simple code generator</strong> uses <em>address descriptors</em> (current location of each variable) and <em>register descriptors</em> (what each register contains) to systematically emit target machine instructions for three-address code.</p>
+  </div>
+  <div class="q-badge q4">4-mark Q</div><div class="q-badge q7">7-mark Q</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 7: QUICK REVISION -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-header" id="s7">
+  <div class="sec-num sec-num-green">07</div>
+  <h2>⚡ Quick Revision Section</h2>
+</div>
+
+<div class="rev-grid">
+  <div class="rev-card" style="border-color: var(--accent)">
+    <h4 style="color:var(--accent)">Code Optimization</h4>
+    <ul>
+      <li>Improves code without changing output</li>
+      <li>Machine Indep: CCCRD (5 techniques)</li>
+      <li>Machine Dep: Peephole (4 sub-types)</li>
+      <li>Strength Order: Power &gt; × &gt; ÷ &gt; +/-</li>
+    </ul>
+  </div>
+  <div class="rev-card" style="border-color: var(--accent2)">
+    <h4 style="color:var(--accent2)">Storage Allocation</h4>
+    <ul>
+      <li>Static: compile time, no recursion</li>
+      <li>Stack: LIFO, activation records, supports recursion</li>
+      <li>Heap: dynamic, scattered, for outliving activations</li>
+      <li>Dangling ref = pointer to freed memory</li>
+    </ul>
+  </div>
+  <div class="rev-card" style="border-color: var(--accent3)">
+    <h4 style="color:var(--accent3)">Code Gen Issues</h4>
+    <ul>
+      <li>6 issues: ITMIRCE</li>
+      <li>Register allocation = NP-complete</li>
+      <li>Eval order = NP-complete</li>
+      <li>Primary goal = correctness</li>
+    </ul>
+  </div>
+  <div class="rev-card" style="border-color: var(--accent4)">
+    <h4 style="color:var(--accent4)">Basic Blocks</h4>
+    <ul>
+      <li>No branching inside — only at end</li>
+      <li>Leader rules: first, goto target, after goto</li>
+      <li>CFG = directed graph of basic blocks</li>
+    </ul>
+  </div>
+  <div class="rev-card" style="border-color: var(--accent5)">
+    <h4 style="color:var(--accent5)">Data Flow Analysis</h4>
+    <ul>
+      <li>Available Expr: all paths, no operand change</li>
+      <li>Reaching Def: not killed on path</li>
+      <li>Live Var: used before redefined downstream</li>
+      <li>Liveness → register allocation</li>
+    </ul>
+  </div>
+  <div class="rev-card" style="border-color: var(--accent)">
+    <h4 style="color:var(--accent)">Simple Code Generator</h4>
+    <ul>
+      <li>getReg() assigns registers</li>
+      <li>Address descriptor = current location</li>
+      <li>Register descriptor = what's in register</li>
+      <li>Works on 3-address code</li>
+    </ul>
+  </div>
+</div>
+
+<!-- KEY TERMS FLASHCARD TABLE -->
+<div class="card" style="margin-top: 28px">
+  <h3>🔑 Key Terms at a Glance</h3>
+  <table>
+    <tr><th>Term</th><th>One-line Definition</th></tr>
+    <tr><td><span class="kw">Folding</span></td><td>Compute constant expressions at compile time</td></tr>
+    <tr><td><span class="kw">Constant Propagation</span></td><td>Replace variables with their known values at compile time</td></tr>
+    <tr><td><span class="kw">CSE</span></td><td>Avoid recomputing an already-computed expression</td></tr>
+    <tr><td><span class="kw">Loop Invariant</span></td><td>Expression that gives same result in every loop iteration</td></tr>
+    <tr><td><span class="kw">Dead Code</span></td><td>Code whose result is never used</td></tr>
+    <tr><td><span class="kw">Peephole</span></td><td>Small sliding window optimization on target code</td></tr>
+    <tr><td><span class="kw">Activation Record</span></td><td>Block of memory for one function call's data</td></tr>
+    <tr><td><span class="kw">Dangling Reference</span></td><td>Pointer to deallocated memory</td></tr>
+    <tr><td><span class="kw">Basic Block</span></td><td>Max sequence with no internal branching</td></tr>
+    <tr><td><span class="kw">Leader</span></td><td>First statement of a basic block</td></tr>
+    <tr><td><span class="kw">Live Variable</span></td><td>Variable whose value will be used in the future</td></tr>
+    <tr><td><span class="kw">Dead Variable</span></td><td>Variable whose value will never be used again</td></tr>
+    <tr><td><span class="kw">Reaching Definition</span></td><td>A def that is not killed before reaching a point</td></tr>
+    <tr><td><span class="kw">Register Descriptor</span></td><td>Tracks what value is in each register</td></tr>
+    <tr><td><span class="kw">Address Descriptor</span></td><td>Tracks current location of each variable</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 8: EXAM QUESTION BANK -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-header" id="s8">
+  <div class="sec-num sec-num-orange">08</div>
+  <h2>🎯 Exam Question Bank</h2>
+</div>
+
+<div class="card">
+  <h3><span class="q-badge q3">3-mark Questions</span></h3>
+  <ol>
+    <li>Define code optimization. State its advantages.</li>
+    <li>Explain compile time evaluation with folding and constant propagation.</li>
+    <li>What is common sub-expression elimination? Give example.</li>
+    <li>What is code motion? Give example.</li>
+    <li>Explain reduction in strength with example.</li>
+    <li>What is dead code elimination?</li>
+    <li>Differentiate static, stack, and heap allocation.</li>
+    <li>Define: (a) Available expression (b) Reaching definition (c) Live variable.</li>
+    <li>What is a dangling reference? Give example.</li>
+    <li>Define basic block. State the rules for identifying leaders.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3><span class="q-badge q4">4-mark Questions (with internal choice)</span></h3>
+  <ol>
+    <li>Explain any two machine-independent code optimization techniques with examples.</li>
+    <li>Explain peephole optimization with its different transformations.</li>
+    <li>Compare static allocation vs stack allocation. Give examples.</li>
+    <li>Explain stack allocation with calling sequences (caller's and callee's responsibilities).</li>
+    <li>Explain any four issues in the design of a code generator.</li>
+    <li>Explain basic block partitioning algorithm with an example.</li>
+    <li>Explain liveness analysis with an example.</li>
+    <li>Explain reaching definitions and available expressions.</li>
+    <li>Explain the simple code generation algorithm with descriptors.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h3><span class="q-badge q7">7-mark Questions (with internal choice)</span></h3>
+  <ol>
+    <li><strong>Explain all machine-independent code optimization techniques in detail.</strong><br>
+    <em>Cover: Compile-time eval, CSE, Code motion, Reduction in strength, Dead code elimination — each with example</em></li>
+    <li><strong>Explain storage allocation strategies in detail.</strong><br>
+    <em>Cover: Static, Stack (with calling sequences), Heap — each with limitations and examples</em></li>
+    <li><strong>Explain issues in design of a code generator in detail.</strong><br>
+    <em>Cover all 6 issues: Input, Target Program, Memory Management, Instruction Selection, Register Allocation, Choice of Evaluation</em></li>
+    <li><strong>Explain basic blocks, flow graphs, and data flow analysis.</strong><br>
+    <em>Cover: Basic block definition, leader algorithm, CFG construction, then available expr, reaching def, live variables</em></li>
+    <li><strong>Explain a simple code generator with the code generation algorithm.</strong><br>
+    <em>Cover: descriptors, getReg(), algorithm steps, example for d:=(a-b)+(a-c)+(a-c)</em></li>
+    <li><strong>Explain peephole optimization in detail.</strong><br>
+    <em>Cover: definition, all 5 transformations (redundant loads/stores, flow control, algebraic simplification, reduction in strength, machine idioms) with examples</em></li>
+  </ol>
+</div>
+
+<!-- FINAL TIPS -->
+<div class="box box-tip" style="margin-top: 28px">
+  <div class="box-label">✅ Last Minute Exam Tips</div>
+  <ul>
+    <li>For <strong>3-mark</strong>: 1 sentence definition + 1 example = full marks</li>
+    <li>For <strong>4-mark</strong>: definition + 2-3 points + small example</li>
+    <li>For <strong>7-mark</strong>: use Intro + Explanation (4-5 sub-points with examples) + Conclusion</li>
+    <li>Always draw the code <strong>before and after optimization</strong> for comparison — examiners love it</li>
+    <li>For storage allocation questions, mention <strong>Limitations</strong> of static/stack as bonus points</li>
+    <li>NP-complete = optimal register allocation + optimal evaluation order — always mention this</li>
+  </ul>
+</div>
+
+<div style="text-align:center; padding: 48px 20px 20px; color: var(--text3); font-size: 13px;">
+  <p>ATCC Unit 4 Study Guide · DU 2501CS602 · Prof. Nidhi K. Chitroda</p>
+  <p style="margin-top:6px">All the best for your exam! 🚀</p>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>

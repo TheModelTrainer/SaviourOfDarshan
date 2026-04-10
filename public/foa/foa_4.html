@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 – Financial Statements Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:   #16a34a;
+    --green-l: #dcfce7;
+    --blue:    #2563eb;
+    --blue-l:  #dbeafe;
+    --amber:   #d97706;
+    --amber-l: #fef3c7;
+    --red:     #dc2626;
+    --red-l:   #fee2e2;
+    --purple:  #7c3aed;
+    --purple-l:#ede9fe;
+    --teal:    #0d9488;
+    --teal-l:  #ccfbf1;
+    --ink:     #0f172a;
+    --muted:   #64748b;
+    --line:    #e2e8f0;
+    --bg:      #f8fafc;
+    --white:   #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f3460 100%);
+    color: white;
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(37,99,235,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(124,58,237,0.2) 0%, transparent 50%);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: #60a5fa; }
+  .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 520px; margin: 0 auto 28px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .hero-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* ── NAV ──────────────────────────────────────────────── */
+  .toc {
+    max-width: 860px; margin: 32px auto 0; padding: 0 20px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .toc-item {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .toc-item:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37,99,235,0.15);
+  }
+  .toc-num {
+    width: 26px; height: 26px;
+    background: var(--blue-l);
+    color: var(--blue);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── LAYOUT ───────────────────────────────────────────── */
+  .page { max-width: 860px; margin: 0 auto; padding: 20px 20px 80px; }
+
+  /* ── SECTION HEADER ───────────────────────────────────── */
+  .sec-header {
+    display: flex; align-items: center; gap: 14px;
+    margin: 52px 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--line);
+  }
+  .sec-icon {
+    font-size: 2rem;
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .sec-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .sec-header p { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── CARDS ───────────────────────────────────────────── */
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card p { color: #334155; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ── HIGHLIGHT CARDS ─────────────────────────────────── */
+  .hl { border-left: 4px solid; padding: 16px 20px; border-radius: 0 12px 12px 0; margin-bottom: 16px; }
+  .hl-green  { background: var(--green-l);  border-color: var(--green);  }
+  .hl-blue   { background: var(--blue-l);   border-color: var(--blue);   }
+  .hl-amber  { background: var(--amber-l);  border-color: var(--amber);  }
+  .hl-red    { background: var(--red-l);    border-color: var(--red);    }
+  .hl-purple { background: var(--purple-l); border-color: var(--purple); }
+  .hl-teal   { background: var(--teal-l);   border-color: var(--teal);   }
+  .hl strong { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.95rem; }
+
+  /* ── GRID 2 ──────────────────────────────────────────── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media(max-width:580px){ .grid2 { grid-template-columns: 1fr; } }
+
+  /* ── PILL BADGE ──────────────────────────────────────── */
+  .pill {
+    display: inline-block;
+    padding: 3px 10px; border-radius: 100px;
+    font-size: 12px; font-weight: 600;
+    margin-right: 4px; margin-bottom: 4px;
+  }
+  .pill-green  { background: var(--green-l);  color: var(--green);  }
+  .pill-blue   { background: var(--blue-l);   color: var(--blue);   }
+  .pill-amber  { background: var(--amber-l);  color: var(--amber);  }
+  .pill-red    { background: var(--red-l);    color: var(--red);    }
+  .pill-purple { background: var(--purple-l); color: var(--purple); }
+
+  /* ── FORMULA BOX ─────────────────────────────────────── */
+  .formula {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 12px 0;
+  }
+  .formula .var { color: #60a5fa; }
+  .formula .op  { color: #f59e0b; }
+  .formula .eq  { color: #34d399; }
+
+  /* ── TABLE ───────────────────────────────────────────── */
+  .t-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1.5px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: #f1f5f9; }
+  th { padding: 11px 14px; text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: 0.03em; }
+  td { padding: 10px 14px; border-top: 1px solid var(--line); color: #334155; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* ── STEP LIST ───────────────────────────────────────── */
+  .steps { list-style: none; }
+  .steps li {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .step-n {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--blue); color: white;
+    font-size: 13px; font-weight: 700;
+    display: grid; place-items: center; flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .steps li p { margin: 0; }
+  .steps li strong { display: block; font-weight: 600; }
+
+  /* ── BULLET LIST ─────────────────────────────────────── */
+  .blist { list-style: none; }
+  .blist li {
+    padding: 6px 0;
+    padding-left: 22px;
+    position: relative;
+    color: #334155;
+  }
+  .blist li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  /* ── MCQ ALERT ───────────────────────────────────────── */
+  .mcq-box {
+    background: linear-gradient(135deg, #fef3c7, #fff7ed);
+    border: 2px solid var(--amber);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .mcq-box .mcq-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--amber);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+  .mcq-box p, .mcq-box li { color: #92400e; font-size: 0.93rem; }
+
+  /* ── COMPARE TABLE ───────────────────────────────────── */
+  .compare-head { background: var(--ink) !important; }
+  .compare-head th { color: white !important; }
+
+  /* ── DIVIDER ─────────────────────────────────────────── */
+  .divider { height: 1px; background: var(--line); margin: 32px 0; }
+
+  /* ── REVISION ────────────────────────────────────────── */
+  .revision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 14px; }
+  .rev-card {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .rev-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 10px; font-size: 1rem; }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    text-align: center; padding: 32px 20px;
+    color: var(--muted); font-size: 13px;
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">📚 Financial Accounting · DU #2501MN601</div>
+    <h1>Unit 4 — <span>Financial Statements</span> of Sole Proprietorship</h1>
+    <p>Everything you need to ace tomorrow's exam — explained simply, with real-life examples 🎯</p>
+    <div class="hero-tags">
+      <span class="hero-tag">🏪 Sole Proprietorship</span>
+      <span class="hero-tag">📊 Trading Account</span>
+      <span class="hero-tag">💰 P&L Account</span>
+      <span class="hero-tag">⚖️ Balance Sheet</span>
+      <span class="hero-tag">🤝 LLP</span>
+      <span class="hero-tag">🏢 Pvt & Public Ltd</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TABLE OF CONTENTS ══════════════════════════════════ -->
+<div class="toc">
+  <div class="toc-grid">
+    <a href="#s1" class="toc-item"><div class="toc-num">1</div>Sole Proprietorship</a>
+    <a href="#s2" class="toc-item"><div class="toc-num">2</div>Financial Statements</a>
+    <a href="#s3" class="toc-item"><div class="toc-num">3</div>Trading Account</a>
+    <a href="#s4" class="toc-item"><div class="toc-num">4</div>P&amp;L Account</a>
+    <a href="#s5" class="toc-item"><div class="toc-num">5</div>Balance Sheet</a>
+    <a href="#s6" class="toc-item"><div class="toc-num">6</div>Adjustment Entries</a>
+    <a href="#s7" class="toc-item"><div class="toc-num">7</div>LLP</a>
+    <a href="#s8" class="toc-item"><div class="toc-num">8</div>Pvt &amp; Public Ltd</a>
+    <a href="#s9" class="toc-item"><div class="toc-num">9</div>Quick Revision</a>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ══ SECTION 1: SOLE PROPRIETORSHIP ════════════════════ -->
+<div class="sec-header" id="s1">
+  <div class="sec-icon" style="background:#dbeafe;">🏪</div>
+  <div>
+    <h2>Section 1: Sole Proprietorship</h2>
+    <p>The simplest, oldest form of business</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is it? Super simple explanation!</div>
+  <p>Imagine your friend Ravi opens a small tea stall. <strong>He alone owns it, runs it, and takes all the profit — and also bears all the losses.</strong> There's no partner, no company — just him. That's a Sole Proprietorship!</p>
+  <p>The word "Sole" means <em>only one</em>. So it's a business owned and controlled by just one person.</p>
+</div>
+
+<div class="grid2">
+  <div class="hl hl-green">
+    <strong>✅ Key Features</strong>
+    One person owns + controls everything. All profits go to the owner. All debts and losses are the owner's responsibility. Easiest to start — no complex legal process.
+  </div>
+  <div class="hl hl-blue">
+    <strong>📌 Real-life Examples</strong>
+    Small retail shop / kirana store. Home-based bakery or tiffin service. Individual consulting/freelancing. Local barber, tailor, tutor.
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 Exam Tip</div>
+  <p>In a sole proprietorship, the owner is <strong>personally liable</strong> for ALL debts. This means if the business can't pay, the owner's personal money/property can be taken. This is the biggest risk!</p>
+</div>
+
+<!-- ══ SECTION 2: FINANCIAL STATEMENTS ═══════════════════ -->
+<div class="sec-header" id="s2">
+  <div class="sec-icon" style="background:#dcfce7;">📊</div>
+  <div>
+    <h2>Section 2: Financial Statements</h2>
+    <p>The report card of a business</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is a Financial Statement?</div>
+  <p>Think of it like your <strong>school report card</strong> — but for a business. Just like your report card shows how you performed in each subject, a financial statement shows how the business performed with money.</p>
+  <p>It answers 3 big questions: <strong>💰 Where did money come from? 💸 Where did it go? 🏦 How much is left?</strong></p>
+</div>
+
+<div class="hl hl-purple">
+  <strong>🎓 Official Definition (write this in exam!)</strong>
+  Financial Statements are formal annual reports through which management communicates financial information. They show the financial position (Balance Sheet) and financial performance (Income Statement) of a business.
+</div>
+
+<div class="card">
+  <div class="card-title">🎯 Objectives of Financial Statements — Why do we make them?</div>
+  <ul class="blist">
+    <li><strong>Analyse Past Performance</strong> — How did the business do last year?</li>
+    <li><strong>Analyse Current Financial Position</strong> — What do we own vs what do we owe right now?</li>
+    <li><strong>Analyse Operating Efficiency</strong> — Are we running the business efficiently?</li>
+    <li><strong>Analyse Risk</strong> — Is the business financially safe or in danger?</li>
+    <li><strong>Project Future Performance</strong> — Based on data, what can we expect next year?</li>
+    <li><strong>Investment Decisions</strong> — Should investors put money in this business?</li>
+    <li><strong>Lending Decisions</strong> — Should a bank give this business a loan?</li>
+    <li><strong>Predict Bankruptcy</strong> — Is the business about to go broke? (Bankruptcy = નાદારી)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">⭐ Importance of Financial Statements</div>
+  <div class="grid2">
+    <div class="hl hl-teal" style="margin:0">
+      <strong>For the Business Owner</strong>
+      Determine financial position. Helps in making policy decisions. Obtain credit/loans from banks.
+    </div>
+    <div class="hl hl-blue" style="margin:0">
+      <strong>For Outsiders</strong>
+      Helps investors decide where to invest. Useful for stock market traders. Lenders decide whether to give loans.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Final Accounts — What are they?</div>
+  <p>Final Accounts = The <strong>last stage</strong> of accounting. After recording all transactions throughout the year, at the year-end you prepare these final accounts to summarize everything.</p>
+  <p>Final Accounts consist of 3 parts:</p>
+  <div class="grid2">
+    <div style="background:#dbeafe;border-radius:10px;padding:14px;text-align:center">
+      <div style="font-size:1.6rem">📈</div>
+      <strong style="display:block;color:#1d4ed8">Trading Account</strong>
+      <span style="font-size:13px;color:#3b82f6">Gross Profit / Loss</span>
+    </div>
+    <div style="background:#dcfce7;border-radius:10px;padding:14px;text-align:center">
+      <div style="font-size:1.6rem">💹</div>
+      <strong style="display:block;color:#15803d">P&amp;L Account</strong>
+      <span style="font-size:13px;color:#16a34a">Net Profit / Loss</span>
+    </div>
+  </div>
+  <div style="background:#ede9fe;border-radius:10px;padding:14px;text-align:center;margin-top:12px">
+    <div style="font-size:1.6rem">⚖️</div>
+    <strong style="display:block;color:#5b21b6">Balance Sheet</strong>
+    <span style="font-size:13px;color:#7c3aed">Financial Position (Assets vs Liabilities)</span>
+  </div>
+</div>
+
+<!-- ══ SECTION 3: TRADING ACCOUNT ════════════════════════ -->
+<div class="sec-header" id="s3">
+  <div class="sec-icon" style="background:#fef3c7;">📈</div>
+  <div>
+    <h2>Section 3: Trading Account</h2>
+    <p>Calculate Gross Profit from buying and selling</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is the Trading Account? Easy Explanation!</div>
+  <p>Imagine you buy mangoes for ₹10 each and sell them for ₹15 each. The <strong>₹5 difference</strong> before any other expenses is your <strong>Gross Profit</strong>. The Trading Account calculates exactly this!</p>
+  <p>It only considers the <strong>direct activities</strong> of buying and selling goods. Nothing else.</p>
+</div>
+
+<div class="hl hl-green">
+  <strong>💡 Gross Profit vs Net Profit — Very Important Difference!</strong>
+  <strong>Gross Profit</strong> = Selling Price − Cost of Goods Sold (just the buying-selling difference)<br>
+  <strong>Net Profit</strong> = Gross Profit − All Other Expenses like rent, salaries, etc. (calculated in P&amp;L Account)
+</div>
+
+<div class="card">
+  <div class="card-title">🔢 Key Formulas — Memorize These!</div>
+  <div class="formula">
+    <span class="var">Cost of Goods Sold</span> <span class="eq">=</span> <span class="var">Net Purchases</span> <span class="op">−</span> <span class="var">Closing Stock</span>
+  </div>
+  <div class="formula">
+    <span class="var">Closing Stock</span> <span class="eq">=</span> <span class="var">Opening Stock</span> <span class="op">+</span> <span class="var">Net Purchases</span> <span class="op">+</span> <span class="var">Direct Expenses</span> <span class="op">−</span> <span class="var">Cost of Goods Sold</span>
+  </div>
+  <div class="formula">
+    <span class="var">Gross Profit</span> <span class="eq">=</span> <span class="var">Net Sales</span> <span class="op">−</span> <span class="var">Cost of Goods Sold</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Structure of Trading Account (What goes where)</div>
+  <p>A Trading Account has two sides — <strong>Debit (Dr.) side = Left</strong> and <strong>Credit (Cr.) side = Right</strong>.</p>
+  <div class="grid2">
+    <div>
+      <div style="background:#fee2e2;border-radius:10px;padding:16px;margin-bottom:8px">
+        <strong style="color:#dc2626;display:block;margin-bottom:8px">⬅️ DEBIT SIDE (Left) — Expenses / Costs</strong>
+        <ul class="blist" style="font-size:14px">
+          <li>Opening Stock (goods leftover from last year)</li>
+          <li>Purchases (−) Returns Outwards</li>
+          <li>Direct Expenses (freight, customs, wages, factory expenses, royalty on production)</li>
+          <li>Gross Loss (if loss — transferred to P&amp;L)</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div style="background:#dcfce7;border-radius:10px;padding:16px;margin-bottom:8px">
+        <strong style="color:#16a34a;display:block;margin-bottom:8px">➡️ CREDIT SIDE (Right) — Revenue / Gains</strong>
+        <ul class="blist" style="font-size:14px">
+          <li>Sales (−) Returns Inwards</li>
+          <li>Closing Stock (goods still unsold)</li>
+          <li>Gross Profit (if profit — transferred to P&amp;L)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📖 Glossary — Important Terms Explained Simply</div>
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Simple Explanation</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Opening Stock</strong></td><td>Goods that were leftover (unsold) from LAST year</td><td>If you had 100 mangoes unsold on 1st April = Opening Stock</td></tr>
+        <tr><td><strong>Closing Stock</strong></td><td>Goods still unsold at the END of this year</td><td>Unsold mangoes on 31st March = Closing Stock</td></tr>
+        <tr><td><strong>Returns Outwards</strong></td><td>Goods you bought but returned back to the supplier (Purchase Returns)</td><td>Returned 10 defective mangoes to the farmer</td></tr>
+        <tr><td><strong>Returns Inwards</strong></td><td>Goods your customers returned to YOU (Sales Returns)</td><td>5 customers returned mangoes — Sales Returns</td></tr>
+        <tr><td><strong>Direct Expenses</strong></td><td>Expenses directly related to bringing goods to sell (freight, customs, wages)</td><td>Truck cost to bring mangoes = Direct Expense</td></tr>
+        <tr><td><strong>Net Purchases</strong></td><td>Purchases MINUS Returns Outwards</td><td>Bought 1000 mangoes, returned 50 → Net = 950</td></tr>
+        <tr><td><strong>Net Sales</strong></td><td>Sales MINUS Returns Inwards</td><td>Sold 900 mangoes, 20 returned → Net = 880</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 MCQ Trap Alert!</div>
+  <p>Trading Account only includes <strong>DIRECT expenses</strong> (those involved in buying/making/bringing goods). Salaries of office staff, rent of office, advertising etc. are <strong>INDIRECT expenses</strong> — they go in the P&amp;L Account, NOT the Trading Account!</p>
+</div>
+
+<!-- ══ SECTION 4: P&L ACCOUNT ══════════════════════════════ -->
+<div class="sec-header" id="s4">
+  <div class="sec-icon" style="background:#dcfce7;">💹</div>
+  <div>
+    <h2>Section 4: Profit &amp; Loss Account</h2>
+    <p>Calculate the final Net Profit or Net Loss</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is the P&amp;L Account? Easy Explanation!</div>
+  <p>After the Trading Account tells you the Gross Profit, the P&amp;L Account takes that number and <strong>subtracts all remaining expenses</strong> (rent, salaries, electricity, etc.) and <strong>adds other incomes</strong> (bank interest, rent received, etc.) to find out the <strong>final Net Profit or Net Loss</strong>.</p>
+  <p>Think of it like this: Gross Profit is what you made from selling. Net Profit is what you <em>actually keep</em> after paying for running the business.</p>
+</div>
+
+<div class="hl hl-green">
+  <strong>💡 Starting Point of P&amp;L Account</strong>
+  P&amp;L Account STARTS with the Gross Profit (or Gross Loss) brought forward from the Trading Account. From there, you add more incomes and subtract more expenses.
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Structure of P&amp;L Account (What goes where)</div>
+  <div class="grid2">
+    <div>
+      <div style="background:#fee2e2;border-radius:10px;padding:16px">
+        <strong style="color:#dc2626;display:block;margin-bottom:10px">⬅️ DEBIT SIDE — Expenses &amp; Losses</strong>
+        <p style="font-size:13px;color:#7f1d1d;margin-bottom:6px"><strong>Management Expenses:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Salaries (admin staff)</li>
+          <li>Office rent, rates &amp; taxes</li>
+          <li>Printing &amp; stationery</li>
+          <li>Telephone, postage</li>
+          <li>Insurance, audit fees, legal charges</li>
+          <li>Electricity charges</li>
+        </ul>
+        <p style="font-size:13px;color:#7f1d1d;margin:8px 0 4px"><strong>Maintenance Expenses:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Repairs &amp; renewals</li>
+          <li>Depreciation on assets</li>
+        </ul>
+        <p style="font-size:13px;color:#7f1d1d;margin:8px 0 4px"><strong>Selling Expenses:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Salaries (sales staff), Advertisement</li>
+          <li>Godown rent, Carriage outward</li>
+          <li>Bad debts, Selling commission</li>
+        </ul>
+        <p style="font-size:13px;color:#7f1d1d;margin:8px 0 4px"><strong>Financial Expenses:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Bank charges, Interest on loans</li>
+          <li>Discount allowed to customers</li>
+        </ul>
+        <p style="font-size:13px;color:#7f1d1d;margin:8px 0 4px"><strong>Abnormal Losses:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Loss on sale of machinery/investment</li>
+          <li>Loss by fire</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div style="background:#dcfce7;border-radius:10px;padding:16px">
+        <strong style="color:#16a34a;display:block;margin-bottom:10px">➡️ CREDIT SIDE — Incomes &amp; Gains</strong>
+        <p style="font-size:13px;color:#14532d;margin-bottom:6px"><strong>Starts with:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Gross Profit b/d (from Trading A/c)</li>
+        </ul>
+        <p style="font-size:13px;color:#14532d;margin:8px 0 4px"><strong>Other Income:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Discount received</li>
+          <li>Commission received</li>
+        </ul>
+        <p style="font-size:13px;color:#14532d;margin:8px 0 4px"><strong>Non-Trading Income:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Bank interest received</li>
+          <li>Rent received (property let-out)</li>
+          <li>Dividend from shares</li>
+        </ul>
+        <p style="font-size:13px;color:#14532d;margin:8px 0 4px"><strong>Abnormal Gains:</strong></p>
+        <ul class="blist" style="font-size:13px">
+          <li>Profit on sale of machinery</li>
+          <li>Profit on sale of investment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📖 Important Terms Explained</div>
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Simple Explanation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bad Debts</strong></td><td>Money owed to you by customers that you'll never receive (customer ran away / went bankrupt). It's a loss.</td></tr>
+        <tr><td><strong>Provision for Bad Debts</strong></td><td>You <em>expect</em> some customers might not pay, so you set aside some money just in case. Precaution.</td></tr>
+        <tr><td><strong>Depreciation</strong></td><td>Every year, assets like machinery lose value due to wear and tear. This loss in value is called depreciation. E.g., a machine worth ₹1,00,000 may be worth only ₹90,000 next year — the ₹10,000 drop is depreciation.</td></tr>
+        <tr><td><strong>Carriage Outward</strong></td><td>Cost of delivering goods TO the customer. (Selling expense → P&amp;L)</td></tr>
+        <tr><td><strong>Discount Allowed</strong></td><td>You gave a customer a discount — that's your loss → goes on Debit side</td></tr>
+        <tr><td><strong>Discount Received</strong></td><td>A supplier gave YOU a discount — that's your gain → goes on Credit side</td></tr>
+        <tr><td><strong>Net Profit</strong></td><td>If Credit side total &gt; Debit side total → Net Profit (transferred to Capital)</td></tr>
+        <tr><td><strong>Net Loss</strong></td><td>If Debit side total &gt; Credit side total → Net Loss (deducted from Capital)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 Super Important Rule to Remember!</div>
+  <p>Only <strong>revenue expenses</strong> related to the current year go into P&amp;L. Personal expenses of the owner are NEVER charged to P&amp;L Account. Net Profit is transferred to Capital Account (added), Net Loss is deducted from Capital Account.</p>
+</div>
+
+<!-- ══ SECTION 5: BALANCE SHEET ═══════════════════════════ -->
+<div class="sec-header" id="s5">
+  <div class="sec-icon" style="background:#ede9fe;">⚖️</div>
+  <div>
+    <h2>Section 5: Balance Sheet</h2>
+    <p>A snapshot of what the business owns vs what it owes</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is a Balance Sheet? Easy Explanation!</div>
+  <p>Imagine you list everything you OWN (your phone, bike, savings — these are <strong>Assets</strong>) and everything you OWE (loans, pending bills — these are <strong>Liabilities</strong>). A Balance Sheet is exactly this for a business, on a specific date.</p>
+  <p>The most important thing: <strong>Total Assets MUST always equal Total Liabilities + Capital.</strong> If they don't match, there's an error somewhere!</p>
+</div>
+
+<div class="hl hl-purple">
+  <strong>⭐ The Golden Equation (Always True!)</strong>
+  Assets = Liabilities + Capital &nbsp;&nbsp; → &nbsp;&nbsp; Capital = Assets − Liabilities
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Characteristics of Balance Sheet</div>
+  <ul class="blist">
+    <li>Prepared on a <strong>specific date</strong> (not for a period) — true only on that exact date, hence "as at ___"</li>
+    <li>Prepared AFTER the P&amp;L Account is complete</li>
+    <li>It is a <strong>statement, NOT an account</strong> — it has no debit/credit sides; it has "Assets" and "Liabilities" sides</li>
+    <li>Both sides MUST have the same totals — if not, there's definitely an error</li>
+    <li>Assets are shown on the <strong>Right side</strong>, Liabilities &amp; Capital on the <strong>Left side</strong></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Structure of Balance Sheet (What goes where)</div>
+  <div class="grid2">
+    <div>
+      <div style="background:#fee2e2;border-radius:10px;padding:16px">
+        <strong style="color:#dc2626;display:block;margin-bottom:10px">⬅️ LIABILITIES SIDE (Left)</strong>
+        <p style="font-size:13px;font-weight:600;color:#7f1d1d">Capital Account:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Opening Balance + Net Profit (or − Net Loss)</li>
+          <li>− Drawings (money owner withdrew for personal use)</li>
+        </ul>
+        <p style="font-size:13px;font-weight:600;color:#7f1d1d;margin-top:8px">Long Term Loans:</p>
+        <ul class="blist" style="font-size:13px"><li>Term loans, other loans</li></ul>
+        <p style="font-size:13px;font-weight:600;color:#7f1d1d;margin-top:8px">Short Term Loans:</p>
+        <ul class="blist" style="font-size:13px"><li>Cash credit, Bank overdraft</li></ul>
+        <p style="font-size:13px;font-weight:600;color:#7f1d1d;margin-top:8px">Current Liabilities:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Trade payables (creditors)</li>
+          <li>Outstanding expenses</li>
+          <li>Advance received</li>
+          <li>Provision for bad debts, taxation</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div style="background:#dcfce7;border-radius:10px;padding:16px">
+        <strong style="color:#16a34a;display:block;margin-bottom:10px">➡️ ASSETS SIDE (Right)</strong>
+        <p style="font-size:13px;font-weight:600;color:#14532d">Tangible Fixed Assets:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Land &amp; Building, Plant &amp; Machinery</li>
+          <li>Furniture, Vehicles</li>
+        </ul>
+        <p style="font-size:13px;font-weight:600;color:#14532d;margin-top:8px">Intangible Fixed Assets:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Goodwill, Patent rights, Trademark, Copyright</li>
+        </ul>
+        <p style="font-size:13px;font-weight:600;color:#14532d;margin-top:8px">Investments:</p>
+        <ul class="blist" style="font-size:13px"><li>Long-term investments</li></ul>
+        <p style="font-size:13px;font-weight:600;color:#14532d;margin-top:8px">Current Assets:</p>
+        <ul class="blist" style="font-size:13px">
+          <li>Inventory, Trade receivables (debtors)</li>
+          <li>Short-term investments, Prepayments</li>
+          <li>Bank balance, Cash in hand</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📖 Important Terms</div>
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Simple Explanation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Drawings</strong></td><td>Money or goods the owner took out of the business for personal use. Reduces the owner's capital.</td></tr>
+        <tr><td><strong>Tangible Fixed Assets</strong></td><td>Physical assets you can touch that last for many years. Machinery, land, building, vehicles.</td></tr>
+        <tr><td><strong>Intangible Fixed Assets</strong></td><td>Non-physical assets. Goodwill (business reputation), patents (invention rights), trademarks (brand logos).</td></tr>
+        <tr><td><strong>Trade Receivables (Debtors)</strong></td><td>Customers who bought from you on credit and haven't paid yet. They OWE you money → Asset for you.</td></tr>
+        <tr><td><strong>Trade Payables (Creditors)</strong></td><td>Suppliers you bought from on credit and haven't paid yet. You OWE them money → Liability for you.</td></tr>
+        <tr><td><strong>Outstanding Expenses</strong></td><td>Expenses that are due but not yet paid (e.g., rent for March not yet paid). Liability!</td></tr>
+        <tr><td><strong>Prepaid Expenses</strong></td><td>Expenses paid in advance (e.g., insurance premium paid for next year). Asset — you've paid for future benefit.</td></tr>
+        <tr><td><strong>Bank Overdraft</strong></td><td>When you withdraw more than your bank balance — the bank is lending you money. It's a liability.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 6: ADJUSTMENT ENTRIES ═════════════════════ -->
+<div class="sec-header" id="s6">
+  <div class="sec-icon" style="background:#fef3c7;">🔧</div>
+  <div>
+    <h2>Section 6: Closing Adjustment Entries</h2>
+    <p>The tricky but super important "where does it go?" rules</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What are Adjustment Entries?</div>
+  <p>At year-end, there are several items that need to be recorded but weren't fully accounted for. The big rule is:</p>
+  <div class="hl hl-amber" style="margin:10px 0">
+    <strong>🔑 The Golden Rule of Adjustments</strong>
+    <strong>If the item is INSIDE the Trial Balance</strong> → show it only ONCE in the final accounts.<br>
+    <strong>If the item is OUTSIDE the Trial Balance</strong> (given as additional info) → show it TWICE in the final accounts.
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 All 15 Adjustments — Complete Reference Table</div>
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Adjustment</th><th>If Inside Trial Balance</th><th>If Outside Trial Balance (2 places)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td><td><strong>Closing Stock</strong></td>
+          <td>Balance Sheet → Asset Side only</td>
+          <td>① Trading A/c → Credit Side ② Balance Sheet → Asset Side</td>
+        </tr>
+        <tr>
+          <td>2</td><td><strong>Outstanding Expenses</strong><br><small>(Expenses due but unpaid)</small></td>
+          <td>Balance Sheet → Liability Side only</td>
+          <td>① Trading/P&amp;L → Debit Side (add to expense) ② Balance Sheet → Liability Side</td>
+        </tr>
+        <tr>
+          <td>3</td><td><strong>Prepaid Expenses</strong><br><small>(Paid in advance)</small></td>
+          <td>Balance Sheet → Asset Side only</td>
+          <td>① P&amp;L → Debit Side (deduct from expense) ② Balance Sheet → Asset Side</td>
+        </tr>
+        <tr>
+          <td>4</td><td><strong>Income Outstanding (Accrued Income)</strong><br><small>(Income earned but not received)</small></td>
+          <td>Balance Sheet → Asset Side only</td>
+          <td>① P&amp;L → Credit Side (add to income) ② Balance Sheet → Asset Side</td>
+        </tr>
+        <tr>
+          <td>5</td><td><strong>Income Received in Advance</strong><br><small>(Received but not yet earned)</small></td>
+          <td>Balance Sheet → Liability Side only</td>
+          <td>① P&amp;L → Credit Side (deduct from income) ② Balance Sheet → Liability Side</td>
+        </tr>
+        <tr>
+          <td>6</td><td><strong>Bad Debts</strong><br><small>(Debtor money you can't recover)</small></td>
+          <td>P&amp;L → Debit Side only</td>
+          <td>① P&amp;L → Debit Side ② Balance Sheet → Asset Side (deduct from debtors)</td>
+        </tr>
+        <tr>
+          <td>7</td><td><strong>Provision for Bad Debts</strong></td>
+          <td>P&amp;L → Debit Side only</td>
+          <td>① P&amp;L → Debit Side ② Balance Sheet (deduct from debtors after adding bad debts)</td>
+        </tr>
+        <tr>
+          <td>8</td><td><strong>Provision for Discount on Debtors</strong></td>
+          <td>Balance Sheet → deduct from Debtors</td>
+          <td>① P&amp;L → Debit Side ② Balance Sheet → deduct from debtors (after provision for bad debts)</td>
+        </tr>
+        <tr>
+          <td>9</td><td><strong>Depreciation</strong><br><small>(Asset value reduction)</small></td>
+          <td>P&amp;L → Debit Side only</td>
+          <td>① P&amp;L → Debit Side ② Balance Sheet → deduct from respective asset</td>
+        </tr>
+        <tr>
+          <td>10</td><td><strong>Interest on Capital</strong><br><small>(Interest given to owner on their capital)</small></td>
+          <td>P&amp;L → Debit Side only</td>
+          <td>① P&amp;L → Debit Side ② Balance Sheet → add to Capital</td>
+        </tr>
+        <tr>
+          <td>11</td><td><strong>Interest on Drawings</strong><br><small>(Charged on money owner withdrew)</small></td>
+          <td>P&amp;L → Credit Side only</td>
+          <td>① P&amp;L → Credit Side ② Balance Sheet → deduct from Capital</td>
+        </tr>
+        <tr>
+          <td>12</td><td><strong>Loss by Fire</strong></td>
+          <td>P&amp;L → Debit Side only</td>
+          <td>① Trading A/c → Credit Side (full amount) ② P&amp;L → Debit Side (actual uninsured loss) ③ Balance Sheet → Asset Side (insurance claim received)</td>
+        </tr>
+        <tr>
+          <td>13</td><td><strong>Goods for Personal Use (Drawings)</strong></td>
+          <td>Trading A/c → Credit Side</td>
+          <td>① Trading A/c → Credit (or deduct from Purchases) ② Balance Sheet → Liability (deduct from Capital)</td>
+        </tr>
+        <tr>
+          <td>14</td><td><strong>Free Samples</strong></td>
+          <td>P&amp;L → Debit Side</td>
+          <td>① Trading A/c → Credit (or deduct from Purchases) ② P&amp;L → Debit Side (Advertisement)</td>
+        </tr>
+        <tr>
+          <td>15</td><td><strong>Goods on Approval (not yet approved)</strong></td>
+          <td>Usually not in Trial Balance</td>
+          <td>① Deduct from Sales in Trading A/c ② Add cost to Closing Stock ③ Deduct from Debtors in Balance Sheet</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-title">🎯 Quick Memory Tricks for Adjustments!</div>
+  <ul class="blist" style="color:#92400e">
+    <li><strong>Outstanding = Unpaid = Liability</strong> (you owe it → shown on liability side)</li>
+    <li><strong>Prepaid = Already Paid = Asset</strong> (you paid for future benefit → shown on asset side)</li>
+    <li><strong>Depreciation ALWAYS deducted from the asset</strong> in Balance Sheet</li>
+    <li><strong>Bad Debts ALWAYS deducted from Debtors</strong> in Balance Sheet</li>
+    <li><strong>Outside Trial Balance → 2 entries. Inside Trial Balance → 1 entry.</strong></li>
+  </ul>
+</div>
+
+<!-- ══ SECTION 7: LLP ══════════════════════════════════════ -->
+<div class="sec-header" id="s7">
+  <div class="sec-icon" style="background:#ccfbf1;">🤝</div>
+  <div>
+    <h2>Section 7: Limited Liability Partnership (LLP)</h2>
+    <p>The best of both worlds — partnership + company protection</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is LLP? Super Easy Explanation!</div>
+  <p>Imagine 3 friends — Aarav, Beena, and Chetan — want to start a law firm together. They want to <strong>share the work</strong> (like a partnership) but also want <strong>protection for their personal money</strong> (like a company). LLP gives them both!</p>
+  <p>If Aarav makes a mistake or the firm goes into debt, Beena and Chetan are <strong>NOT personally responsible</strong> for Aarav's mess. Each person is only liable for their own share. That's the "Limited Liability" part!</p>
+</div>
+
+<div class="hl hl-teal">
+  <strong>💡 Why LLP is called a "Hybrid"</strong>
+  LLP = Partnership features (partners manage directly, flexible, share profits) PLUS Company features (limited liability, separate legal entity, perpetual succession). Best of both worlds!
+</div>
+
+<div class="card">
+  <div class="card-title">⭐ Key Features of LLP — Memorize These!</div>
+  <ul class="steps">
+    <li><div class="step-n">1</div><div><strong>Limited Liability</strong><p>Each partner's liability is limited to their contribution/investment. One partner is NOT responsible for another partner's mistakes or wrongful acts.</p></div></li>
+    <li><div class="step-n">2</div><div><strong>Separate Legal Entity</strong><p>LLP is a separate legal person. It can own property, sign contracts, and even sue/be sued in its own name. Governed by LLP Act, 2008 (Section 3).</p></div></li>
+    <li><div class="step-n">3</div><div><strong>Minimum 2 Partners</strong><p>Minimum 2 partners required (Section 6(1)). NO maximum limit on number of partners!</p></div></li>
+    <li><div class="step-n">4</div><div><strong>Audit of Accounts</strong><p>Audit required ONLY if contribution exceeds ₹25 lakh OR annual turnover exceeds ₹40 lakh. Below this, no mandatory audit.</p></div></li>
+    <li><div class="step-n">5</div><div><strong>Perpetual Succession</strong><p>LLP continues to exist even if a partner leaves or dies. The business doesn't stop!</p></div></li>
+    <li><div class="step-n">6</div><div><strong>Designated Partners</strong><p>Must have at least 2 designated partners (individuals). At least 1 must be a resident of India.</p></div></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">📝 Registration Process of LLP (5 Steps)</div>
+  <ul class="steps">
+    <li><div class="step-n">1</div><div><strong>Obtain DSC</strong><p>Get a Digital Signature Certificate (DSC) — used to sign documents online electronically.</p></div></li>
+    <li><div class="step-n">2</div><div><strong>Apply for DIN</strong><p>Apply for Director Identification Number (DIN) — a unique ID for each designated partner.</p></div></li>
+    <li><div class="step-n">3</div><div><strong>Name Approval</strong><p>Choose a name for your LLP and get it approved by the Ministry of Corporate Affairs.</p></div></li>
+    <li><div class="step-n">4</div><div><strong>Incorporation of LLP</strong><p>File the incorporation form online. After approval, you receive the Certificate of Incorporation.</p></div></li>
+    <li><div class="step-n">5</div><div><strong>File LLP Agreement</strong><p>Submit the LLP Agreement (the document that defines rights, duties, and profit-sharing between partners) within 30 days of incorporation.</p></div></li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">✅ Benefits of LLP</div>
+  <div class="grid2">
+    <div class="hl hl-green" style="margin:0">
+      <strong>🛡️ Personal Protection</strong>
+      Partners enjoy limited liability. In case of insolvency, only LLP assets are used to settle debts. Personal property of partners is safe!
+    </div>
+    <div class="hl hl-blue" style="margin:0">
+      <strong>💸 Cost-Effective</strong>
+      Cheaper to form than a Pvt or Public Ltd company. Only 2 annual filings needed: Annual Return + Statement of Accounts.
+    </div>
+    <div class="hl hl-teal" style="margin:0">
+      <strong>🔄 Perpetual Existence</strong>
+      The LLP continues even if a partner leaves. New partners can join without disrupting the business.
+    </div>
+    <div class="hl hl-purple" style="margin:0">
+      <strong>💰 No Minimum Capital</strong>
+      No minimum capital requirement to form an LLP. You can start with whatever amount you have!
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 8: PRIVATE & PUBLIC LTD ═══════════════════ -->
+<div class="sec-header" id="s8">
+  <div class="sec-icon" style="background:#dbeafe;">🏢</div>
+  <div>
+    <h2>Section 8: Private &amp; Public Limited Companies</h2>
+    <p>The big leagues of business organizations</p>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card" style="margin-bottom:0;border-color:#3b82f6">
+    <div class="card-title" style="color:#1d4ed8">🏠 Private Limited Company</div>
+    <p>A <strong>privately held company</strong> — shares are not available to the public. Owned by a small group of people. Like a family-run business that's legally structured.</p>
+    <p><span class="pill pill-blue">Max 200 shareholders</span> <span class="pill pill-blue">Companies Act 2013</span> <span class="pill pill-blue">Min ₹1 lakh capital</span></p>
+  </div>
+  <div class="card" style="margin-bottom:0;border-color:#16a34a">
+    <div class="card-title" style="color:#15803d">🌍 Public Limited Company</div>
+    <p>A company that offers shares to the <strong>general public</strong>. Anyone can buy shares. Listed on stock exchange. Think: SBI, Indian Oil, Infosys.</p>
+    <p><span class="pill pill-green">Min 7 shareholders</span> <span class="pill pill-green">No maximum limit</span> <span class="pill pill-green">IPO possible</span></p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <div class="card-title">⭐ Features of Private Limited Company</div>
+  <ul class="blist">
+    <li><strong>Membership:</strong> Minimum 2, Maximum 200 shareholders</li>
+    <li><strong>Limited Liability:</strong> Shareholders only lose what they invested. Personal assets are safe!</li>
+    <li><strong>Separate Legal Entity:</strong> Company exists independently — even if all shareholders die, company continues</li>
+    <li><strong>Minimum Paid-Up Capital:</strong> Must maintain at least ₹1 lakh</li>
+    <li><strong>Share Transfer:</strong> Shares CANNOT be freely transferred — need approval of existing shareholders</li>
+    <li><strong>Not listed on stock exchange</strong> — shares not publicly traded</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">⭐ Features of Public Limited Company</div>
+  <ul class="blist">
+    <li><strong>Membership:</strong> Minimum 7 shareholders, NO maximum limit</li>
+    <li><strong>Separate Legal Entity:</strong> Perpetual succession — company continues regardless of members</li>
+    <li><strong>Easy Share Transferability:</strong> Shares freely bought and sold on stock exchange</li>
+    <li><strong>Name ends with "Ltd."</strong> (e.g., Tata Motors Ltd., Infosys Ltd.)</li>
+    <li><strong>IPO (Initial Public Offering):</strong> Can invite public to buy shares via a Prospectus</li>
+    <li><strong>Better Borrowing Capacity:</strong> Can raise money from public, banks, issue bonds/debentures</li>
+    <li><strong>Certificate of Commencement:</strong> Needed before starting business (in addition to Certificate of Incorporation)</li>
+    <li><strong>MOA (Memorandum of Association):</strong> Must be submitted during registration</li>
+    <li><strong>Strict Regulations:</strong> Must publish financial statements, comply with SEBI rules</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 Private Limited vs Public Limited — Complete Comparison</div>
+  <div class="t-wrap">
+    <table>
+      <thead class="compare-head"><tr><th>Feature</th><th>Private Limited Company</th><th>Public Limited Company</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ownership</strong></td><td>Small group, privately held</td><td>Large number of public shareholders</td></tr>
+        <tr><td><strong>Shareholders</strong></td><td>Min 2, Max 200</td><td>Min 7, No maximum</td></tr>
+        <tr><td><strong>Share Transferability</strong></td><td>Restricted (needs approval)</td><td>Freely traded on stock exchange</td></tr>
+        <tr><td><strong>Capital Raising</strong></td><td>From small group, loans, retained earnings. Cannot issue public shares.</td><td>Can raise via IPO, stock market</td></tr>
+        <tr><td><strong>Regulatory Requirements</strong></td><td>Less strict, fewer disclosures</td><td>Very strict — must publish financials, SEBI compliance</td></tr>
+        <tr><td><strong>Name</strong></td><td>Ends with "Pvt. Ltd."</td><td>Ends with "Ltd."</td></tr>
+        <tr><td><strong>Prospectus</strong></td><td>Not issued to public</td><td>Prospectus issued for IPO</td></tr>
+        <tr><td><strong>Commencement Certificate</strong></td><td>Not required (Incorporation = enough)</td><td>Required before starting business</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Flipkart Pvt Ltd, OYO</td><td>TCS, Infosys, SBI, Indian Oil</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 LLP vs Company — Quick Comparison</div>
+  <div class="t-wrap">
+    <table>
+      <thead class="compare-head"><tr><th>Feature</th><th>LLP</th><th>Company (Pvt/Public)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Definition</strong></td><td>Hybrid — partnership + company features</td><td>Registered entity with limited liability</td></tr>
+        <tr><td><strong>Ownership</strong></td><td>Designated Partners</td><td>Min 2 Directors + Min 2 Shareholders</td></tr>
+        <tr><td><strong>Liability</strong></td><td>Limited</td><td>Limited</td></tr>
+        <tr><td><strong>Key Documents</strong></td><td>LLP Deed + Incorporation Certificate</td><td>MOA + AOA + Incorporation Certificate</td></tr>
+        <tr><td><strong>Governed by</strong></td><td>LLP Act, 2008</td><td>Companies Act, 2013</td></tr>
+        <tr><td><strong>Min Capital</strong></td><td>No minimum requirement</td><td>Pvt Ltd: ₹1 lakh; Public varies</td></tr>
+        <tr><td><strong>Compliance</strong></td><td>Simpler (2 annual filings)</td><td>More complex, more filings</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 9: QUICK REVISION ═════════════════════════ -->
+<div class="sec-header" id="s9">
+  <div class="sec-icon" style="background:#fef3c7;">⚡</div>
+  <div>
+    <h2>Section 9: Quick Revision — Must-Know Points</h2>
+    <p>Last-minute summary for exam morning!</p>
+  </div>
+</div>
+
+<div class="revision-grid">
+  <div class="rev-card">
+    <h4 style="color:#d97706">🏪 Sole Proprietorship</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>One person owns &amp; controls everything</li>
+      <li>Unlimited personal liability for debts</li>
+      <li>All decisions by the sole proprietor</li>
+      <li>Examples: retail shops, freelancers</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:#2563eb">📊 Financial Statements</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Three parts: Trading A/c, P&amp;L A/c, Balance Sheet</li>
+      <li>Trading → Gross Profit/Loss</li>
+      <li>P&amp;L → Net Profit/Loss</li>
+      <li>Balance Sheet → Financial Position</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:#16a34a">📈 Trading Account</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Gross Profit = Net Sales − Cost of Goods Sold</li>
+      <li>Only DIRECT expenses (freight, wages)</li>
+      <li>Opening Stock, Purchases (Dr side)</li>
+      <li>Sales, Closing Stock (Cr side)</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:#7c3aed">💹 P&amp;L Account</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Starts from Gross Profit (from Trading A/c)</li>
+      <li>All indirect expenses on Debit side</li>
+      <li>Other incomes on Credit side</li>
+      <li>Net Profit → added to Capital</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:#0d9488">⚖️ Balance Sheet</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Statement (NOT an account) — prepared "as at" a date</li>
+      <li>Assets = Liabilities + Capital (always!)</li>
+      <li>Assets on Right, Liabilities on Left</li>
+      <li>Both sides MUST be equal</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:#dc2626">🔧 Adjustments Rule</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Inside Trial Balance → 1 entry</li>
+      <li>Outside Trial Balance → 2 entries</li>
+      <li>Outstanding = Unpaid = Liability</li>
+      <li>Prepaid = Paid in Advance = Asset</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:#0d9488">🤝 LLP</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Hybrid: Partnership + Company</li>
+      <li>Min 2 partners, no max limit</li>
+      <li>Limited liability for all partners</li>
+      <li>Governed by LLP Act, 2008</li>
+      <li>Audit if contribution &gt; ₹25L or turnover &gt; ₹40L</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4 style="color:#2563eb">🏢 Pvt Ltd vs Public Ltd</h4>
+    <ul class="blist" style="font-size:14px">
+      <li>Pvt: Max 200 members, shares restricted</li>
+      <li>Public: Min 7 members, no max, shares freely traded</li>
+      <li>Public can do IPO, Pvt cannot</li>
+      <li>Public needs MOA + Commencement Certificate</li>
+    </ul>
+  </div>
+</div>
+
+<div class="mcq-box" style="margin-top:24px">
+  <div class="mcq-title">🔥 Last-Minute MCQ Traps to Watch Out For!</div>
+  <ul class="blist" style="color:#92400e">
+    <li>Balance Sheet is a <strong>statement</strong>, NOT an account (no Dr./Cr. sides)</li>
+    <li>Trading Account includes only <strong>direct</strong> expenses — NOT salaries, rent of office etc.</li>
+    <li>Net Profit is transferred to <strong>Capital Account</strong> (added). Net Loss is deducted from Capital.</li>
+    <li>Drawings = owner taking money/goods from business → deducted from Capital in Balance Sheet</li>
+    <li>LLP Act = <strong>2008</strong>. Companies Act = <strong>2013</strong>. Don't mix these up!</li>
+    <li>Public Ltd needs <strong>Prospectus</strong> for IPO. Private Ltd does NOT issue prospectus.</li>
+    <li>Carriage <strong>Inward</strong> (bringing goods in) = Direct expense → Trading A/c. Carriage <strong>Outward</strong> (delivering to customer) = Selling expense → P&amp;L A/c.</li>
+    <li>LLP: Audit mandatory only if contribution &gt; <strong>₹25 lakh</strong> OR turnover &gt; <strong>₹40 lakh</strong></li>
+  </ul>
+</div>
+
+</div>
+
+<footer>
+  <p>📚 Unit 4 — Financial Statements of Sole Proprietorship &nbsp;|&nbsp; Financial Accounting (DU #2501MN601)</p>
+  <p style="margin-top:6px">Good luck on your exam tomorrow! You've got this! 🚀</p>
+</footer>
+
+</body>
+</html>

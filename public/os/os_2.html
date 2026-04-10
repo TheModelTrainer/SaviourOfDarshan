@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Unit 2 – Process & Thread Management | Exam Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #131629;
+    --surface2: #1a1e35;
+    --surface3: #1f2440;
+    --border: #2a2f50;
+    --accent: #6c63ff;
+    --accent2: #ff6b9d;
+    --accent3: #00d4aa;
+    --accent4: #ffd166;
+    --text: #e8eaf6;
+    --text-muted: #8892b0;
+    --text-dim: #5c6490;
+    --danger: #ff4d6d;
+    --success: #00d4aa;
+    --warn: #ffd166;
+    --info: #64b5f6;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --glow: 0 0 20px rgba(108,99,255,0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0f1a 0%, #1a1040 40%, #0d2030 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(108,99,255,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(0,212,170,0.1) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid rgba(108,99,255,0.4);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #6c63ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    position: relative;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; position: relative; }
+  .tag {
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .tag-purple { background: rgba(108,99,255,0.15); border-color: rgba(108,99,255,0.4); color: #a5b4fc; }
+  .tag-green  { background: rgba(0,212,170,0.15);  border-color: rgba(0,212,170,0.4);  color: #6ee7b7; }
+  .tag-pink   { background: rgba(255,107,157,0.15); border-color: rgba(255,107,157,0.4); color: #fda4af; }
+  .tag-yellow { background: rgba(255,209,102,0.15); border-color: rgba(255,209,102,0.4); color: #fde68a; }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+  /* TOC */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+  .toc h2 { font-size: 1rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .toc-item:hover { background: var(--surface2); border-color: var(--border); color: var(--text); }
+  .toc-num {
+    width: 22px; height: 22px;
+    background: var(--accent);
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  /* SECTIONS */
+  .section { margin-bottom: 60px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .icon-purple { background: rgba(108,99,255,0.2); }
+  .icon-green  { background: rgba(0,212,170,0.2); }
+  .icon-pink   { background: rgba(255,107,157,0.2); }
+  .icon-yellow { background: rgba(255,209,102,0.2); }
+  .icon-blue   { background: rgba(100,181,246,0.2); }
+  .section-title { font-size: 1.5rem; font-weight: 700; }
+  .section-subtitle { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: var(--accent); }
+
+  /* HIGHLIGHT BOXES */
+  .box {
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 16px 0;
+    border-left: 3px solid;
+  }
+  .box-def   { background: rgba(108,99,255,0.08); border-color: var(--accent); }
+  .box-tip   { background: rgba(0,212,170,0.08);  border-color: var(--accent3); }
+  .box-warn  { background: rgba(255,209,102,0.08); border-color: var(--warn); }
+  .box-danger{ background: rgba(255,77,109,0.08); border-color: var(--danger); }
+  .box-exam  { background: rgba(255,107,157,0.08); border-color: var(--accent2); }
+  .box-analogy { background: rgba(100,181,246,0.08); border-color: var(--info); }
+  .box-trick { background: rgba(255,209,102,0.1); border-color: var(--warn); }
+
+  .box-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lbl-def    { color: var(--accent); }
+  .lbl-tip    { color: var(--accent3); }
+  .lbl-warn   { color: var(--warn); }
+  .lbl-danger { color: var(--danger); }
+  .lbl-exam   { color: var(--accent2); }
+  .lbl-analogy{ color: var(--info); }
+  .lbl-trick  { color: var(--warn); }
+
+  .box p, .box li { font-size: 14px; color: var(--text-muted); }
+  .box strong { color: var(--text); }
+
+  /* KEYWORD HIGHLIGHT */
+  .kw { color: var(--accent4); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+  .kw-green { color: var(--accent3); font-weight: 600; }
+  .kw-pink  { color: var(--accent2); font-weight: 600; }
+  .kw-blue  { color: var(--info); font-weight: 600; }
+
+  /* STEP LIST */
+  .steps { counter-reset: step; list-style: none; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step);
+    width: 26px; height: 26px;
+    background: linear-gradient(135deg, var(--accent), #a5b4fc);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: white;
+  }
+  .steps li span { color: var(--text-muted); font-size: 14px; }
+
+  /* BULLET LIST */
+  .blist { list-style: none; }
+  .blist li { display: flex; gap: 10px; margin-bottom: 8px; font-size: 14px; color: var(--text-muted); align-items: flex-start; }
+  .blist li::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+  .blist strong { color: var(--text); }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-weight: 700;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+  tr:hover td { background: var(--surface2); }
+
+  /* GANTT */
+  .gantt {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 12px 0 4px;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .gantt-block {
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: white;
+  }
+  .gb1 { background: #6c63ff; }
+  .gb2 { background: #ff6b9d; }
+  .gb3 { background: #00d4aa; }
+  .gb4 { background: #ffd166; color: #1a1a1a; }
+  .gb5 { background: #64b5f6; }
+  .gb6 { background: #f97316; }
+  .gb7 { background: #a78bfa; }
+  .gantt-time { font-size: 10px; font-family: 'JetBrains Mono'; color: var(--text-dim); margin-left: 4px; margin-right: 4px; }
+
+  /* FORMULA BOX */
+  .formula {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent4);
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .formula::before { content: 'f(x)'; font-size: 10px; color: var(--text-dim); }
+
+  /* STATE DIAGRAM */
+  .state-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    padding: 20px;
+    background: var(--surface2);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .state-node {
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 13px;
+    border: 2px solid;
+    text-align: center;
+    min-width: 90px;
+  }
+  .sn-new     { border-color: var(--info);    color: var(--info);    background: rgba(100,181,246,0.1); }
+  .sn-ready   { border-color: var(--accent3); color: var(--accent3); background: rgba(0,212,170,0.1); }
+  .sn-run     { border-color: var(--accent);  color: var(--accent);  background: rgba(108,99,255,0.1); }
+  .sn-block   { border-color: var(--warn);    color: var(--warn);    background: rgba(255,209,102,0.1); }
+  .sn-exit    { border-color: var(--danger);  color: var(--danger);  background: rgba(255,77,109,0.1); }
+  .arrow { font-size: 1.2rem; color: var(--text-dim); }
+  .arrow-label { font-size: 10px; color: var(--text-dim); text-align: center; display: block; }
+
+  /* QUESTION CARDS */
+  .q-section { margin: 24px 0; }
+  .q-type-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-badge {
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .qb-3 { background: rgba(0,212,170,0.2); color: var(--accent3); border: 1px solid rgba(0,212,170,0.3); }
+  .qb-4 { background: rgba(255,209,102,0.2); color: var(--warn); border: 1px solid rgba(255,209,102,0.3); }
+  .qb-7 { background: rgba(255,107,157,0.2); color: var(--accent2); border: 1px solid rgba(255,107,157,0.3); }
+  .q-list { list-style: none; }
+  .q-list li {
+    padding: 8px 14px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .q-list li::before { content: '?'; color: var(--accent2); font-weight: 700; flex-shrink: 0; }
+
+  /* 7-MARK ANSWER STRUCTURE */
+  .answer-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .answer-header {
+    background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(255,107,157,0.1));
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .answer-part {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .answer-part:last-child { border-bottom: none; }
+  .ap-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .ap-intro { color: var(--info); }
+  .ap-body  { color: var(--accent3); }
+  .ap-conc  { color: var(--accent2); }
+  .answer-part p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* REVISION CARDS */
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .rev-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .rev-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .rev-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .rc-purple::before { background: linear-gradient(90deg, var(--accent), #a5b4fc); }
+  .rc-green::before  { background: linear-gradient(90deg, var(--accent3), #6ee7b7); }
+  .rc-pink::before   { background: linear-gradient(90deg, var(--accent2), #fda4af); }
+  .rc-yellow::before { background: linear-gradient(90deg, var(--warn), #fde68a); }
+  .rc-blue::before   { background: linear-gradient(90deg, var(--info), #93c5fd); }
+  .rev-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; }
+  .rev-card ul { list-style: none; }
+  .rev-card ul li { font-size: 12px; color: var(--text-muted); padding: 3px 0; display: flex; gap: 8px; }
+  .rev-card ul li::before { content: '✓'; color: var(--accent3); flex-shrink: 0; }
+
+  /* COMPARISON TABLE */
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .comp-side {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .comp-side h4 { font-weight: 700; margin-bottom: 12px; font-size: 0.95rem; }
+  .cs-left h4  { color: var(--accent3); }
+  .cs-right h4 { color: var(--accent2); }
+
+  /* ALGORITHM CARD */
+  .algo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .algo-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .algo-title { font-size: 1.1rem; font-weight: 800; }
+  .algo-mode {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+  .mode-pre  { background: rgba(255,107,157,0.2); color: var(--accent2); border: 1px solid rgba(255,107,157,0.3); }
+  .mode-npre { background: rgba(100,181,246,0.2); color: var(--info);    border: 1px solid rgba(100,181,246,0.3); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* QUICK REVISION FINAL */
+  .final-rev {
+    background: linear-gradient(135deg, var(--surface) 0%, #1a1540 100%);
+    border: 1px solid rgba(108,99,255,0.3);
+    border-radius: var(--radius);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-rev::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(108,99,255,0.1) 0%, transparent 70%);
+  }
+  .final-rev h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 24px; color: var(--accent); }
+
+  /* STICKY TOC NAV */
+  .float-nav {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .float-nav a {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .float-nav a:hover { color: var(--accent); background: rgba(108,99,255,0.1); }
+  @media(max-width: 768px) { .float-nav { display: none; } .comp-grid { grid-template-columns: 1fr; } }
+
+  /* MARK LABELS */
+  .mark { font-size: 10px; background: var(--surface2); color: var(--text-dim); padding: 2px 8px; border-radius: 4px; font-family: 'JetBrains Mono'; }
+
+  /* INLINE CODE */
+  code { font-family: 'JetBrains Mono'; background: var(--surface2); padding: 2px 7px; border-radius: 4px; font-size: 12px; color: var(--accent4); }
+
+  /* PCB VISUAL */
+  .pcb-visual {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    max-width: 280px;
+    margin: 0 auto;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .pcb-row {
+    padding: 7px 14px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pcb-row:nth-child(odd)  { background: var(--surface2); }
+  .pcb-row:nth-child(even) { background: var(--surface3); }
+  .pcb-row .field { color: var(--text-muted); }
+  .pcb-row .value { color: var(--accent); font-family: 'JetBrains Mono'; font-size: 11px; }
+
+  /* THREAD MODEL */
+  .thread-model {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    justify-content: center;
+  }
+  .tm-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    min-width: 140px;
+    background: var(--surface2);
+  }
+  .tm-box h5 { font-size: 12px; font-weight: 700; margin-bottom: 8px; color: var(--accent); }
+  .tm-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 4px; }
+  .dot-u { width: 10px; height: 10px; border-radius: 50%; background: var(--accent2); }
+  .dot-k { width: 10px; height: 10px; border-radius: 50%; background: var(--accent3); }
+  .tm-sep { border-top: 1px dashed var(--border); margin: 6px 0; }
+  .tm-caption { font-size: 10px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<!-- FLOATING NAV -->
+<nav class="float-nav">
+  <a href="#s1">🔵 Process</a>
+  <a href="#s2">🟢 States</a>
+  <a href="#s3">🟡 PCB</a>
+  <a href="#s4">🔴 Threads</a>
+  <a href="#s5">⚡ Scheduling</a>
+  <a href="#s6">📊 Algorithms</a>
+  <a href="#s7">🎯 Exam Qs</a>
+  <a href="#s8">⚡ Quick Rev</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">2301CS601 · Unit 2</div>
+  <h1>Process &amp; Thread<br>Management</h1>
+  <p>Complete exam-ready notes for your theory exam — from zero to ready in one file.</p>
+  <div class="hero-tags">
+    <span class="tag tag-purple">Theory Exam</span>
+    <span class="tag tag-green">3 Mark Questions</span>
+    <span class="tag tag-yellow">4 Mark Questions</span>
+    <span class="tag tag-pink">7 Mark Questions</span>
+    <span class="tag tag-purple">Scheduling Algorithms</span>
+    <span class="tag tag-green">Gantt Charts</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>📋 Table of Contents</h2>
+  <div class="toc-grid">
+    <a class="toc-item" href="#s1"><span class="toc-num">1</span> Process Concept</a>
+    <a class="toc-item" href="#s2"><span class="toc-num">2</span> Process States &amp; Transitions</a>
+    <a class="toc-item" href="#s3"><span class="toc-num">3</span> PCB &amp; Context Switching</a>
+    <a class="toc-item" href="#s4"><span class="toc-num">4</span> Threads</a>
+    <a class="toc-item" href="#s5"><span class="toc-num">5</span> Process Scheduling</a>
+    <a class="toc-item" href="#s6a"><span class="toc-num">6</span> FCFS Algorithm</a>
+    <a class="toc-item" href="#s6b"><span class="toc-num">7</span> Round Robin Algorithm</a>
+    <a class="toc-item" href="#s6c"><span class="toc-num">8</span> SJF Algorithm</a>
+    <a class="toc-item" href="#s6d"><span class="toc-num">9</span> SRTN Algorithm</a>
+    <a class="toc-item" href="#s6e"><span class="toc-num">10</span> Priority Algorithm</a>
+    <a class="toc-item" href="#s7"><span class="toc-num">11</span> Exam Questions (3/4/7 Mark)</a>
+    <a class="toc-item" href="#s8"><span class="toc-num">12</span> Quick Revision</a>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- SECTION 1: PROCESS CONCEPT -->
+<!-- ================================================================ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-icon icon-purple">⚙️</div>
+    <div>
+      <div class="section-title">Process Concept</div>
+      <div class="section-subtitle">What is a process, its components and memory structure</div>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label lbl-analogy">🍳 Real-life Analogy</div>
+    <p><strong>Recipe vs Cooking:</strong> A <span class="kw">Program</span> is like a recipe (static, written on paper). A <span class="kw">Process</span> is you actually cooking it (active, using stove, ingredients, time). Same recipe can be cooked multiple times = same program can run as multiple processes.</p>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label lbl-def">📖 Exam Definition</div>
+    <p><strong>Process:</strong> A <span class="kw">process</span> is a program in execution. When a program is loaded into memory and starts running, it becomes a process. It is an <span class="kw">active entity</span> that resides in main memory (RAM) and has its own resources.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🧮 Program Counter (PC)</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">A special CPU register storing the address of the <strong>next instruction</strong> to execute.</p>
+      <ul class="blist">
+        <li><span>Only <strong>one physical PC</strong> inside CPU</span></li>
+        <li><span>Each process has its own <strong>logical PC</strong></span></li>
+        <li><span>Auto-updates after every instruction</span></li>
+        <li><span>Tracks program execution order</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>⚡ Registers</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Small, extremely fast storage locations <strong>inside the CPU</strong>.</p>
+      <ul class="blist">
+        <li><span><strong>Accumulator</strong> – stores intermediate arithmetic results</span></li>
+        <li><span><strong>Instruction Register</strong> – current instruction being executed</span></li>
+        <li><span><strong>Program Counter</strong> – next instruction address</span></li>
+        <li><span><strong>General Purpose</strong> – operands and temp variables</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📚 Stack</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Memory region for function calls, local variables, return addresses.</p>
+      <ul class="blist">
+        <li><span>Follows <strong>LIFO</strong> (Last In, First Out)</span></li>
+        <li><span>Each process has its <strong>own stack</strong></span></li>
+        <li><span>Example: main() → func1() → func2() → func2 exits first</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🏗️ Heap</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Memory area for <strong>dynamic memory allocation</strong> at runtime.</p>
+      <ul class="blist">
+        <li><span>Managed by programmer (<code>malloc</code>/<code>free</code>)</span></li>
+        <li><span>Slower than stack</span></li>
+        <li><span>Shared across functions</span></li>
+        <li><span>Example: <code>int *p = malloc(sizeof(int));</code></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔄 Multiprogramming</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">The CPU rapidly switches between multiple processes creating an illusion of parallel execution.</p>
+    <ul class="blist">
+      <li><span><strong>Degree of multiprogramming</strong> = number of processes simultaneously loaded in RAM</span></li>
+      <li><span>Each process has its own <span class="kw">logical program counter</span> in memory</span></li>
+      <li><span>CPU has only <strong>one physical program counter</strong> — copies logical PC when switching</span></li>
+      <li><span>At any instant, only <strong>one process</strong> actually runs on CPU</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🌱 Process Creation</h3>
+    <ul class="blist">
+      <li><span><strong>System initialization</strong> – OS creates foreground and background processes at boot</span></li>
+      <li><span><strong>Fork system call</strong> – a running process calls fork() to create child process</span></li>
+      <li><span><strong>User request</strong> – double-clicking icon / typing command</span></li>
+      <li><span><strong>Batch job initialization</strong> – in mainframe batch systems</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>💀 Process Termination</h3>
+    <ul class="blist">
+      <li><span><span class="kw-green">Normal exit (voluntary)</span> – work completed successfully</span></li>
+      <li><span><span class="kw">Error exit (voluntary)</span> – process detects fatal error (file not found)</span></li>
+      <li><span><span class="kw-pink">Fatal error (involuntary)</span> – illegal instruction, divide by zero, nonexistent memory</span></li>
+      <li><span><span class="kw-blue">Killed by another process (involuntary)</span> – kill() system call</span></li>
+    </ul>
+  </div>
+
+  <div class="box box-tip">
+    <div class="box-label lbl-tip">💡 Process Hierarchy</div>
+    <p><strong>UNIX</strong> supports process hierarchy (parent → child → grandchild) called <span class="kw">process group</span>. <strong>Windows</strong> has NO hierarchy — all processes are equal; uses <span class="kw">handle</span> concept. A handle is a special token given to parent to control child process.</p>
+  </div>
+
+  <div class="q-section">
+    <div class="q-type-header"><span class="q-badge qb-3">3 Marks</span></div>
+    <ul class="q-list">
+      <li>What is a process? Differentiate between program and process.</li>
+      <li>Explain stack and heap memory with examples.</li>
+      <li>What is multiprogramming? Explain degree of multiprogramming.</li>
+      <li>Explain different ways of process creation.</li>
+      <li>List and explain reasons for process termination.</li>
+    </ul>
+    <div class="q-type-header" style="margin-top:12px;"><span class="q-badge qb-4">4 Marks</span></div>
+    <ul class="q-list">
+      <li>Explain process concept with all its components (PC, registers, stack, heap).</li>
+      <li>What is multiprogramming? Explain with diagram how CPU switches between processes.</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ================================================================ -->
+<!-- SECTION 2: PROCESS STATES -->
+<!-- ================================================================ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-icon icon-green">🔄</div>
+    <div>
+      <div class="section-title">Process States &amp; Transitions</div>
+      <div class="section-subtitle">Five-state model and how a process moves between states</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🆕 New</h3>
+      <p style="font-size:13px;color:var(--text-muted);">Process is being <strong>created</strong>. Loaded from HDD to RAM. Waiting to be admitted to ready queue.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent3);">✅ Ready</h3>
+      <p style="font-size:13px;color:var(--text-muted);">Process is <strong>runnable</strong>, waiting in ready queue for CPU allocation. Has everything it needs except CPU.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent);">▶️ Running</h3>
+      <p style="font-size:13px;color:var(--text-muted);">Process is <strong>actually using the CPU</strong>. Only ONE process can be in running state at a time (single CPU).</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--warn);">⏸️ Blocked</h3>
+      <p style="font-size:13px;color:var(--text-muted);">Process is <strong>waiting for an external event</strong> (I/O completion, printer, network). Cannot run even if CPU is free.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--danger);">🏁 Exit (Terminated)</h3>
+      <p style="font-size:13px;color:var(--text-muted);">Process has <strong>finished execution</strong>. Resources are released. PCB is removed.</p>
+    </div>
+  </div>
+
+  <!-- STATE DIAGRAM -->
+  <div class="state-diagram">
+    <div>
+      <div class="state-node sn-new">NEW</div>
+    </div>
+    <div style="text-align:center">
+      <span class="arrow">→</span>
+      <span class="arrow-label">Admit</span>
+    </div>
+    <div>
+      <div class="state-node sn-ready">READY</div>
+    </div>
+    <div style="text-align:center">
+      <span class="arrow">⇌</span>
+      <span class="arrow-label">Dispatch / Timeout</span>
+    </div>
+    <div>
+      <div class="state-node sn-run">RUNNING</div>
+    </div>
+    <div style="text-align:center">
+      <span class="arrow">→</span>
+      <span class="arrow-label">Release</span>
+    </div>
+    <div>
+      <div class="state-node sn-exit">EXIT</div>
+    </div>
+    <br>
+    <div style="grid-column:1/-1;text-align:center;width:100%;margin-top:10px;">
+      <span style="font-size:12px;color:var(--text-dim);">Running ↓ Event Wait → BLOCKED → Event Occurs ↑ → Ready</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📍 State Transition Rules</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>From</th><th>To</th><th>When / Trigger</th></tr>
+        <tr><td><span class="kw">New</span></td><td><span class="kw-green">Ready</span></td><td>OS admits process to ready queue (Admit)</td></tr>
+        <tr><td><span class="kw-green">Ready</span></td><td><span class="kw">Running</span></td><td>Scheduler dispatches the process (Dispatch)</td></tr>
+        <tr><td><span class="kw">Running</span></td><td><span class="kw-green">Ready</span></td><td>Time quantum expires / preemption (Timeout)</td></tr>
+        <tr><td><span class="kw">Running</span></td><td><span class="kw-pink">Blocked</span></td><td>Process requests I/O or waits for event (Event Wait)</td></tr>
+        <tr><td><span class="kw-pink">Blocked</span></td><td><span class="kw-green">Ready</span></td><td>I/O completes / event occurs (Event Occurs)</td></tr>
+        <tr><td><span class="kw">Running</span></td><td><span class="kw-blue">Exit</span></td><td>Process finishes execution (Release)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-label lbl-warn">⚠️ Important Rule</div>
+    <p><strong>A process in READY state can NEVER directly go to BLOCKED state.</strong> It must run first (go to Running) before it can block. This is a common exam trick question!</p>
+  </div>
+
+  <div class="card">
+    <h3>🗓️ Three Types of Schedulers</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Scheduler</th><th>Also Called</th><th>Job</th><th>Speed</th></tr>
+        <tr><td><span class="kw-blue">Long-Term</span></td><td>Job Scheduler</td><td>Selects jobs from pool → loads into RAM</td><td>Slowest</td></tr>
+        <tr><td><span class="kw">Short-Term</span></td><td>CPU Scheduler</td><td>Selects from ready queue → gives CPU</td><td>Fastest</td></tr>
+        <tr><td><span class="kw-green">Medium-Term</span></td><td>Swap Scheduler</td><td>Swaps processes in/out of RAM ↔ HDD</td><td>Middle</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box box-trick">
+    <div class="box-label lbl-trick">🧠 Memory Trick</div>
+    <p><strong>"LSM"</strong> → <strong>L</strong>ong = <strong>L</strong>ow speed, <strong>S</strong>hort = <strong>S</strong>uperfast, <strong>M</strong>edium = <strong>M</strong>iddle speed.<br>Think: <strong>N→R→Ru→B→E</strong> for New → Ready → Running → Blocked → Exit</p>
+  </div>
+
+  <div class="q-section">
+    <div class="q-type-header"><span class="q-badge qb-3">3 Marks</span></div>
+    <ul class="q-list">
+      <li>Explain three process states: Running, Ready, Blocked.</li>
+      <li>When does a process transition from Running to Blocked state?</li>
+      <li>Differentiate between Long-Term, Short-Term and Medium-Term schedulers.</li>
+    </ul>
+    <div class="q-type-header" style="margin-top:12px;"><span class="q-badge qb-7">7 Marks</span></div>
+    <ul class="q-list">
+      <li>Explain five-state process model with diagram and all transitions. (Internal choice with PCB)</li>
+    </ul>
+    <div class="answer-block" style="margin-top:16px;">
+      <div class="answer-header">📝 7-Mark Answer: Five-State Process Model</div>
+      <div class="answer-part">
+        <div class="ap-label ap-intro">Introduction (1-2 lines)</div>
+        <p>A process goes through various states during its lifetime. The OS uses a five-state model to track and manage processes efficiently in main memory.</p>
+      </div>
+      <div class="answer-part">
+        <div class="ap-label ap-body">Explanation (Main Body)</div>
+        <p>The five states are: <strong>New</strong> (process being created), <strong>Ready</strong> (waiting for CPU), <strong>Running</strong> (using CPU), <strong>Blocked</strong> (waiting for I/O), and <strong>Exit/Terminated</strong> (finished). Draw the state diagram with all transitions: Admit, Dispatch, Timeout, Event Wait, Event Occurs, Release. Explain each transition with trigger condition. Mention that only one process can be Running at a time (single CPU). The scheduler makes dispatch decisions; the I/O subsystem triggers Blocked→Ready transitions.</p>
+      </div>
+      <div class="answer-part">
+        <div class="ap-label ap-conc">Conclusion</div>
+        <p>The five-state model provides a clear framework for process lifecycle management. It enables the OS to efficiently allocate CPU and manage I/O-bound vs CPU-bound processes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ================================================================ -->
+<!-- SECTION 3: PCB & CONTEXT SWITCHING -->
+<!-- ================================================================ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-icon icon-yellow">📋</div>
+    <div>
+      <div class="section-title">Process Control Block &amp; Context Switching</div>
+      <div class="section-subtitle">OS's data structure for every process and how CPU switches between them</div>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label lbl-analogy">🎒 Real-life Analogy</div>
+    <p><strong>PCB is like a Student File:</strong> Just as a school maintains a file for every student (name, roll no, marks, attendance), the OS maintains a PCB for every process (PID, state, PC, registers). When you "context switch" between tasks, you close one student's file and open another — saving where you left off.</p>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label lbl-def">📖 Exam Definition</div>
+    <p><strong>PCB (Process Control Block)</strong> is a data structure maintained by the OS for every process. It stores all information needed to manage, pause, and resume a process. The PCB is identified by a unique <span class="kw">Process ID (PID)</span> and resides in <span class="kw">kernel memory space</span>.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;flex-wrap:wrap;">
+    <div>
+      <div class="card">
+        <h3>📦 Fields of PCB</h3>
+        <ul class="blist">
+          <li><span><strong>Process ID (PID)</strong> – unique identifier for each process</span></li>
+          <li><span><strong>Process State</strong> – current state (New/Ready/Running/Blocked/Exit)</span></li>
+          <li><span><strong>Program Counter</strong> – address of next instruction to execute</span></li>
+          <li><span><strong>CPU Registers</strong> – all register values to restore on resume</span></li>
+          <li><span><strong>Priority</strong> – scheduling priority of the process</span></li>
+          <li><span><strong>Pointer</strong> – pointer to parent process</span></li>
+          <li><span><strong>I/O Status Info</strong> – list of I/O devices allocated</span></li>
+          <li><span><strong>Accounting Info</strong> – CPU time used, time limits</span></li>
+          <li><span><strong>Memory Info</strong> – page tables, segment tables</span></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="pcb-visual">
+        <div class="pcb-row"><span class="field">Process ID</span><span class="value">PID = 1042</span></div>
+        <div class="pcb-row"><span class="field">Process State</span><span class="value">RUNNING</span></div>
+        <div class="pcb-row"><span class="field">Program Counter</span><span class="value">0x0048A2</span></div>
+        <div class="pcb-row"><span class="field">CPU Registers</span><span class="value">AX, BX…</span></div>
+        <div class="pcb-row"><span class="field">Priority</span><span class="value">3</span></div>
+        <div class="pcb-row"><span class="field">Parent PID</span><span class="value">PID = 1</span></div>
+        <div class="pcb-row"><span class="field">I/O Devices</span><span class="value">Printer, HDD</span></div>
+        <div class="pcb-row"><span class="field">Accounting</span><span class="value">CPU: 12ms</span></div>
+      </div>
+      <p style="font-size:11px;color:var(--text-dim);text-align:center;margin-top:6px;">PCB Structure (Kernel Memory)</p>
+    </div>
+  </div>
+
+  <div class="box box-def" style="margin-top:24px;">
+    <div class="box-label lbl-def">📖 Exam Definition</div>
+    <p><strong>Context Switching:</strong> The process by which the OS <span class="kw">saves the state</span> of the currently running process (into its PCB) and <span class="kw">loads the state</span> of another process (from its PCB) so the CPU can execute it. Context switching is <span class="kw-pink">pure overhead</span> — no useful work is done during the switch.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔄 Context Switch Sequence</h3>
+    <ol class="steps">
+      <li><span>OS takes control (via interrupt / time quantum expiry)</span></li>
+      <li><span>Saves current process state (PC, registers, etc.) into its PCB</span></li>
+      <li><span>Updates process state to Ready or Blocked</span></li>
+      <li><span>Selects new process from Ready Queue (via scheduler)</span></li>
+      <li><span>Loads new process state from its PCB into CPU registers</span></li>
+      <li><span>Returns control to the new process — it resumes execution</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>❓ What Causes Context Switching?</h3>
+    <ul class="blist">
+      <li><span>Time slice (time quantum) has elapsed</span></li>
+      <li><span>Running process requests I/O (blocks itself)</span></li>
+      <li><span>Higher priority process arrives in ready queue</span></li>
+      <li><span>Running process calls yield() voluntarily</span></li>
+      <li><span>Running process finishes execution</span></li>
+    </ul>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-label lbl-warn">⚠️ Key Exam Fact</div>
+    <p>Context switching is called <strong>"pure overhead"</strong> because the system does NO useful computation while switching. Reducing context switches improves CPU efficiency. Preemptive algorithms have <strong>more context switches</strong> than non-preemptive.</p>
+  </div>
+
+  <div class="q-section">
+    <div class="q-type-header"><span class="q-badge qb-3">3 Marks</span></div>
+    <ul class="q-list">
+      <li>Where is PCB stored? Who can access it? Is it stored on disk?</li>
+      <li>What is context switching? Why is it considered overhead?</li>
+      <li>List the fields of a PCB and briefly explain each.</li>
+    </ul>
+    <div class="q-type-header" style="margin-top:12px;"><span class="q-badge qb-7">7 Marks</span></div>
+    <ul class="q-list">
+      <li>Explain Process Control Block (PCB) with diagram. (Internal choice with process lifecycle)</li>
+    </ul>
+    <div class="answer-block" style="margin-top:16px;">
+      <div class="answer-header">📝 7-Mark Answer: Process Control Block</div>
+      <div class="answer-part">
+        <div class="ap-label ap-intro">Introduction</div>
+        <p>The OS needs to keep track of all processes. For this purpose, it uses a data structure called the Process Control Block (PCB), also known as the task control block.</p>
+      </div>
+      <div class="answer-part">
+        <div class="ap-label ap-body">Explanation</div>
+        <p>A PCB is a data structure in kernel memory that stores all information about a process. It is identified by a unique PID. It contains: Process ID, Process State, Program Counter (next instruction address), CPU Registers (all register values), Priority, Parent pointer, I/O status info, and Accounting info. Draw a labeled PCB diagram. The PCB is created when a process is created and deleted when it terminates. It is accessed only by the OS. During context switching, the current process's state is saved into PCB and new process's state is restored from PCB.</p>
+      </div>
+      <div class="answer-part">
+        <div class="ap-label ap-conc">Conclusion</div>
+        <p>The PCB is the cornerstone of process management. Without PCB, the OS cannot implement multitasking, context switching, or process scheduling.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ================================================================ -->
+<!-- SECTION 4: THREADS -->
+<!-- ================================================================ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-icon icon-pink">🧵</div>
+    <div>
+      <div class="section-title">Threads, Types &amp; Models</div>
+      <div class="section-subtitle">Lightweight processes, user/kernel threads, and multithreading models</div>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label lbl-analogy">🍽️ Real-life Analogy</div>
+    <p><strong>Restaurant Kitchen:</strong> The restaurant is the <span class="kw">process</span>. Multiple cooks working simultaneously are the <span class="kw">threads</span>. They all share the same kitchen (code, data), but each cook has their own station (stack, registers, PC). The head chef is Word, one cook auto-saves, another does spell check — same process, multiple threads.</p>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label lbl-def">📖 Exam Definition</div>
+    <p>A <span class="kw">thread</span> is a lightweight process — a single sequence stream of execution within a process. Each thread has its own <strong>Program Counter</strong>, <strong>Registers</strong>, and <strong>Stack</strong>, but shares the process's <strong>code segment</strong>, <strong>data segment</strong>, and <strong>open files</strong>.</p>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp-side cs-left">
+      <h4>💻 Single-Threaded Process</h4>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Example: Notepad</p>
+      <ul class="blist">
+        <li><span>One task at a time</span></li>
+        <li><span>If saving, UI becomes unresponsive</span></li>
+        <li><span>Simple, no coordination needed</span></li>
+      </ul>
+    </div>
+    <div class="comp-side cs-right">
+      <h4>🌐 Multi-Threaded Process</h4>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Example: Google Chrome</p>
+      <ul class="blist">
+        <li><span>Multiple tabs run independently</span></li>
+        <li><span>Download + browse + play video simultaneously</span></li>
+        <li><span>One tab crash doesn't freeze others</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>✅ Benefits of Threads (Key Exam Points)</h3>
+    <ul class="blist">
+      <li><span>Minimize <strong>context switching time</strong> (lighter than process switch)</span></li>
+      <li><span>Provides <strong>concurrency</strong> within a process</span></li>
+      <li><span><strong>Efficient communication</strong> – threads share memory (no IPC needed)</span></li>
+      <li><span>Thread creation, deletion, switching is <strong>easier than processes</strong></span></li>
+      <li><span>Can execute in <strong>parallel on multiprocessors</strong></span></li>
+      <li><span>Avoids per-process overheads</span></li>
+      <li><span>Full access to address space (easy sharing)</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🆚 Process vs Thread Comparison</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Aspect</th><th>Process</th><th>Thread</th></tr>
+        <tr><td>Weight</td><td>Heavyweight</td><td>Lightweight</td></tr>
+        <tr><td>Memory Space</td><td>Own separate address space</td><td>Shares process address space</td></tr>
+        <tr><td>Independence</td><td>Independent of each other</td><td>NOT independent (share resources)</td></tr>
+        <tr><td>Context Switch</td><td>Expensive (save/restore full state)</td><td>Cheap (less state to save)</td></tr>
+        <tr><td>Creation</td><td>Expensive</td><td>Cheaper</td></tr>
+        <tr><td>Communication</td><td>Needs IPC (Inter-Process Comm)</td><td>Direct (shared memory)</td></tr>
+        <tr><td>Purpose</td><td>Large heavyweight jobs (MS Word)</td><td>Lightweight sub-tasks (auto-save)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📌 Similarities Between Process &amp; Thread</h3>
+    <ul class="blist">
+      <li><span>Both share CPU — only one runs at a time</span></li>
+      <li><span>Both execute sequentially</span></li>
+      <li><span>Both can create children</span></li>
+      <li><span>Both have states: Running, Ready, Blocked, Terminated</span></li>
+      <li><span>Both have Program Counter, Stack, Registers, State</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🔵🟢 Types of Threads</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Feature</th><th>User Level Thread (ULT)</th><th>Kernel Level Thread (KLT)</th></tr>
+        <tr><td>Implementation</td><td>By users (user space)</td><td>By Operating System</td></tr>
+        <tr><td>OS Awareness</td><td>OS does NOT know about them</td><td>OS recognizes them</td></tr>
+        <tr><td>Complexity</td><td>Easy to implement</td><td>Complex to implement</td></tr>
+        <tr><td>Context Switch</td><td>Faster (no mode switch)</td><td>Slower (requires hardware support)</td></tr>
+        <tr><td>Blocking I/O</td><td>One blocks → entire process blocks</td><td>One blocks → other threads continue</td></tr>
+        <tr><td>Examples</td><td>Java threads, POSIX threads</td><td>Windows, Solaris</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔀 Hybrid Threads</h3>
+    <p style="font-size:13px;color:var(--text-muted);">Combines advantages of ULT and KLT. Uses kernel-level threads and multiplexes user-level threads onto them. Gives programmer flexibility to choose how many kernel threads to use. Kernel only schedules kernel-level threads.</p>
+  </div>
+
+  <div class="card">
+    <h3>🧩 Multithreading Models</h3>
+    <div class="thread-model">
+      <div class="tm-box">
+        <h5>One-to-One</h5>
+        <div class="tm-dots"><div class="dot-u"></div></div>
+        <div class="tm-sep"></div>
+        <div class="tm-dots"><div class="dot-k"></div></div>
+        <div class="tm-caption">1 User : 1 Kernel<br>Creating user thread = kernel thread<br>More parallelism but expensive</div>
+      </div>
+      <div class="tm-box">
+        <h5>Many-to-One</h5>
+        <div class="tm-dots"><div class="dot-u"></div><div class="dot-u"></div><div class="dot-u"></div></div>
+        <div class="tm-sep"></div>
+        <div class="tm-dots"><div class="dot-k"></div></div>
+        <div class="tm-caption">Many User : 1 Kernel<br>One block = whole process blocks<br>No true parallelism</div>
+      </div>
+      <div class="tm-box">
+        <h5>Many-to-Many</h5>
+        <div class="tm-dots"><div class="dot-u"></div><div class="dot-u"></div><div class="dot-u"></div><div class="dot-u"></div></div>
+        <div class="tm-sep"></div>
+        <div class="tm-dots"><div class="dot-k"></div><div class="dot-k"></div></div>
+        <div class="tm-caption">Many User : Many Kernel<br>Best model — no full block<br>True parallelism on multicore</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-trick">
+    <div class="box-label lbl-trick">🧠 Memory Trick</div>
+    <p><strong>For multithreading models:</strong> <strong>"1-1 = Expensive, M-1 = Blocks all, M-M = Best of both"</strong><br>
+    ULT vs KLT: <strong>"User = Unknown to OS, Kernel = Known to OS"</strong></p>
+  </div>
+
+  <div class="q-section">
+    <div class="q-type-header"><span class="q-badge qb-3">3 Marks</span></div>
+    <ul class="q-list">
+      <li>What is a thread? List benefits of using threads.</li>
+      <li>Differentiate between User Level Threads and Kernel Level Threads.</li>
+      <li>Explain Many-to-Many multithreading model.</li>
+    </ul>
+    <div class="q-type-header" style="margin-top:12px;"><span class="q-badge qb-7">7 Marks</span></div>
+    <ul class="q-list">
+      <li>Explain process and thread lifecycle with diagram. Compare process and thread.</li>
+      <li>Write various multithreading models with diagrams. Explain benefits of threads.</li>
+    </ul>
+    <div class="answer-block" style="margin-top:16px;">
+      <div class="answer-header">📝 7-Mark Answer: Threads — Definition, Types &amp; Models</div>
+      <div class="answer-part">
+        <div class="ap-label ap-intro">Introduction</div>
+        <p>A thread is the smallest unit of CPU execution. Multithreading allows a process to perform multiple tasks concurrently, improving performance and responsiveness.</p>
+      </div>
+      <div class="answer-part">
+        <div class="ap-label ap-body">Explanation</div>
+        <p>Define thread with components (own PC, stack, registers; shared code/data). Give Chrome/Word example. List all 7+ benefits. Explain ULT vs KLT with comparison table. Draw and explain all three multithreading models (1-1, M-1, M-M) with their advantages/disadvantages. Mention Hybrid threads briefly.</p>
+      </div>
+      <div class="answer-part">
+        <div class="ap-label ap-conc">Conclusion</div>
+        <p>Threads greatly improve program efficiency by enabling concurrent execution within a process. The Many-to-Many model is the most flexible and widely used in modern operating systems.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ================================================================ -->
+<!-- SECTION 5: SCHEDULING -->
+<!-- ================================================================ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-icon icon-blue">📅</div>
+    <div>
+      <div class="section-title">Process Scheduling</div>
+      <div class="section-subtitle">Goals, metrics and terminology for CPU scheduling</div>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label lbl-analogy">🏥 Real-life Analogy</div>
+    <p><strong>Doctor's Clinic:</strong> <span class="kw">Patient = Process</span>, <span class="kw">Doctor = CPU/Processor</span>, <span class="kw">Nurse/Attender = Scheduler</span>, <span class="kw">Method of selection = Scheduling Algorithm</span>. The nurse decides which patient sees the doctor next — just like the OS scheduler decides which process runs next.</p>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label lbl-def">📖 Exam Definition</div>
+    <p><strong>Process Scheduling:</strong> The activity of the process manager that handles suspension of the running process from CPU and selection of another process based on a strategy. The module making this choice is called the <span class="kw">Scheduler</span> and the strategy is called the <span class="kw">Scheduling Algorithm</span>.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Scheduling Objectives (Goals)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Goal</th><th>Definition</th><th>Optimize</th></tr>
+        <tr><td><span class="kw-green">Throughput</span></td><td>Number of processes completed per unit time</td><td>Maximize ↑</td></tr>
+        <tr><td><span class="kw">CPU Utilization</span></td><td>Percentage of time CPU is busy</td><td>Maximize ↑</td></tr>
+        <tr><td><span class="kw-blue">Fairness</span></td><td>Each process gets fair share of CPU</td><td>Equal</td></tr>
+        <tr><td><span class="kw-pink">Turnaround Time (TAT)</span></td><td>Finish time – Arrival time</td><td>Minimize ↓</td></tr>
+        <tr><td><span class="kw">Waiting Time (WT)</span></td><td>Time in ready queue = TAT – Burst time</td><td>Minimize ↓</td></tr>
+        <tr><td><span class="kw-green">Response Time</span></td><td>Time from issuing a command to first response</td><td>Minimize ↓</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📐 Key Formulas</h3>
+    <div class="formula">TAT (Turnaround Time) = Finish Time (T1) − Arrival Time (T0)</div>
+    <div class="formula">WT (Waiting Time) = TAT − Burst Time (ΔT)</div>
+    <div class="formula">WT (Waiting Time) = Start Time − Arrival Time</div>
+    <div class="formula">Average TAT = Sum of all TATs ÷ Number of processes</div>
+  </div>
+
+  <div class="box box-trick">
+    <div class="box-label lbl-trick">🧠 Memory Trick</div>
+    <p><strong>TAT = T1 − T0</strong> (Finish − Arrival)<br>
+    <strong>WT = TAT − ΔT</strong> (Turnaround − Burst)<br>
+    Remember: <strong>"TAT is the total trip time, WT is the waiting at traffic lights"</strong></p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ================================================================ -->
+<!-- SECTION 6: SCHEDULING ALGORITHMS -->
+<!-- ================================================================ -->
+<div class="section" id="s6a">
+  <div class="section-header">
+    <div class="section-icon icon-purple">⚡</div>
+    <div>
+      <div class="section-title">Scheduling Algorithms</div>
+      <div class="section-subtitle">FCFS · Round Robin · SJF · SRTN · Priority</div>
+    </div>
+  </div>
+
+  <!-- FCFS -->
+  <div class="algo-card">
+    <div class="algo-header">
+      <div class="algo-title">1. FCFS — First Come First Served</div>
+      <span class="algo-mode mode-npre">Non-Preemptive</span>
+    </div>
+    <div class="box box-def" style="margin-bottom:16px;">
+      <div class="box-label lbl-def">📖 Definition</div>
+      <p>Processes are served in the <strong>exact order of arrival</strong>. Implemented using a <span class="kw">FIFO queue</span>. Once a process starts, it runs until completion (or I/O).</p>
+    </div>
+    <div class="card-grid">
+      <div>
+        <h4 style="color:var(--accent3);margin-bottom:8px;">✅ Advantages</h4>
+        <ul class="blist">
+          <li><span>Simple and easy to implement</span></li>
+          <li><span>Fair — every process gets CPU</span></li>
+          <li><span>No starvation</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--danger);margin-bottom:8px;">❌ Disadvantages</h4>
+        <ul class="blist">
+          <li><span>High average waiting time</span></li>
+          <li><span><strong>Convoy Effect</strong> — small processes wait behind one big process</span></li>
+          <li><span>Not efficient</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="box box-warn" style="margin-top:12px;">
+      <div class="box-label lbl-warn">📊 Example Gantt Chart (all arrive at t=0)</div>
+      <p style="margin-bottom:8px;">P0(10), P1(6), P2(2), P3(4) — Avg TAT = 16.5ms, Avg WT = 11.0ms</p>
+      <div class="gantt">
+        <div class="gantt-block gb1">P0</div><span class="gantt-time">0</span>
+        <div class="gantt-block gb2">P1</div><span class="gantt-time">10</span>
+        <div class="gantt-block gb3">P2</div><span class="gantt-time">16</span>
+        <div class="gantt-block gb4">P3</div><span class="gantt-time">18</span>
+        <span class="gantt-time">22</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUND ROBIN -->
+  <div class="algo-card" id="s6b">
+    <div class="algo-header">
+      <div class="algo-title">2. Round Robin (RR)</div>
+      <span class="algo-mode mode-pre">Preemptive (FCFS with time quantum)</span>
+    </div>
+    <div class="box box-def" style="margin-bottom:16px;">
+      <div class="box-label lbl-def">📖 Definition</div>
+      <p>Each process gets a fixed <span class="kw">time quantum (time slice)</span>. If it doesn't finish in that time, it is <span class="kw">preempted</span> and moved to the end of the ready queue (circular FIFO). Fairest algorithm.</p>
+    </div>
+    <div class="box box-tip">
+      <div class="box-label lbl-tip">💡 Time Quantum Selection — Critical!</div>
+      <p><strong>Too short quantum</strong> → Frequent context switches → CPU efficiency drops<br>
+      <strong>Too long quantum</strong> → Poor response time for short interactive processes (becomes like FCFS)<br>
+      <strong>Ideal</strong> → Slightly longer than typical CPU burst time</p>
+    </div>
+    <div class="card-grid" style="margin-top:12px;">
+      <div>
+        <h4 style="color:var(--accent3);margin-bottom:8px;">✅ Advantages</h4>
+        <ul class="blist">
+          <li><span>Most fair — all get equal CPU time</span></li>
+          <li><span>Widely used in time-sharing systems</span></li>
+          <li><span>Good response time</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--danger);margin-bottom:8px;">❌ Disadvantages</h4>
+        <ul class="blist">
+          <li><span>Context switch overhead</span></li>
+          <li><span>Time quantum selection is critical</span></li>
+          <li><span>Higher TAT than SJF</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="box box-warn" style="margin-top:12px;">
+      <div class="box-label lbl-warn">📊 Example (Quantum=4, all arrive at t=0)</div>
+      <p style="margin-bottom:8px;">P0(10), P1(6), P2(2), P3(4) — Avg TAT=15.25ms, Avg WT=9.75ms</p>
+      <div class="gantt">
+        <div class="gantt-block gb1">P0</div><span class="gantt-time">0</span>
+        <div class="gantt-block gb2">P1</div><span class="gantt-time">4</span>
+        <div class="gantt-block gb3">P2</div><span class="gantt-time">8</span>
+        <div class="gantt-block gb1">P0</div><span class="gantt-time">10</span>
+        <div class="gantt-block gb4">P3</div><span class="gantt-time">14</span>
+        <div class="gantt-block gb2">P1</div><span class="gantt-time">18</span>
+        <div class="gantt-block gb1">P0</div><span class="gantt-time">20</span>
+        <span class="gantt-time">22</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SJF -->
+  <div class="algo-card" id="s6c">
+    <div class="algo-header">
+      <div class="algo-title">3. SJF — Shortest Job First</div>
+      <span class="algo-mode mode-npre">Non-Preemptive</span>
+    </div>
+    <div class="box box-def" style="margin-bottom:16px;">
+      <div class="box-label lbl-def">📖 Definition</div>
+      <p>The process with the <span class="kw">shortest burst time</span> is selected first. Implemented using a <span class="kw">sorted FIFO queue</span> (ascending by burst time). Non-preemptive — once started, runs to completion.</p>
+    </div>
+    <div class="card-grid">
+      <div>
+        <h4 style="color:var(--accent3);margin-bottom:8px;">✅ Advantages</h4>
+        <ul class="blist">
+          <li><span>Minimum average waiting time</span></li>
+          <li><span>Good response for short processes</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--danger);margin-bottom:8px;">❌ Disadvantages</h4>
+        <ul class="blist">
+          <li><span><strong>Starvation</strong> possible for long processes</span></li>
+          <li><span>Difficult to estimate burst time in advance</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="box box-danger" style="margin-top:12px;">
+      <div class="box-label lbl-danger">🔴 Starvation (Indefinite Blocking)</div>
+      <p>In SJF, if shorter jobs keep arriving continuously, a long job may <strong>never get CPU</strong>. This is called <span class="kw">starvation</span>. Solution: <span class="kw">Aging</span> — gradually increase priority of waiting processes over time.</p>
+    </div>
+  </div>
+
+  <!-- SRTN -->
+  <div class="algo-card" id="s6d">
+    <div class="algo-header">
+      <div class="algo-title">4. SRTN — Shortest Remaining Time Next</div>
+      <span class="algo-mode mode-pre">Preemptive (Preemptive SJF)</span>
+    </div>
+    <div class="box box-def" style="margin-bottom:16px;">
+      <div class="box-label lbl-def">📖 Definition</div>
+      <p>Preemptive version of SJF. When a <strong>new process arrives</strong>, its burst time is compared to the <span class="kw">remaining time</span> of the current process. If new process is shorter, the current process is <span class="kw">preempted</span>.</p>
+    </div>
+    <div class="card-grid">
+      <div>
+        <h4 style="color:var(--accent3);margin-bottom:8px;">✅ Advantages</h4>
+        <ul class="blist">
+          <li><span>Best (lowest) average waiting time</span></li>
+          <li><span>Excellent response for short processes</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--danger);margin-bottom:8px;">❌ Disadvantages</h4>
+        <ul class="blist">
+          <li><span>Starvation for long processes</span></li>
+          <li><span>Burst time estimation difficult</span></li>
+          <li><span>Context switch overhead</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="box box-tip" style="margin-top:12px;">
+      <div class="box-label lbl-tip">💡 Key Fact</div>
+      <p>When all processes have the <strong>same arrival time</strong>, SJF and SRTN produce <strong>identical results</strong>. SRTN only differs when processes arrive at different times (preemption happens on new arrival).</p>
+    </div>
+  </div>
+
+  <!-- PRIORITY -->
+  <div class="algo-card" id="s6e">
+    <div class="algo-header">
+      <div class="algo-title">5. Priority Scheduling</div>
+      <span style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="algo-mode mode-npre">Non-Preemptive</span>
+        <span class="algo-mode mode-pre">Preemptive Variant</span>
+      </span>
+    </div>
+    <div class="box box-def" style="margin-bottom:16px;">
+      <div class="box-label lbl-def">📖 Definition</div>
+      <p>Each process is assigned a <span class="kw">priority number</span>. The process with the <strong>highest priority</strong> gets CPU first. Convention in slides: <span class="kw">smaller number = higher priority</span>. Implemented using sorted queue (by priority).</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-side cs-left">
+        <h4>Non-Preemptive Priority</h4>
+        <ul class="blist">
+          <li><span>Once started, runs to completion</span></li>
+          <li><span>New high-priority process must wait for current to finish</span></li>
+        </ul>
+      </div>
+      <div class="comp-side cs-right">
+        <h4>Preemptive Priority</h4>
+        <ul class="blist">
+          <li><span>New higher-priority process immediately preempts current</span></li>
+          <li><span>More responsive to critical processes</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="box box-danger" style="margin-top:12px;">
+      <div class="box-label lbl-danger">🔴 Starvation &amp; Aging</div>
+      <p><strong>Starvation:</strong> Low-priority processes may wait indefinitely if high-priority processes keep arriving.<br>
+      <strong>Solution — Aging:</strong> Gradually increase the priority of processes that have been waiting long. Example: Every 5 units waiting time → priority improves by 1 (number decreases by 1).</p>
+    </div>
+  </div>
+
+  <!-- ALGO COMPARISON -->
+  <div class="card" style="margin-top:24px;">
+    <h3>📊 Algorithm Comparison Table</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Algorithm</th><th>Preemptive?</th><th>Selection Criteria</th><th>Starvation?</th><th>Context Switches</th></tr>
+        <tr><td><span class="kw-blue">FCFS</span></td><td>No</td><td>Arrival time</td><td>No</td><td>3 (low)</td></tr>
+        <tr><td><span class="kw-green">SJF</span></td><td>No</td><td>Shortest burst</td><td>Yes (long jobs)</td><td>3 (low)</td></tr>
+        <tr><td><span class="kw-pink">SRTN</span></td><td>Yes</td><td>Shortest remaining</td><td>Yes (long jobs)</td><td>5 (high)</td></tr>
+        <tr><td><span class="kw">Round Robin</span></td><td>Yes</td><td>Time quantum + arrival</td><td>No</td><td>6 (highest)</td></tr>
+        <tr><td><span class="kw-blue">NP Priority</span></td><td>No</td><td>Highest priority</td><td>Yes (low priority)</td><td>3 (low)</td></tr>
+        <tr><td><span class="kw-pink">P Priority</span></td><td>Yes</td><td>Highest priority</td><td>Yes (low priority)</td><td>5 (high)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box box-exam">
+    <div class="box-label lbl-exam">🎯 Calculation Steps for Any Algorithm</div>
+    <ol class="steps">
+      <li><span>Draw Gantt chart (execute based on algorithm logic)</span></li>
+      <li><span>Fill Finish Time (T1) = when process completes</span></li>
+      <li><span>Calculate TAT = T1 − T0 (Arrival time)</span></li>
+      <li><span>Calculate WT = TAT − ΔT (Burst time)</span></li>
+      <li><span>Average TAT = Sum(TAT) / n</span></li>
+      <li><span>Average WT = Sum(WT) / n</span></li>
+    </ol>
+  </div>
+
+  <div class="q-section">
+    <div class="q-type-header"><span class="q-badge qb-7">7 Marks</span></div>
+    <ul class="q-list">
+      <li>Explain all CPU scheduling algorithms (FCFS, SJF, RR, Priority) with Gantt charts and examples.</li>
+      <li>Define scheduler, scheduling, and scheduling algorithm. Explain queuing diagram with figure.</li>
+      <li>Consider 5 processes P1-P5 with burst times 10,2,6,8,4 and priorities 3,2,5,4,1. Find avg TAT and avg WT for RR (quantum=3) and Priority scheduling.</li>
+    </ul>
+    <div class="answer-block" style="margin-top:16px;">
+      <div class="answer-header">📝 7-Mark Answer: CPU Scheduling Algorithms</div>
+      <div class="answer-part">
+        <div class="ap-label ap-intro">Introduction</div>
+        <p>CPU scheduling determines which process in the ready queue gets the CPU next. The goal is to maximize CPU utilization and throughput while minimizing TAT, WT, and response time.</p>
+      </div>
+      <div class="answer-part">
+        <div class="ap-label ap-body">Explanation</div>
+        <p>For 7 marks covering multiple algorithms: Define each algorithm (FCFS, RR, SJF, Priority). For each: state selection criteria, decision mode (preemptive/non-preemptive), implementation structure (FIFO/sorted queue), advantages, and disadvantages. Include a small Gantt chart example for at least 2 algorithms. Mention starvation and aging for SJF/Priority. Compare in a table showing: preemptive?, starvation?, context switches.</p>
+      </div>
+      <div class="answer-part">
+        <div class="ap-label ap-conc">Conclusion</div>
+        <p>No single algorithm is perfect for all situations. Round Robin is best for time-sharing; SJF minimizes waiting time; Priority handles critical processes; FCFS is simplest. Choice depends on system requirements.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ================================================================ -->
+<!-- SECTION 7: ALL EXAM QUESTIONS -->
+<!-- ================================================================ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-icon icon-pink">🎯</div>
+    <div>
+      <div class="section-title">All Possible Exam Questions</div>
+      <div class="section-subtitle">Organized by marks with internal choices</div>
+    </div>
+  </div>
+
+  <div class="q-section">
+    <div class="q-type-header"><span class="q-badge qb-3">3 Mark Questions</span></div>
+    <ul class="q-list">
+      <li>What is a process? Differentiate between program and process.</li>
+      <li>What is a Program Counter? Explain with example.</li>
+      <li>Explain stack and heap memory with examples.</li>
+      <li>Explain three basic process states with suitable example.</li>
+      <li>What is context switching? Why is it considered overhead?</li>
+      <li>Explain what is stored in PCB during a context switch.</li>
+      <li>Define: Throughput, Waiting Time, Turnaround Time, Response Time.</li>
+      <li>Differentiate between Long-Term, Short-Term and Medium-Term schedulers.</li>
+      <li>What is a thread? How is it different from a process?</li>
+      <li>List and explain benefits/advantages of threads.</li>
+      <li>Differentiate between User Level Threads and Kernel Level Threads.</li>
+      <li>Explain FCFS scheduling with advantages and disadvantages.</li>
+      <li>What is starvation? How is it solved using aging?</li>
+      <li>Explain Round Robin scheduling algorithm.</li>
+      <li>Explain importance of time quantum in Round Robin.</li>
+      <li>What is convoy effect in FCFS scheduling?</li>
+    </ul>
+  </div>
+
+  <div class="q-section" style="margin-top:20px;">
+    <div class="q-type-header"><span class="q-badge qb-4">4 Mark Questions (Internal Choice)</span></div>
+    <ul class="q-list">
+      <li>Explain multiprogramming with diagram showing CPU switching between processes. <span class="mark">OR</span> Explain process creation and termination with suitable examples.</li>
+      <li>Explain PCB with diagram and list all its fields. <span class="mark">OR</span> Explain context switching with step-by-step sequence.</li>
+      <li>Explain five-state process model with state transition diagram. <span class="mark">OR</span> Explain process scheduling objectives with formulas.</li>
+      <li>Compare Single-threaded and Multi-threaded processes with examples. <span class="mark">OR</span> Explain all three multithreading models (1-1, M-1, M-M) with diagrams.</li>
+      <li>Explain SJF and SRTN algorithms with examples. <span class="mark">OR</span> Explain Priority scheduling (Preemptive and Non-Preemptive) with examples.</li>
+      <li>Given process table: calculate Gantt chart, TAT, WT for FCFS/RR/SJF.</li>
+    </ul>
+  </div>
+
+  <div class="q-section" style="margin-top:20px;">
+    <div class="q-type-header"><span class="q-badge qb-7">7 Mark Questions (Internal Choice)</span></div>
+    <ul class="q-list">
+      <li>Explain Process/Thread Life Cycle with state transition diagram, all transitions, and triggers. <span class="mark">OR</span> Explain PCB with diagram and role in context switching.</li>
+      <li>Compare process and thread (similarities, dissimilarities, table). Explain all thread types and multithreading models. <span class="mark">OR</span> Explain benefits of threads. What is a thread? Explain ULT vs KLT in detail.</li>
+      <li>What is process scheduling? Explain scheduling objectives and all scheduling algorithms (FCFS, RR, SJF, SRTN, Priority) with Gantt charts. <span class="mark">OR</span> Explain queue diagram (short/long/medium term schedulers) with figure and solve numerical problems for RR and Priority scheduling.</li>
+      <li>Five processes P1-P5 burst times 10,6,2,4,8. Priorities 3,5,2,1,4 (5=highest). Find mean TAT for: Round Robin (q=2), Priority Scheduling, FCFS, SJF. <span class="mark">OR</span> Consider processes with given arrival and burst times. Solve for FCFS, SJF and compare results.</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ================================================================ -->
+<!-- SECTION 8: QUICK REVISION -->
+<!-- ================================================================ -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-icon icon-yellow">⚡</div>
+    <div>
+      <div class="section-title">Quick Revision Section</div>
+      <div class="section-subtitle">Last-minute revision — everything you need to remember</div>
+    </div>
+  </div>
+
+  <div class="final-rev">
+    <h2>⚡ Flash Revision Cards</h2>
+    <div class="rev-grid">
+      <div class="rev-card rc-purple">
+        <h4>🔑 Process = Program in Execution</h4>
+        <ul>
+          <li>Active entity in RAM</li>
+          <li>Has: PC, Registers, Stack, Heap</li>
+          <li>Program (passive) → loaded → Process (active)</li>
+          <li>Created via: boot, fork, user request</li>
+          <li>Terminated via: normal, error, fatal, kill</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-green">
+        <h4>🔄 5 Process States</h4>
+        <ul>
+          <li>New → Ready: Admit</li>
+          <li>Ready → Running: Dispatch</li>
+          <li>Running → Ready: Timeout/Preempt</li>
+          <li>Running → Blocked: Event Wait (I/O)</li>
+          <li>Blocked → Ready: Event Occurs</li>
+          <li>Running → Exit: Release</li>
+          <li>Ready → Blocked: NEVER (impossible!)</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-yellow">
+        <h4>📋 PCB Contains</h4>
+        <ul>
+          <li>PID (unique process ID)</li>
+          <li>Process State</li>
+          <li>Program Counter</li>
+          <li>CPU Registers</li>
+          <li>Priority, Parent pointer</li>
+          <li>I/O Status, Accounting Info</li>
+          <li>Stored in kernel memory only</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-pink">
+        <h4>🧵 Thread Key Facts</h4>
+        <ul>
+          <li>Lightweight process (within process)</li>
+          <li>OWN: PC, registers, stack</li>
+          <li>SHARED: code, data, open files</li>
+          <li>ULT = user-managed, OS unaware</li>
+          <li>KLT = OS-managed, OS aware</li>
+          <li>Best model: Many-to-Many</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-blue">
+        <h4>⚙️ Scheduling Formulas</h4>
+        <ul>
+          <li>TAT = Finish – Arrival</li>
+          <li>WT = TAT – Burst Time</li>
+          <li>Avg TAT = ΣT AT / n</li>
+          <li>Avg WT = ΣWT / n</li>
+          <li>CPU Util = Busy time / Total time × 100</li>
+          <li>Throughput = Processes / Unit time</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-purple">
+        <h4>🏁 FCFS</h4>
+        <ul>
+          <li>Non-preemptive, FIFO queue</li>
+          <li>Simple, fair, no starvation</li>
+          <li>Convoy effect problem</li>
+          <li>High average waiting time</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-green">
+        <h4>🔁 Round Robin</h4>
+        <ul>
+          <li>Preemptive, circular FIFO queue</li>
+          <li>Time quantum critical</li>
+          <li>Fairest, most widely used</li>
+          <li>Context switch overhead</li>
+          <li>Short quantum → many switches</li>
+          <li>Long quantum → like FCFS</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-yellow">
+        <h4>⚡ SJF &amp; SRTN</h4>
+        <ul>
+          <li>SJF: Non-preemptive, shortest burst first</li>
+          <li>SRTN: Preemptive version of SJF</li>
+          <li>Both: min avg WT (optimal)</li>
+          <li>Both: starvation possible</li>
+          <li>Both: burst time estimation hard</li>
+          <li>Same arrival = SJF = SRTN</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-pink">
+        <h4>🎯 Priority Scheduling</h4>
+        <ul>
+          <li>NP Priority: runs to completion</li>
+          <li>P Priority: preempts on higher priority</li>
+          <li>Lower number = higher priority (in slides)</li>
+          <li>Starvation: low-priority starves</li>
+          <li>Aging: fix starvation by raising priority over time</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-blue">
+        <h4>🧩 Multithreading Models</h4>
+        <ul>
+          <li>1-to-1: each user thread = 1 kernel thread</li>
+          <li>M-to-1: many users → 1 kernel (blocks all)</li>
+          <li>M-to-M: many users → many kernels (best)</li>
+          <li>Hybrid: flexible combo of both</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-purple">
+        <h4>📊 3 Schedulers</h4>
+        <ul>
+          <li>Long-Term: Job scheduler (HDD → RAM), slowest</li>
+          <li>Short-Term: CPU scheduler (RAM → CPU), fastest</li>
+          <li>Medium-Term: Swap (RAM ↔ HDD), middle speed</li>
+        </ul>
+      </div>
+      <div class="rev-card rc-green">
+        <h4>🧠 Memory Tricks</h4>
+        <ul>
+          <li>N→R→Ru→B→E (5 states)</li>
+          <li>TAT = T1 − T0 | WT = TAT − ΔT</li>
+          <li>ULT = Unknown to OS, KLT = Known</li>
+          <li>FCFS: "Whoever arrives first, gets served first"</li>
+          <li>RR: "Round and round, everyone gets a turn"</li>
+          <li>SJF: "Shortest line = served first"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;">
+      <h3 style="font-size:1rem;font-weight:700;color:var(--accent2);margin-bottom:16px;">🔴 Don't Forget These — Common Exam Traps</h3>
+      <div class="card-grid">
+        <div class="box box-danger">
+          <div class="box-label lbl-danger">❗ Trap 1</div>
+          <p>Ready → Blocked transition is <strong>IMPOSSIBLE</strong>. A process can ONLY go to Blocked from Running state.</p>
+        </div>
+        <div class="box box-danger">
+          <div class="box-label lbl-danger">❗ Trap 2</div>
+          <p>Context switching is called <strong>"pure overhead"</strong> — no useful work is done by the system during a context switch.</p>
+        </div>
+        <div class="box box-danger">
+          <div class="box-label lbl-danger">❗ Trap 3</div>
+          <p>When all processes have <strong>same arrival time</strong>, SJF = SRTN = Preemptive Priority = Non-Preemptive Priority (same results).</p>
+        </div>
+        <div class="box box-danger">
+          <div class="box-label lbl-danger">❗ Trap 4</div>
+          <p><strong>UNIX supports process hierarchy</strong> (parent-child). <strong>Windows does NOT</strong> — uses handles instead. This is a common MCQ trap.</p>
+        </div>
+        <div class="box box-danger">
+          <div class="box-label lbl-danger">❗ Trap 5</div>
+          <p>In the slides, <strong>smaller priority number = HIGHER priority</strong>. Priority 0 beats Priority 3. Don't confuse with some textbooks.</p>
+        </div>
+        <div class="box box-danger">
+          <div class="box-label lbl-danger">❗ Trap 6</div>
+          <p>PCB is stored in <strong>kernel memory</strong> only. It is NOT stored on disk. It is accessed ONLY by the OS, not user programs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:40px 20px;color:var(--text-dim);font-size:13px;border-top:1px solid var(--border);margin-top:40px;">
+  <p>OS Unit 2 — Process &amp; Thread Management · 2301CS601</p>
+  <p style="margin-top:4px;">Good luck on your exam! 🚀 You've got this.</p>
+</div>
+
+</div><!-- end container -->
+
+<script>
+  // Smooth scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Highlight current section in float nav
+  const sections = document.querySelectorAll('[id^="s"]');
+  const navLinks = document.querySelectorAll('.float-nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+      l.style.background = l.getAttribute('href') === '#' + current ? 'rgba(108,99,255,0.15)' : '';
+    });
+  });
+</script>
+</body>
+</html>

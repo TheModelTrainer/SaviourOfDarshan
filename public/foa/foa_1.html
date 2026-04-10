@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unit 1 – Introduction to Accounting | Exam Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0f0f14;
+    --surface: #181820;
+    --surface2: #1e1e2a;
+    --border: #2a2a38;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43d9ad;
+    --accent4: #ffd166;
+    --accent5: #f77f00;
+    --text: #e8e8f0;
+    --text-muted: #8a8aa0;
+    --text-dim: #5a5a70;
+    --mark-bg: rgba(108,99,255,0.15);
+    --mark-border: rgba(108,99,255,0.5);
+    --tip-bg: rgba(67,217,173,0.08);
+    --tip-border: rgba(67,217,173,0.4);
+    --warn-bg: rgba(255,101,132,0.08);
+    --warn-border: rgba(255,101,132,0.4);
+    --gold-bg: rgba(255,209,102,0.08);
+    --gold-border: rgba(255,209,102,0.4);
+    --r: 12px;
+    --r2: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a1040 50%, #0d1a1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(108,99,255,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(67,217,173,0.08) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.3);
+    color: #a09aff;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffffff 0%, #a09aff 50%, #43d9ad 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; position: relative; }
+  .tag {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .tag-purple { background: rgba(108,99,255,0.15); color: #a09aff; border: 1px solid rgba(108,99,255,0.25); }
+  .tag-green  { background: rgba(67,217,173,0.12); color: #43d9ad; border: 1px solid rgba(67,217,173,0.25); }
+  .tag-pink   { background: rgba(255,101,132,0.12); color: #ff6584; border: 1px solid rgba(255,101,132,0.25); }
+  .tag-gold   { background: rgba(255,209,102,0.12); color: #ffd166; border: 1px solid rgba(255,209,102,0.25); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── TOC ── */
+  .toc-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    margin: 40px auto;
+    max-width: 960px;
+    padding: 32px;
+  }
+  .toc-wrapper h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent); margin-bottom: 20px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--r2);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .toc-item:hover { background: var(--surface2); border-color: var(--accent); color: var(--text); }
+  .toc-num {
+    min-width: 24px; height: 24px;
+    background: var(--mark-bg);
+    border: 1px solid var(--mark-border);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #a09aff;
+  }
+
+  /* ── SECTIONS ── */
+  section { margin-bottom: 64px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .icon-purple { background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.3); }
+  .icon-green  { background: rgba(67,217,173,0.12); border: 1px solid rgba(67,217,173,0.25); }
+  .icon-pink   { background: rgba(255,101,132,0.12); border: 1px solid rgba(255,101,132,0.25); }
+  .icon-gold   { background: rgba(255,209,102,0.12); border: 1px solid rgba(255,209,102,0.25); }
+  .icon-blue   { background: rgba(100,180,255,0.12); border: 1px solid rgba(100,180,255,0.25); }
+  .icon-orange { background: rgba(247,127,0,0.12);  border: 1px solid rgba(247,127,0,0.25); }
+
+  .section-title-group h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .section-title-group p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title span { font-size: 18px; }
+  .card p { color: var(--text-muted); font-size: 14px; }
+
+  /* ── TERM CARDS ── */
+  .term-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .term-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px;
+    border-left: 3px solid var(--accent);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .term-card:hover { transform: translateY(-2px); }
+  .term-card h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #a09aff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .term-card p { color: var(--text-muted); font-size: 13.5px; line-height: 1.6; }
+  .term-card .example {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(108,99,255,0.06);
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ── HIGHLIGHT BOXES ── */
+  .box {
+    border-radius: var(--r);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-left: 4px solid;
+  }
+  .box-def {
+    background: var(--mark-bg);
+    border-color: var(--accent);
+  }
+  .box-def .box-label { color: #a09aff; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .box-def p { color: var(--text); font-size: 14px; }
+
+  .box-tip {
+    background: var(--tip-bg);
+    border-color: var(--accent3);
+  }
+  .box-tip .box-label { color: #43d9ad; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .box-tip p, .box-tip li { color: var(--text-muted); font-size: 13.5px; }
+
+  .box-warn {
+    background: var(--warn-bg);
+    border-color: var(--accent2);
+  }
+  .box-warn .box-label { color: #ff6584; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .box-warn p { color: var(--text-muted); font-size: 13.5px; }
+
+  .box-gold {
+    background: var(--gold-bg);
+    border-color: var(--accent4);
+  }
+  .box-gold .box-label { color: #ffd166; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .box-gold p, .box-gold li { color: var(--text-muted); font-size: 13.5px; }
+
+  .box-analogy {
+    background: rgba(247,127,0,0.07);
+    border-color: var(--accent5);
+  }
+  .box-analogy .box-label { color: #f77f00; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .box-analogy p { color: var(--text-muted); font-size: 13.5px; }
+
+  /* ── EXAM Q BOXES ── */
+  .exam-section { margin-top: 24px; }
+  .exam-section h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .q3 { color: #43d9ad; }
+  .q4 { color: #ffd166; }
+  .q7 { color: #ff6584; }
+
+  .q-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .q-list li {
+    padding: 10px 14px;
+    border-radius: var(--r2);
+    font-size: 13.5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .q-list li::before { content: '?'; font-family: 'DM Mono', monospace; font-size: 11px; min-width: 20px; height: 20px; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-top: 2px; font-weight: 700; }
+  .q3-li { background: rgba(67,217,173,0.06); border: 1px solid rgba(67,217,173,0.15); color: var(--text-muted); }
+  .q3-li::before { background: rgba(67,217,173,0.2); color: #43d9ad; }
+  .q4-li { background: rgba(255,209,102,0.06); border: 1px solid rgba(255,209,102,0.15); color: var(--text-muted); }
+  .q4-li::before { background: rgba(255,209,102,0.2); color: #ffd166; }
+  .q7-li { background: rgba(255,101,132,0.06); border: 1px solid rgba(255,101,132,0.15); color: var(--text-muted); }
+  .q7-li::before { background: rgba(255,101,132,0.2); color: #ff6584; }
+
+  /* ── STRUCTURED ANSWER ── */
+  .answer-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .answer-block .ab-header {
+    padding: 14px 20px;
+    background: rgba(108,99,255,0.1);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 13px;
+    color: #a09aff;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .ab-q-badge {
+    background: rgba(255,101,132,0.2);
+    color: #ff6584;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,101,132,0.3);
+  }
+  .answer-block .ab-body { padding: 20px; }
+  .ab-part { margin-bottom: 16px; }
+  .ab-part:last-child { margin-bottom: 0; }
+  .ab-part-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #43d9ad;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .ab-part p { color: var(--text-muted); font-size: 13.5px; line-height: 1.7; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th {
+    background: rgba(108,99,255,0.12);
+    color: #a09aff;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 2px solid rgba(108,99,255,0.3);
+  }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+  tr:hover td { background: var(--surface2); }
+
+  /* ── STEP LIST ── */
+  .step-list { list-style: none; counter-reset: steps; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    min-width: 30px; height: 30px;
+    background: linear-gradient(135deg, #6c63ff, #43d9ad);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-list li .step-content { flex: 1; }
+  .step-list li .step-title { font-weight: 700; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+  .step-list li .step-desc { color: var(--text-muted); font-size: 13px; }
+
+  /* ── KEYWORD ── */
+  .kw {
+    background: rgba(108,99,255,0.15);
+    color: #c0bbff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.92em;
+  }
+  .kw-gold {
+    background: rgba(255,209,102,0.15);
+    color: #ffd166;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.92em;
+  }
+  .kw-green {
+    background: rgba(67,217,173,0.12);
+    color: #43d9ad;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.92em;
+  }
+
+  /* ── MEMORY TRICK ── */
+  .memory {
+    display: flex;
+    gap: 14px;
+    background: rgba(255,209,102,0.06);
+    border: 1px dashed rgba(255,209,102,0.3);
+    border-radius: var(--r);
+    padding: 16px 20px;
+    margin: 12px 0;
+    align-items: flex-start;
+  }
+  .memory-icon { font-size: 24px; flex-shrink: 0; }
+  .memory-text { font-size: 13.5px; color: var(--text-muted); }
+  .memory-text strong { color: #ffd166; }
+
+  /* ── KEY POINTS ── */
+  .key-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .kp-item {
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .kp-item::before {
+    content: '✓';
+    color: #43d9ad;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── QUICK REVISION ── */
+  .revision-section {
+    background: linear-gradient(135deg, #1a1040 0%, #0d1a1a 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .revision-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 60%);
+  }
+  .revision-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #ffd166, #ff6584);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+  }
+  .revision-section .subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    font-size: 14px;
+    position: relative;
+  }
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; position: relative; }
+  .rev-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px;
+  }
+  .rev-card h4 {
+    color: var(--accent3);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rev-card ul { list-style: none; }
+  .rev-card ul li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 5px 0;
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .rev-card ul li:last-child { border-bottom: none; }
+  .rev-card ul li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  /* ── PROSE UTILS ── */
+  ul.plain { list-style: none; }
+  ul.plain li { padding: 4px 0; color: var(--text-muted); font-size: 13.5px; display: flex; gap: 8px; }
+  ul.plain li::before { content: '•'; color: var(--accent); flex-shrink: 0; }
+
+  h3.sub { font-size: 1.05rem; color: var(--text); margin: 20px 0 10px; font-weight: 700; }
+  p.body { color: var(--text-muted); font-size: 14px; margin-bottom: 12px; line-height: 1.75; }
+
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* ── EQUATION ── */
+  .equation {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 28px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--text);
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .equation::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(108,99,255,0.05), rgba(67,217,173,0.05));
+  }
+  .equation span { position: relative; }
+  .equation .eq-op { color: #a09aff; margin: 0 12px; }
+  .equation .eq-note { display: block; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text-dim); margin-top: 8px; font-style: italic; }
+
+  /* ── BRANCHES FLOW ── */
+  .branches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .branch-card {
+    padding: 16px;
+    border-radius: var(--r2);
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    transition: all 0.2s;
+  }
+  .branch-card:hover { border-color: var(--accent); background: var(--surface); }
+  .branch-card .b-icon { font-size: 24px; margin-bottom: 10px; }
+  .branch-card h4 { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .branch-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px 40px; }
+    .container { padding: 0 16px; }
+    .toc-wrapper { padding: 20px 16px; margin: 20px 16px; }
+    .revision-section { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-badge">Financial Accounting · DU #2501MN601 · Unit 1</div>
+  <h1>Introduction to Accounting</h1>
+  <p>Complete exam preparation guide — from zero basics to 7-mark structured answers. Open the night before and ace it.</p>
+  <div class="tags">
+    <span class="tag tag-green">✅ 3-Mark Questions</span>
+    <span class="tag tag-gold">⭐ 4-Mark Questions</span>
+    <span class="tag tag-pink">🔥 7-Mark Questions</span>
+    <span class="tag tag-purple">🧠 Memory Tricks</span>
+    <span class="tag tag-purple">⚡ Quick Revision</span>
+  </div>
+</header>
+
+<!-- ═══ TABLE OF CONTENTS ═══ -->
+<div class="toc-wrapper container">
+  <h2>📋 Table of Contents</h2>
+  <div class="toc-grid">
+    <a class="toc-item" href="#basics"><span class="toc-num">01</span>Basic Accounting Terms</a>
+    <a class="toc-item" href="#intro"><span class="toc-num">02</span>What is Accounting?</a>
+    <a class="toc-item" href="#process"><span class="toc-num">03</span>Process of Accounting</a>
+    <a class="toc-item" href="#branches"><span class="toc-num">04</span>Branches of Accounting</a>
+    <a class="toc-item" href="#users"><span class="toc-num">05</span>Users of Accounting Info</a>
+    <a class="toc-item" href="#transactions"><span class="toc-num">06</span>Types of Transactions</a>
+    <a class="toc-item" href="#accounts"><span class="toc-num">07</span>Classification of Accounts</a>
+    <a class="toc-item" href="#golden"><span class="toc-num">08</span>Golden Rules of Debit/Credit</a>
+    <a class="toc-item" href="#equation"><span class="toc-num">09</span>Accounting Equation</a>
+    <a class="toc-item" href="#concepts"><span class="toc-num">10</span>Accounting Concepts</a>
+    <a class="toc-item" href="#conventions"><span class="toc-num">11</span>Accounting Conventions</a>
+    <a class="toc-item" href="#revision"><span class="toc-num">⚡</span>Quick Revision</a>
+  </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="container">
+
+<!-- ══════════════════════════════════════════
+     SECTION 1 — BASIC ACCOUNTING TERMS
+══════════════════════════════════════════ -->
+<section id="basics">
+  <div class="section-header">
+    <div class="section-icon icon-purple">📖</div>
+    <div class="section-title-group">
+      <h2>Basic Accounting Terms</h2>
+      <p>Start here — these words appear in every answer you write</p>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🎭 Think of it like this</div>
+    <p>Accounting is like keeping a diary for a business. Every time money or goods move — you write it down, categorize it, and at the end of the year you summarize: "Did we gain or lose? What do we own? What do we owe?"</p>
+  </div>
+
+  <div class="term-grid">
+    <div class="term-card">
+      <h3>Transaction</h3>
+      <p>An exchange of goods, services or cash between persons. It gives rise to an entry in the books of account.</p>
+      <div class="example">E.g., Buying goods for ₹50,000 is a transaction. Talking about buying is NOT.</div>
+    </div>
+    <div class="term-card">
+      <h3>Debit (Dr.)</h3>
+      <p>The <strong style="color:#a09aff">left-hand side</strong> of an account. "To Debit" = write on the left side.</p>
+      <div class="example">Memory: D for Debit = D for left-Daayaa (Hindi: right is right, so left must be Debit 😄)</div>
+    </div>
+    <div class="term-card">
+      <h3>Credit (Cr.)</h3>
+      <p>The <strong style="color:#a09aff">right-hand side</strong> of an account. "To Credit" = write on the right side.</p>
+      <div class="example">Memory: C for Credit → C looks like an opening to the right →right side</div>
+    </div>
+    <div class="term-card">
+      <h3>Journal</h3>
+      <p>The <strong style="color:#a09aff">book of original entry</strong>. Every transaction is first recorded here. The entry is called a "Journal Entry."</p>
+      <div class="example">Like a daily diary — everything gets written here first.</div>
+    </div>
+    <div class="term-card">
+      <h3>Ledger</h3>
+      <p>The <strong style="color:#a09aff">main book of account</strong>. All accounts (persons, properties, incomes, expenses) are compiled here from the journal.</p>
+      <div class="example">Like a filing cabinet — each drawer = one account.</div>
+    </div>
+    <div class="term-card">
+      <h3>Subsidiary Books</h3>
+      <p>Separate journals for specific types of transactions to save time & labor.</p>
+      <div class="example">E.g., Purchase Book records all credit purchases of goods.</div>
+    </div>
+    <div class="term-card">
+      <h3>Capital</h3>
+      <p>Amount invested by the proprietor (owner) in the business at start or later.</p>
+      <div class="example">Owner puts ₹5,00,000 to start a shop = Capital of ₹5,00,000.</div>
+    </div>
+    <div class="term-card">
+      <h3>Drawings</h3>
+      <p>Cash, goods or assets withdrawn by the owner for <strong style="color:#a09aff">personal/domestic use</strong>. Reduces capital.</p>
+      <div class="example">Owner takes ₹10,000 from business for groceries = Drawing.</div>
+    </div>
+    <div class="term-card">
+      <h3>Gross Profit / Loss</h3>
+      <p>Result of <span class="kw">Trading Account</span>. Sales − (Purchase + Expenses) = Gross Profit or Loss.</p>
+      <div class="example">Sold goods for ₹1L, bought for ₹70K → GP = ₹30K</div>
+    </div>
+    <div class="term-card">
+      <h3>Net Profit / Loss</h3>
+      <p>Result of <span class="kw">P&L Account</span>. Gross Profit − All Expenses + Other Incomes = Net Profit/Loss.</p>
+      <div class="example">GP ₹30K − Salary ₹5K − Rent ₹3K = Net Profit ₹22K</div>
+    </div>
+    <div class="term-card">
+      <h3>Trial Balance</h3>
+      <p>A statement listing all ledger account balances to check <strong style="color:#a09aff">arithmetical accuracy</strong>. Debit total = Credit total.</p>
+      <div class="example">Like checking if your calculator's totals match on both sides.</div>
+    </div>
+    <div class="term-card">
+      <h3>Balance Sheet</h3>
+      <p>Statement prepared at year-end showing <strong style="color:#a09aff">financial position</strong> (Assets vs. Liabilities) of the business.</p>
+      <div class="example">Like a snapshot photo of the business's wealth on one date.</div>
+    </div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q3">✅ Possible 3-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q3-li">Define 'Capital' and 'Drawings'. How are they different?</li>
+      <li class="q3-li">What is a Journal? How is it different from a Ledger?</li>
+      <li class="q3-li">Distinguish between Gross Profit and Net Profit.</li>
+      <li class="q3-li">Define Trial Balance and Balance Sheet.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 2 — WHAT IS ACCOUNTING
+══════════════════════════════════════════ -->
+<section id="intro">
+  <div class="section-header">
+    <div class="section-icon icon-green">💡</div>
+    <div class="section-title-group">
+      <h2>What is Accounting?</h2>
+      <p>Definition, meaning, and key characteristics</p>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🎭 Real-life Analogy</div>
+    <p>Accounting is called the <strong style="color:#43d9ad">"language of business"</strong> — just like Hindi or English lets people communicate, accounting lets businesses communicate their financial health to the world.</p>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Exact Definition (AICPA) — Memorize This!</div>
+    <p>"Accounting is an <span class="kw">art of recording, classifying and summarizing</span> in a significant manner and in terms of money, transactions and events, which are in part at least, of <span class="kw">financial character</span> and <span class="kw">interpreting the results</span> thereof."</p>
+    <p style="margin-top:8px; color: var(--text-dim); font-size:13px;">— American Institute of Certified Public Accountants (AICPA)</p>
+  </div>
+
+  <p class="body">In simpler words: Accounting is the process of <span class="kw">identifying</span>, <span class="kw">measuring</span> and <span class="kw">communicating</span> economic information of an organization to its users for <span class="kw">decision making</span>.</p>
+
+  <div class="memory">
+    <div class="memory-icon">🧠</div>
+    <div class="memory-text">
+      <strong>Memory Trick for Accounting Activities:</strong> <strong>R-C-S-I</strong><br>
+      <strong>R</strong>ecording → <strong>C</strong>lassifying → <strong>S</strong>ummarizing → <strong>I</strong>nterpreting<br>
+      Think: <em>"Really Cool Students Interpret"</em>
+    </div>
+  </div>
+
+  <div class="key-points">
+    <div class="kp-item">Accounting = Language of Business</div>
+    <div class="kp-item">Records only monetary transactions</div>
+    <div class="kp-item">4 Activities: Record → Classify → Summarize → Interpret</div>
+    <div class="kp-item">Used for decision making by users</div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q3">✅ Possible 3-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q3-li">Define Accounting. Why is it called the "language of business"?</li>
+    </ul>
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">Define Accounting as per AICPA. Explain its main activities. (OR) What is Accounting? Explain the process briefly.</li>
+    </ul>
+    <h4 class="q7">🔥 Possible 7-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q7-li">What is Accounting? Explain its definition, activities, and importance in detail.</li>
+    </ul>
+  </div>
+
+  <div class="answer-block">
+    <div class="ab-header">
+      <span class="ab-q-badge">7 MARKS</span>
+      What is Accounting? Explain in detail.
+    </div>
+    <div class="ab-body">
+      <div class="ab-part">
+        <div class="ab-part-label">Introduction</div>
+        <p>Accounting is often described as the <span class="kw">"language of business."</span> It is the systematic process by which a business organization records and communicates its financial information. Without accounting, it would be impossible to measure profit, track assets, or make informed financial decisions.</p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Definition</div>
+        <p>According to AICPA, "Accounting is an art of recording, classifying and summarizing in a significant manner and in terms of money, transactions and events, which are in part at least of financial character and interpreting the results thereof."</p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Explanation of Activities</div>
+        <p><span class="kw">1. Recording:</span> All financial transactions are recorded in the journal (book of original entry) chronologically.<br>
+        <span class="kw">2. Classifying:</span> Recorded transactions are grouped into categories (accounts) in the ledger.<br>
+        <span class="kw">3. Summarizing:</span> Account balances are compiled into Trial Balance, Income Statement, and Balance Sheet.<br>
+        <span class="kw">4. Interpreting:</span> Financial results are analyzed and communicated to users for decision making.</p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Conclusion</div>
+        <p>Thus, accounting provides a clear financial picture of the business. It helps owners, investors, creditors and government understand whether the business is profitable and financially healthy. It is the foundation of every successful business operation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 3 — PROCESS OF ACCOUNTING
+══════════════════════════════════════════ -->
+<section id="process">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🔄</div>
+    <div class="section-title-group">
+      <h2>Process of Accounting</h2>
+      <p>Step-by-step flow from transaction to final reports</p>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🎭 Analogy</div>
+    <p>Think of it like cooking a meal: First you identify ingredients (transactions) → write the recipe (journal) → organize in containers (ledger) → check proportions (trial balance) → cook the dish (income statement) → present the meal (balance sheet).</p>
+  </div>
+
+  <ol class="step-list">
+    <li>
+      <div class="step-content">
+        <div class="step-title">Identifying Financial Transactions</div>
+        <div class="step-desc">Only transactions of <span class="kw">financial nature</span> are recorded. Non-financial events (like receiving a job offer) are ignored.</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-content">
+        <div class="step-title">Journalizing</div>
+        <div class="step-desc">Record each transaction in the <span class="kw">Journal</span> (book of original entry) with Date, Particulars, Debit and Credit amounts.</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-content">
+        <div class="step-title">Posting in Ledger</div>
+        <div class="step-desc">Transfer journal entries into respective <span class="kw">Ledger accounts</span>. Each account is maintained separately.</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-content">
+        <div class="step-title">Balancing the Account</div>
+        <div class="step-desc">Find the difference between the Debit and Credit totals of each ledger account to get the <span class="kw">balance</span>.</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-content">
+        <div class="step-title">Trial Balance</div>
+        <div class="step-desc">List all ledger balances. Verify that <span class="kw">Total Debits = Total Credits</span>. Checks arithmetical accuracy.</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-content">
+        <div class="step-title">Income Statement (Trading + P&L Account)</div>
+        <div class="step-desc">Calculate <span class="kw">Gross Profit/Loss</span> (Trading A/c) and then <span class="kw">Net Profit/Loss</span> (P&L A/c).</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-content">
+        <div class="step-title">Position Statement (Balance Sheet)</div>
+        <div class="step-desc">Show the <span class="kw">financial position</span> of the business — what it owns (Assets) and what it owes (Liabilities).</div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="memory">
+    <div class="memory-icon">🧠</div>
+    <div class="memory-text">
+      <strong>Mnemonic for Process Steps:</strong><br>
+      <strong>"I Just Posted Balance — Then I Proposed"</strong><br>
+      <strong>I</strong>dentify → <strong>J</strong>ournalize → <strong>P</strong>ost → <strong>B</strong>alance → <strong>T</strong>rial Balance → <strong>I</strong>ncome Statement → <strong>P</strong>osition Statement
+    </div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">Explain the process of accounting. (OR) Describe any four steps in the accounting process.</li>
+    </ul>
+    <h4 class="q7">🔥 Possible 7-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q7-li">Describe the complete process of accounting step by step.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 4 — BRANCHES OF ACCOUNTING
+══════════════════════════════════════════ -->
+<section id="branches">
+  <div class="section-header">
+    <div class="section-icon icon-orange">🌿</div>
+    <div class="section-title-group">
+      <h2>Branches of Accounting</h2>
+      <p>7 types — each serving a different purpose</p>
+    </div>
+  </div>
+
+  <div class="branches">
+    <div class="branch-card">
+      <div class="b-icon">🏛️</div>
+      <h4>Stewardship Accounting</h4>
+      <p>The manager (steward) maintains accounts on behalf of the owner. Owner reviews once a year. <em>Oldest form.</em></p>
+    </div>
+    <div class="branch-card">
+      <div class="b-icon">📊</div>
+      <h4>Financial Accounting</h4>
+      <p>Original & most common. Records transactions, prepares final accounts, reports to external users.</p>
+    </div>
+    <div class="branch-card">
+      <div class="b-icon">🏭</div>
+      <h4>Cost Accounting</h4>
+      <p>Determines cost per unit of product/service. Helps in pricing decisions. Focuses on production costs.</p>
+    </div>
+    <div class="branch-card">
+      <div class="b-icon">📈</div>
+      <h4>Management Accounting</h4>
+      <p>Combination of Financial + Cost Accounting. Internal reporting for planning, control & decision making.</p>
+    </div>
+    <div class="branch-card">
+      <div class="b-icon">🌱</div>
+      <h4>Social Responsibility Accounting</h4>
+      <p>Records business's social contributions. CSR reporting. Mandatory in India since 21 Dec 2009.</p>
+    </div>
+    <div class="branch-card">
+      <div class="b-icon">👥</div>
+      <h4>Human Resource Accounting</h4>
+      <p>Values human assets (employees). Covers recruitment, training, orientation, exit costs etc.</p>
+    </div>
+    <div class="branch-card">
+      <div class="b-icon">🌍</div>
+      <h4>Environmental Accounting</h4>
+      <p>Records environmental costs & responsibilities. Linked to global warming, pollution, sustainability.</p>
+    </div>
+    <div class="branch-card">
+      <div class="b-icon">💰</div>
+      <h4>Current Cost Accounting</h4>
+      <p>Values assets at <strong>current replacement cost</strong> instead of historical cost. Solves inflation problems.</p>
+    </div>
+  </div>
+
+  <div class="memory" style="margin-top:20px;">
+    <div class="memory-icon">🧠</div>
+    <div class="memory-text">
+      <strong>Memory Trick for Branches:</strong> <strong>"Some Fat Cows Make Special Homes Everywhere Cheaply"</strong><br>
+      <strong>S</strong>tewardship, <strong>F</strong>inancial, <strong>C</strong>ost, <strong>M</strong>anagement, <strong>S</strong>ocial, <strong>H</strong>uman Resource, <strong>E</strong>nvironmental, <strong>C</strong>urrent Cost
+    </div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q3">✅ Possible 3-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q3-li">Explain Cost Accounting and its purpose.</li>
+      <li class="q3-li">What is Management Accounting? How is it different from Financial Accounting?</li>
+      <li class="q3-li">What is Social Responsibility Accounting? When was it made mandatory in India?</li>
+    </ul>
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">Explain any four branches of accounting. (OR) Distinguish between Financial Accounting and Cost Accounting.</li>
+    </ul>
+    <h4 class="q7">🔥 Possible 7-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q7-li">Explain all the branches of accounting in detail.</li>
+    </ul>
+  </div>
+
+  <div class="answer-block">
+    <div class="ab-header">
+      <span class="ab-q-badge">7 MARKS</span>
+      Explain all branches of accounting in detail.
+    </div>
+    <div class="ab-body">
+      <div class="ab-part">
+        <div class="ab-part-label">Introduction</div>
+        <p>Accounting has evolved over centuries to meet various informational needs of different stakeholders. What started as simple record-keeping has now branched into several specialized fields, each serving a distinct purpose.</p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Branches</div>
+        <p><span class="kw">1. Stewardship Accounting:</span> The earliest form where a manager (steward) maintained accounts on behalf of the owner, who reviewed them periodically.<br><br>
+        <span class="kw">2. Financial Accounting:</span> The most widely used branch. It records all financial transactions and prepares final accounts (Trading A/c, P&L A/c, Balance Sheet) for external reporting.<br><br>
+        <span class="kw">3. Cost Accounting:</span> Determines the cost per unit of a product or service using systematic procedures. Used for pricing and cost control.<br><br>
+        <span class="kw">4. Management Accounting:</span> Combines financial and cost accounting for internal reporting. Helps top management in planning, control and decision-making.<br><br>
+        <span class="kw">5. Social Responsibility Accounting:</span> Records a business's contribution to society. In India, CSR disclosure is mandatory since 21st December 2009.<br><br>
+        <span class="kw">6. Human Resource Accounting:</span> Measures and records the value and cost of human assets including recruitment, training, orientation and exit costs.<br><br>
+        <span class="kw">7. Environmental Accounting:</span> Accounts for environmental costs due to pollution, deforestation, etc. Reflects a company's environmental responsibility.<br><br>
+        <span class="kw">8. Current Cost Accounting:</span> Values assets at their current replacement cost rather than historical cost, giving a more realistic financial picture during inflation.</p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Conclusion</div>
+        <p>Thus, each branch of accounting serves a unique purpose — from basic record-keeping to environmental and human resource valuation. Together, they provide a comprehensive view of a business's financial, social and operational health.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 5 — USERS OF ACCOUNTING INFO
+══════════════════════════════════════════ -->
+<section id="users">
+  <div class="section-header">
+    <div class="section-icon icon-pink">👥</div>
+    <div class="section-title-group">
+      <h2>Users of Accounting Information</h2>
+      <p>Who reads the accounts and why?</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>User</th><th>Why They Need It</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kw">Owners / Shareholders</span></td><td>To know profit earned, return on investment, growth of the business.</td></tr>
+        <tr><td><span class="kw">Management</span></td><td>For planning, controlling, and decision-making. (Internal users)</td></tr>
+        <tr><td><span class="kw">Creditors / Lenders</span></td><td>To assess ability to repay loans before lending money.</td></tr>
+        <tr><td><span class="kw">Investors</span></td><td>To decide whether to invest, hold, or sell shares.</td></tr>
+        <tr><td><span class="kw">Government / Tax Authorities</span></td><td>To ensure correct taxes are paid and laws followed.</td></tr>
+        <tr><td><span class="kw">Employees</span></td><td>Job security, bonus prospects, and financial stability of employer.</td></tr>
+        <tr><td><span class="kw">Customers</span></td><td>Continuity of supply, reliability, and stability of the business.</td></tr>
+        <tr><td><span class="kw">Researchers / Analysts</span></td><td>To study economic trends and publish financial reports.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-tip">
+    <div class="box-label">💡 Key Insight for Exam</div>
+    <p>Users are divided into two categories: <span class="kw-green">Internal users</span> (management, owners) who are inside the business, and <span class="kw-green">External users</span> (creditors, government, investors) who are outside. This distinction may appear in a 3-mark question.</p>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q3">✅ Possible 3-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q3-li">Who are the users of accounting information? Name any four.</li>
+      <li class="q3-li">Distinguish between internal and external users of accounting information.</li>
+    </ul>
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">Explain the importance of accounting information for different users.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 6 — TYPES OF TRANSACTIONS
+══════════════════════════════════════════ -->
+<section id="transactions">
+  <div class="section-header">
+    <div class="section-icon icon-gold">💸</div>
+    <div class="section-title-group">
+      <h2>Types of Business Transactions</h2>
+      <p>Economic vs. Non-economic; Cash vs. Credit</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>🔄</span> Economic Transactions</div>
+    <p>Transactions where money is exchanged or things/services are exchanged — and can be <span class="kw">measured in terms of money</span>.<br><br>
+    E.g., Goods purchased from Mr. A for ₹50,000 ✅<br>
+    E.g., Salary paid ₹20,000 ✅</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>🚫</span> Non-Economic Transactions</div>
+    <p>Transactions where neither money is exchanged nor goods/services — <span class="kw">cannot be measured in money</span>. NOT recorded in accounting.<br><br>
+    E.g., Invitation to a friend for dinner ❌<br>
+    E.g., Order received from Mr. A for ₹10,000 (just an order, not actual sale) ❌</p>
+  </div>
+
+  <h3 class="sub" style="margin-top: 24px;">Types of Economic Transactions</h3>
+  <div class="term-grid">
+    <div class="term-card" style="border-left-color: #43d9ad;">
+      <h3>Cash Transaction</h3>
+      <p>Receipt or payment of cash takes place <strong style="color:#43d9ad">immediately</strong>. Cash balance is affected.</p>
+      <div class="example">E.g., Goods sold for ₹50,000 cash. Goods purchased by cheque ₹10,000.</div>
+    </div>
+    <div class="term-card" style="border-left-color: #ffd166;">
+      <h3>Credit Transaction</h3>
+      <p>No immediate cash. Payment is <strong style="color:#ffd166">postponed to a future date</strong>. Cash balance NOT affected now.</p>
+      <div class="example">E.g., Goods sold to Mr. B for ₹10,000 — payment due next month.</div>
+    </div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q3">✅ Possible 3-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q3-li">Distinguish between economic and non-economic transactions with examples.</li>
+      <li class="q3-li">Distinguish between cash and credit transactions.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 7 — CLASSIFICATION OF ACCOUNTS
+══════════════════════════════════════════ -->
+<section id="accounts">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🗂️</div>
+    <div class="section-title-group">
+      <h2>Classification of Accounts</h2>
+      <p>3 types: Personal, Real, Nominal — and their golden rules</p>
+    </div>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 What is an Account?</div>
+    <p>An account is a <span class="kw">summary of relevant transactions</span> at one place relating to a particular head. It is a two-sided statement — left side = <span class="kw">Debit (Dr.)</span>, right side = <span class="kw">Credit (Cr.)</span>.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Meaning</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="kw">Personal Account</span></td>
+          <td>Accounts related to Natural persons, Artificial persons (companies), or Representative persons</td>
+          <td>Natural: Ram's A/c<br>Artificial: Adani Corp A/c<br>Representative: Outstanding Salary A/c</td>
+        </tr>
+        <tr>
+          <td><span class="kw">Real Account</span></td>
+          <td>Accounts related to assets of the enterprise (Tangible and Intangible)</td>
+          <td>Tangible: Land, Building, Stock<br>Intangible: Goodwill, Patent</td>
+        </tr>
+        <tr>
+          <td><span class="kw">Nominal Account</span></td>
+          <td>Accounts related to Expenses, Incomes, Losses and Gains</td>
+          <td>Expenses: Purchase A/c, Salary A/c<br>Loss: Loss by Fire A/c<br>Income: Discount Received A/c</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="memory">
+    <div class="memory-icon">🧠</div>
+    <div class="memory-text">
+      <strong>Memory Trick:</strong> <strong>"PRN" = People, Resources, Net Incomes</strong><br>
+      <strong>P</strong>ersonal = People (persons, companies)<br>
+      <strong>R</strong>eal = Resources (assets you can touch or own)<br>
+      <strong>N</strong>ominal = Net incomes/expenses (come and go each year)
+    </div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">Explain the classification of accounts with examples.</li>
+      <li class="q4-li">Distinguish between Personal, Real and Nominal accounts.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 8 — GOLDEN RULES
+══════════════════════════════════════════ -->
+<section id="golden">
+  <div class="section-header">
+    <div class="section-icon icon-gold">⚖️</div>
+    <div class="section-title-group">
+      <h2>Three Golden Rules of Accounting</h2>
+      <p>The rules that determine what to Debit and what to Credit</p>
+    </div>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-label">🔥 This is a HIGH PRIORITY Topic</div>
+    <p>The three golden rules are extremely likely to appear as a 4-mark or 7-mark question. Memorize them word-for-word.</p>
+  </div>
+
+  <div class="term-grid">
+    <div class="term-card" style="border-left-color: #6c63ff; background: rgba(108,99,255,0.06);">
+      <h3>Rule 1 — Personal Account</h3>
+      <p style="color: var(--text); font-size: 15px; font-weight: 700; margin-bottom: 8px;">
+        <span class="kw">Debit</span> the Receiver<br>
+        <span class="kw-green">Credit</span> the Giver
+      </p>
+      <p>When a person receives something → Debit them. When they give something → Credit them.</p>
+      <div class="example">Paid salary to Ram ₹5,000 → Ram is receiver → Debit Ram's A/c. We gave cash → Credit Cash A/c.</div>
+    </div>
+    <div class="term-card" style="border-left-color: #43d9ad; background: rgba(67,217,173,0.06);">
+      <h3>Rule 2 — Real Account</h3>
+      <p style="color: var(--text); font-size: 15px; font-weight: 700; margin-bottom: 8px;">
+        <span class="kw">Debit</span> what comes in<br>
+        <span class="kw-green">Credit</span> what goes out
+      </p>
+      <p>When an asset comes into the business → Debit it. When it leaves → Credit it.</p>
+      <div class="example">Purchased machinery ₹50,000 → Machinery comes in → Debit Machinery A/c. Cash goes out → Credit Cash A/c.</div>
+    </div>
+    <div class="term-card" style="border-left-color: #ff6584; background: rgba(255,101,132,0.06);">
+      <h3>Rule 3 — Nominal Account</h3>
+      <p style="color: var(--text); font-size: 15px; font-weight: 700; margin-bottom: 8px;">
+        <span class="kw">Debit</span> all Expenses & Losses<br>
+        <span class="kw-green">Credit</span> all Incomes & Gains
+      </p>
+      <p>Expenses/losses reduce profit → Debit them. Incomes/gains increase profit → Credit them.</p>
+      <div class="example">Rent paid ₹3,000 → Expense → Debit Rent A/c. Commission received → Income → Credit Commission A/c.</div>
+    </div>
+  </div>
+
+  <div class="memory">
+    <div class="memory-icon">🧠</div>
+    <div class="memory-text">
+      <strong>Golden Memory Rhyme:</strong><br>
+      <strong>Personal:</strong> "Receiver is Debtor, Giver is Creditor" — <em>Debit the Receiver, Credit the Giver</em><br>
+      <strong>Real:</strong> "What comes in is mine" — <em>Debit what comes in, Credit what goes out</em><br>
+      <strong>Nominal:</strong> "Expenses are bad (Debit), Incomes are good (Credit)"
+    </div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">State the three golden rules of accounting with examples. (OR) Explain debit and credit rules for each type of account.</li>
+    </ul>
+    <h4 class="q7">🔥 Possible 7-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q7-li">Explain the classification of accounts and their golden rules with suitable examples.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 9 — ACCOUNTING EQUATION
+══════════════════════════════════════════ -->
+<section id="equation">
+  <div class="section-header">
+    <div class="section-icon icon-green">🔢</div>
+    <div class="section-title-group">
+      <h2>Accounting Equation</h2>
+      <p>The fundamental equation behind double-entry bookkeeping</p>
+    </div>
+  </div>
+
+  <div class="equation">
+    <span><span style="color:#43d9ad">Assets</span> <span class="eq-op">=</span> <span style="color:#ffd166">Capital</span> <span class="eq-op">+</span> <span style="color:#ff6584">Liabilities</span></span>
+    <span class="eq-note">A = C + L &nbsp;|&nbsp; Also written as: Total Assets = Total Equities</span>
+  </div>
+
+  <p class="body"><span class="kw">Assets</span> = Things the business owns (land, machinery, cash, stock etc.)<br>
+  <span class="kw-gold">Capital</span> = Internal source of finance (invested by owner)<br>
+  <span class="kw" style="color:#ff9aaa">Liabilities</span> = External source of finance (loans, creditors)</p>
+
+  <div class="box box-analogy">
+    <div class="box-label">🎭 Analogy</div>
+    <p>You buy a car worth ₹5,00,000 — you paid ₹2,00,000 from your pocket (Capital) and borrowed ₹3,00,000 (Liability). The car (Asset) = ₹2L + ₹3L ✅ The equation always balances!</p>
+  </div>
+
+  <div class="box box-tip">
+    <div class="box-label">💡 Key Points</div>
+    <ul class="plain">
+      <li>Every transaction has <span class="kw-green">two aspects</span> — this is the foundation of Double Entry Bookkeeping.</li>
+      <li>The equation holds true for <span class="kw-green">all transactions at all times.</span></li>
+      <li>Resources (Assets) are always financed by Equities (Capital + Liabilities).</li>
+    </ul>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q3">✅ Possible 3-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q3-li">What is the accounting equation? Give an example.</li>
+      <li class="q3-li">State the accounting equation and explain Assets and Equities.</li>
+    </ul>
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">Explain the accounting equation with a suitable example. Why is it called fundamental? (OR) Prepare an accounting equation for a series of transactions.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 10 — ACCOUNTING CONCEPTS
+══════════════════════════════════════════ -->
+<section id="concepts">
+  <div class="section-header">
+    <div class="section-icon icon-purple">🧩</div>
+    <div class="section-title-group">
+      <h2>Accounting Concepts</h2>
+      <p>8 basic rules/assumptions that guide all accounting recording</p>
+    </div>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>Accounting concepts are <span class="kw">basic rules, assumptions and principles</span> which act as a primary standard for recording business transactions and maintaining books of accounts.</p>
+  </div>
+
+  <div class="memory">
+    <div class="memory-icon">🧠</div>
+    <div class="memory-text">
+      <strong>Mnemonic for 8 Concepts:</strong> <strong>"MG-BRAHP"</strong><br>
+      <strong>M</strong>oney Measurement, <strong>G</strong>oing Concern, <strong>B</strong>usiness Entity, <strong>R</strong>ealization, <strong>A</strong>ccrual/Matching, <strong>H</strong>istorical Cost, <strong>P</strong>eriodicity, <strong>D</strong>ual Aspect<br>
+      <em>Or: "My Going Business Really Attains Historical Periods Dually"</em>
+    </div>
+  </div>
+
+  <div class="term-grid">
+    <div class="term-card">
+      <h3>1. Money Measurement Concept</h3>
+      <p>Only transactions that can be <span class="kw">measured in monetary terms</span> are recorded. Non-monetary events (employee morale, brand loyalty) are NOT recorded.</p>
+      <div class="example">Employee skill quality → NOT recorded. Salary paid ₹20,000 → IS recorded.</div>
+    </div>
+    <div class="term-card">
+      <h3>2. Going Concern Concept</h3>
+      <p>Assumes the business will <span class="kw">continue to operate for the foreseeable future</span>. Assets are valued assuming the business is ongoing, not closing.</p>
+      <div class="example">Even if the founder dies, the company continues. Like a river — it flows regardless of who started it.</div>
+    </div>
+    <div class="term-card">
+      <h3>3. Business Entity Concept</h3>
+      <p>The business is <span class="kw">separate from its owner</span>. Personal transactions of the owner are NOT mixed with business accounts.</p>
+      <div class="example">Director's personal car ≠ Company's Fixed Asset. Owner taking cash = Drawings (not expense).</div>
+    </div>
+    <div class="term-card">
+      <h3>4. Realization Concept</h3>
+      <p>Profit is recognized only when it is <span class="kw">actually realized</span> (goods delivered/service provided), NOT when an order is received or payment is expected.</p>
+      <div class="example">Got order for ₹1L → NOT profit yet. Delivered goods → profit recorded NOW.</div>
+    </div>
+    <div class="term-card">
+      <h3>5. Matching/Accrual Concept</h3>
+      <p>Revenues and related <span class="kw">expenses must be matched</span> and recorded in the same period. Net Profit = Revenues − Expenses.</p>
+      <div class="example">If sales are of April, then cost of goods sold in April = matched against April sales.</div>
+    </div>
+    <div class="term-card">
+      <h3>6. Historical Cost Concept</h3>
+      <p>Assets are recorded at their <span class="kw">original purchase price (cost of acquisition)</span>, not market value. Changes in market value are ignored.</p>
+      <div class="example">Land bought for ₹1,00,000 → always shown at ₹1,00,000 even if value rises to ₹5,00,000.</div>
+    </div>
+    <div class="term-card">
+      <h3>7. Periodicity Concept</h3>
+      <p>Business activities are divided into <span class="kw">equal time periods</span> (usually 12 months) for reporting purposes.</p>
+      <div class="example">Calendar Year: Jan–Dec. Financial Year: April–March. Profits are calculated for each period.</div>
+    </div>
+    <div class="term-card">
+      <h3>8. Dual Aspect Concept</h3>
+      <p>Every transaction has <span class="kw">two effects</span> — a Debit and a Credit. This is the foundation of Double Entry Bookkeeping. (A = C + L)</p>
+      <div class="example">Purchased goods ₹3L → Goods COME IN (asset increases) + Cash GOES OUT (asset decreases). Two effects.</div>
+    </div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q3">✅ Possible 3-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q3-li">Explain the Business Entity Concept with an example.</li>
+      <li class="q3-li">What is the Going Concern Concept? Why is it important?</li>
+      <li class="q3-li">Explain the Matching Concept / Realization Concept.</li>
+      <li class="q3-li">What is the Historical Cost Concept? Give an example.</li>
+    </ul>
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">Explain any four accounting concepts. (OR) Distinguish between Money Measurement Concept and Business Entity Concept.</li>
+    </ul>
+    <h4 class="q7">🔥 Possible 7-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q7-li">Explain all accounting concepts in detail with examples. (MOST LIKELY QUESTION)</li>
+      <li class="q7-li">What are accounting concepts? Explain any five with suitable examples.</li>
+    </ul>
+  </div>
+
+  <div class="answer-block">
+    <div class="ab-header">
+      <span class="ab-q-badge">7 MARKS</span>
+      What are Accounting Concepts? Explain all with examples.
+    </div>
+    <div class="ab-body">
+      <div class="ab-part">
+        <div class="ab-part-label">Introduction</div>
+        <p>Accounting concepts are the basic rules, assumptions and principles that guide all accounting activities. They ensure that accounting records are prepared uniformly and consistently across all businesses.</p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Explanation of All 8 Concepts</div>
+        <p>
+        <span class="kw">1. Money Measurement Concept:</span> Only transactions measurable in money are recorded. Employee skill is not recorded, but salary paid is.<br><br>
+        <span class="kw">2. Going Concern Concept:</span> Business is assumed to continue indefinitely. Assets are not valued at liquidation price.<br><br>
+        <span class="kw">3. Business Entity Concept:</span> Business is separate from owner. Owner's personal car is not a business asset. Owner's withdrawals = Drawings.<br><br>
+        <span class="kw">4. Realization Concept:</span> Revenue is recorded only when goods are delivered/services are rendered, not when order is received.<br><br>
+        <span class="kw">5. Matching Concept:</span> Expenses are matched with revenues of the same period. Helps in computing correct net profit.<br><br>
+        <span class="kw">6. Historical Cost Concept:</span> Assets are recorded at original cost. Market value fluctuations are ignored. E.g., Land at ₹1L always shown at ₹1L.<br><br>
+        <span class="kw">7. Periodicity Concept:</span> Accounting is done for fixed intervals (usually 12 months). Financial Year in India = 1st April to 31st March.<br><br>
+        <span class="kw">8. Dual Aspect Concept:</span> Every transaction has two effects (debit and credit). Foundation of Double Entry Bookkeeping. A = C + L.
+        </p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Conclusion</div>
+        <p>These eight accounting concepts ensure that financial statements are consistent, reliable and comparable across time periods and businesses. They form the bedrock of modern accounting practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 11 — ACCOUNTING CONVENTIONS
+══════════════════════════════════════════ -->
+<section id="conventions">
+  <div class="section-header">
+    <div class="section-icon icon-pink">📜</div>
+    <div class="section-title-group">
+      <h2>Accounting Conventions</h2>
+      <p>4 conventions: Materiality, Conservatism, Consistency, Disclosure</p>
+    </div>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>Accounting conventions are <span class="kw">guidelines used to help companies determine how to record certain business transactions</span> that have not yet been fully addressed by accounting standards.</p>
+  </div>
+
+  <div class="box box-tip">
+    <div class="box-label">💡 Concepts vs Conventions — Key Difference</div>
+    <p><span class="kw-green">Concepts</span> = Fundamental assumptions (must follow). <span class="kw">Conventions</span> = Guidelines/practices (followed by general agreement). Concepts are compulsory; conventions are based on common usage.</p>
+  </div>
+
+  <div class="memory">
+    <div class="memory-icon">🧠</div>
+    <div class="memory-text">
+      <strong>Memory Trick for 4 Conventions:</strong> <strong>"MPCD"</strong><br>
+      <strong>M</strong>ateriality, <strong>P</strong>rudence, <strong>C</strong>onsistency, <strong>D</strong>isclosure<br>
+      <em>"Most Prudent Companies Disclose"</em>
+    </div>
+  </div>
+
+  <div class="term-grid">
+    <div class="term-card" style="border-left-color: #ffd166;">
+      <h3>1. Materiality</h3>
+      <p>An item is material if its <span class="kw">inclusion or omission would affect the decision</span> of a reasonable person. Minor/trivial items need not be elaborately recorded.</p>
+      <div class="example">Stationary worth ₹10 → treat as expense when bought, not as asset.<br>Miscellaneous expense account used for small items.</div>
+    </div>
+    <div class="term-card" style="border-left-color: #ff6584;">
+      <h3>2. Prudence / Conservatism</h3>
+      <p><span class="kw">"Anticipate no profits, provide for all possible losses."</span> Always be cautious — recognize losses early but gains only when realized.</p>
+      <div class="example">Create Provision for Doubtful Debts (even if not yet bad).<br>Closing stock valued at LOWER of cost or market value.</div>
+    </div>
+    <div class="term-card" style="border-left-color: #43d9ad;">
+      <h3>3. Consistency</h3>
+      <p>Same accounting policies and methods must be <span class="kw">followed consistently from year to year</span>. Frequent changes cause misleading results.</p>
+      <div class="example">If SLM depreciation method used in Year 1, same method used in Year 2, Year 3, etc.<br>Cannot switch FIFO → LIFO each year.</div>
+    </div>
+    <div class="term-card" style="border-left-color: #a09aff;">
+      <h3>4. Disclosure</h3>
+      <p>All information <span class="kw">necessary for valid decisions by users</span> must be disclosed in financial statements or notes attached to them.</p>
+      <div class="example">Contingent liabilities shown in notes.<br>"BEING" explanation in journal entries helps disclose the nature of the transaction.</div>
+    </div>
+  </div>
+
+  <div class="exam-section">
+    <h4 class="q3">✅ Possible 3-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q3-li">Explain the Convention of Prudence/Conservatism with examples.</li>
+      <li class="q3-li">What is the Convention of Consistency? Why is it important?</li>
+      <li class="q3-li">Explain the Convention of Materiality with examples.</li>
+    </ul>
+    <h4 class="q4">⭐ Possible 4-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q4-li">Explain accounting conventions. (OR) Distinguish between accounting concepts and conventions. (OR) Explain any two conventions with examples.</li>
+    </ul>
+    <h4 class="q7">🔥 Possible 7-Mark Questions</h4>
+    <ul class="q-list">
+      <li class="q7-li">Explain all accounting conventions in detail with examples. (OR) What are accounting concepts and conventions? Explain the difference and examples of each.</li>
+    </ul>
+  </div>
+
+  <div class="answer-block">
+    <div class="ab-header">
+      <span class="ab-q-badge">7 MARKS</span>
+      What are Accounting Conventions? Explain all four with examples.
+    </div>
+    <div class="ab-body">
+      <div class="ab-part">
+        <div class="ab-part-label">Introduction</div>
+        <p>Accounting conventions are guidelines used in accounting that have evolved through general agreement and practice over time. Unlike concepts which are fundamental assumptions, conventions are flexible guidelines that guide the recording of certain transactions not fully covered by accounting standards.</p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Explanation of All 4 Conventions</div>
+        <p><span class="kw">1. Materiality:</span> An item is material if a reasonable person's decision would be affected by it. Trivial items (like a pencil) need not be treated as assets — they can be expensed immediately. E.g., Stationery worth ₹10 is treated as an expense, not capitalized.<br><br>
+        <span class="kw">2. Prudence/Conservatism:</span> The accountant should always be on the safe side. "Anticipate no profit; provide for all probable losses." E.g., Provision for Doubtful Debts is created even before a debt becomes bad. Closing stock is valued at cost or market value, whichever is lower.<br><br>
+        <span class="kw">3. Consistency:</span> Accounting methods and policies should be applied the same way year after year. Changing methods frequently leads to misleading and incomparable results. E.g., If Straight Line Method (SLM) of depreciation is used in Year 1, it should be continued in all subsequent years.<br><br>
+        <span class="kw">4. Disclosure:</span> All material information relevant to users' decisions must be disclosed — either in the financial statements themselves or in notes attached to them. E.g., Contingent liabilities (potential future obligations) are disclosed in notes to the balance sheet.</p>
+      </div>
+      <div class="ab-part">
+        <div class="ab-part-label">Conclusion</div>
+        <p>These four conventions ensure that financial statements are honest, conservative, consistent, and transparent. They protect the interests of all stakeholders by preventing overstatement of profits, inconsistent reporting, and hidden information.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     QUICK REVISION SECTION
+══════════════════════════════════════════ -->
+<section id="revision">
+  <div class="revision-section">
+    <h2>⚡ Quick Revision</h2>
+    <p class="subtitle">Read this 15 minutes before your exam. Everything important in one place.</p>
+
+    <div class="rev-grid">
+      <div class="rev-card">
+        <h4>📖 Key Definitions</h4>
+        <ul>
+          <li>Accounting = Language of Business (AICPA definition)</li>
+          <li>Journal = Book of Original Entry</li>
+          <li>Ledger = Main Book of Account</li>
+          <li>Trial Balance = Checks arithmetical accuracy</li>
+          <li>Balance Sheet = Shows financial position</li>
+          <li>Capital = Owner's investment in business</li>
+          <li>Drawings = Owner's withdrawal for personal use</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <h4>🌿 8 Accounting Concepts</h4>
+        <ul>
+          <li>Money Measurement — only in money terms</li>
+          <li>Going Concern — business continues forever</li>
+          <li>Business Entity — business ≠ owner</li>
+          <li>Realization — profit when goods delivered</li>
+          <li>Matching — revenues matched with expenses</li>
+          <li>Historical Cost — assets at original price</li>
+          <li>Periodicity — 12-month reporting period</li>
+          <li>Dual Aspect — every debit has a credit</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <h4>📜 4 Accounting Conventions</h4>
+        <ul>
+          <li>Materiality — record only significant items</li>
+          <li>Prudence — anticipate losses, not profits</li>
+          <li>Consistency — same methods every year</li>
+          <li>Disclosure — reveal all important info</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <h4>⚖️ Three Golden Rules</h4>
+        <ul>
+          <li>Personal: Debit Receiver, Credit Giver</li>
+          <li>Real: Debit what comes in, Credit goes out</li>
+          <li>Nominal: Debit Expenses/Losses; Credit Income/Gains</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <h4>🗂️ 3 Types of Accounts</h4>
+        <ul>
+          <li>Personal = Persons, Companies, Reps</li>
+          <li>Real = Tangible + Intangible Assets</li>
+          <li>Nominal = Expenses, Incomes, Losses, Gains</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <h4>🌿 8 Branches of Accounting</h4>
+        <ul>
+          <li>Stewardship (oldest)</li>
+          <li>Financial (most common, external reporting)</li>
+          <li>Cost (cost per unit)</li>
+          <li>Management (planning & control)</li>
+          <li>Social Responsibility (CSR)</li>
+          <li>Human Resource (employee value)</li>
+          <li>Environmental (pollution costs)</li>
+          <li>Current Cost (replacement value)</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <h4>🔢 Accounting Equation</h4>
+        <ul>
+          <li>A = C + L</li>
+          <li>Assets = Capital + Liabilities</li>
+          <li>Resources = Sources of Finance</li>
+          <li>Holds for ALL transactions at ALL times</li>
+          <li>Foundation of Double Entry Bookkeeping</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <h4>🔄 Process of Accounting (7 Steps)</h4>
+        <ul>
+          <li>1. Identify financial transactions</li>
+          <li>2. Journalize</li>
+          <li>3. Post to Ledger</li>
+          <li>4. Balance accounts</li>
+          <li>5. Prepare Trial Balance</li>
+          <li>6. Prepare Income Statement (P&L)</li>
+          <li>7. Prepare Balance Sheet</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <h4>🧠 All Memory Tricks</h4>
+        <ul>
+          <li>Accounting Activities: "RCSI" — Really Cool Students Interpret</li>
+          <li>Concepts: "My Going Business Really Attains Historical Periods Dually"</li>
+          <li>Conventions: "Most Prudent Companies Disclose" (MPCD)</li>
+          <li>Branches: "Some Fat Cows Make Special Homes Everywhere Cheaply"</li>
+          <li>Account Types: "PRN" = People, Resources, Net incomes</li>
+          <li>Process: "I Just Posted Balance — Then I Proposed"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>📘 Unit 1 – Introduction to Accounting &nbsp;|&nbsp; Financial Accounting (FA) · DU #2501MN601 &nbsp;|&nbsp; Prof. Javed S. Nathani</p>
+  <p style="margin-top:8px; color: var(--text-dim);">Study smart. Answer structured. Ace your exam. 🎯</p>
+</footer>
+
+</body>
+</html>

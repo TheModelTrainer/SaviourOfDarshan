@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Unit 3 — IPC & Deadlock | Exam Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f18;
+    --bg2: #12151f;
+    --bg3: #181c2a;
+    --card: #1c2133;
+    --card2: #202540;
+    --border: #2a3050;
+    --accent: #6c8eff;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --accent5: #f472b6;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --code-bg: #0a0d16;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d0f18 0%, #1a1040 40%, #0d1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 32px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(108,142,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,142,255,0.15);
+    border: 1px solid rgba(108,142,255,0.4);
+    color: var(--accent);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .hero p {
+    color: var(--text2);
+    font-size: 1.05rem;
+    max-width: 560px;
+    margin: 0 auto 28px;
+  }
+  .tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .tag {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .tag-blue { background: rgba(108,142,255,0.15); color: var(--accent); border: 1px solid rgba(108,142,255,0.3); }
+  .tag-purple { background: rgba(167,139,250,0.15); color: var(--accent2); border: 1px solid rgba(167,139,250,0.3); }
+  .tag-green { background: rgba(52,211,153,0.15); color: var(--accent3); border: 1px solid rgba(52,211,153,0.3); }
+  .tag-orange { background: rgba(251,146,60,0.15); color: var(--accent4); border: 1px solid rgba(251,146,60,0.3); }
+  .tag-pink { background: rgba(244,114,182,0.15); color: var(--accent5); border: 1px solid rgba(244,114,182,0.3); }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1280px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  /* ── TOC SIDEBAR ── */
+  .toc {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 28px 20px;
+    border-right: 1px solid var(--border);
+    background: var(--bg2);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .toc h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-section { margin-bottom: 6px; }
+  .toc-section a {
+    display: block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+  }
+  .toc-section a:hover {
+    background: var(--card);
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+  .toc-sub a {
+    padding-left: 24px;
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .toc-sub a:hover { color: var(--accent2); border-left-color: var(--accent2); }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    padding: 40px 48px;
+    max-width: 960px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 60px;
+    padding-top: 20px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-number {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .num-blue { background: rgba(108,142,255,0.2); color: var(--accent); }
+  .num-purple { background: rgba(167,139,250,0.2); color: var(--accent2); }
+  .num-green { background: rgba(52,211,153,0.2); color: var(--accent3); }
+  .num-orange { background: rgba(251,146,60,0.2); color: var(--accent4); }
+  .num-pink { background: rgba(244,114,182,0.2); color: var(--accent5); }
+  .num-warn { background: rgba(251,191,36,0.2); color: var(--warn); }
+
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(108,142,255,0.3); }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text2);
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .card p { color: var(--text2); margin-bottom: 8px; }
+  .card ul { padding-left: 20px; color: var(--text2); }
+  .card ul li { margin-bottom: 4px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  /* ── HIGHLIGHT BOXES ── */
+  .box {
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    border-left: 4px solid;
+  }
+  .box-def {
+    background: rgba(108,142,255,0.08);
+    border-color: var(--accent);
+  }
+  .box-def .box-label { color: var(--accent); }
+  .box-tip {
+    background: rgba(52,211,153,0.08);
+    border-color: var(--accent3);
+  }
+  .box-tip .box-label { color: var(--accent3); }
+  .box-warn {
+    background: rgba(251,191,36,0.08);
+    border-color: var(--warn);
+  }
+  .box-warn .box-label { color: var(--warn); }
+  .box-danger {
+    background: rgba(248,113,113,0.08);
+    border-color: var(--danger);
+  }
+  .box-danger .box-label { color: var(--danger); }
+  .box-analogy {
+    background: rgba(167,139,250,0.08);
+    border-color: var(--accent2);
+  }
+  .box-analogy .box-label { color: var(--accent2); }
+  .box-memory {
+    background: rgba(244,114,182,0.08);
+    border-color: var(--accent5);
+  }
+  .box-memory .box-label { color: var(--accent5); }
+
+  .box-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .box p, .box li { color: var(--text2); }
+  .box ul { padding-left: 18px; }
+  .box li { margin-bottom: 4px; }
+  .box strong { color: var(--text); }
+
+  /* ── KEYWORD HIGHLIGHT ── */
+  .kw {
+    background: rgba(108,142,255,0.15);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9em;
+  }
+  .kw-green {
+    background: rgba(52,211,153,0.15);
+    color: var(--accent3);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9em;
+  }
+  .kw-orange {
+    background: rgba(251,146,60,0.15);
+    color: var(--accent4);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9em;
+  }
+  .kw-red {
+    background: rgba(248,113,113,0.15);
+    color: var(--danger);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9em;
+  }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  .code-block pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: #a5c8ff;
+    white-space: pre;
+    line-height: 1.6;
+  }
+  .code-comment { color: #4a6a8a; }
+  .code-keyword { color: var(--accent2); }
+  .code-fn { color: var(--accent3); }
+  .code-num { color: var(--accent4); }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: var(--card2);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 11px 16px;
+    color: var(--text2);
+    font-size: 13.5px;
+    border-bottom: 1px solid rgba(42,48,80,0.5);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* ── EXAM QUESTIONS ── */
+  .q-section {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 22px;
+  }
+  .q-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .q-mark {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .q-3 { background: rgba(52,211,153,0.15); color: var(--accent3); }
+  .q-4 { background: rgba(108,142,255,0.15); color: var(--accent); }
+  .q-7 { background: rgba(251,146,60,0.15); color: var(--accent4); }
+  .q-item { 
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--text2);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  /* ── 7-MARK ANSWER STRUCTURE ── */
+  .answer-7 {
+    background: var(--card);
+    border: 1px solid rgba(251,146,60,0.3);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 18px;
+  }
+  .answer-7 h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent4);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .answer-part {
+    border-left: 3px solid;
+    padding-left: 16px;
+    margin-bottom: 16px;
+  }
+  .answer-part.intro { border-color: var(--accent3); }
+  .answer-part.body { border-color: var(--accent); }
+  .answer-part.conc { border-color: var(--accent2); }
+  .answer-part h5 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .answer-part.intro h5 { color: var(--accent3); }
+  .answer-part.body h5 { color: var(--accent); }
+  .answer-part.conc h5 { color: var(--accent2); }
+  .answer-part p { color: var(--text2); font-size: 13.5px; }
+  .answer-part ul { padding-left: 18px; color: var(--text2); font-size: 13.5px; }
+  .answer-part li { margin-bottom: 4px; }
+
+  /* ── STEPS ── */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    counter-increment: step;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { color: var(--text2); font-size: 14px; }
+  .step-content strong { color: var(--text); }
+
+  /* ── QUICK REVISION ── */
+  .revision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .rev-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    border-top: 3px solid;
+  }
+  .rev-card.blue { border-top-color: var(--accent); }
+  .rev-card.purple { border-top-color: var(--accent2); }
+  .rev-card.green { border-top-color: var(--accent3); }
+  .rev-card.orange { border-top-color: var(--accent4); }
+  .rev-card.pink { border-top-color: var(--accent5); }
+  .rev-card.warn { border-top-color: var(--warn); }
+
+  .rev-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .rev-card ul { padding-left: 16px; }
+  .rev-card li { color: var(--text2); font-size: 13px; margin-bottom: 4px; }
+  .rev-card li strong { color: var(--text); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 32px 0;
+  }
+
+  /* ── COMPARISON BOX ── */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .comp-side {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .comp-side h4 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .comp-good h4 { color: var(--accent3); }
+  .comp-bad h4 { color: var(--danger); }
+  .comp-side ul { padding-left: 16px; }
+  .comp-side li { font-size: 13px; color: var(--text2); margin-bottom: 4px; }
+
+  p { margin-bottom: 10px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { display: none; }
+    .main { padding: 24px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .comparison { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-badge">📚 Exam Prep • OS 2301CS601</div>
+  <h1>Unit 3: Inter-process<br>Communication & Deadlock</h1>
+  <p>Complete exam-ready notes — from zero to exam hall confidence. Theory, analogies, keywords, and structured answers.</p>
+  <div class="tags">
+    <span class="tag tag-blue">IPC & Race Conditions</span>
+    <span class="tag tag-purple">Semaphores</span>
+    <span class="tag tag-green">Producer-Consumer</span>
+    <span class="tag tag-orange">Classical IPC Problems</span>
+    <span class="tag tag-pink">Deadlock</span>
+    <span class="tag tag-blue">Banker's Algorithm</span>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<nav class="toc">
+  <h3>📋 Contents</h3>
+  <div class="toc-section"><a href="#s1">1. IPC Basics</a></div>
+  <div class="toc-section toc-sub"><a href="#s1a">Race Conditions</a></div>
+  <div class="toc-section toc-sub"><a href="#s1b">Critical Section</a></div>
+  <div class="toc-section toc-sub"><a href="#s1c">Mutual Exclusion</a></div>
+  <div class="toc-section"><a href="#s2">2. Mutual Exclusion Methods</a></div>
+  <div class="toc-section toc-sub"><a href="#s2a">Disable Interrupts</a></div>
+  <div class="toc-section toc-sub"><a href="#s2b">Shared Lock Variable</a></div>
+  <div class="toc-section toc-sub"><a href="#s2c">Strict Alteration</a></div>
+  <div class="toc-section toc-sub"><a href="#s2d">TSL Instruction</a></div>
+  <div class="toc-section toc-sub"><a href="#s2e">Dekker's Solution</a></div>
+  <div class="toc-section toc-sub"><a href="#s2f">Peterson's Solution</a></div>
+  <div class="toc-section"><a href="#s3">3. Producer-Consumer</a></div>
+  <div class="toc-section"><a href="#s4">4. Semaphores</a></div>
+  <div class="toc-section"><a href="#s5">5. Classical IPC Problems</a></div>
+  <div class="toc-section toc-sub"><a href="#s5a">Readers-Writers</a></div>
+  <div class="toc-section toc-sub"><a href="#s5b">Dining Philosophers</a></div>
+  <div class="toc-section"><a href="#s6">6. Monitor</a></div>
+  <div class="toc-section"><a href="#s7">7. Mutex</a></div>
+  <div class="toc-section"><a href="#s8">8. Pipes & Message Passing</a></div>
+  <div class="toc-section"><a href="#s9">9. Barrier & Signal</a></div>
+  <div class="toc-section"><a href="#s10">10. Deadlock</a></div>
+  <div class="toc-section toc-sub"><a href="#s10a">Detection & Recovery</a></div>
+  <div class="toc-section toc-sub"><a href="#s10b">Banker's Algorithm</a></div>
+  <div class="toc-section toc-sub"><a href="#s10c">Prevention</a></div>
+  <div class="toc-section"><a href="#revision">⚡ Quick Revision</a></div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main class="main">
+
+<!-- ══════════════════════════════════════
+     SECTION 1: IPC BASICS
+══════════════════════════════════════ -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-number num-blue">1</div>
+    <h2>IPC, Race Conditions, Critical Section & Mutual Exclusion</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition — IPC</div>
+    <p><strong>Inter-Process Communication (IPC)</strong> is the mechanism that allows processes to communicate and synchronize with each other while executing concurrently in an operating system. Since processes have <strong>separate address spaces</strong>, they cannot directly access each other's data — IPC provides a safe, controlled channel.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🔵 Independent Process</h3>
+      <p>Cannot affect or be affected by other processes. Works on its own data.</p>
+      <p style="color:#94a3b8;font-size:13px;">Examples: Calculator, offline music player, text editor</p>
+    </div>
+    <div class="card">
+      <h3>🟠 Cooperating Process</h3>
+      <p>Can affect or be affected by other processes. Needs IPC for coordination.</p>
+      <p style="color:#94a3b8;font-size:13px;">Examples: Web browser + download manager, printer spooler</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📡 IPC Models</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Feature</th><th>Shared Memory</th><th>Message Passing</th></tr>
+        <tr><td>Speed</td><td><span class="kw-green">Very Fast</span></td><td><span class="kw-red">Slow</span></td></tr>
+        <tr><td>Kernel involvement</td><td>Only during setup</td><td>Always</td></tr>
+        <tr><td>Synchronization needed</td><td>Yes (required)</td><td>No</td></tr>
+        <tr><td>Complexity</td><td>High</td><td>Low</td></tr>
+        <tr><td>Best for</td><td>Large data transfer</td><td>Small messages</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧠 Real-World Analogy</div>
+    <p><strong>Shared Memory</strong> → Two people editing the same Google Doc simultaneously (fast, but needs coordination).</p>
+    <p style="margin-top:8px;"><strong>Message Passing</strong> → Sending WhatsApp messages to each other (slower, but safe and organized).</p>
+  </div>
+
+  <!-- Race Conditions -->
+  <div id="s1a" style="padding-top:16px;"></div>
+  <div class="card">
+    <h3>⚡ Race Condition</h3>
+    <p>A situation where several processes access and manipulate <span class="kw">shared data concurrently</span>, and the final result depends on which process finishes last.</p>
+    <h4>Why it occurs — ALL 3 must be true:</h4>
+    <ul>
+      <li>Shared resource exists (variable, file, memory, printer)</li>
+      <li>Concurrent execution (processes run in parallel or interleaved)</li>
+      <li>No proper synchronization (no lock, semaphore, mutex)</li>
+    </ul>
+    <h4>Classic Example:</h4>
+    <p>Shared variable <code>x = 5</code>. Two processes do <code>x = x + 1</code>.</p>
+    <p>If both read x=5 before either writes back: both write 6. Final value = <span class="kw-red">6 ❌</span> (should be <span class="kw-green">7 ✔</span>)</p>
+  </div>
+
+  <div class="box box-memory">
+    <div class="box-label">🧠 Memory Trick</div>
+    <p><strong>Race Condition = 3C's:</strong> <span class="kw">Concurrent</span> access + <span class="kw">Common</span> resource + no <span class="kw">Control</span></p>
+  </div>
+
+  <!-- Critical Section -->
+  <div id="s1b" style="padding-top:16px;"></div>
+  <div class="card">
+    <h3>🔒 Critical Section (Critical Region)</h3>
+    <p>The part of a program where <span class="kw">shared resources are accessed</span>. Must not be executed by more than one process at a time.</p>
+  </div>
+
+  <!-- Mutual Exclusion -->
+  <div id="s1c" style="padding-top:16px;"></div>
+  <div class="card">
+    <h3>🛡️ Mutual Exclusion</h3>
+    <p>A way of ensuring that if one process is using a shared variable or file, <span class="kw">other processes are excluded</span> from doing the same thing.</p>
+    <h4>4 Conditions for a Good Solution:</h4>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Mutual Exclusion:</strong> No two processes in critical section simultaneously.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Bounded Waiting:</strong> No process waits forever to enter critical section.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Progress:</strong> No process outside critical region blocks others.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Arbitrary Speed:</strong> No assumption about relative speed of processes.</div></div>
+    </div>
+  </div>
+
+  <div class="box box-memory">
+    <div class="box-label">🧠 Memory Trick — 4 conditions</div>
+    <p><strong>M-B-P-A:</strong> <span class="kw">M</span>utual exclusion → <span class="kw">B</span>ounded waiting → <span class="kw">P</span>rogress → <span class="kw">A</span>rbitrary speed</p>
+    <p style="margin-top:6px;">Mnemonic: <em>"<strong>M</strong>y <strong>B</strong>oss <strong>P</strong>ays <strong>A</strong>nyway"</em></p>
+  </div>
+
+  <div class="q-section">
+    <h3>🎯 Exam Questions — Section 1</h3>
+    <div class="q-item"><span class="q-mark q-3">3M</span> Define: Mutual Exclusion, Critical Section, Race Condition</div>
+    <div class="q-item"><span class="q-mark q-3">3M</span> What is IPC? Explain models of IPC with a comparison.</div>
+    <div class="q-item"><span class="q-mark q-4">4M</span> What is Race Condition? When does it occur? Give an example.</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> What is the critical section problem? List and explain four conditions that a good solution must satisfy.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 2: MUTUAL EXCLUSION METHODS
+══════════════════════════════════════ -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-number num-purple">2</div>
+    <h2>Mutual Exclusion with Busy Waiting</h2>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-label">⚠️ What is Busy Waiting?</div>
+    <p><span class="kw">Busy waiting</span> (spin waiting) = A process continuously tests a variable in a loop, waiting for some condition. It <strong>wastes CPU time</strong> doing nothing useful.</p>
+  </div>
+
+  <!-- Disabling Interrupts -->
+  <div id="s2a" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>2.1 🔌 Disabling Interrupts <span class="tag tag-orange" style="font-size:11px;padding:2px 8px;">Hardware</span></h3>
+    <p>Temporarily stop the CPU from responding to hardware interrupts before entering critical section. Re-enable after exiting.</p>
+    <div class="code-block">
+<pre><span class="code-keyword">while</span> (true) {
+    &lt;disable interrupts&gt;;   <span class="code-comment">// No context switch possible</span>
+    &lt;critical section&gt;;
+    &lt;enable interrupts&gt;;
+    &lt;remainder section&gt;;
+}</pre>
+    </div>
+    <h4>❌ Problems:</h4>
+    <ul>
+      <li>Dangerous to give users power to disable interrupts</li>
+      <li>If process disables and never re-enables → system crash</li>
+      <li>On multiprocessor: only affects ONE CPU, other CPUs still run</li>
+    </ul>
+    <div class="box box-tip" style="margin-top:12px;margin-bottom:0;">
+      <div class="box-label">✅ When Used in Modern OS</div>
+      <p>Updating run queue, context switching (PCB updates), accessing device registers</p>
+    </div>
+  </div>
+
+  <!-- Shared Lock Variable -->
+  <div id="s2b" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>2.2 🔐 Shared Lock Variable <span class="tag tag-purple" style="font-size:11px;padding:2px 8px;">Software</span></h3>
+    <p>A shared variable <span class="kw">lock</span> (0 or 1). Process checks lock before entering critical section.</p>
+    <ul>
+      <li>lock = 0 → Set to 1, enter critical section, set to 0 on exit</li>
+      <li>lock = 1 → Wait until it becomes 0</li>
+    </ul>
+    <div class="box box-danger" style="margin-top:12px;margin-bottom:0;">
+      <div class="box-label">❌ Fatal Flaw</div>
+      <p>Has a race condition! If Process A sees lock=0, gets context-switched before setting it to 1, then Process B also sees lock=0 and enters — <strong>both end up in critical section</strong>. Violates mutual exclusion!</p>
+    </div>
+  </div>
+
+  <!-- Strict Alteration -->
+  <div id="s2c" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>2.3 🔄 Strict Alteration <span class="tag tag-purple" style="font-size:11px;padding:2px 8px;">Software</span></h3>
+    <p>An integer <span class="kw">turn</span> keeps track of whose turn it is. Processes alternate turns strictly.</p>
+    <div class="code-block">
+<pre><span class="code-comment">// Process 0</span>
+<span class="code-keyword">while</span> (TRUE) {
+    <span class="code-keyword">while</span> (turn != 0);  <span class="code-comment">// busy wait</span>
+    critical_region();
+    turn = 1;           <span class="code-comment">// give turn to P1</span>
+    noncritical_region();
+}</pre>
+    </div>
+    <div class="table-wrap" style="margin-top:10px;">
+      <table>
+        <tr><th>✅ Achieves</th><th>❌ Violates</th></tr>
+        <tr><td>Mutual Exclusion</td><td>Progress (P0 waits even if P1 is in non-critical region)</td></tr>
+        <tr><td>—</td><td>Busy Waiting (wastes CPU)</td></tr>
+        <tr><td>—</td><td>Only 2 processes</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TSL -->
+  <div id="s2d" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>2.4 🔧 TSL Instruction <span class="tag tag-orange" style="font-size:11px;padding:2px 8px;">Hardware</span></h3>
+    <p><span class="kw">Test and Set Lock</span> — reads memory word into register AND stores a nonzero value atomically (indivisible operation). No other CPU can access memory until TSL finishes.</p>
+    <div class="code-block">
+<pre>enter_region:
+    TSL REGISTER, LOCK   <span class="code-comment">; copy lock → register, set lock = 1</span>
+    CMP REGISTER, #0     <span class="code-comment">; was lock zero?</span>
+    JNE enter_region     <span class="code-comment">; if nonzero, lock busy → loop</span>
+    RET                  <span class="code-comment">; enter critical section</span>
+
+leave_region:
+    MOVE LOCK, #0        <span class="code-comment">; set lock = 0</span>
+    RET</pre>
+    </div>
+    <div class="box box-tip" style="margin-top:12px;margin-bottom:0;">
+      <div class="box-label">✅ Key Advantage</div>
+      <p>The read-set operation is <strong>atomic</strong> — guaranteed indivisible. This eliminates the race condition of shared lock variable.</p>
+    </div>
+  </div>
+
+  <!-- Dekker's -->
+  <div id="s2e" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>2.5 🧮 Dekker's Solution <span class="tag tag-purple" style="font-size:11px;padding:2px 8px;">Software</span></h3>
+    <p>Earliest software solution. Uses two shared variables: <span class="kw">wants_to_enter[2]</span> (flags) and <span class="kw">turn</span> (tie-breaker).</p>
+    <h4>How it works:</h4>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content">Process sets its flag = true (wants to enter)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">If both want to enter, <strong>turn variable</strong> decides who goes first</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">Losing process waits (busy wait) for its turn</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content">After leaving critical section, yields turn to other process</div></div>
+    </div>
+    <h4>Properties:</h4>
+    <ul>
+      <li>✅ Mutual Exclusion, Progress, Bounded Waiting</li>
+      <li>❌ Only 2 processes, busy waiting, complex code</li>
+    </ul>
+  </div>
+
+  <!-- Peterson's -->
+  <div id="s2f" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>2.6 🎯 Peterson's Solution <span class="tag tag-purple" style="font-size:11px;padding:2px 8px;">Software</span></h3>
+    <p>Simpler and cleaner than Dekker's. Uses <span class="kw">interested[N]</span> and <span class="kw">turn</span>. No hardware support needed.</p>
+    <div class="code-block">
+<pre><span class="code-keyword">void</span> <span class="code-fn">enter_region</span>(int process) {
+    int other = 1 - process;      <span class="code-comment">// the OTHER process</span>
+    interested[process] = TRUE;   <span class="code-comment">// I want to enter</span>
+    turn = process;               <span class="code-comment">// set turn to me</span>
+    <span class="code-keyword">while</span> (turn == process && interested[other] == TRUE)
+        ; <span class="code-comment">// wait (busy wait)</span>
+}
+
+<span class="code-keyword">void</span> <span class="code-fn">leave_region</span>(int process) {
+    interested[process] = FALSE;  <span class="code-comment">// I'm leaving</span>
+}</pre>
+    </div>
+    <h4>Limitations:</h4>
+    <ul>
+      <li>Only 2 processes</li>
+      <li>Busy waiting wastes CPU</li>
+      <li>Not for modern multi-core (memory consistency issues)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📊 Comparison of All Methods</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Method</th><th>Type</th><th>Mutual Exclusion</th><th>Progress</th><th>Bounded Wait</th><th>Busy Wait</th></tr>
+        <tr><td>Disable Interrupts</td><td>HW</td><td>✅</td><td>✅</td><td>❌</td><td>No</td></tr>
+        <tr><td>Shared Lock Variable</td><td>SW</td><td>❌</td><td>✅</td><td>❌</td><td>Yes</td></tr>
+        <tr><td>Strict Alteration</td><td>SW</td><td>✅</td><td>❌</td><td>✅</td><td>Yes</td></tr>
+        <tr><td>TSL / XCHG</td><td>HW</td><td>✅</td><td>✅</td><td>✅</td><td>Yes</td></tr>
+        <tr><td>Dekker's</td><td>SW</td><td>✅</td><td>✅</td><td>✅</td><td>Yes</td></tr>
+        <tr><td>Peterson's</td><td>SW</td><td>✅</td><td>✅</td><td>✅</td><td>Yes</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-label">⚠️ Priority Inversion Problem</div>
+    <p>High-priority process H waits for low-priority process L to leave critical section. But since H has higher priority, the CPU never schedules L → L never exits → H loops forever. <strong>Both get stuck!</strong></p>
+  </div>
+
+  <div class="q-section">
+    <h3>🎯 Exam Questions — Section 2</h3>
+    <div class="q-item"><span class="q-mark q-3">3M</span> Explain the problem with Disabling Interrupts approach.</div>
+    <div class="q-item"><span class="q-mark q-3">3M</span> What is busy waiting? What are its disadvantages?</div>
+    <div class="q-item"><span class="q-mark q-4">4M</span> Explain Strict Alteration. What conditions does it satisfy/violate?</div>
+    <div class="q-item"><span class="q-mark q-4">4M</span> Explain TSL instruction for achieving mutual exclusion.</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> What is critical section problem? Write Peterson's solution for the same.</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> Explain Dekker's Algorithm with shared variables and its properties.</div>
+  </div>
+
+  <div class="answer-7">
+    <h4>📝 7-Mark Answer Structure: Peterson's Solution</h4>
+    <div class="answer-part intro">
+      <h5>Introduction (1 mark)</h5>
+      <p>The Critical Section problem requires that only one process accesses shared resources at a time. Peterson's solution is a classic software-based algorithm that solves this problem for two processes without hardware support.</p>
+    </div>
+    <div class="answer-part body">
+      <h5>Explanation (5 marks)</h5>
+      <ul>
+        <li><strong>Shared Variables:</strong> <code>interested[2]</code> — flags showing interest; <code>turn</code> — tie-breaker</li>
+        <li><strong>enter_region:</strong> Set flag=TRUE, set turn=self, then wait while other is interested AND it's your turn</li>
+        <li><strong>leave_region:</strong> Set flag=FALSE</li>
+        <li><strong>Mutual Exclusion:</strong> Only one process enters at a time</li>
+        <li><strong>Progress:</strong> If one process isn't interested, the other enters immediately</li>
+        <li><strong>Bounded Waiting:</strong> After at most one cycle, process gets entry</li>
+        <li><strong>Limitations:</strong> Only 2 processes, busy waiting, not for multicore</li>
+      </ul>
+    </div>
+    <div class="answer-part conc">
+      <h5>Conclusion (1 mark)</h5>
+      <p>Peterson's solution is a correct theoretical solution satisfying all three requirements (ME, Progress, BW), but is not used in modern OS due to busy waiting and scalability limitations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 3: PRODUCER-CONSUMER
+══════════════════════════════════════ -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-number num-green">3</div>
+    <h2>The Producer-Consumer Problem</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>Also known as the <span class="kw">Bounded Buffer Problem</span>. Two processes — <strong>Producer</strong> (puts items in buffer) and <strong>Consumer</strong> (removes items from buffer) — share a common, fixed-size buffer.</p>
+  </div>
+
+  <div class="card">
+    <h3>📦 Buffer States & Rules</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Buffer State</th><th>Producer Action</th><th>Consumer Action</th></tr>
+        <tr><td>Empty</td><td>✅ Can produce</td><td>❌ Must wait (nothing to consume)</td></tr>
+        <tr><td>Full</td><td>❌ Must wait (no space)</td><td>✅ Can consume</td></tr>
+        <tr><td>Partial</td><td>✅ Can produce</td><td>✅ Can consume</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px;">Rule: Both must <strong>not access the buffer at the same time in a conflicting way</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h3>😴 Sleep & Wakeup Approach</h3>
+    <p>Instead of busy waiting, processes go to sleep and get woken up:</p>
+    <ul>
+      <li><span class="kw">sleep()</span> — caller is blocked (suspended)</li>
+      <li><span class="kw">wakeup()</span> — wakes up a sleeping process</li>
+    </ul>
+    <div class="box box-danger" style="margin-top:12px;margin-bottom:0;">
+      <div class="box-label">❌ Race Condition in Sleep/Wakeup</div>
+      <p><strong>The Problem:</strong> Consumer reads count=0, about to sleep. Context switch happens. Producer adds item, sends wakeup — but consumer isn't sleeping yet! Wakeup signal is <strong>lost</strong>. Consumer then sleeps permanently. Producer eventually fills buffer and sleeps too. <strong>Deadlock!</strong></p>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧠 Real-World Analogy</div>
+    <p><strong>YouTube Streaming:</strong> Network thread (Producer) downloads video chunks. Media player (Consumer) plays frames. Buffer = RAM video buffer.</p>
+    <p style="margin-top:6px;"><strong>Buffer Empty</strong> → "Buffering..." shown. <strong>Buffer Full</strong> → Download pauses.</p>
+  </div>
+
+  <div class="q-section">
+    <h3>🎯 Exam Questions — Section 3</h3>
+    <div class="q-item"><span class="q-mark q-3">3M</span> What is the Producer-Consumer problem? Explain with a diagram.</div>
+    <div class="q-item"><span class="q-mark q-4">4M</span> Explain the problem with sleep & wakeup solution for Producer-Consumer.</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> Explain Producer-Consumer problem using Semaphore with code.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 4: SEMAPHORES
+══════════════════════════════════════ -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-number num-orange">4</div>
+    <h2>Semaphores</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>A <span class="kw">semaphore</span> is a variable used in operating systems to control access to shared resources by multiple processes. It eliminates busy waiting by using sleep/wakeup primitives.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🔵 Binary Semaphore</h3>
+      <p>Values: 0 or 1 only. Used for mutual exclusion (like a mutex).</p>
+      <p style="font-size:13px;color:#94a3b8;">Methods: up/down or lock/unlock</p>
+    </div>
+    <div class="card">
+      <h3>🟠 Counting Semaphore</h3>
+      <p>Can have values greater than 1. Used to control access to a pool of resources.</p>
+      <p style="font-size:13px;color:#94a3b8;">E.g., available = 4 printer slots</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚙️ Semaphore Operations</h3>
+    <div class="code-block">
+<pre><span class="code-fn">wait</span>(S):           <span class="code-comment">// P operation — "Probeer" (try)</span>
+    S = S - 1
+    <span class="code-keyword">if</span> S &lt; 0: block this process (put to sleep)
+
+<span class="code-fn">signal</span>(S):         <span class="code-comment">// V operation — "Verhoog" (increment)</span>
+    S = S + 1
+    <span class="code-keyword">if</span> S &lt;= 0: wake up one blocked process</pre>
+    </div>
+    <h4>Example with S=1 (Binary Semaphore):</h4>
+    <ul>
+      <li>P1 calls wait(S): S = 0 → P1 enters critical section</li>
+      <li>P2 calls wait(S): S = -1 → P2 is BLOCKED (sleeps)</li>
+      <li>P1 calls signal(S): S = 0 → P2 is WOKEN UP</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🏭 Producer-Consumer using Semaphore</h3>
+    <div class="code-block">
+<pre>semaphore mutex = 1;   <span class="code-comment">// mutual exclusion for buffer</span>
+semaphore empty = N;   <span class="code-comment">// empty slots (starts = N)</span>
+semaphore full = 0;    <span class="code-comment">// filled slots (starts = 0)</span>
+
+<span class="code-fn">Producer</span>:             <span class="code-fn">Consumer</span>:
+  down(&empty);          down(&full);
+  down(&mutex);          down(&mutex);
+  insert_item();         remove_item();
+  up(&mutex);            up(&mutex);
+  up(&full);             up(&empty);</pre>
+    </div>
+    <div class="box box-tip" style="margin-top:12px;margin-bottom:0;">
+      <div class="box-label">🔑 Key Insight — 3 Semaphores</div>
+      <p><strong>mutex</strong>: ensures only one accesses buffer at a time | <strong>empty</strong>: tracks free slots | <strong>full</strong>: tracks filled slots. This eliminates busy waiting AND race conditions!</p>
+    </div>
+  </div>
+
+  <div class="box box-memory">
+    <div class="box-label">🧠 Memory Trick</div>
+    <p><strong>wait = P = Pessimistic (subtract, maybe block) | signal = V = Victory (add, maybe wake)</strong></p>
+  </div>
+
+  <div class="q-section">
+    <h3>🎯 Exam Questions — Section 4</h3>
+    <div class="q-item"><span class="q-mark q-3">3M</span> What is Semaphore? What are its types?</div>
+    <div class="q-item"><span class="q-mark q-4">4M</span> Explain wait() and signal() operations on semaphore with example.</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> What is Semaphore? Give implementation of Bounded Buffer Producer-Consumer Problem using Semaphore.</div>
+  </div>
+
+  <div class="answer-7">
+    <h4>📝 7-Mark Answer: Semaphore + Producer-Consumer</h4>
+    <div class="answer-part intro">
+      <h5>Introduction</h5>
+      <p>A semaphore is a synchronization tool that uses integer variables with atomic wait(P) and signal(V) operations. It solves the Producer-Consumer problem without busy waiting.</p>
+    </div>
+    <div class="answer-part body">
+      <h5>Explanation</h5>
+      <ul>
+        <li><strong>Three semaphores:</strong> mutex=1 (mutual exclusion), empty=N (free slots), full=0 (items available)</li>
+        <li><strong>Producer:</strong> wait(empty) → wait(mutex) → insert → signal(mutex) → signal(full)</li>
+        <li><strong>Consumer:</strong> wait(full) → wait(mutex) → remove → signal(mutex) → signal(empty)</li>
+        <li><strong>Mutual exclusion:</strong> mutex ensures only one in buffer at a time</li>
+        <li><strong>No overflow:</strong> wait(empty) blocks producer when buffer is full</li>
+        <li><strong>No underflow:</strong> wait(full) blocks consumer when buffer is empty</li>
+        <li><strong>No busy waiting:</strong> Blocked processes sleep until woken</li>
+      </ul>
+    </div>
+    <div class="answer-part conc">
+      <h5>Conclusion</h5>
+      <p>The semaphore-based solution correctly handles all six requirements: mutual exclusion, no overflow/underflow, no busy waiting, no starvation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 5: CLASSICAL IPC PROBLEMS
+══════════════════════════════════════ -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-number num-pink">5</div>
+    <h2>Classical IPC Problems</h2>
+  </div>
+
+  <!-- Readers-Writers -->
+  <div id="s5a" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>📖 5.1 Readers-Writers Problem</h3>
+    <p>A shared resource (database/file) is accessed by two types: <span class="kw-green">Readers</span> (only read) and <span class="kw-red">Writers</span> (modify data).</p>
+    <h4>Rules:</h4>
+    <ul>
+      <li>✅ Multiple readers can read <strong>simultaneously</strong></li>
+      <li>❌ Only ONE writer can write at a time</li>
+      <li>❌ When writer is writing → no reader allowed</li>
+      <li>❌ When readers are reading → no writer allowed</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>⚙️ Implementation</h3>
+    <div class="code-block">
+<pre>semaphore mutex = 1;   <span class="code-comment">// controls reader_count</span>
+semaphore db = 1;      <span class="code-comment">// controls database access</span>
+int reader_count = 0;  <span class="code-comment">// current readers</span>
+
+<span class="code-fn">Reader</span>:
+  down(&mutex);
+  reader_count++;
+  <span class="code-keyword">if</span> (reader_count == 1) down(&db); <span class="code-comment">// first reader locks DB</span>
+  up(&mutex);
+  read_database();
+  down(&mutex);
+  reader_count--;
+  <span class="code-keyword">if</span> (reader_count == 0) up(&db);   <span class="code-comment">// last reader unlocks DB</span>
+  up(&mutex);
+
+<span class="code-fn">Writer</span>:
+  down(&db);     <span class="code-comment">// exclusive access</span>
+  write_db();
+  up(&db);</pre>
+    </div>
+    <div class="box box-tip" style="margin-top:12px;margin-bottom:0;">
+      <div class="box-label">🔑 Key Logic</div>
+      <p>First reader locks database (blocks writers). Last reader unlocks it (allows writers). Any number of readers in between share the database safely.</p>
+    </div>
+  </div>
+
+  <!-- Dining Philosophers -->
+  <div id="s5b" style="padding-top:16px;"></div>
+  <div class="card">
+    <h3>🍝 5.2 Dining Philosophers Problem</h3>
+    <p>5 philosophers sit at a round table, alternating between <strong>thinking</strong> and <strong>eating</strong>. Each needs <strong>2 forks</strong> (left + right). Only 5 forks total.</p>
+    <div class="box box-analogy" style="margin-top:12px;">
+      <div class="box-label">🧠 Why It's a Synchronization Problem</div>
+      <p>If all 5 philosophers pick up their left fork simultaneously → all wait for right fork → <strong>Deadlock!</strong></p>
+    </div>
+    <h4>States of each philosopher:</h4>
+    <ul>
+      <li><span class="kw">THINKING</span> (0) — not hungry</li>
+      <li><span class="kw">HUNGRY</span> (1) — trying to get forks</li>
+      <li><span class="kw">EATING</span> (2) — has both forks, eating</li>
+    </ul>
+    <h4>Solution uses:</h4>
+    <ul>
+      <li><code>mutex</code> — for mutual exclusion when changing states</li>
+      <li><code>s[N]</code> — one semaphore per philosopher (to block if forks unavailable)</li>
+      <li><code>test(i)</code> — checks if philosopher i can eat (both neighbors not eating)</li>
+    </ul>
+  </div>
+
+  <div class="q-section">
+    <h3>🎯 Exam Questions — Section 5</h3>
+    <div class="q-item"><span class="q-mark q-4">4M</span> Explain Readers-Writers problem and its synchronization rules.</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> What is Semaphore? Give implementation of Readers-Writers Problem using Semaphore.</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> Explain Dining Philosopher problem. Give its solution using Semaphore.</div>
+  </div>
+
+  <div class="answer-7">
+    <h4>📝 7-Mark Answer: Readers-Writers with Semaphore</h4>
+    <div class="answer-part intro">
+      <h5>Introduction</h5>
+      <p>The Readers-Writers problem models access to a shared database by readers (read-only) and writers (modify). It requires concurrent reads but exclusive writes.</p>
+    </div>
+    <div class="answer-part body">
+      <h5>Explanation</h5>
+      <ul>
+        <li><strong>Variables:</strong> mutex=1 (protect reader_count), db=1 (protect database), reader_count=0</li>
+        <li><strong>Reader entry:</strong> lock mutex → increment reader_count → if first reader, lock db → unlock mutex</li>
+        <li><strong>Reader exit:</strong> lock mutex → decrement reader_count → if last reader, unlock db → unlock mutex</li>
+        <li><strong>Writer:</strong> simply wait(db) → write → signal(db)</li>
+        <li><strong>Advantage:</strong> Multiple readers can read simultaneously</li>
+        <li><strong>Reader priority:</strong> Writers wait as long as any reader is active</li>
+        <li><strong>Starvation risk:</strong> Writers may starve if readers continuously enter</li>
+      </ul>
+    </div>
+    <div class="answer-part conc">
+      <h5>Conclusion</h5>
+      <p>The semaphore solution correctly implements reader priority while maintaining mutual exclusion for writers, solving the readers-writers synchronization problem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 6: MONITOR
+══════════════════════════════════════ -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-number num-blue">6</div>
+    <h2>Monitor</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>A <span class="kw">monitor</span> is a higher-level synchronization primitive — a collection of procedures, variables, and data structures grouped together in a special module. <strong>Only one process can be active in a monitor at any instant</strong> (mutual exclusion is automatic).</p>
+  </div>
+
+  <div class="card">
+    <h3>🏗️ Key Properties of Monitor</h3>
+    <ul>
+      <li>Processes can call monitor procedures freely</li>
+      <li>Cannot directly access monitor's internal data from outside</li>
+      <li>Only ONE process active at a time inside monitor</li>
+      <li>Uses <span class="kw">condition variables</span> with <code>wait</code> and <code>signal</code> operations</li>
+    </ul>
+    <h4>Condition Variable Operations:</h4>
+    <ul>
+      <li><code>wait(cond)</code> — process blocks, releases monitor for others</li>
+      <li><code>signal(cond)</code> — wakes up ONE waiting process; signal must be LAST statement</li>
+    </ul>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧠 Analogy</div>
+    <p>A monitor is like a <strong>one-toilet restroom</strong> — only one person inside at a time, door locks automatically. Others wait outside and are signalled when the door opens.</p>
+  </div>
+
+  <div class="q-section">
+    <h3>🎯 Exam Questions — Section 6</h3>
+    <div class="q-item"><span class="q-mark q-3">3M</span> What is a Monitor? What are its key properties?</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> Explain Monitor with algorithm. Explain Monitor solution for Producer-Consumer.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 7: MUTEX
+══════════════════════════════════════ -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-number num-purple">7</div>
+    <h2>Mutex</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p><span class="kw">Mutex</span> = Mutual Exclusion Object. A simplified binary semaphore. Takes values 0 (locked) or 1 (unlocked). When a thread cannot acquire the mutex, it <strong>yields the CPU</strong> (calls thread_yield) rather than spinning — more efficient than TSL busy-wait.</p>
+  </div>
+
+  <div class="card">
+    <h3>Mutex vs Binary Semaphore</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Feature</th><th>Mutex</th><th>Binary Semaphore</th></tr>
+        <tr><td>Values</td><td>0 or 1</td><td>0 or 1</td></tr>
+        <tr><td>Ownership</td><td>Owned by thread (only locker unlocks)</td><td>No strict ownership</td></tr>
+        <tr><td>When busy</td><td>Calls thread_yield</td><td>Sleeps/blocks</td></tr>
+        <tr><td>Use case</td><td>Thread synchronization</td><td>Process synchronization</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 8: PIPES & MESSAGE PASSING
+══════════════════════════════════════ -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="section-number num-green">8</div>
+    <h2>Pipes and Message Passing</h2>
+  </div>
+
+  <div class="card">
+    <h3>🔧 Pipes</h3>
+    <p>A communication medium between two related processes (usually parent-child). One process writes, another reads. <span class="kw">One-way communication only</span>. Implemented as a "virtual file" in main memory.</p>
+    <h4>File Descriptors:</h4>
+    <ul>
+      <li><code>fd[0]</code> — for reading from pipe</li>
+      <li><code>fd[1]</code> — for writing into pipe</li>
+    </ul>
+    <div class="code-block">
+<pre>#include &lt;unistd.h&gt;
+int pipe(int pipedes[2]); <span class="code-comment">// returns 0 on success, -1 on failure</span>
+
+<span class="code-comment">// Parent writes, child reads:</span>
+<span class="code-keyword">if</span> (fork() != 0)
+    write(fd[1], message, strlen(message)+1); <span class="code-comment">// parent</span>
+<span class="code-keyword">else</span>
+    read(fd[0], buffer, 1024); <span class="code-comment">// child</span></pre>
+    </div>
+    <div class="box box-tip" style="margin-top:12px;margin-bottom:0;">
+      <div class="box-label">✅ Key Points</div>
+      <p>Bounded buffer. Used between related (parent-child) processes. One-directional. For bidirectional communication, two pipes needed.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📨 Message Passing</h3>
+    <p>Uses two primitives:</p>
+    <ul>
+      <li><span class="kw">send(destination, &message)</span> — send message to a process</li>
+      <li><span class="kw">receive(source, &message)</span> — receive message from a process</li>
+    </ul>
+    <p style="margin-top:10px;">No shared memory buffer — actual messages are passed. Producer-Consumer implementation: Consumer sends N empty messages to Producer initially. Producer fills each and sends back.</p>
+  </div>
+
+  <div class="q-section">
+    <h3>🎯 Exam Questions — Section 8</h3>
+    <div class="q-item"><span class="q-mark q-3">3M</span> Write short note on message passing.</div>
+    <div class="q-item"><span class="q-mark q-4">4M</span> Explain Pipes with code example. What are its limitations?</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 9: BARRIER & SIGNAL
+══════════════════════════════════════ -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="section-number num-orange">9</div>
+    <h2>Barrier and Signal</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🚧 Barrier</h3>
+      <p>Used in phase-based applications. <span class="kw">No process moves to next phase until ALL processes complete current phase.</span></p>
+      <p>A barrier is placed at the end of each phase. Processes that arrive first are blocked until all arrive.</p>
+      <div class="box box-analogy" style="margin-top:12px;margin-bottom:0;">
+        <div class="box-label">🧠 Analogy</div>
+        <p>Like a group hike — everyone must reach the checkpoint before moving to next trail segment.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📡 Signal</h3>
+      <p><span class="kw">Signals</span> are software interrupts sent to a process to indicate an important event. Process stops what it's doing and handles or ignores the signal.</p>
+      <p>Unlike hardware interrupts (handled by kernel), signals are handled by processes themselves.</p>
+      <p>Examples: SIGSEGV (seg fault), SIGBUS, SIGILL, SIGFPE</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 10: DEADLOCK
+══════════════════════════════════════ -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="section-number num-warn">10</div>
+    <h2>Deadlock</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>A <span class="kw">deadlock</span> is a situation where a set of processes are <strong>each waiting for an event that only another process in the set can cause</strong>. None of them can proceed — they're stuck forever.</p>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧠 Real-World Analogy</div>
+    <p>A traffic jam at a 4-way crossing: every car needs to move forward but is blocked by the car ahead. Nobody can move — classic circular deadlock!</p>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ 4 Conditions for Deadlock (ALL must be true)</h3>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Mutual Exclusion:</strong> Each resource assigned to exactly one process at a time.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Hold and Wait:</strong> Process holding resources can request more without releasing held ones.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>No Preemption:</strong> Resources cannot be forcibly taken from a process.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Circular Wait:</strong> Chain of processes: P1 waits for P2, P2 waits for P3, ... Pn waits for P1.</div></div>
+    </div>
+  </div>
+
+  <div class="box box-memory">
+    <div class="box-label">🧠 Memory Trick — 4 Deadlock Conditions</div>
+    <p><strong>MH-NC:</strong> <span class="kw">M</span>utual exclusion → <span class="kw">H</span>old and wait → <span class="kw">N</span>o preemption → <span class="kw">C</span>ircular wait</p>
+    <p style="margin-top:6px;">Mnemonic: <em>"<strong>M</strong>y <strong>H</strong>ouse, <strong>N</strong>o <strong>C</strong>ircus"</em></p>
+  </div>
+
+  <div class="card">
+    <h3>📋 Deadlock vs Starvation</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Aspect</th><th>Deadlock</th><th>Starvation</th></tr>
+        <tr><td>Definition</td><td>All processes wait for each other, none executes</td><td>High-priority always runs, low-priority never gets CPU</td></tr>
+        <tr><td>Also called</td><td>Circular wait</td><td>Livelock / indefinite postponement</td></tr>
+        <tr><td>Resources</td><td>Blocked by processes</td><td>Continuously used by high-priority</td></tr>
+        <tr><td>Prevention</td><td>Negate deadlock conditions</td><td>Aging (gradually increase priority)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ Strategies to Deal with Deadlock</h3>
+    <ul>
+      <li><span class="kw">Ignorance</span> (Ostrich Algorithm) — pretend it doesn't happen</li>
+      <li><span class="kw">Detection & Recovery</span> — let it happen, detect, and fix</li>
+      <li><span class="kw">Avoidance</span> — allocate resources carefully (Banker's Algorithm)</li>
+      <li><span class="kw">Prevention</span> — negate one of the 4 conditions structurally</li>
+    </ul>
+  </div>
+
+  <!-- Ostrich Algorithm -->
+  <div class="card">
+    <h3>🦅 Ostrich Algorithm (Deadlock Ignorance)</h3>
+    <p>When a storm approaches, an ostrich buries its head in the sand and pretends there's no problem. Similarly — <strong>ignore the deadlock and pretend it never occurs</strong>.</p>
+    <p>Reasonable when: deadlocks are rare, detection is hard, cost of prevention is high. Used by UNIX and Windows.</p>
+  </div>
+
+  <!-- Detection & Recovery -->
+  <div id="s10a" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>🔍 Deadlock Detection</h3>
+    <h4>For Single Resource — RAG (Resource Allocation Graph):</h4>
+    <p>Look for a <span class="kw">cycle</span> in the graph. If a cycle exists → deadlock exists.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content">Initialize empty list L. Mark all arcs as unmarked.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">Add current node to L. If node appears twice → cycle → deadlock detected!</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">If unmarked outgoing arcs exist, pick one, mark it, follow to new node → go to step 2</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content">If no outgoing arcs, dead end → backtrack to previous node</div></div>
+    </div>
+    <h4 style="margin-top:16px;">For Multiple Resources — Matrix Method:</h4>
+    <p>Variables: <strong>T</strong> (total resources), <strong>A</strong> (available/free), <strong>C</strong> (held by each process), <strong>R</strong> (still needed by each process).</p>
+    <p>Check if any process's <strong>R row ≤ A</strong>. If yes, run that process, release its C, add to A. Repeat. If some processes can never run → those are deadlocked.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔄 Deadlock Recovery Methods</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Method</th><th>Description</th><th>Problem</th></tr>
+        <tr><td><strong>Preemption</strong></td><td>Take resource from one process, give to another</td><td>Hard for many resources (e.g., printer mid-job)</td></tr>
+        <tr><td><strong>Rollback</strong></td><td>Save checkpoints. Rollback deadlocked process to safe state</td><td>Overhead of saving checkpoints</td></tr>
+        <tr><td><strong>Kill Process</strong></td><td>Kill one or more deadlocked processes</td><td>Simplest but work is lost</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Banker's Algorithm -->
+  <div id="s10b" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>🏦 Banker's Algorithm (Deadlock Avoidance)</h3>
+    <div class="box box-def" style="margin-bottom:12px;">
+      <div class="box-label">📘 Safe State</div>
+      <p>A state is <span class="kw">safe</span> if there exists at least one sequence (safe sequence) in which all processes can complete, even if all request their maximum resources immediately.</p>
+    </div>
+    <div class="box box-danger" style="margin-bottom:12px;">
+      <div class="box-label">❌ Unsafe State</div>
+      <p>An <span class="kw">unsafe state</span> doesn't necessarily mean deadlock, but there's NO guaranteed safe execution order. May lead to deadlock.</p>
+    </div>
+    <h4>Single Resource Banker's Algorithm:</h4>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content">Check if any process's <strong>need ≤ available resources</strong></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content">If yes → allocate, let process run to completion, release resources</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content">Repeat until all complete (safe) or no process can run (unsafe)</div></div>
+    </div>
+    <h4 style="margin-top:16px;">Multiple Resource Banker's Algorithm:</h4>
+    <p>Same concept but uses matrices: <strong>Allocation, Max, Need</strong> (Need = Max - Allocation), and <strong>Available</strong> vector.</p>
+    <p>Find a process where <code>Need[i] ≤ Available</code> → run it → release → update Available → repeat.</p>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧠 Banker's Algorithm Analogy</div>
+    <p>Like a bank (OS) with limited cash (resources). Customers (processes) declare maximum they'll ever need. Bank only loans if remaining resources can still satisfy all possible maximum requests. Never loans itself into a position where it can't satisfy everyone.</p>
+  </div>
+
+  <!-- Prevention -->
+  <div id="s10c" style="padding-top:8px;"></div>
+  <div class="card">
+    <h3>🛡️ Deadlock Prevention — Attack Each Condition</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Condition</th><th>Attack Method</th><th>Problem</th></tr>
+        <tr><td>Mutual Exclusion</td><td>Allow sharing (multiple processes use resource)</td><td>Impossible for some resources (printer, CD-ROM)</td></tr>
+        <tr><td>Hold and Wait</td><td>Request ALL resources before starting</td><td>Process may not know all resources needed; wasteful</td></tr>
+        <tr><td>No Preemption</td><td>Allow forcible resource taking</td><td>Not possible for all resources (printer half-done)</td></tr>
+        <tr><td>Circular Wait</td><td><span class="kw-green">Global numbering of resources; request in order</span></td><td>Inconvenient; may not always work optimally</td></tr>
+      </table>
+    </div>
+    <div class="box box-tip" style="margin-top:12px;margin-bottom:0;">
+      <div class="box-label">✅ Best Practical Prevention</div>
+      <p>Attack <strong>Circular Wait</strong> by global resource ordering. Assign numbers to all resources. Processes must request resources in increasing numerical order only. This guarantees no cycle can form.</p>
+    </div>
+  </div>
+
+  <div class="q-section">
+    <h3>🎯 Exam Questions — Section 10</h3>
+    <div class="q-item"><span class="q-mark q-3">3M</span> What is RAG? Explain briefly.</div>
+    <div class="q-item"><span class="q-mark q-3">3M</span> Differentiate between Deadlock and Starvation.</div>
+    <div class="q-item"><span class="q-mark q-4">4M</span> Which are necessary conditions for Deadlock? Explain Deadlock recovery in brief.</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> What is Deadlock? List conditions that lead to it. How can Deadlock be prevented?</div>
+    <div class="q-item"><span class="q-mark q-7">7M</span> Explain Banker's Algorithm for multiple resources with example (safe state & unsafe state).</div>
+  </div>
+
+  <div class="answer-7">
+    <h4>📝 7-Mark Answer: Deadlock — Conditions & Prevention</h4>
+    <div class="answer-part intro">
+      <h5>Introduction</h5>
+      <p>A deadlock is a situation where a set of processes each wait for an event that only another process in the set can cause, resulting in permanent blocking. All four conditions must hold simultaneously for deadlock to occur.</p>
+    </div>
+    <div class="answer-part body">
+      <h5>Four Conditions (2 marks)</h5>
+      <ul>
+        <li><strong>Mutual Exclusion:</strong> Resource assigned to exactly one process</li>
+        <li><strong>Hold and Wait:</strong> Holding resources while requesting more</li>
+        <li><strong>No Preemption:</strong> Resources can't be forcibly taken away</li>
+        <li><strong>Circular Wait:</strong> P1 waits for P2, P2 waits for P3, P3 waits for P1</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>Prevention — Attack each condition (3 marks):</strong></p>
+      <ul>
+        <li><strong>Attack ME:</strong> Allow sharing — impractical for many devices</li>
+        <li><strong>Attack H&W:</strong> Request all resources before starting — wasteful</li>
+        <li><strong>Attack No-Preemption:</strong> Take resources forcibly — causes data corruption</li>
+        <li><strong>Attack Circular Wait:</strong> Global numbering, request in order — BEST solution</li>
+      </ul>
+    </div>
+    <div class="answer-part conc">
+      <h5>Conclusion</h5>
+      <p>The most practical deadlock prevention is attacking the circular wait condition through global resource numbering, as other methods have serious drawbacks for real systems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     QUICK REVISION
+══════════════════════════════════════ -->
+<section class="section" id="revision">
+  <div class="section-header">
+    <div class="section-number num-warn">⚡</div>
+    <h2>Quick Revision Section</h2>
+  </div>
+
+  <div class="box box-memory">
+    <div class="box-label">🧠 Master Memory Tricks</div>
+    <ul>
+      <li><strong>4 Mutex Conditions (M-B-P-A):</strong> Mutual → Bounded → Progress → Arbitrary — <em>"My Boss Pays Anyway"</em></li>
+      <li><strong>4 Deadlock Conditions (MH-NC):</strong> Mutual → Hold&Wait → No-preemption → Circular — <em>"My House No Circus"</em></li>
+      <li><strong>Semaphore operations:</strong> wait = P = Pessimistic (subtract) | signal = V = Victory (add)</li>
+      <li><strong>3 Semaphores in P-C:</strong> mutex (access control) + empty (free slots) + full (filled slots)</li>
+      <li><strong>IPC Models:</strong> Shared Memory = Google Doc | Message Passing = WhatsApp</li>
+    </ul>
+  </div>
+
+  <div class="revision-grid">
+    <div class="rev-card blue">
+      <h4>🔵 IPC Essentials</h4>
+      <ul>
+        <li><strong>IPC</strong>: mechanisms for process communication</li>
+        <li><strong>Shared Memory</strong>: fast, needs sync</li>
+        <li><strong>Message Passing</strong>: slow, kernel mediates</li>
+        <li><strong>Race Condition</strong>: shared + concurrent + no sync</li>
+        <li><strong>Critical Section</strong>: shared resource access part</li>
+      </ul>
+    </div>
+    <div class="rev-card purple">
+      <h4>🟣 ME Methods Summary</h4>
+      <ul>
+        <li><strong>Disable Interrupts</strong>: HW, only 1 CPU, dangerous</li>
+        <li><strong>Shared Lock</strong>: SW, has race condition ❌</li>
+        <li><strong>Strict Alteration</strong>: SW, violates progress ❌</li>
+        <li><strong>TSL/XCHG</strong>: HW, atomic, correct ✅</li>
+        <li><strong>Peterson's/Dekker's</strong>: SW, 2 processes only ✅</li>
+      </ul>
+    </div>
+    <div class="rev-card green">
+      <h4>🟢 Semaphore Quick Facts</h4>
+      <ul>
+        <li><strong>wait(P)</strong>: S--, block if S&lt;0</li>
+        <li><strong>signal(V)</strong>: S++, wake if S≤0</li>
+        <li><strong>Binary</strong>: values 0 or 1</li>
+        <li><strong>Counting</strong>: values > 1</li>
+        <li><strong>P-C semaphores</strong>: mutex, empty, full</li>
+      </ul>
+    </div>
+    <div class="rev-card orange">
+      <h4>🟠 Classical Problems</h4>
+      <ul>
+        <li><strong>Producer-Consumer</strong>: bounded buffer, 3 semaphores</li>
+        <li><strong>Readers-Writers</strong>: readers share, writers exclusive</li>
+        <li><strong>Dining Philosophers</strong>: 5 philosophers, 5 forks, 2 needed</li>
+        <li>All solved using semaphores</li>
+        <li>Key: reader_count tracks concurrent readers</li>
+      </ul>
+    </div>
+    <div class="rev-card pink">
+      <h4>🩷 Monitor & Mutex</h4>
+      <ul>
+        <li><strong>Monitor</strong>: high-level, auto mutual exclusion</li>
+        <li>One process active at a time</li>
+        <li>condition vars + wait/signal</li>
+        <li><strong>Mutex</strong>: Mutual Exclusion Object</li>
+        <li>Mutex ≈ binary semaphore + ownership</li>
+      </ul>
+    </div>
+    <div class="rev-card warn">
+      <h4>⚡ Deadlock Quick Facts</h4>
+      <ul>
+        <li><strong>4 conditions</strong>: ME + H&W + No-Preempt + Circular</li>
+        <li><strong>Strategies</strong>: Ignore/Detect/Avoid/Prevent</li>
+        <li><strong>Banker's</strong>: need ≤ available → safe</li>
+        <li><strong>Prevention</strong>: attack any 1 of 4 conditions</li>
+        <li><strong>Best prevention</strong>: global resource ordering (anti-circular)</li>
+      </ul>
+    </div>
+    <div class="rev-card blue">
+      <h4>🔵 Deadlock Detection</h4>
+      <ul>
+        <li><strong>Single resource</strong>: RAG + cycle detection</li>
+        <li><strong>Multi resource</strong>: Need matrix ≤ Available vector</li>
+        <li><strong>Recovery</strong>: Preemption / Rollback / Kill</li>
+        <li><strong>Safe state</strong>: safe sequence exists</li>
+        <li><strong>Unsafe</strong>: no guaranteed sequence</li>
+      </ul>
+    </div>
+    <div class="rev-card green">
+      <h4>🟢 Pipes & Signals</h4>
+      <ul>
+        <li><strong>Pipe</strong>: one-way, parent-child, bounded</li>
+        <li>fd[0] = read, fd[1] = write</li>
+        <li><strong>Message Passing</strong>: send() + receive()</li>
+        <li><strong>Barrier</strong>: all processes wait before next phase</li>
+        <li><strong>Signal</strong>: software interrupt to process</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <h3>📌 All Important Keywords for Exam</h3>
+    <p style="line-height:2.2;">
+      <span class="kw">IPC</span> <span class="kw-green">Race Condition</span> <span class="kw">Critical Section</span> <span class="kw-orange">Mutual Exclusion</span> <span class="kw">Busy Waiting</span> <span class="kw-green">TSL</span> <span class="kw">Atomic Operation</span> <span class="kw-orange">Peterson's Solution</span> <span class="kw">Dekker's Algorithm</span> <span class="kw-green">Semaphore</span> <span class="kw">wait(P)</span> <span class="kw-orange">signal(V)</span> <span class="kw">Binary Semaphore</span> <span class="kw-green">Counting Semaphore</span> <span class="kw">Producer-Consumer</span> <span class="kw-orange">Bounded Buffer</span> <span class="kw">Readers-Writers</span> <span class="kw-green">Dining Philosophers</span> <span class="kw">Monitor</span> <span class="kw-orange">Condition Variable</span> <span class="kw">Mutex</span> <span class="kw-green">Pipe</span> <span class="kw">Message Passing</span> <span class="kw-orange">Barrier</span> <span class="kw">Signal</span> <span class="kw-red">Deadlock</span> <span class="kw-green">Safe State</span> <span class="kw-red">Unsafe State</span> <span class="kw">Banker's Algorithm</span> <span class="kw-orange">RAG</span> <span class="kw">Circular Wait</span> <span class="kw-green">Hold and Wait</span> <span class="kw">No Preemption</span> <span class="kw-orange">Starvation</span> <span class="kw">Ostrich Algorithm</span> <span class="kw-green">Resource Preemption</span> <span class="kw">Rollback</span>
+    </p>
+  </div>
+
+  <div class="box box-tip">
+    <div class="box-label">✅ Last-Minute Exam Strategy</div>
+    <ul>
+      <li><strong>3-mark Q</strong>: Definition + 2-3 key points. No need for full code.</li>
+      <li><strong>4-mark Q</strong>: Brief intro + algorithm/pseudo-code + advantages/disadvantages</li>
+      <li><strong>7-mark Q</strong>: Introduction + detailed explanation with code + properties/conditions + conclusion</li>
+      <li>Always <strong>draw a diagram</strong> for IPC models, semaphore operations, deadlock RAG</li>
+      <li>For Banker's: show the <strong>table step-by-step</strong> — marks are given per step</li>
+    </ul>
+  </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+  // Smooth active TOC highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.toc a');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.style.removeProperty('color'));
+        const active = document.querySelector(`.toc a[href="#${entry.target.id}"]`);
+        if (active) {
+          active.style.color = '#6c8eff';
+          active.style.background = 'rgba(108,142,255,0.1)';
+        }
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

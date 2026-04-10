@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 – ReactJS Hooks Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:   #16a34a; --green-l: #dcfce7;
+    --blue:    #2563eb; --blue-l:  #dbeafe;
+    --amber:   #d97706; --amber-l: #fef3c7;
+    --red:     #dc2626; --red-l:   #fee2e2;
+    --purple:  #7c3aed; --purple-l:#ede9fe;
+    --teal:    #0d9488; --teal-l:  #ccfbf1;
+    --orange:  #ea580c; --orange-l:#ffedd5;
+    --pink:    #db2777; --pink-l:  #fce7f3;
+    --ink:     #0f172a; --muted:   #64748b;
+    --line:    #e2e8f0; --bg:      #f8fafc; --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.75; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1a1f50 50%, #0d2a47 100%); color: white; padding: 60px 24px 50px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 60%, rgba(37,99,235,0.25) 0%, transparent 55%), radial-gradient(ellipse at 75% 25%, rgba(124,58,237,0.2) 0%, transparent 50%); }
+  .hero-inner { position: relative; z-index: 1; max-width: 750px; margin: 0 auto; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 6px 18px; font-size: 13px; letter-spacing: 0.05em; margin-bottom: 20px; backdrop-filter: blur(8px); }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem,6vw,3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 14px; }
+  .hero h1 span { color: #60a5fa; }
+  .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto 28px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .hero-tag { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 4px 12px; font-size: 13px; color: rgba(255,255,255,0.85); }
+
+  /* TOC */
+  .toc { max-width: 920px; margin: 32px auto 0; padding: 0 20px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; }
+  .toc-item { background: var(--white); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .toc-item:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37,99,235,0.15); }
+  .toc-num { width: 26px; height: 26px; background: var(--blue-l); color: var(--blue); border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+  /* LAYOUT */
+  .page { max-width: 920px; margin: 0 auto; padding: 20px 20px 80px; }
+
+  /* SECTION HEADER */
+  .sec-header { display: flex; align-items: center; gap: 14px; margin: 52px 0 24px; padding-bottom: 16px; border-bottom: 2px solid var(--line); }
+  .sec-icon { font-size: 2rem; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+  .sec-header h2 { font-family: 'Syne', sans-serif; font-size: 1.55rem; font-weight: 800; line-height: 1.2; }
+  .sec-header p { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+  /* CARDS */
+  .card { background: var(--white); border: 1.5px solid var(--line); border-radius: 16px; padding: 24px 26px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card p { color: #334155; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* HIGHLIGHTS */
+  .hl { border-left: 4px solid; padding: 16px 20px; border-radius: 0 12px 12px 0; margin-bottom: 16px; }
+  .hl-green  { background: var(--green-l);  border-color: var(--green);  }
+  .hl-blue   { background: var(--blue-l);   border-color: var(--blue);   }
+  .hl-amber  { background: var(--amber-l);  border-color: var(--amber);  }
+  .hl-red    { background: var(--red-l);    border-color: var(--red);    }
+  .hl-purple { background: var(--purple-l); border-color: var(--purple); }
+  .hl-teal   { background: var(--teal-l);   border-color: var(--teal);   }
+  .hl-orange { background: var(--orange-l); border-color: var(--orange); }
+  .hl-pink   { background: var(--pink-l);   border-color: var(--pink);   }
+  .hl strong { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.95rem; }
+
+  /* GRIDS */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  @media(max-width:640px){ .grid2,.grid3 { grid-template-columns: 1fr; } }
+
+  /* CODE BLOCKS */
+  .code-block { background: #0f172a; color: #e2e8f0; font-family: 'DM Mono', monospace; font-size: 0.84rem; padding: 20px 22px; border-radius: 12px; margin: 14px 0; overflow-x: auto; line-height: 1.7; }
+  .code-block .kw  { color: #f472b6; }   /* keywords: import, const, function, return */
+  .code-block .fn  { color: #60a5fa; }   /* function names / hooks */
+  .code-block .str { color: #34d399; }   /* strings */
+  .code-block .cm  { color: #94a3b8; font-style: italic; }  /* comments */
+  .code-block .nm  { color: #fb923c; }   /* numbers */
+  .code-block .jsx { color: #e2e8f0; }   /* jsx tags */
+  .code-block .var { color: #a5f3fc; }   /* variables */
+
+  /* PILLS */
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 600; margin-right: 4px; margin-bottom: 4px; }
+  .pill-green  { background: var(--green-l);  color: var(--green);  }
+  .pill-blue   { background: var(--blue-l);   color: var(--blue);   }
+  .pill-amber  { background: var(--amber-l);  color: var(--amber);  }
+  .pill-red    { background: var(--red-l);    color: var(--red);    }
+  .pill-purple { background: var(--purple-l); color: var(--purple); }
+  .pill-orange { background: var(--orange-l); color: var(--orange); }
+  .pill-teal   { background: var(--teal-l);   color: var(--teal);   }
+  .pill-pink   { background: var(--pink-l);   color: var(--pink);   }
+
+  /* TABLES */
+  .t-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1.5px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: #f1f5f9; }
+  th { padding: 11px 14px; text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: 0.03em; }
+  td { padding: 10px 14px; border-top: 1px solid var(--line); color: #334155; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* STEP LIST */
+  .steps { list-style: none; }
+  .steps li { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+  .step-n { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: white; font-size: 13px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+  .steps li p { margin: 0; }
+  .steps li strong { display: block; font-weight: 600; }
+
+  /* BULLET LIST */
+  .blist { list-style: none; }
+  .blist li { padding: 6px 0; padding-left: 22px; position: relative; color: #334155; }
+  .blist li::before { content: '→'; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+
+  /* MCQ / EXAM TIP BOX */
+  .tip-box { background: linear-gradient(135deg,#fef3c7,#fff7ed); border: 2px solid var(--amber); border-radius: 14px; padding: 18px 22px; margin: 20px 0; }
+  .tip-box .tip-title { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--amber); font-size: 0.95rem; margin-bottom: 8px; }
+  .tip-box p, .tip-box li { color: #92400e; font-size: 0.93rem; }
+
+  /* ANALOGY BOX */
+  .analogy { background: linear-gradient(135deg, #ede9fe, #f5f3ff); border: 2px solid var(--purple); border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
+  .analogy .analogy-title { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--purple); font-size: 0.95rem; margin-bottom: 6px; }
+  .analogy p { color: #4c1d95; font-size: 0.93rem; }
+
+  /* RULE CARDS */
+  .rule-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; margin: 14px 0; }
+  .rule-card { border-radius: 14px; padding: 18px 20px; }
+
+  /* HOOK BADGE */
+  .hook-badge { display: inline-block; background: #0f172a; color: #60a5fa; font-family: 'DM Mono', monospace; font-size: 0.88rem; font-weight: 600; padding: 4px 12px; border-radius: 8px; margin-bottom: 14px; }
+
+  /* COMPARISON TABLE */
+  .vs-table td:first-child { font-weight: 600; color: var(--ink); background: #f8fafc; }
+
+  /* REVISION */
+  .revision-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 14px; }
+  .rev-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .rev-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 10px; font-size: 1rem; }
+
+  footer { text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⚛️ Advanced Web Technologies · 2301CS511</div>
+    <h1>Unit 1 — <span>Hooks in ReactJS</span></h1>
+    <p>You're an ML/DL/Flutter person staring at a web exam tomorrow? No stress — this guide explains every hook like you've never seen React before 🎯</p>
+    <div class="hero-tags">
+      <span class="hero-tag">🪝 useState</span>
+      <span class="hero-tag">⚡ useEffect</span>
+      <span class="hero-tag">🌐 useContext</span>
+      <span class="hero-tag">⚙️ useCallback</span>
+      <span class="hero-tag">🧠 useMemo</span>
+      <span class="hero-tag">📌 useRef</span>
+      <span class="hero-tag">🏗️ Custom Hooks</span>
+      <span class="hero-tag">🔁 useReducer</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOC ════════════════════════════════════════════════ -->
+<div class="toc">
+  <div class="toc-grid">
+    <a href="#s0" class="toc-item"><div class="toc-num">0</div>What Are Hooks?</a>
+    <a href="#s1" class="toc-item"><div class="toc-num">1</div>useState</a>
+    <a href="#s2" class="toc-item"><div class="toc-num">2</div>useEffect</a>
+    <a href="#s3" class="toc-item"><div class="toc-num">3</div>useContext</a>
+    <a href="#s4" class="toc-item"><div class="toc-num">4</div>useActionState</a>
+    <a href="#s5" class="toc-item"><div class="toc-num">5</div>useFormStatus</a>
+    <a href="#s6" class="toc-item"><div class="toc-num">6</div>Custom Hooks</a>
+    <a href="#s7" class="toc-item"><div class="toc-num">7</div>useDebugValue</a>
+    <a href="#s8" class="toc-item"><div class="toc-num">8</div>useCallback</a>
+    <a href="#s9" class="toc-item"><div class="toc-num">9</div>useMemo</a>
+    <a href="#s10" class="toc-item"><div class="toc-num">10</div>useRef</a>
+    <a href="#s11" class="toc-item"><div class="toc-num">11</div>useTransition</a>
+    <a href="#s12" class="toc-item"><div class="toc-num">12</div>useDeferredValue</a>
+    <a href="#s13" class="toc-item"><div class="toc-num">13</div>useImperativeHandle</a>
+    <a href="#s14" class="toc-item"><div class="toc-num">14</div>useLayoutEffect</a>
+    <a href="#s15" class="toc-item"><div class="toc-num">15</div>useOptimistic</a>
+    <a href="#s16" class="toc-item"><div class="toc-num">16</div>useReducer</a>
+    <a href="#s17" class="toc-item"><div class="toc-num">17</div>useSyncExternalStore</a>
+    <a href="#s18" class="toc-item"><div class="toc-num">🔖</div>Quick Revision</a>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ══ SECTION 0: WHAT ARE HOOKS ══════════════════════════ -->
+<div class="sec-header" id="s0">
+  <div class="sec-icon" style="background:#dbeafe;">🪝</div>
+  <div>
+    <h2>Section 0: What Are Hooks? (The Big Picture)</h2>
+    <p>Start here — don't skip this, it sets the mental model for everything else</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 React Without Hooks — What Was the Problem?</div>
+  <p>Before hooks (before React 16.8, released 2019), if you wanted a component that could <strong>remember data</strong> or <strong>do something after rendering</strong>, you had to write a <strong>Class Component</strong>. Classes in React were ugly, verbose, and confusing.</p>
+  <div class="analogy">
+    <div class="analogy-title">🧠 Think of it like this (ML analogy):</div>
+    <p>Imagine you're writing a training loop. Before hooks = you had to write a whole <code>class Trainer</code> with <code>__init__</code>, <code>forward</code>, <code>backward</code> etc. <strong>After hooks</strong> = you just write a simple <code>def train():</code> function and it works with state, side effects, everything. That's what hooks did for React.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📜 3 Golden Rules of Hooks — These WILL be on the exam</div>
+  <div class="rule-grid">
+    <div class="hl hl-red" style="margin:0">
+      <strong>🔴 Rule 1</strong>
+      Hooks can ONLY be called inside <strong>React function components</strong>. Not in classes, not in random JS files.
+    </div>
+    <div class="hl hl-amber" style="margin:0">
+      <strong>🟡 Rule 2</strong>
+      Hooks must be called at the <strong>TOP LEVEL</strong> of the component. Not inside a loop, not inside a nested function.
+    </div>
+    <div class="hl hl-green" style="margin:0">
+      <strong>🟢 Rule 3</strong>
+      Hooks <strong>CANNOT be conditional</strong>. You can't write <code>if(x) { useState() }</code> — always call unconditionally.
+    </div>
+  </div>
+  <div class="tip-box" style="margin-top:16px">
+    <div class="tip-title">🪤 Exam Trap Alert!</div>
+    <p>If an MCQ shows you code with a hook inside an <code>if</code> block or a <code>for</code> loop — that's <strong>WRONG / invalid code</strong>. React will throw an error.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 All the Hooks we're covering today</div>
+  <p>
+    <span class="pill pill-blue">useState</span>
+    <span class="pill pill-blue">useEffect</span>
+    <span class="pill pill-purple">useContext</span>
+    <span class="pill pill-orange">useActionState</span>
+    <span class="pill pill-orange">useFormStatus</span>
+    <span class="pill pill-green">Custom Hook</span>
+    <span class="pill pill-teal">useDebugValue</span>
+    <span class="pill pill-teal">useCallback</span>
+    <span class="pill pill-teal">useMemo</span>
+    <span class="pill pill-red">useRef</span>
+    <span class="pill pill-amber">useTransition</span>
+    <span class="pill pill-amber">useDeferredValue</span>
+    <span class="pill pill-pink">useImperativeHandle</span>
+    <span class="pill pill-pink">useLayoutEffect</span>
+    <span class="pill pill-pink">useOptimistic</span>
+    <span class="pill pill-purple">useReducer</span>
+    <span class="pill pill-purple">useSyncExternalStore</span>
+  </p>
+</div>
+
+<!-- ══ SECTION 1: useState ══════════════════════════════════ -->
+<div class="sec-header" id="s1">
+  <div class="sec-icon" style="background:#dbeafe;">📦</div>
+  <div>
+    <h2>Section 1: useState — The Memory Hook</h2>
+    <p>How a component "remembers" data between renders</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧠 The Core Idea</div>
+  <div class="hook-badge">useState</div>
+  <p>In React, when a component renders, all your variables are reset to their default values. You lose everything. <strong>useState</strong> is a special box that survives re-renders — React remembers what's inside it.</p>
+  <div class="analogy">
+    <div class="analogy-title">💡 ML Analogy</div>
+    <p>Think of <code>useState</code> like a <strong>model checkpoint</strong>. Even if you restart the epoch (re-render), the checkpoint saves your weights (state). Normal Python variables would be lost, but the checkpoint persists.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 How to Use useState</div>
+  <p><strong>Step 1:</strong> Import it from react</p>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useState</span> } <span class="kw">from</span> <span class="str">'react'</span>;</div>
+
+  <p><strong>Step 2:</strong> Initialize state inside your component. This gives you two things back — the current value, and a setter function.</p>
+  <div class="code-block"><span class="kw">const</span> [ <span class="var">count</span>, <span class="fn">setCount</span> ] = <span class="fn">useState</span>(<span class="nm">0</span>);
+<span class="cm">// count = current value (starts at 0)</span>
+<span class="cm">// setCount = the function to update it</span></div>
+
+  <p><strong>Step 3:</strong> Read and update state</p>
+  <div class="code-block"><span class="cm">// ✅ CORRECT way to update state</span>
+<span class="fn">setCount</span>(<span class="nm">20</span>);
+
+<span class="cm">// ❌ WRONG — this won't trigger a re-render!</span>
+<span class="var">count</span> = <span class="nm">20</span>;</div>
+
+  <div class="tip-box">
+    <div class="tip-title">⚠️ Super Important Exam Point</div>
+    <p>You can NEVER directly assign <code>count = 20</code>. You MUST use <code>setCount(20)</code>. Direct assignment won't cause React to re-render — so the UI won't update. This is the most common exam question about useState!</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📝 What useState returns</div>
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>Return Value</th><th>What it is</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill pill-blue">count</span></td><td>The current state value</td><td>Read it like <code>&lt;p&gt;{count}&lt;/p&gt;</code></td></tr>
+        <tr><td><span class="pill pill-green">setCount</span></td><td>The updater function</td><td>Call like <code>setCount(42)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 2: useEffect ══════════════════════════════════ -->
+<div class="sec-header" id="s2">
+  <div class="sec-icon" style="background:#dcfce7;">⚡</div>
+  <div>
+    <h2>Section 2: useEffect — The Side Effect Hook</h2>
+    <p>For doing things AFTER the component renders — like API calls, timers, DOM manipulation</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is a "Side Effect"?</div>
+  <p>A side effect is anything that happens <strong>outside the component's normal rendering</strong>. In React's world, a component's job is just to display UI. Anything extra is a "side effect".</p>
+  <div class="grid3">
+    <div class="hl hl-blue" style="margin:0">
+      <strong>📡 Fetching Data</strong>
+      Calling an API (like <code>fetch('/api/users')</code>) after the page loads
+    </div>
+    <div class="hl hl-purple" style="margin:0">
+      <strong>⏱️ Timers</strong>
+      Starting a <code>setInterval</code> or <code>setTimeout</code>
+    </div>
+    <div class="hl hl-teal" style="margin:0">
+      <strong>🖥️ DOM Updates</strong>
+      Directly changing the page title, scrolling, measuring element sizes
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Syntax</div>
+  <div class="code-block"><span class="fn">useEffect</span>(<span class="kw">&lt;function&gt;</span>, <span class="kw">&lt;dependency array&gt;</span>);
+<span class="cm">// Second argument (dependency array) is OPTIONAL but very important!</span></div>
+
+  <p>There are <strong>3 modes</strong> depending on the second argument:</p>
+
+  <div class="hl hl-red">
+    <strong>🔴 Mode 1: No dependency array — runs on EVERY render</strong>
+    <div class="code-block" style="margin-top:10px"><span class="fn">useEffect</span>(() => {
+  console.<span class="fn">log</span>(<span class="str">"I run every single time this component renders!"</span>);
+});</div>
+  </div>
+
+  <div class="hl hl-green">
+    <strong>🟢 Mode 2: Empty array [] — runs ONLY ONCE on first render</strong>
+    <div class="code-block" style="margin-top:10px"><span class="fn">useEffect</span>(() => {
+  <span class="cm">// Fetch data once when component mounts</span>
+  <span class="fn">fetch</span>(<span class="str">'/api/users'</span>).<span class="fn">then</span>(...);
+}, []); <span class="cm">// ← empty array = "I have no dependencies"</span></div>
+  </div>
+
+  <div class="hl hl-amber">
+    <strong>🟡 Mode 3: [a, b] — runs when a or b changes</strong>
+    <div class="code-block" style="margin-top:10px"><span class="fn">useEffect</span>(() => {
+  <span class="cm">// Runs whenever 'searchQuery' or 'page' changes</span>
+  <span class="fn">fetchResults</span>(<span class="var">searchQuery</span>, <span class="var">page</span>);
+}, [<span class="var">searchQuery</span>, <span class="var">page</span>]);</div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-title">💡 Flutter Analogy</div>
+    <p>Think of useEffect like Flutter's <code>initState()</code> (when dependency is []) vs <code>didUpdateWidget()</code> (when dependency has values). It runs code at specific lifecycle moments.</p>
+  </div>
+</div>
+
+<!-- ══ SECTION 3: useContext ══════════════════════════════════ -->
+<div class="sec-header" id="s3">
+  <div class="sec-icon" style="background:#ede9fe;">🌐</div>
+  <div>
+    <h2>Section 3: useContext — The Global Data Hook</h2>
+    <p>Share data across many components without the pain of "prop drilling"</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">😤 The Problem: Prop Drilling</div>
+  <p>Imagine you have data in the top-level <code>App</code> component, but you need it in a deeply nested component. Without context, you'd have to pass it down through every component in between — like a game of telephone. This is called <strong>prop drilling</strong> and it's painful.</p>
+  <div class="analogy">
+    <div class="analogy-title">💡 Real World Analogy</div>
+    <p>Imagine you want to tell your roommate something, but you have to first tell your mom → who tells your dad → who tells your cousin → who tells your roommate. Context is like having a <strong>WhatsApp group</strong> where you can directly broadcast to anyone.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 How useContext Works (3 steps)</div>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">createContext</span>, <span class="fn">useContext</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="cm">// Step 1: Create the Context (the "WhatsApp group")</span>
+<span class="kw">const</span> <span class="var">ThemeContext</span> = <span class="fn">createContext</span>(<span class="str">"light"</span>); <span class="cm">// default value</span>
+
+<span class="cm">// Step 2: Any child can READ the context using useContext</span>
+<span class="kw">function</span> <span class="fn">DisplayTheme</span>() {
+  <span class="kw">const</span> <span class="var">theme</span> = <span class="fn">useContext</span>(<span class="var">ThemeContext</span>); <span class="cm">// directly reads "dark"</span>
+  <span class="kw">return</span> &lt;<span class="jsx">span</span>&gt;Current theme: {<span class="var">theme</span>}&lt;/<span class="jsx">span</span>&gt;;
+}
+
+<span class="cm">// Step 3: Wrap children in Provider to broadcast the value</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    &lt;<span class="jsx">ThemeContext.Provider</span> value=<span class="str">"dark"</span>&gt;
+      &lt;<span class="jsx">DisplayTheme</span> /&gt;  <span class="cm">// ← will receive "dark" directly</span>
+    &lt;/<span class="jsx">ThemeContext.Provider</span>&gt;
+  );
+}</div>
+  <div class="tip-box">
+    <div class="tip-title">🎯 Exam Point</div>
+    <p>Context is great for: theme (dark/light), user authentication info (is user logged in?), language preferences. Anywhere you have "global" data that many components need.</p>
+  </div>
+</div>
+
+<!-- ══ SECTION 4: useActionState ══════════════════════════════ -->
+<div class="sec-header" id="s4">
+  <div class="sec-icon" style="background:#ffedd5;">📬</div>
+  <div>
+    <h2>Section 4: useActionState — Form + State Together</h2>
+    <p>Manage state that changes based on form submissions (relatively new hook!)</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧠 The Core Idea</div>
+  <div class="hook-badge">useActionState</div>
+  <p><strong>useActionState</strong> lets you connect a form to a state update function. When the form is submitted, it calls your function, which receives the old state and the form data, and returns the new state. It's specifically designed to work with React Server Components and modern React (Canary/experimental).</p>
+
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useActionState</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="cm">// This function: takes old state + form data → returns new state</span>
+<span class="kw">function</span> <span class="fn">increment</span>(<span class="var">prevState</span>, <span class="var">formData</span>) {
+  console.<span class="fn">log</span>(<span class="var">formData</span>.<span class="fn">get</span>(<span class="str">"FirstName"</span>)); <span class="cm">// read form input</span>
+  <span class="kw">return</span> <span class="var">prevState</span> + <span class="nm">1</span>;          <span class="cm">// return new state</span>
+}
+
+<span class="kw">function</span> <span class="fn">StatefulForm</span>() {
+  <span class="cm">// state = current count, formAction = attach to form</span>
+  <span class="kw">const</span> [<span class="var">state</span>, <span class="var">formAction</span>] = <span class="fn">useActionState</span>(<span class="fn">increment</span>, <span class="nm">0</span>);
+  <span class="kw">return</span> (
+    &lt;<span class="jsx">form</span>&gt;
+      {<span class="var">state</span>}  <span class="cm">// displays current count</span>
+      &lt;<span class="jsx">input</span> type=<span class="str">"text"</span> name=<span class="str">"FirstName"</span> /&gt;
+      &lt;<span class="jsx">button</span> formAction={<span class="var">formAction</span>}&gt;Increment&lt;/<span class="jsx">button</span>&gt;
+    &lt;/<span class="jsx">form</span>&gt;
+  );
+}</div>
+</div>
+
+<!-- ══ SECTION 5: useFormStatus ══════════════════════════════ -->
+<div class="sec-header" id="s5">
+  <div class="sec-icon" style="background:#ccfbf1;">📋</div>
+  <div>
+    <h2>Section 5: useFormStatus — Is the Form Submitting?</h2>
+    <p>Know when a form is busy (pending) so you can disable the submit button</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧠 The Core Idea</div>
+  <div class="hook-badge">useFormStatus</div>
+  <p>Ever submitted a form and then clicked submit again by accident, sending the request twice? <strong>useFormStatus</strong> gives you a <code>pending</code> flag — when it's <code>true</code>, the form is still being processed. You can use this to disable the button.</p>
+
+  <div class="hl hl-teal">
+    <strong>⚡ Key Fact — imported from 'react-dom', NOT 'react'</strong>
+    <code>import { useFormStatus } from "react-dom";</code> — this is different from all other hooks!
+  </div>
+
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useFormStatus</span> } <span class="kw">from</span> <span class="str">"react-dom"</span>; <span class="cm">// ← different package!</span>
+
+<span class="kw">function</span> <span class="fn">SubmitButton</span>() {
+  <span class="kw">const</span> { <span class="var">pending</span> } = <span class="fn">useFormStatus</span>();
+  <span class="kw">return</span> &lt;<span class="jsx">button</span> disabled={<span class="var">pending</span>}&gt;Submit&lt;/<span class="jsx">button</span>&gt;;
+  <span class="cm">// button is automatically disabled while form is submitting!</span>
+}
+
+<span class="kw">function</span> <span class="fn">AddStudent</span>() {
+  <span class="kw">return</span> (
+    &lt;<span class="jsx">form</span> action={<span class="kw">async</span> () =&gt; {
+      <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">"apiUrl"</span>); <span class="cm">// some slow operation</span>
+    }}&gt;
+      &lt;<span class="jsx">input</span> type=<span class="str">"text"</span> name=<span class="str">"studentName"</span>/&gt;
+      &lt;<span class="jsx">SubmitButton</span>/&gt; <span class="cm">// ← SubmitButton knows when form is busy</span>
+    &lt;/<span class="jsx">form</span>&gt;
+  );
+}</div>
+
+  <div class="tip-box">
+    <div class="tip-title">🎯 Key Exam Point</div>
+    <p><code>useFormStatus</code> MUST be used inside a component that is <em>inside</em> the form. It won't work if you use it directly inside the form component itself — it needs to be a child component.</p>
+  </div>
+</div>
+
+<!-- ══ SECTION 6: CUSTOM HOOKS ══════════════════════════════ -->
+<div class="sec-header" id="s6">
+  <div class="sec-icon" style="background:#dcfce7;">🛠️</div>
+  <div>
+    <h2>Section 6: Creating Custom Hooks</h2>
+    <p>Build your own hooks when existing ones don't cover your use case</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">💡 Why Custom Hooks?</div>
+  <p>Sometimes you have logic you want to <strong>reuse across multiple components</strong>. For example, "fetch data from an API" is something many components might need. Instead of copy-pasting the useState + useEffect logic everywhere, you extract it into a Custom Hook.</p>
+  <div class="analogy">
+    <div class="analogy-title">🧠 ML Analogy</div>
+    <p>It's like writing a reusable <code>def preprocess(data):</code> function instead of copying the preprocessing code into every training script. DRY — Don't Repeat Yourself.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 Example: useFetch Custom Hook</div>
+  <div class="hl hl-blue">
+    <strong>📌 Golden Rule: Custom hooks MUST start with "use"</strong>
+    useFetch ✅ | fetchData ❌ | UseData ❌ — React identifies hooks by the "use" prefix
+  </div>
+
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useEffect</span>, <span class="fn">useState</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="cm">// Custom hook — starts with "use"</span>
+<span class="kw">function</span> <span class="fn">useFetch</span>(<span class="var">apiUrl</span>) {
+  <span class="kw">const</span> [<span class="var">data</span>, <span class="fn">setData</span>] = <span class="fn">useState</span>([]);
+  <span class="kw">const</span> [<span class="var">isLoading</span>, <span class="fn">setIsLoading</span>] = <span class="fn">useState</span>(<span class="kw">false</span>);
+
+  <span class="fn">useEffect</span>(() => {
+    <span class="fn">fetch</span>(<span class="var">apiUrl</span>)
+      .<span class="fn">then</span>(<span class="var">res</span> => <span class="var">res</span>.<span class="fn">json</span>())
+      .<span class="fn">then</span>(<span class="var">res</span> => <span class="fn">setData</span>(<span class="var">res</span>));
+  }, []);
+
+  <span class="kw">return</span> { <span class="var">data</span>, <span class="var">isLoading</span> }; <span class="cm">// return whatever components need</span>
+}
+<span class="kw">export default</span> <span class="fn">useFetch</span>;
+
+<span class="cm">// Now any component can use it cleanly:</span>
+<span class="kw">function</span> <span class="fn">UserList</span>() {
+  <span class="kw">const</span> { <span class="var">data</span>, <span class="var">isLoading</span> } = <span class="fn">useFetch</span>(<span class="str">'/api/users'</span>);
+  <span class="kw">return</span> <span class="var">data</span>.<span class="fn">map</span>(<span class="var">u</span> => &lt;<span class="jsx">p</span>&gt;{<span class="var">u</span>.name}&lt;/<span class="jsx">p</span>&gt;);
+}</div>
+</div>
+
+<!-- ══ SECTION 7: useDebugValue ══════════════════════════════ -->
+<div class="sec-header" id="s7">
+  <div class="sec-icon" style="background:#ccfbf1;">🔍</div>
+  <div>
+    <h2>Section 7: useDebugValue — DevTools Labels</h2>
+    <p>A small but useful hook for debugging your custom hooks</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧠 What it Does</div>
+  <div class="hook-badge">useDebugValue</div>
+  <p><strong>useDebugValue</strong> lets you put a custom label on your custom hook inside <strong>React DevTools</strong> (the browser extension for debugging React). It has zero effect on actual app behavior — it's purely for you as a developer to see what's happening.</p>
+  <div class="analogy">
+    <div class="analogy-title">💡 Think of it like...</div>
+    <p>It's like adding a <code>print(f"Model status: {status}")</code> in your ML training loop. It doesn't change the training — it just helps you see what's happening while debugging.</p>
+  </div>
+  <div class="code-block"><span class="kw">function</span> <span class="fn">useFetch</span>(<span class="var">apiUrl</span>) {
+  <span class="cm">// ... your hook logic ...</span>
+  <span class="fn">useDebugValue</span>(<span class="var">error</span>); <span class="cm">// shows the error value in React DevTools</span>
+  <span class="cm">// ... rest of logic ...</span>
+}</div>
+  <div class="hl hl-teal">
+    <strong>📌 Exam Note</strong>
+    useDebugValue should only be used inside custom hooks (not in regular components). It's useful for libraries that ship custom hooks.
+  </div>
+</div>
+
+<!-- ══ SECTION 8: useCallback ══════════════════════════════ -->
+<div class="sec-header" id="s8">
+  <div class="sec-icon" style="background:#fce7f3;">⚙️</div>
+  <div>
+    <h2>Section 8: useCallback — Don't Recreate Functions Needlessly</h2>
+    <p>Memoize (cache) functions so they aren't recreated on every render</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 The Problem it Solves</div>
+  <p>In JavaScript, every time a component renders, all the functions defined inside it are <strong>recreated from scratch</strong>. This is usually fine, but it becomes a problem when you pass these functions as props to child components — the child sees a "new" function every render and unnecessarily re-renders too.</p>
+  <div class="analogy">
+    <div class="analogy-title">💡 Analogy</div>
+    <p>Imagine you have a function <code>def train()</code>. Without useCallback, React creates a brand new <code>train</code> object every epoch, even if the code is identical. useCallback says "if the code hasn't changed, give me back the SAME function object, don't make a new one."</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Code</div>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useCallback</span>, <span class="fn">useState</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">Parent</span>() {
+  <span class="kw">const</span> [<span class="var">count</span>, <span class="fn">setCount</span>] = <span class="fn">useState</span>(<span class="nm">0</span>);
+
+  <span class="cm">// Without useCallback: handleClick is a NEW function every render</span>
+  <span class="cm">// With useCallback: same function is returned unless [] changes</span>
+  <span class="kw">const</span> <span class="var">handleClick</span> = <span class="fn">useCallback</span>(() => {
+    <span class="fn">setCount</span>(<span class="var">c</span> => <span class="var">c</span> + <span class="nm">1</span>);
+  }, []); <span class="cm">// ← dependencies: recreate ONLY if these change</span>
+
+  <span class="kw">return</span> &lt;<span class="jsx">Button</span> onClick={<span class="var">handleClick</span>} /&gt;;
+}</div>
+
+  <div class="grid2">
+    <div class="hl hl-red" style="margin:0">
+      <strong>❌ Without useCallback</strong>
+      Every render of Parent → new handleClick function → Button re-renders unnecessarily → slow app
+    </div>
+    <div class="hl hl-green" style="margin:0">
+      <strong>✅ With useCallback</strong>
+      Every render of Parent → same handleClick (if deps unchanged) → Button is smart, doesn't re-render → fast app
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 9: useMemo ══════════════════════════════════ -->
+<div class="sec-header" id="s9">
+  <div class="sec-icon" style="background:#ede9fe;">🧠</div>
+  <div>
+    <h2>Section 9: useMemo — Don't Recalculate Expensive Values</h2>
+    <p>Cache computed values — like useCallback but for data, not functions</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 The Problem it Solves</div>
+  <p>Sometimes a calculation is very expensive (like summing a billion numbers). Without useMemo, this calculation runs <em>every single render</em>, even if the inputs haven't changed. useMemo says "only redo this calculation when the dependencies change."</p>
+  <div class="analogy">
+    <div class="analogy-title">🧠 ML Analogy</div>
+    <p>It's like caching your feature embeddings. Instead of running the full encoder forward pass on every batch (even when the input hasn't changed), you cache the result and only recompute when the input actually changes.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Code</div>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useMemo</span>, <span class="fn">useState</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">FetchFakeData</span>() {
+  <span class="kw">const</span> [<span class="var">something</span>, <span class="fn">setSomething</span>] = <span class="fn">useState</span>(<span class="nm">0</span>);
+
+  <span class="cm">// This is a VERY expensive loop (10 billion iterations!)</span>
+  <span class="cm">// useMemo ensures it only runs ONCE (when [] deps don't change)</span>
+  <span class="kw">const</span> <span class="var">dataNew</span> = <span class="fn">useMemo</span>(() => {
+    <span class="kw">let</span> <span class="var">sum</span> = <span class="nm">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="nm">0</span>; <span class="var">i</span> &lt; <span class="nm">10000000000</span>; <span class="var">i</span>++) { <span class="var">sum</span> += <span class="var">i</span>; }
+    <span class="kw">return</span> <span class="var">sum</span>;
+  }, []); <span class="cm">// ← [] means: compute once, never again</span>
+
+  <span class="kw">return</span> (
+    &lt;<span class="jsx">div</span>&gt;
+      &lt;<span class="jsx">button</span> onClick={() => <span class="fn">setSomething</span>(<span class="var">something</span> + <span class="nm">1</span>)}&gt;Increment&lt;/<span class="jsx">button</span>&gt;
+      sum = {<span class="var">dataNew</span>} - something = {<span class="var">something</span>}
+    &lt;/<span class="jsx">div</span>&gt;
+  );
+}</div>
+
+  <div class="tip-box">
+    <div class="tip-title">🎯 useCallback vs useMemo — Exam Differentiator</div>
+    <p>
+      <span class="pill pill-pink">useCallback(fn, deps)</span> → returns a <strong>memoized function</strong><br>
+      <span class="pill pill-purple">useMemo(() => value, deps)</span> → returns a <strong>memoized value</strong><br><br>
+      useCallback(fn) is basically the same as useMemo(() => fn)
+    </p>
+  </div>
+</div>
+
+<!-- ══ SECTION 10: useRef ══════════════════════════════════ -->
+<div class="sec-header" id="s10">
+  <div class="sec-icon" style="background:#fee2e2;">📌</div>
+  <div>
+    <h2>Section 10: useRef — Point to DOM Elements (or Persist Values)</h2>
+    <p>Like a sticky note on a DOM element, or a variable that doesn't cause re-renders</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧠 Two Use Cases for useRef</div>
+  <div class="grid2">
+    <div class="hl hl-blue" style="margin:0">
+      <strong>🖱️ Use Case 1: Access DOM Elements</strong>
+      You want to directly access an input field, focus it, read its value, etc. Like jQuery's <code>$('#input')</code> but the React way.
+    </div>
+    <div class="hl hl-purple" style="margin:0">
+      <strong>💾 Use Case 2: Persist Values Without Re-render</strong>
+      Store a value that you need to remember across renders, but changing it should NOT cause a re-render. Like a counter that only logs, never displays.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 Example: Access a DOM input</div>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useRef</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">AccessDOM</span>() {
+  <span class="kw">const</span> <span class="var">ref</span> = <span class="fn">useRef</span>(); <span class="cm">// ref.current will be the input element</span>
+
+  <span class="kw">return</span> (
+    &lt;&gt;
+      &lt;<span class="jsx">input</span> type=<span class="str">"text"</span> ref={<span class="var">ref</span>} /&gt;  <span class="cm">// attach the ref to the input</span>
+      &lt;<span class="jsx">button</span> onClick={() => {
+        console.<span class="fn">log</span>(<span class="var">ref</span>.current.value); <span class="cm">// read the input's value</span>
+        <span class="var">ref</span>.current.<span class="fn">focus</span>(); <span class="cm">// can also call .focus(), .click(), etc.</span>
+      }}&gt;Click&lt;/<span class="jsx">button</span>&gt;
+    &lt;/&gt;
+  );
+}</div>
+
+  <div class="hl hl-amber">
+    <strong>⚠️ Key Difference from useState</strong>
+    Changing <code>ref.current</code> does NOT cause a re-render. Changing state does. Use ref when you need to remember a value but don't want to trigger a UI update.
+  </div>
+</div>
+
+<!-- ══ SECTION 11: useTransition ══════════════════════════════ -->
+<div class="sec-header" id="s11">
+  <div class="sec-icon" style="background:#fef3c7;">🚦</div>
+  <div>
+    <h2>Section 11: useTransition — Keep UI Responsive During Heavy Updates</h2>
+    <p>Mark some state updates as "non-urgent" so React prioritizes the important ones</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 The Problem</div>
+  <p>Imagine you have a search box. When the user types, two things happen: (1) the text in the box updates, and (2) a huge filtered list (10,000 items) re-renders. Without useTransition, React tries to do both at once → the typing feels laggy and unresponsive.</p>
+  <div class="analogy">
+    <div class="analogy-title">💡 Analogy</div>
+    <p>It's like multi-threading priority. The input update is a <strong>high-priority thread</strong> (user is waiting!). The 10,000-item list re-render is a <strong>low-priority background task</strong>. useTransition lets you mark updates as low priority.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Code</div>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useTransition</span>, <span class="fn">useState</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">TransitionExample</span>() {
+  <span class="kw">const</span> [<span class="var">isPending</span>, <span class="var">startTransition</span>] = <span class="fn">useTransition</span>();
+  <span class="kw">const</span> [<span class="var">value</span>, <span class="fn">setValue</span>] = <span class="fn">useState</span>(<span class="str">""</span>);   <span class="cm">// input text (urgent)</span>
+  <span class="kw">const</span> [<span class="var">data</span>, <span class="fn">setData</span>] = <span class="fn">useState</span>([]);      <span class="cm">// big list (non-urgent)</span>
+
+  <span class="kw">function</span> <span class="fn">handleChange</span>(<span class="var">e</span>) {
+    <span class="fn">setValue</span>(<span class="var">e</span>.target.value);  <span class="cm">// URGENT: update input immediately</span>
+
+    <span class="fn">startTransition</span>(() => {     <span class="cm">// NON-URGENT: React can delay this</span>
+      <span class="kw">let</span> <span class="var">tempData</span> = [];
+      <span class="kw">for</span>(<span class="kw">let</span> <span class="var">i</span> = <span class="nm">0</span>; <span class="var">i</span> &lt; <span class="nm">10000</span>; <span class="var">i</span>++) { <span class="var">tempData</span>.<span class="fn">push</span>(<span class="var">e</span>.target.value); }
+      <span class="fn">setData</span>(<span class="var">tempData</span>);
+    });
+  }
+
+  <span class="kw">return</span> (
+    &lt;&gt;
+      &lt;<span class="jsx">input</span> onChange={<span class="fn">handleChange</span>} value={<span class="var">value</span>} /&gt;
+      {<span class="var">isPending</span> &amp;&amp; &lt;<span class="jsx">p</span>&gt;Loading...&lt;/<span class="jsx">p</span>&gt;}  <span class="cm">// show while list is being rendered</span>
+      {<span class="var">data</span>.<span class="fn">map</span>(<span class="var">d</span> => &lt;<span class="jsx">li</span>&gt;{<span class="var">d</span>}&lt;/<span class="jsx">li</span>&gt;)}
+    &lt;/&gt;
+  );
+}</div>
+
+  <div class="t-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Use Case for useTransition</th></tr></thead>
+      <tbody>
+        <tr><td>🔍 Large list filtering / search results</td></tr>
+        <tr><td>📑 Tab and section switching</td></tr>
+        <tr><td>🌊 Animations and UI transitions</td></tr>
+        <tr><td>📡 Data fetching with loading feedback</td></tr>
+        <tr><td>🧮 Complex state updates</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 12: useDeferredValue ══════════════════════════ -->
+<div class="sec-header" id="s12">
+  <div class="sec-icon" style="background:#fce7f3;">⏳</div>
+  <div>
+    <h2>Section 12: useDeferredValue — Delay a Value Update</h2>
+    <p>Like useTransition but for values, not functions</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧠 useDeferredValue vs useTransition</div>
+  <div class="grid2">
+    <div class="hl hl-amber" style="margin:0">
+      <strong>useTransition</strong>
+      You control the state update. You wrap the slow update in <code>startTransition()</code>.
+    </div>
+    <div class="hl hl-pink" style="margin:0">
+      <strong>useDeferredValue</strong>
+      You can't control the update (e.g., it comes from a parent). You defer <em>reading</em> the value instead.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Code</div>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useDeferredValue</span>, <span class="fn">useEffect</span>, <span class="fn">useState</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">SearchStudent</span>() {
+  <span class="kw">const</span> [<span class="var">searchText</span>, <span class="fn">setSearchText</span>] = <span class="fn">useState</span>(<span class="str">""</span>);
+
+  <span class="cm">// deferredSearchText lags behind searchText deliberately</span>
+  <span class="cm">// The input updates instantly, but list search is deferred</span>
+  <span class="kw">const</span> <span class="var">deferredSearchText</span> = <span class="fn">useDeferredValue</span>(<span class="var">searchText</span>);
+
+  <span class="fn">useEffect</span>(() => {
+    <span class="cm">// This expensive operation only runs when deferredSearchText changes</span>
+    <span class="cm">// Not on every keystroke, so UI stays snappy</span>
+    <span class="fn">buildHugeFilteredList</span>(<span class="var">deferredSearchText</span>);
+  }, [<span class="var">deferredSearchText</span>]); <span class="cm">// ← depends on deferred value</span>
+
+  <span class="kw">return</span> &lt;<span class="jsx">input</span> onChange={<span class="var">e</span> => <span class="fn">setSearchText</span>(<span class="var">e</span>.target.value)} /&gt;;
+}</div>
+</div>
+
+<!-- ══ SECTION 13: useImperativeHandle ══════════════════════ -->
+<div class="sec-header" id="s13">
+  <div class="sec-icon" style="background:#fce7f3;">🎮</div>
+  <div>
+    <h2>Section 13: useImperativeHandle — Customize What a Ref Exposes</h2>
+    <p>Control exactly what a parent can do to your component via a ref</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 The Problem</div>
+  <p>Normally when a parent uses a ref on a child component, it gets access to the entire DOM element (with all properties and methods). <strong>useImperativeHandle</strong> lets the child say: "I'll only expose THESE specific methods to the parent. Nothing else."</p>
+  <div class="analogy">
+    <div class="analogy-title">💡 Analogy</div>
+    <p>It's like a Python class with a public API. Instead of making all your internals public, you define specific methods the outside world can call — like <code>model.predict()</code> vs giving access to every layer's weights.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Code</div>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useRef</span>, <span class="fn">useImperativeHandle</span> } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="cm">// Child component: only exposes "focus" to the parent</span>
+<span class="kw">function</span> <span class="fn">MyInput</span>({ <span class="var">ref</span>, ...<span class="var">props</span> }) {
+  <span class="kw">const</span> <span class="var">inputRef</span> = <span class="fn">useRef</span>(<span class="kw">null</span>);
+
+  <span class="fn">useImperativeHandle</span>(<span class="var">ref</span>, () => ({
+    <span class="cm">// Parent can ONLY call .focus() — nothing else is exposed</span>
+    <span class="fn">focus</span>() { <span class="var">inputRef</span>.current.<span class="fn">focus</span>(); }
+  }), []);
+
+  <span class="kw">return</span> &lt;<span class="jsx">input</span> {...<span class="var">props</span>} ref={<span class="var">inputRef</span>} /&gt;;
+}
+
+<span class="cm">// Parent component</span>
+<span class="kw">function</span> <span class="fn">Form</span>() {
+  <span class="kw">const</span> <span class="var">ref</span> = <span class="fn">useRef</span>(<span class="kw">null</span>);
+  <span class="kw">return</span> (
+    &lt;<span class="jsx">form</span>&gt;
+      &lt;<span class="jsx">MyInput</span> ref={<span class="var">ref</span>} /&gt;
+      &lt;<span class="jsx">button</span> onClick={() => <span class="var">ref</span>.current.<span class="fn">focus</span>()}&gt;Edit&lt;/<span class="jsx">button</span>&gt;
+    &lt;/<span class="jsx">form</span>&gt;
+  );
+}</div>
+</div>
+
+<!-- ══ SECTION 14: useLayoutEffect ══════════════════════════ -->
+<div class="sec-header" id="s14">
+  <div class="sec-icon" style="background:#dbeafe;">🖼️</div>
+  <div>
+    <h2>Section 14: useLayoutEffect — Like useEffect but Earlier</h2>
+    <p>Runs BEFORE the browser paints — for measuring DOM elements</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔄 useEffect vs useLayoutEffect Timing</div>
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>Step</th><th>useEffect</th><th>useLayoutEffect</th></tr></thead>
+      <tbody>
+        <tr><td>1. Component renders</td><td>✅</td><td>✅</td></tr>
+        <tr><td>2. DOM is updated</td><td>✅</td><td>✅</td></tr>
+        <tr><td>3. Hook fires</td><td>❌ Not yet</td><td>✅ <strong>FIRES HERE</strong></td></tr>
+        <tr><td>4. Browser paints screen</td><td>✅</td><td>✅ (after hook)</td></tr>
+        <tr><td>5. Hook fires</td><td>✅ <strong>FIRES HERE</strong></td><td>❌ Already fired</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useLayoutEffect</span>, <span class="fn">useRef</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="kw">function</span> <span class="fn">MeasureDiv</span>() {
+  <span class="kw">const</span> <span class="var">divRef</span> = <span class="fn">useRef</span>();
+
+  <span class="fn">useLayoutEffect</span>(() => {
+    <span class="cm">// This runs BEFORE the browser paints — perfect for measuring</span>
+    console.<span class="fn">log</span>(<span class="var">divRef</span>.current.<span class="fn">getBoundingClientRect</span>());
+    <span class="cm">// You can adjust size/position here before user sees the flicker</span>
+  }, []);
+
+  <span class="kw">return</span> &lt;<span class="jsx">div</span> ref={<span class="var">divRef</span>}&gt;Measure me!&lt;/<span class="jsx">div</span>&gt;;
+}</div>
+
+  <div class="tip-box">
+    <div class="tip-title">⚠️ Important Warning</div>
+    <p>useLayoutEffect can hurt performance because it <em>blocks</em> the browser from painting until it's done. The slide says: <strong>"Prefer useEffect when possible. Only use useLayoutEffect when you need to measure or modify DOM before paint."</strong></p>
+  </div>
+</div>
+
+<!-- ══ SECTION 15: useOptimistic ══════════════════════════════ -->
+<div class="sec-header" id="s15">
+  <div class="sec-icon" style="background:#dcfce7;">✨</div>
+  <div>
+    <h2>Section 15: useOptimistic — Fake It Till the Server Makes It</h2>
+    <p>Show the "expected result" immediately before the server confirms it</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">💡 The Core Idea (Super Cool UX Pattern)</div>
+  <p>You know how on Instagram, when you like a post, the heart turns red <em>instantly</em> — even before Instagram's server has confirmed the like? That's <strong>optimistic UI</strong>. useOptimistic helps you implement this pattern.</p>
+  <div class="analogy">
+    <div class="analogy-title">💡 Analogy</div>
+    <p>It's like making an ML prediction locally on the device (fast!) while also sending the data to a cloud model for confirmation. You show the local prediction immediately, and correct it only if the cloud returns something different.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Code: Like Button with Optimistic Update</div>
+  <div class="code-block"><span class="kw">const</span> [<span class="var">confirmedLikes</span>, <span class="fn">setConfirmedLikes</span>] = <span class="fn">useState</span>(<span class="var">initialLikes</span>);
+
+<span class="cm">// optimisticLikes = what to SHOW (may be ahead of server)</span>
+<span class="cm">// addOptimisticLike = call this to speculatively update the count</span>
+<span class="kw">const</span> [<span class="var">optimisticLikes</span>, <span class="fn">addOptimisticLike</span>] = <span class="fn">useOptimistic</span>(
+  <span class="var">confirmedLikes</span>,
+  (<span class="var">currentLikes</span>, <span class="var">optimisticUpdate</span>) => <span class="var">currentLikes</span> + <span class="var">optimisticUpdate</span>
+);
+
+<span class="kw">const</span> <span class="fn">handleLike</span> = <span class="kw">async</span> () => {
+  <span class="fn">startTransition</span>(<span class="kw">async</span> () => {
+    <span class="fn">addOptimisticLike</span>(<span class="nm">1</span>);  <span class="cm">// ← show +1 IMMEDIATELY (optimistic)</span>
+    <span class="kw">try</span> {
+      <span class="kw">const</span> <span class="var">updated</span> = <span class="kw">await</span> <span class="fn">updateLikesInDb</span>(<span class="var">confirmedLikes</span> + <span class="nm">1</span>);
+      <span class="fn">setConfirmedLikes</span>(<span class="var">updated</span>);  <span class="cm">// ← confirm once server responds</span>
+    } <span class="kw">catch</span> {
+      <span class="cm">// If server fails, optimistic count is automatically reverted!</span>
+    }
+  });
+};
+
+<span class="kw">return</span> &lt;<span class="jsx">button</span> onClick={<span class="fn">handleLike</span>}&gt;{<span class="var">optimisticLikes</span>} Likes&lt;/<span class="jsx">button</span>&gt;;</div>
+</div>
+
+<!-- ══ SECTION 16: useReducer ══════════════════════════════════ -->
+<div class="sec-header" id="s16">
+  <div class="sec-icon" style="background:#ede9fe;">🔁</div>
+  <div>
+    <h2>Section 16: useReducer — Complex State Management</h2>
+    <p>Like useState but for state that has multiple update scenarios (like Redux)</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 When useReducer over useState?</div>
+  <p>Use <strong>useState</strong> for simple values: a number, a string, a boolean. Use <strong>useReducer</strong> when your state updates have many different "cases" and the logic becomes complicated.</p>
+  <div class="analogy">
+    <div class="analogy-title">💡 Think of it like a Redux store</div>
+    <p>You have <strong>actions</strong> (like "increment", "decrement", "reset") and a <strong>reducer function</strong> that says "when THIS action happens, here's how state changes." Dispatch an action → reducer produces new state.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Code</div>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useReducer</span> } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="cm">// The REDUCER: takes current state + action → returns new state</span>
+<span class="kw">function</span> <span class="fn">reducer</span>(<span class="var">state</span>, <span class="var">action</span>) {
+  <span class="kw">switch</span> (<span class="var">action</span>.type) {
+    <span class="kw">case</span> <span class="str">"increment"</span>:
+      <span class="kw">return</span> { count: <span class="var">state</span>.count + <span class="nm">1</span> };
+    <span class="kw">case</span> <span class="str">"decrement"</span>:
+      <span class="kw">return</span> { count: <span class="var">state</span>.count - <span class="nm">1</span> };
+    <span class="kw">default</span>:
+      <span class="kw">return</span> <span class="var">state</span>;
+  }
+}
+
+<span class="kw">function</span> <span class="fn">Counter</span>() {
+  <span class="cm">// state = {count: 0}, dispatch = send actions to the reducer</span>
+  <span class="kw">const</span> [<span class="var">state</span>, <span class="var">dispatch</span>] = <span class="fn">useReducer</span>(<span class="fn">reducer</span>, { count: <span class="nm">0</span> });
+
+  <span class="kw">return</span> (
+    &lt;&gt;
+      {<span class="var">state</span>.count}
+      &lt;<span class="jsx">button</span> onClick={() => <span class="var">dispatch</span>({ type: <span class="str">"increment"</span> })}&gt;+&lt;/<span class="jsx">button</span>&gt;
+      &lt;<span class="jsx">button</span> onClick={() => <span class="var">dispatch</span>({ type: <span class="str">"decrement"</span> })}&gt;-&lt;/<span class="jsx">button</span>&gt;
+    &lt;/&gt;
+  );
+}</div>
+
+  <div class="t-wrap">
+    <table>
+      <thead><tr><th>Concept</th><th>useState equivalent</th><th>useReducer term</th></tr></thead>
+      <tbody>
+        <tr><td>Store value</td><td><code>const [x, setX] = useState()</code></td><td><code>const [state, dispatch] = useReducer()</code></td></tr>
+        <tr><td>Update value</td><td><code>setX(newValue)</code></td><td><code>dispatch({ type: "actionName" })</code></td></tr>
+        <tr><td>Update logic</td><td>Inline in the setter</td><td>In the <code>reducer</code> function (switch/case)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 17: useSyncExternalStore ══════════════════════ -->
+<div class="sec-header" id="s17">
+  <div class="sec-icon" style="background:#ccfbf1;">🗄️</div>
+  <div>
+    <h2>Section 17: useSyncExternalStore — Connect to External Data</h2>
+    <p>Subscribe to data stores that live OUTSIDE of React's state system</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What's an "External Store"?</div>
+  <p>React manages state with useState/useReducer. But sometimes data lives in a completely separate system — a Redux store, a global JavaScript object, a real-time database connection, browser APIs like localStorage. <strong>useSyncExternalStore</strong> lets React safely read from and react to these external data sources.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The Code: A Todo Store Example</div>
+  <p><strong>TodoStore.js</strong> — the external store (plain JS, no React)</p>
+  <div class="code-block"><span class="kw">let</span> <span class="var">todos</span> = [{ id: <span class="nm">0</span>, text: <span class="str">'Todo #1'</span> }];
+<span class="kw">let</span> <span class="var">listeners</span> = [];
+
+<span class="kw">export const</span> <span class="var">todosStore</span> = {
+  <span class="fn">addTodo</span>() {
+    <span class="var">todos</span> = [...<span class="var">todos</span>, { id: <span class="var">nextId</span>++, text: <span class="str">'Todo #'</span> + <span class="var">nextId</span> }];
+    <span class="fn">emitChange</span>(); <span class="cm">// notify all subscribers</span>
+  },
+  <span class="fn">subscribe</span>(<span class="var">listener</span>) {
+    <span class="var">listeners</span> = [...<span class="var">listeners</span>, <span class="var">listener</span>];
+    <span class="kw">return</span> () => { <span class="var">listeners</span> = <span class="var">listeners</span>.<span class="fn">filter</span>(<span class="var">l</span> => <span class="var">l</span> !== <span class="var">listener</span>); };
+  },
+  <span class="fn">getSnapshot</span>() { <span class="kw">return</span> <span class="var">todos</span>; } <span class="cm">// return current data</span>
+};</div>
+
+  <p style="margin-top:16px"><strong>TodoApp.js</strong> — React component that subscribes</p>
+  <div class="code-block"><span class="kw">import</span> { <span class="fn">useSyncExternalStore</span> } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> { <span class="var">todosStore</span> } <span class="kw">from</span> <span class="str">'./TodoStore'</span>;
+
+<span class="kw">function</span> <span class="fn">TodosApp</span>() {
+  <span class="cm">// subscribe = how to listen for changes</span>
+  <span class="cm">// getSnapshot = how to read current data</span>
+  <span class="kw">const</span> <span class="var">todos</span> = <span class="fn">useSyncExternalStore</span>(
+    <span class="var">todosStore</span>.<span class="fn">subscribe</span>,
+    <span class="var">todosStore</span>.<span class="fn">getSnapshot</span>
+  );
+
+  <span class="kw">return</span> (
+    &lt;&gt;
+      &lt;<span class="jsx">button</span> onClick={() => <span class="var">todosStore</span>.<span class="fn">addTodo</span>()}&gt;Add todo&lt;/<span class="jsx">button</span>&gt;
+      &lt;<span class="jsx">ul</span>&gt;
+        {<span class="var">todos</span>.<span class="fn">map</span>(<span class="var">todo</span> => &lt;<span class="jsx">li</span> key={<span class="var">todo</span>.id}&gt;{<span class="var">todo</span>.text}&lt;/<span class="jsx">li</span>&gt;)}
+      &lt;/<span class="jsx">ul</span>&gt;
+    &lt;/&gt;
+  );
+}</div>
+</div>
+
+<!-- ══ SECTION 18: QUICK REVISION ══════════════════════════════ -->
+<div class="sec-header" id="s18">
+  <div class="sec-icon" style="background:#fef3c7;">🔖</div>
+  <div>
+    <h2>Quick Revision — All Hooks at a Glance</h2>
+    <p>Read this right before your exam for a final brain refresh 🚀</p>
+  </div>
+</div>
+
+<div class="revision-grid">
+  <div class="rev-card">
+    <h4>🪝 The 3 Rules</h4>
+    <ul class="blist">
+      <li>Only in function components</li>
+      <li>Only at top level (not in if/loops)</li>
+      <li>Cannot be conditional</li>
+    </ul>
+  </div>
+
+  <div class="rev-card">
+    <h4>📦 useState</h4>
+    <p>Remember data across renders. Returns <code>[value, setter]</code>. ALWAYS use the setter, never assign directly.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>⚡ useEffect</h4>
+    <p>Run side effects after render. <code>[]</code> = once. <code>[a,b]</code> = when a or b changes. No deps = every render.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🌐 useContext</h4>
+    <p>Read global data without prop drilling. createContext → Provider wraps children → useContext reads value.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>📬 useActionState</h4>
+    <p>State that updates from form submissions. Takes <code>(reducer, initialState)</code>. Returns <code>[state, formAction]</code>.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>📋 useFormStatus</h4>
+    <p>Imported from <strong>react-dom</strong>! Gives <code>pending</code> boolean. Use it in a CHILD of the form, not in the form itself.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🛠️ Custom Hooks</h4>
+    <p>Extract reusable logic. MUST start with "use". Can use other hooks inside. Export and import like any function.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🔍 useDebugValue</h4>
+    <p>Only use inside custom hooks. Shows a label in React DevTools. Zero effect on app behavior.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>⚙️ useCallback</h4>
+    <p>Memoize <strong>functions</strong>. Prevents function recreation every render. Pass to child components to avoid unnecessary re-renders.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🧠 useMemo</h4>
+    <p>Memoize <strong>values</strong>. Prevents expensive recalculation. <code>useMemo(() => compute(), [deps])</code>. Like caching a result.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>📌 useRef</h4>
+    <p>Access DOM elements. Or persist a value that doesn't cause re-renders. <code>ref.current</code> is the actual value/element.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🚦 useTransition</h4>
+    <p>Mark state updates as non-urgent. <code>startTransition(() => { slowUpdate })</code>. <code>isPending</code> tells you if it's still going.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>⏳ useDeferredValue</h4>
+    <p>Like useTransition but you defer reading a value, not setting it. Useful when the update comes from a parent prop.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🎮 useImperativeHandle</h4>
+    <p>Control what a parent sees via a ref. Child decides which methods to expose. Used with <code>ref</code> prop.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🖼️ useLayoutEffect</h4>
+    <p>Like useEffect but fires BEFORE browser paints. Use for measuring DOM. Can hurt performance — prefer useEffect.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>✨ useOptimistic</h4>
+    <p>Show expected result before server confirms. Instantly update UI, revert automatically if server call fails.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🔁 useReducer</h4>
+    <p>Complex state with multiple update types. Like Redux in a component. <code>dispatch({type})</code> → reducer → new state.</p>
+  </div>
+
+  <div class="rev-card">
+    <h4>🗄️ useSyncExternalStore</h4>
+    <p>Subscribe to non-React data stores. Takes <code>(subscribe, getSnapshot)</code>. Re-renders when external store changes.</p>
+  </div>
+</div>
+
+<div class="tip-box" style="margin-top:32px">
+  <div class="tip-title">🎓 Last-Minute Exam Tips</div>
+  <ul class="blist" style="color:#92400e">
+    <li>If any MCQ shows a hook inside an <code>if</code> or <code>for</code> block → that code is INVALID</li>
+    <li><code>useFormStatus</code> is imported from <code>"react-dom"</code> (not <code>"react"</code>) — classic trick question</li>
+    <li><code>useCallback</code> = memoize a <strong>function</strong> | <code>useMemo</code> = memoize a <strong>value</strong></li>
+    <li><code>useEffect</code> runs AFTER paint | <code>useLayoutEffect</code> runs BEFORE paint</li>
+    <li>Custom hooks MUST start with lowercase "use" — not "Use", not "fetch"</li>
+    <li>useState setter is async — the variable doesn't update immediately in the same render</li>
+    <li><code>useReducer</code> is like Redux — actions → reducer → new state → re-render</li>
+  </ul>
+</div>
+
+</div><!-- end .page -->
+
+<footer>
+  <p>📚 Unit 1 – ReactJS Hooks Study Guide &nbsp;·&nbsp; AWT 2301CS511 &nbsp;·&nbsp; Good luck on your exam! 🚀</p>
+  <p style="margin-top:6px; font-size:12px">You've got this — one hook at a time 🪝</p>
+</footer>
+
+</body>
+</html>
