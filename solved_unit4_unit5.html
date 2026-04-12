@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATCC – Solved Questions: Unit 4 & Unit 5</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1a1a1a;line-height:1.68}
+
+  /* ── HEADER ── */
+  header{background:linear-gradient(135deg,#4a148c 0%,#6a1b9a 55%,#7b1fa2 100%);color:#fff;padding:30px 32px;text-align:center}
+  header h1{font-size:1.9em;letter-spacing:.5px}
+  header p{margin-top:7px;font-size:.95em;opacity:.88}
+
+  /* ── NAV ── */
+  nav{background:#6a1b9a;padding:12px 22px;display:flex;flex-wrap:wrap;gap:9px}
+  nav a{color:#fff;text-decoration:none;font-size:.83em;background:rgba(255,255,255,.18);padding:5px 13px;border-radius:20px;transition:background .2s}
+  nav a:hover{background:rgba(255,255,255,.32)}
+
+  /* ── LAYOUT ── */
+  .container{max-width:1120px;margin:0 auto;padding:28px 18px}
+
+  /* ── UNIT BANNERS ── */
+  .u4-banner{background:linear-gradient(90deg,#6a1b9a,#ab47bc);color:#fff;padding:16px 24px;border-radius:10px;margin:32px 0 18px;display:flex;align-items:center;gap:14px;font-size:1.3em;font-weight:700}
+  .u5-banner{background:linear-gradient(90deg,#01579b,#0288d1);color:#fff;padding:16px 24px;border-radius:10px;margin:32px 0 18px;display:flex;align-items:center;gap:14px;font-size:1.3em;font-weight:700}
+  .ubadge{background:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em;flex-shrink:0}
+  .u4-badge{color:#6a1b9a}
+  .u5-badge{color:#01579b}
+
+  /* ── QUESTION CARDS ── */
+  .qcard{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.09);margin-bottom:28px;overflow:hidden}
+  .qcard-head-u4{background:#f3e5f5;padding:14px 20px;border-left:5px solid #7b1fa2;font-weight:700;font-size:.97em;color:#4a148c;display:flex;align-items:flex-start;gap:10px}
+  .qcard-head-u5{background:#e1f5fe;padding:14px 20px;border-left:5px solid #0288d1;font-weight:700;font-size:.97em;color:#01579b;display:flex;align-items:flex-start;gap:10px}
+  .qnum-u4{background:#7b1fa2;color:#fff;border-radius:50%;min-width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;font-size:.8em;flex-shrink:0;margin-top:1px}
+  .qnum-u5{background:#0288d1;color:#fff;border-radius:50%;min-width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;font-size:.8em;flex-shrink:0;margin-top:1px}
+  .ans{padding:20px}
+
+  /* ── SUB QUESTION ── */
+  .subq{background:#fafafa;border-radius:8px;padding:15px;margin-bottom:14px;border-left:4px solid #ce93d8}
+  .subq-u5{background:#e8f4fd;border-radius:8px;padding:15px;margin-bottom:14px;border-left:4px solid #4fc3f7}
+  .subq-title{font-weight:700;color:#6a1b9a;margin-bottom:10px;font-size:.93em}
+  .subq-title-u5{font-weight:700;color:#01579b;margin-bottom:10px;font-size:.93em}
+
+  /* ── STEPS ── */
+  .step{background:#f9f0ff;border-radius:7px;padding:13px 16px;margin:8px 0;border-left:4px solid #ba68c8}
+  .step-u5{background:#e1f5fe;border-radius:7px;padding:13px 16px;margin:8px 0;border-left:4px solid #4fc3f7}
+  .step-lbl{font-weight:700;color:#6a1b9a;font-size:.82em;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+  .step-lbl-u5{font-weight:700;color:#0277bd;font-size:.82em;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+
+  /* ── CODE / GRAMMAR BOXES ── */
+  .box{background:#1a2733;color:#e0f2f1;border-radius:8px;padding:14px 18px;font-family:monospace;font-size:.91em;margin:9px 0;line-height:1.85;overflow-x:auto}
+  .box .c{color:#90a4ae}   /* comment */
+  .box .k{color:#80cbc4}   /* keyword */
+  .box .h{color:#ffcc80}   /* highlight */
+  .box .g{color:#a5d6a7}   /* green */
+
+  /* ── TABLES ── */
+  .tscroll{overflow-x:auto;margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:.88em}
+  th{background:#7b1fa2;color:#fff;padding:9px 13px;text-align:center}
+  th.u5{background:#0288d1}
+  td{padding:7px 13px;border:1px solid #ddd;text-align:center;vertical-align:middle}
+  tr:nth-child(even) td{background:#fce4ec}
+  .even-u5 tr:nth-child(even) td{background:#e1f5fe}
+  .td-l{text-align:left;font-family:monospace;white-space:nowrap}
+  .td-al{text-align:left}
+
+  /* state-trace cells */
+  .s{background:#e3f2fd!important}
+  .r2{background:#fff8e1!important}
+  .acc{background:#e8f5e9!important;color:#1b5e20;font-weight:700}
+  .rej{background:#ffebee!important;color:#b71c1c;font-weight:700}
+
+  /* ── NOTES ── */
+  .note{background:#f3e5f5;border-radius:6px;padding:10px 14px;color:#4a148c;font-size:.89em;margin:10px 0;border-left:4px solid #ba68c8}
+  .note-u5{background:#e1f5fe;border-radius:6px;padding:10px 14px;color:#01579b;font-size:.89em;margin:10px 0;border-left:4px solid #4fc3f7}
+  .note-ok{background:#e8f5e9;border-radius:6px;padding:10px 14px;color:#1b5e20;font-size:.89em;margin:10px 0;border-left:4px solid #4caf50}
+  .warn{background:#fff8e1;border-radius:6px;padding:10px 14px;color:#e65100;font-size:.89em;margin:10px 0;border-left:4px solid #ff9800}
+
+  /* ── TAGS ── */
+  .tag{display:inline-block;font-size:.72em;font-weight:700;padding:2px 9px;border-radius:10px;margin-left:9px;vertical-align:middle}
+  .tag-u4{background:#e1bee7;color:#4a148c}
+  .tag-u5{background:#b3e5fc;color:#01579b}
+  .tag-tm{background:#ffe0b2;color:#e65100}
+  .tag-pda{background:#c8e6c9;color:#1b5e20}
+
+  /* ── TWO-COL ── */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+
+  /* ── TREE / DIAGRAM ── */
+  .tree{background:#fff;border:1px solid #ce93d8;border-radius:8px;padding:14px;font-family:monospace;font-size:.87em;line-height:1.9;margin:10px 0;overflow-x:auto}
+  .tree-u5{background:#fff;border:1px solid #4fc3f7;border-radius:8px;padding:14px;font-family:monospace;font-size:.87em;line-height:1.9;margin:10px 0;overflow-x:auto}
+  .node{color:#1565c0;font-weight:700}
+  .leaf{color:#2e7d32}
+  .state{color:#e65100;font-weight:700}
+  .trans{color:#6a1b9a}
+
+  /* ── STACK TRACE ── */
+  .stack-box{background:#263238;color:#eceff1;border-radius:8px;padding:12px 16px;font-family:monospace;font-size:.87em;line-height:1.9;margin:9px 0;overflow-x:auto}
+  .stack-box .st{color:#80cbc4}
+  .stack-box .inp{color:#ffcc80}
+  .stack-box .act{color:#a5d6a7}
+
+  /* TM tape */
+  .tape{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+  .cell{border:2px solid #7b1fa2;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;font-size:.95em;border-radius:4px;background:#fce4ec}
+  .cell.head{border-color:#e65100;background:#fff3e0;color:#e65100}
+  .cell.marked{background:#e8f5e9;color:#2e7d32}
+
+  code{background:#eeeeee;padding:2px 6px;border-radius:3px;font-family:monospace;font-size:.91em}
+  p{margin:6px 0}
+  ul,ol{padding-left:22px;margin:6px 0}
+  li{margin:4px 0}
+  hr{border:none;border-top:2px solid #e1bee7;margin:18px 0}
+  .hr-u5{border:none;border-top:2px solid #b3e5fc;margin:18px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 ATCC — Automata Theory &amp; Compiler Construction</h1>
+  <p>DU #2501CS602 &nbsp;|&nbsp; Solved Question Bank — <strong>Unit 4</strong> (Code Optimization &amp; Runtime) &amp; <strong>Unit 5</strong> (PDA &amp; Turing Machine)</p>
+</header>
+
+<nav>
+  <a href="#u4">Unit 4</a>
+  <a href="#codeopt">Code Optimization</a>
+  <a href="#storage">Storage Allocation</a>
+  <a href="#activation">Activation Record</a>
+  <a href="#codegen">Code Generator</a>
+  <a href="#u5">Unit 5</a>
+  <a href="#pda-intro">PDA Introduction</a>
+  <a href="#pda-designs">PDA Designs</a>
+  <a href="#pda-trace">PDA Traces</a>
+  <a href="#tm">Turing Machine</a>
+  <a href="#tm-designs">TM Designs</a>
+  <a href="#decidability">Decidability</a>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════
+           UNIT 4
+     ══════════════════════════════════════════════════ -->
+<div class="u4-banner" id="u4">
+  <div class="ubadge u4-badge">4</div>
+  Unit 4 — Code Optimization, Runtime Environments &amp; Code Generation
+</div>
+
+<!-- Q1: Code Optimization Techniques -->
+<div class="qcard" id="codeopt">
+  <div class="qcard-head-u4">
+    <span class="qnum-u4">Q1</span>
+    Discuss various Code Optimization Techniques (Machine-Independent &amp; Machine-Dependent)
+    <span class="tag tag-u4">Unit 4</span>
+  </div>
+  <div class="ans">
+
+    <p><strong>Code Optimization</strong> is a program transformation technique that improves code by eliminating unnecessary lines and rearranging statements to speed up execution without wasting resources.</p>
+
+    <div class="step">
+      <div class="step-lbl">Types of Optimization</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Type</th><th>When Applied</th><th>Techniques</th></tr>
+        <tr><td><strong>Machine-Independent</strong></td><td>On intermediate code (before code generation)</td><td>Constant folding, CSE, Code motion, Strength reduction, Dead code elimination</td></tr>
+        <tr><td><strong>Machine-Dependent</strong></td><td>On target code (after code generation)</td><td>Register allocation, Peephole optimization, Use of addressing modes, Machine idioms</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <hr>
+    <p style="font-weight:700;color:#4a148c;font-size:1em;">A. Machine-Independent Techniques</p>
+
+    <!-- 1. Compile-time evaluation -->
+    <div class="subq">
+      <div class="subq-title">1. Compile-Time Evaluation (Folding &amp; Constant Propagation)</div>
+      <p>Shifts computations from run-time to compile-time.</p>
+      <div class="two">
+        <div>
+          <div class="step"><div class="step-lbl">Folding — compute constants at compile time</div>
+          <div class="box">
+<span class="c">// Before</span>
+length = (22/7) * d;
+
+<span class="c">// After optimization</span>
+length = 3.14285 * d;
+<span class="c">// 22/7 computed at compile time</span>
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-lbl">Constant Propagation — substitute known values</div>
+          <div class="box">
+<span class="c">// Before</span>
+pi   = 3.14;
+r    = 5;
+Area = pi * r * r;
+
+<span class="c">// After: substitute pi=3.14, r=5</span>
+Area = 3.14 * 5 * 5;
+Area = 78.5;  <span class="c">// done at compile time</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. CSE -->
+    <div class="subq">
+      <div class="subq-title">2. Common Sub-expression Elimination (CSE)</div>
+      <p>If the same expression is computed multiple times with no change in operands, compute it once and reuse the result.</p>
+      <div class="two">
+        <div>
+          <div class="step"><div class="step-lbl">Before Optimization</div>
+          <div class="box">
+t1 := 4 * i
+t2 := a[t1]
+t3 := 4 * i   <span class="c">← same as t1</span>
+t4 := b[t3]
+t5 := t2 + t4
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-lbl">After CSE (reuse t1)</div>
+          <div class="box">
+t1 := 4 * i
+t2 := a[t1]
+<span class="h">// t3 := 4*i eliminated — use t1</span>
+t4 := b[t1]   <span class="c">← reuse t1</span>
+t5 := t2 + t4
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="note-ok">Saves one multiplication — <code>4*i</code> computed only once.</div>
+    </div>
+
+    <!-- 3. Code Motion -->
+    <div class="subq">
+      <div class="subq-title">3. Code Movement (Loop-Invariant Code Motion)</div>
+      <p>Move computations that do not change inside a loop to just before the loop.</p>
+      <div class="two">
+        <div>
+          <div class="step"><div class="step-lbl">Before</div>
+          <div class="box">
+while (i &lt;= max - 1) {
+    sum = sum + a[i];
+}
+<span class="c">// max-1 is recomputed every iteration</span>
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-lbl">After (code hoisted out)</div>
+          <div class="box">
+N = max - 1;  <span class="c">// computed once</span>
+while (i &lt;= N) {
+    sum = sum + a[i];
+}
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Reduction in Strength -->
+    <div class="subq">
+      <div class="subq-title">4. Reduction in Strength</div>
+      <p>Replace expensive operators with cheaper equivalent ones.</p>
+      <div class="tscroll">
+      <table>
+        <tr><th>Before (expensive)</th><th>After (cheaper)</th><th>Reason</th></tr>
+        <tr><td><code>A = A * 2</code></td><td><code>A = A + A</code></td><td>Addition is cheaper than multiplication</td></tr>
+        <tr><td><code>x = x ** 2</code></td><td><code>x = x * x</code></td><td>Multiplication cheaper than exponentiation</td></tr>
+        <tr><td><code>x = x * 4</code></td><td><code>x = x &lt;&lt; 2</code></td><td>Bit-shift cheaper than multiply (powers of 2)</td></tr>
+        <tr><td><code>x = x / 2</code></td><td><code>x = x &gt;&gt; 1</code></td><td>Bit-shift cheaper than division</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <!-- 5. Dead Code -->
+    <div class="subq">
+      <div class="subq-title">5. Dead Code Elimination</div>
+      <p>Remove code that can never be executed or whose result is never used.</p>
+      <div class="two">
+        <div>
+          <div class="step"><div class="step-lbl">Before (dead code present)</div>
+          <div class="box">
+i = 0;
+if (i == 1) {
+    a = x + 5;  <span class="c">// DEAD CODE</span>
+}               <span class="c">// i is always 0, never 1</span>
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-lbl">After (dead code removed)</div>
+          <div class="box">
+i = 0;
+<span class="c">// if block completely removed —
+// condition is always false</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <p style="font-weight:700;color:#4a148c;font-size:1em;">B. Machine-Dependent Techniques</p>
+
+    <!-- Peephole -->
+    <div class="subq">
+      <div class="subq-title">6. Peephole Optimization</div>
+      <p>Examines a small "window" (peephole) of consecutive target instructions and replaces them with a shorter/faster sequence.</p>
+
+      <div class="step"><div class="step-lbl">a) Redundant Load/Store Elimination</div>
+      <div class="two">
+        <div>
+          <div class="box">
+<span class="c">// Before</span>
+MOV R0, x
+MOV x, R0   <span class="c">← redundant!</span>
+          </div>
+        </div>
+        <div>
+          <div class="box">
+<span class="c">// After</span>
+MOV R0, x
+<span class="c">// second instruction removed —
+// x is already in R0</span>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="step"><div class="step-lbl">b) Flow-of-Control Optimization (Jump Chaining)</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Before</th><th>After</th></tr>
+        <tr><td><code>goto L1 ... L1: goto L2</code></td><td><code>goto L2</code></td></tr>
+        <tr><td><code>if a&lt;b goto L1 ... L1: goto L2</code></td><td><code>if a&lt;b goto L2</code></td></tr>
+      </table>
+      </div>
+      </div>
+
+      <div class="step"><div class="step-lbl">c) Algebraic Simplification</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Before</th><th>After</th><th>Rule</th></tr>
+        <tr><td><code>x = x + 0</code></td><td>eliminated</td><td>additive identity</td></tr>
+        <tr><td><code>x = x * 1</code></td><td>eliminated</td><td>multiplicative identity</td></tr>
+        <tr><td><code>x = x * 0</code></td><td><code>x = 0</code></td><td>zero product</td></tr>
+        <tr><td><code>x = x - x</code></td><td><code>x = 0</code></td><td>self-subtraction</td></tr>
+      </table>
+      </div>
+      </div>
+
+      <div class="step"><div class="step-lbl">d) Machine Idioms (Auto-increment/decrement)</div>
+      <div class="box">
+<span class="c">// Before</span>
+i = i + 1;
+→  MOV i, R0
+   ADD R0, #1
+   MOV R0, i
+
+<span class="c">// After (using machine idiom)</span>
+→  INC i          <span class="c">// single instruction!</span>
+      </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Q2: Storage Allocation -->
+<div class="qcard" id="storage">
+  <div class="qcard-head-u4">
+    <span class="qnum-u4">Q2</span>
+    Explain Static, Stack &amp; Heap Storage Allocation Strategies
+    <span class="tag tag-u4">Unit 4</span>
+  </div>
+  <div class="ans">
+
+    <div class="step">
+      <div class="step-lbl">Memory Layout</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Segment</th><th>Contents</th></tr>
+        <tr><td>Code Area</td><td>Compiled machine instructions</td></tr>
+        <tr><td>Static Data Area</td><td>Global/static variables (fixed addresses)</td></tr>
+        <tr><td>Stack ↓</td><td>Activation records — grows downward</td></tr>
+        <tr><td>Free Space</td><td>Between stack and heap</td></tr>
+        <tr><td>Heap ↑</td><td>Dynamically allocated memory — grows upward</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Static -->
+    <div class="subq">
+      <div class="subq-title">1. Static Allocation</div>
+      <p>All data objects are given <strong>fixed memory locations at compile time</strong>. The binding of names to storage does not change at runtime.</p>
+      <div class="step"><div class="step-lbl">Characteristics</div>
+      <ul>
+        <li>Memory layout decided entirely by the compiler</li>
+        <li>No runtime overhead for memory management</li>
+        <li>Every activation of a procedure uses the <em>same</em> storage location</li>
+        <li>Symbol table stores the relative address of each variable</li>
+      </ul>
+      </div>
+      <div class="step"><div class="step-lbl">Limitations</div>
+      <ul>
+        <li>Size of all data must be known at compile time</li>
+        <li>Recursive procedures are <strong>not supported</strong> (would overwrite own data)</li>
+        <li>Dynamic data structures cannot be created</li>
+      </ul>
+      </div>
+      <div class="step"><div class="step-lbl">Example</div>
+      <div class="box">
+<span class="c">// Source code</span>
+int main() {
+    int num1=100, num2=200, res;
+    res = sum(num1, num2);
+}
+int sum(int num1, int num2) {
+    int num3 = num1 + num2;
+    return num3;
+}
+
+<span class="c">// Static memory layout</span>
+[ Code for main ]
+[ Code for sum  ]
+-------------------
+[ num1 | num2 | res ]     ← Activation record of main (FIXED address)
+[ num1 | num2 | num3 ]    ← Activation record of sum  (FIXED address)
+      </div>
+      </div>
+    </div>
+
+    <!-- Stack -->
+    <div class="subq">
+      <div class="subq-title">2. Stack Allocation</div>
+      <p>A <strong>runtime stack</strong> is used. Each procedure call <em>pushes</em> an activation record; each return <em>pops</em> it. Supports recursion naturally.</p>
+      <div class="step"><div class="step-lbl">Activation Record Structure</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>Return Value</td><td>Space for the function's return value</td></tr>
+        <tr><td>Parameters</td><td>Actual parameters passed by the caller</td></tr>
+        <tr><td>Control Link</td><td>Pointer to caller's activation record</td></tr>
+        <tr><td>Access Link</td><td>Pointer to non-local data (for nested procedures)</td></tr>
+        <tr><td>Saved Machine Status</td><td>Registers, PC value at point of call</td></tr>
+        <tr><td>Local Data</td><td>Local variables of the procedure</td></tr>
+        <tr><td>Temporaries</td><td>Compiler-generated temporaries</td></tr>
+      </table>
+      </div>
+      </div>
+      <div class="step"><div class="step-lbl">Calling Sequence (Caller &amp; Callee responsibilities)</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Caller does</th><th>Callee does</th></tr>
+        <tr><td>Evaluates actual parameters</td><td>Saves register values and machine status</td></tr>
+        <tr><td>Stores return address &amp; old top_sp in callee's record</td><td>Initializes local data</td></tr>
+        <tr><td>Increments top_sp</td><td>Begins execution</td></tr>
+        <tr><td>—</td><td>On return: places return value, restores top_sp &amp; registers, jumps to return address</td></tr>
+      </table>
+      </div>
+      </div>
+      <div class="step"><div class="step-lbl">Stack Growth Example — Quicksort</div>
+      <div class="box">
+<span class="c">// Activation tree</span>
+main
+└── ra()
+    └── qs(1,10)
+        ├── qs(1,4)
+        └── qs(6,10)
+
+<span class="c">// Stack at various points:</span>
+[main]                      ← initial
+[main][ra()]                ← ra called
+[main][qs(1,10)]            ← ra popped, qs pushed
+[main][qs(1,10)][qs(1,4)]   ← recursive call
+      </div>
+      </div>
+      <div class="step"><div class="step-lbl">Dangling Reference — Common Bug</div>
+      <div class="box">
+int *dangling() {
+    int i = 10;
+    return &amp;i;   <span class="c">// BAD! i is on the stack,</span>
+                 <span class="c">// its frame is popped on return</span>
+}
+int main() {
+    int *p = dangling();
+    <span class="c">// *p is now a dangling reference!</span>
+}
+      </div>
+      <div class="warn">⚠️ Dangling Reference: accessing storage after it has been deallocated. The value is undefined — leads to bugs.</div>
+      </div>
+    </div>
+
+    <!-- Heap -->
+    <div class="subq">
+      <div class="subq-title">3. Heap Allocation</div>
+      <p>Memory is allocated and deallocated <strong>dynamically at runtime</strong> from a pool called the <em>heap</em>. Used when:</p>
+      <ul>
+        <li>Local variable values must be retained after a procedure returns (closures)</li>
+        <li>A called activation outlives the caller</li>
+        <li>Data structures of unknown size need to be created at runtime</li>
+      </ul>
+      <div class="step"><div class="step-lbl">Characteristics</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Property</th><th>Stack</th><th>Heap</th></tr>
+        <tr><td>Allocation</td><td>Automatic (push on call)</td><td>Manual (malloc/new)</td></tr>
+        <tr><td>Deallocation</td><td>Automatic (pop on return)</td><td>Manual (free/delete) or GC</td></tr>
+        <tr><td>Records must be adjacent?</td><td>Yes (LIFO)</td><td>No (scattered)</td></tr>
+        <tr><td>Supports recursion?</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Supports data outliving scope?</td><td>No</td><td>Yes</td></tr>
+      </table>
+      </div>
+      </div>
+      <div class="step"><div class="step-lbl">Example (Heap Allocation in C)</div>
+      <div class="box">
+int *p = (int*) malloc(sizeof(int) * 10); <span class="c">// allocate on heap</span>
+p[0] = 5;
+free(p);   <span class="c">// must manually deallocate</span>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q3: Activation Record + Tree -->
+<div class="qcard" id="activation">
+  <div class="qcard-head-u4">
+    <span class="qnum-u4">Q3</span>
+    Explain Activation Record and Activation Tree
+    <span class="tag tag-u4">Unit 4</span>
+  </div>
+  <div class="ans">
+
+    <div class="subq">
+      <div class="subq-title">Activation Record</div>
+      <p>An <strong>activation record</strong> (also called a <em>stack frame</em>) is a block of memory allocated on the runtime stack each time a procedure is called. It stores all information needed for one execution of the procedure.</p>
+      <div class="step"><div class="step-lbl">Structure of an Activation Record</div>
+      <div class="tree">
+┌──────────────────────────────────┐
+│  Return Value / Return Address   │  ← result passed back to caller
+├──────────────────────────────────┤
+│  Actual Parameters               │  ← arguments from caller
+├──────────────────────────────────┤
+│  Control Link                    │  ← points to caller's AR
+├──────────────────────────────────┤
+│  Access Link                     │  ← points to enclosing scope's AR
+├──────────────────────────────────┤
+│  Saved Machine Status            │  ← saved registers, PC
+├──────────────────────────────────┤
+│  Local Variables                 │  ← procedure's own variables
+├──────────────────────────────────┤
+│  Temporaries                     │  ← compiler-generated temps
+└──────────────────────────────────┘
+      </div>
+      </div>
+    </div>
+
+    <div class="subq">
+      <div class="subq-title">Activation Tree</div>
+      <p>An <strong>activation tree</strong> represents the history of all procedure calls during program execution. Each node = one activation. Children = procedures called from that activation.</p>
+      <div class="step"><div class="step-lbl">Example Program</div>
+      <div class="box">
+void main() {
+    readarray();
+    partition();
+    quicksort(1, 9);
+}
+void quicksort(int lo, int hi) {
+    int k = partition(lo, hi);
+    quicksort(lo, k-1);
+    quicksort(k+1, hi);
+}
+      </div>
+      </div>
+      <div class="step"><div class="step-lbl">Activation Tree</div>
+      <div class="tree">
+<span class="node">main</span>
+├── readarray
+├── partition
+└── <span class="node">quicksort(1,9)</span>
+    ├── partition(1,9)
+    ├── <span class="node">quicksort(1,3)</span>
+    │   ├── partition(1,3)
+    │   ├── quicksort(1,1)
+    │   └── quicksort(3,3)
+    └── <span class="node">quicksort(5,9)</span>
+        ├── partition(5,9)
+        ├── quicksort(5,5)
+        └── quicksort(7,9)
+      </div>
+      </div>
+      <div class="note">Key Property: The path from root to any node in the activation tree represents the <strong>call stack</strong> at that moment of execution. At any point, active activations form a stack corresponding to a root-to-current-node path.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q4: Code Generator Issues -->
+<div class="qcard" id="codegen">
+  <div class="qcard-head-u4">
+    <span class="qnum-u4">Q4</span>
+    Discuss Generic Issues in the Design of a Code Generator
+    <span class="tag tag-u4">Unit 4</span>
+  </div>
+  <div class="ans">
+
+    <div class="tscroll">
+    <table>
+      <tr><th>#</th><th>Issue</th><th>Description</th></tr>
+      <tr><td>1</td><td><strong>Input to Code Generator</strong></td><td>Intermediate representation (TAC, Postfix, DAG/Syntax tree). Must be error-free before entering code gen phase.</td></tr>
+      <tr><td>2</td><td><strong>Target Program</strong></td><td>Output can be: Absolute machine code (immediate execution), Relocatable machine code (linked separately), or Assembly language (human-readable).</td></tr>
+      <tr><td>3</td><td><strong>Memory Management</strong></td><td>Mapping source names to runtime addresses done cooperatively by front-end and code generator via symbol table.</td></tr>
+      <tr><td>4</td><td><strong>Instruction Selection</strong></td><td>Choose the best target instruction(s) for each IR statement. Poor selection leads to redundant instructions (e.g., unnecessary MOV-MOV pairs).</td></tr>
+      <tr><td>5</td><td><strong>Register Allocation</strong></td><td>Decide which variables stay in registers (allocation) and which register each uses (assignment). Optimal solution is NP-complete.</td></tr>
+      <tr><td>6</td><td><strong>Choice of Evaluation Order</strong></td><td>Order of computation affects registers needed for intermediates. Best order is also NP-complete to find.</td></tr>
+      <tr><td>7</td><td><strong>Approaches to Code Generation</strong></td><td>Must produce <em>correct</em> code first. Design should be simple, testable, and maintainable.</td></tr>
+    </table>
+    </div>
+
+    <div class="subq">
+      <div class="subq-title">Example: Instruction Selection Optimization</div>
+      <div class="two">
+        <div>
+          <div class="step"><div class="step-lbl">Naïve Code (with redundancy)</div>
+          <div class="box">
+a := b + c
+d := a + e
+
+MOV  b, R0
+ADD  c, R0
+MOV  R0, a    <span class="c">// store</span>
+MOV  a, R0    <span class="c">// reload — REDUNDANT!</span>
+ADD  e, R0
+MOV  R0, d
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-lbl">Optimized Code</div>
+          <div class="box">
+a := b + c
+d := a + e
+
+MOV  b, R0
+ADD  c, R0    <span class="c">// R0 = b+c = a</span>
+MOV  R0, a    <span class="c">// store a</span>
+ADD  e, R0    <span class="c">// R0 still has a!</span>
+MOV  R0, d    <span class="c">// store d</span>
+<span class="c">// Saved: 1 MOV instruction</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subq">
+      <div class="subq-title">Code Generation for: d = (a−b) + (a−c) + (a−c)</div>
+      <div class="step"><div class="step-lbl">TAC</div>
+      <div class="box">
+t = a - b
+u = a - c
+v = t + u
+d = v + u
+      </div>
+      </div>
+      <div class="step"><div class="step-lbl">Generated Assembly + Register &amp; Address Descriptors</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>TAC Statement</th><th>Code Generated</th><th>Register Descriptor</th><th>Address Descriptor</th></tr>
+        <tr><td>t = a − b</td><td>MOV a, R0 &nbsp;|&nbsp; SUB b, R0</td><td>R0 = t</td><td>t in R0</td></tr>
+        <tr><td>u = a − c</td><td>MOV a, R1 &nbsp;|&nbsp; SUB c, R1</td><td>R0=t, R1=u</td><td>t in R0, u in R1</td></tr>
+        <tr><td>v = t + u</td><td>ADD R1, R0</td><td>R0=v, R1=u</td><td>v in R0, u in R1</td></tr>
+        <tr><td>d = v + u</td><td>ADD R1, R0 &nbsp;|&nbsp; MOV R0, d</td><td>R0=d</td><td>d in R0 &amp; memory</td></tr>
+      </table>
+      </div>
+      </div>
+    </div>
+
+    <div class="subq">
+      <div class="subq-title">Basic Blocks &amp; Flow Graph</div>
+      <p>A <strong>Basic Block</strong> is a maximal sequence of consecutive statements with one entry (top) and one exit (bottom) — no branches in the middle.</p>
+      <div class="step"><div class="step-lbl">Leader Detection Rules</div>
+      <ol>
+        <li>The <strong>first statement</strong> is always a leader.</li>
+        <li>Any statement that is the <strong>target of a goto</strong> is a leader.</li>
+        <li>Any statement <strong>immediately following a goto</strong> is a leader.</li>
+      </ol>
+      </div>
+      <div class="step"><div class="step-lbl">Example: Partition into Basic Blocks</div>
+      <div class="box">
+(1)  prod := 0          <span class="c">← Leader (first) → Block B1</span>
+(2)  i    := 1
+                         <span class="c">--- Block B1 ends ---</span>
+(3)  t1 := 4*i          <span class="c">← Leader (target of line 12) → Block B2</span>
+(4)  t2 := a[t1]
+(5)  t3 := 4*i
+(6)  t4 := b[t3]
+(7)  t5 := t2 * t4
+(8)  t6 := prod + t5
+(9)  prod := t6
+(10) t7 := i + 1
+(11) i  := t7
+(12) if i &lt;= 20 goto (3) <span class="c">← goto → Block B2 ends</span>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+           UNIT 5
+     ══════════════════════════════════════════════════ -->
+<div class="u5-banner" id="u5">
+  <div class="ubadge u5-badge">5</div>
+  Unit 5 — Pushdown Automata (PDA) &amp; Turing Machine (TM)
+</div>
+
+<!-- Q5: PDA Introduction -->
+<div class="qcard" id="pda-intro">
+  <div class="qcard-head-u5">
+    <span class="qnum-u5">Q5</span>
+    Define PDA, its types, applications &amp; acceptance by empty stack
+    <span class="tag tag-pda">PDA</span>
+  </div>
+  <div class="ans">
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">Definition</div>
+      <p>A <strong>Pushdown Automaton (PDA)</strong> is a Finite Automaton augmented with a <strong>stack</strong>. The stack provides unlimited memory, allowing PDA to recognize <em>context-free languages</em>.</p>
+      <p>Formal definition: PDA = (Q, Σ, Γ, δ, q₀, Z₀, F) where:</p>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">Symbol</th><th class="u5">Meaning</th></tr>
+        <tr><td>Q</td><td>Finite set of states</td></tr>
+        <tr><td>Σ</td><td>Input alphabet</td></tr>
+        <tr><td>Γ</td><td>Stack alphabet</td></tr>
+        <tr><td>δ</td><td>Transition function: Q × (Σ ∪ {ε}) × Γ → P(Q × Γ*)</td></tr>
+        <tr><td>q₀</td><td>Initial state</td></tr>
+        <tr><td>Z₀</td><td>Initial stack symbol (bottom-of-stack marker)</td></tr>
+        <tr><td>F</td><td>Set of accepting (final) states</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <div class="step-u5"><div class="step-lbl-u5">Types of PDA</div>
+        <ul>
+          <li><strong>DPDA (Deterministic):</strong> At most one valid transition per configuration. Simpler; accepts all deterministic CFLs.</li>
+          <li><strong>NPDA (Non-deterministic):</strong> Multiple transitions possible. More powerful — accepts all CFLs.</li>
+        </ul>
+        </div>
+      </div>
+      <div>
+        <div class="step-u5"><div class="step-lbl-u5">Applications of PDA</div>
+        <ul>
+          <li>Implementing Context-Free Grammars</li>
+          <li>Parser design for syntactic analysis (LL, LR parsers)</li>
+          <li>Balanced parenthesis checking</li>
+          <li>Palindrome recognition</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">Acceptance Modes</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">Mode</th><th class="u5">Condition for Acceptance</th></tr>
+        <tr><td><strong>Final State</strong></td><td>Input exhausted AND machine is in a final state</td></tr>
+        <tr><td><strong>Empty Stack</strong></td><td>Input exhausted AND stack contains only Z₀ (or is completely empty)</td></tr>
+      </table>
+      </div>
+      <div class="note-u5">Both modes are equivalent in power — any language accepted by one can be accepted by the other.</div>
+    </div>
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">Transition Notation Used in Designs</div>
+      <div class="box">
+Format:  input_symbol, stack_top | new_stack_content
+
+Examples:
+  a, Z₀ | aZ₀     → read 'a', Z₀ on stack top → PUSH 'a' (stack becomes aZ₀)
+  b, a  | ^        → read 'b', 'a' on stack top → POP 'a' (^ means pop, replace with nothing)
+  a, a  | aa       → read 'a', 'a' on top → PUSH another 'a' (stack grows)
+  ^, Z₀ | Z₀      → ε-transition, Z₀ on top → do nothing (accept)
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q6: PDA Designs -->
+<div class="qcard" id="pda-designs">
+  <div class="qcard-head-u5">
+    <span class="qnum-u5">Q6</span>
+    Design PDA for various languages
+    <span class="tag tag-pda">PDA</span>
+  </div>
+  <div class="ans">
+
+    <!-- PDA 1: a^n b^n -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">1. L = { aⁿbⁿ | n ≥ 0 } — DPDA</div>
+      <div class="step-u5"><div class="step-lbl-u5">Strategy</div>
+      <p>Push one 'a' onto stack for each 'a' read. Pop one 'a' from stack for each 'b' read. Accept when stack empty and input exhausted.</p>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Input</th><th class="u5">Stack Top</th><th class="u5">Move</th><th class="u5">Action</th></tr>
+        <tr><td>q0</td><td>a</td><td>Z₀</td><td>q0, aZ₀</td><td>PUSH a (1st 'a')</td></tr>
+        <tr><td>q0</td><td>a</td><td>a</td><td>q0, aa</td><td>PUSH a</td></tr>
+        <tr><td>q0</td><td>b</td><td>a</td><td>q1, ^</td><td>POP a (switch to q1)</td></tr>
+        <tr><td>q1</td><td>b</td><td>a</td><td>q1, ^</td><td>POP a</td></tr>
+        <tr><td>q1</td><td>ε</td><td>Z₀</td><td>q2, Z₀</td><td>ACCEPT (stack empty)</td></tr>
+      </table>
+      </div>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Trace: aabb</div>
+      <div class="stack-box">
+State  Input     Stack
+q0     aabb      Z₀        → read 'a', push a
+q0     abb       aZ₀       → read 'a', push a
+q0     bb        aaZ₀      → read 'b', pop a → go to q1
+q1     b         aZ₀       → read 'b', pop a
+q1     ε         Z₀        → ε-move → <span class="act">ACCEPT ✓</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- PDA 2: same a's and b's -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">2. L = { w | n_a(w) = n_b(w) } — Equal number of a's and b's</div>
+      <div class="step-u5"><div class="step-lbl-u5">Strategy</div>
+      <p>Push 'a' when reading 'a' if Z₀ or 'a' on top (no 'b' pending); pop 'b' if 'b' is on top. Similarly push 'b' for 'b' when no 'a' pending. When stack has only Z₀ at end → accept.</p>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Input</th><th class="u5">Stack Top</th><th class="u5">Move</th><th class="u5">Action</th></tr>
+        <tr><td>q0</td><td>a</td><td>Z₀</td><td>q0, aZ₀</td><td>Push a</td></tr>
+        <tr><td>q0</td><td>a</td><td>a</td><td>q0, aa</td><td>Push a</td></tr>
+        <tr><td>q0</td><td>a</td><td>b</td><td>q0, ^</td><td>Pop b (a cancels b)</td></tr>
+        <tr><td>q0</td><td>b</td><td>Z₀</td><td>q0, bZ₀</td><td>Push b</td></tr>
+        <tr><td>q0</td><td>b</td><td>b</td><td>q0, bb</td><td>Push b</td></tr>
+        <tr><td>q0</td><td>b</td><td>a</td><td>q0, ^</td><td>Pop a (b cancels a)</td></tr>
+        <tr><td>q0</td><td>ε</td><td>Z₀</td><td>qf, Z₀</td><td>ACCEPT</td></tr>
+      </table>
+      </div>
+      </div>
+    </div>
+
+    <!-- PDA 3: more a's than b's -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">3. L = { w ∈ {a,b}* | n_a(w) &gt; n_b(w) } — More a's than b's</div>
+      <div class="step-u5"><div class="step-lbl-u5">Strategy</div>
+      <p>Push 'a' for each unmatched 'a'. Pop 'a' for each 'b'. Accept when at least one 'a' remains on stack (plus Z₀) after all input is consumed.</p>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Input</th><th class="u5">Stack Top</th><th class="u5">Move</th><th class="u5">Action</th></tr>
+        <tr><td>q0</td><td>a</td><td>Z₀</td><td>q0, aZ₀</td><td>Push a</td></tr>
+        <tr><td>q0</td><td>a</td><td>a</td><td>q0, aa</td><td>Push a</td></tr>
+        <tr><td>q0</td><td>a</td><td>b</td><td>q0, ^</td><td>Pop b</td></tr>
+        <tr><td>q0</td><td>b</td><td>Z₀</td><td>q0, bZ₀</td><td>Push b (b's dominating)</td></tr>
+        <tr><td>q0</td><td>b</td><td>b</td><td>q0, bb</td><td>Push b</td></tr>
+        <tr><td>q0</td><td>b</td><td>a</td><td>q0, ^</td><td>Pop a</td></tr>
+        <tr><td>q0</td><td>ε</td><td>a</td><td>qf, a</td><td>ACCEPT (a's remain on stack)</td></tr>
+      </table>
+      </div>
+      </div>
+    </div>
+
+    <!-- PDA 4: a^n b^2n -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">4. L = { aⁿb²ⁿ | n ≥ 1 } — DPDA</div>
+      <div class="step-u5"><div class="step-lbl-u5">Strategy</div>
+      <p>For each 'a' read, push <strong>TWO</strong> 'a's onto the stack. Then for each 'b' read, pop ONE 'a'. After all input, stack should have only Z₀.</p>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Input</th><th class="u5">Stack Top</th><th class="u5">Move</th><th class="u5">Action</th></tr>
+        <tr><td>q0</td><td>a</td><td>Z₀</td><td>q0, aaZ₀</td><td>Push 2 a's for each 'a'</td></tr>
+        <tr><td>q0</td><td>a</td><td>a</td><td>q0, aaa</td><td>Push 2 a's</td></tr>
+        <tr><td>q0</td><td>b</td><td>a</td><td>q1, ^</td><td>Pop 1 a for each b</td></tr>
+        <tr><td>q1</td><td>b</td><td>a</td><td>q1, ^</td><td>Pop 1 a</td></tr>
+        <tr><td>q1</td><td>ε</td><td>Z₀</td><td>q2, Z₀</td><td>ACCEPT</td></tr>
+      </table>
+      </div>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Trace: abb (n=1)</div>
+      <div class="stack-box">
+q0, abb, Z₀   → read 'a', push aa → stack: aaZ₀
+q0, bb,  aaZ₀ → read 'b', pop a  → go q1, stack: aZ₀
+q1, b,   aZ₀  → read 'b', pop a  → stack: Z₀
+q1, ε,   Z₀   → <span class="act">ACCEPT ✓</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- PDA 5: Palindrome xcx^r -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">5. L = { xcxᴿ | x ∈ {a,b}* } — Palindrome with centre marker c</div>
+      <div class="step-u5"><div class="step-lbl-u5">Strategy</div>
+      <p>Phase 1: Push all symbols before 'c' onto stack.<br>
+      Phase 2: On reading 'c', switch mode (no stack change).<br>
+      Phase 3: Pop stack and match with each input symbol. Accept when stack = Z₀ and input done.</p>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Input</th><th class="u5">Stack Top</th><th class="u5">Move</th><th class="u5">Action</th></tr>
+        <tr><td>q0 (push)</td><td>a</td><td>Z₀</td><td>q0, aZ₀</td><td>Push a</td></tr>
+        <tr><td>q0 (push)</td><td>a</td><td>a</td><td>q0, aa</td><td>Push a</td></tr>
+        <tr><td>q0 (push)</td><td>a</td><td>b</td><td>q0, ab</td><td>Push a over b</td></tr>
+        <tr><td>q0 (push)</td><td>b</td><td>Z₀</td><td>q0, bZ₀</td><td>Push b</td></tr>
+        <tr><td>q0 (push)</td><td>b</td><td>a</td><td>q0, ba</td><td>Push b over a</td></tr>
+        <tr><td>q0 (push)</td><td>b</td><td>b</td><td>q0, bb</td><td>Push b</td></tr>
+        <tr><td>q0</td><td>c</td><td>a</td><td>q1, a</td><td>Read 'c', switch to pop mode</td></tr>
+        <tr><td>q0</td><td>c</td><td>b</td><td>q1, b</td><td>Read 'c', switch to pop mode</td></tr>
+        <tr><td>q0</td><td>c</td><td>Z₀</td><td>q1, Z₀</td><td>Empty x (just 'c')</td></tr>
+        <tr><td>q1 (pop)</td><td>a</td><td>a</td><td>q1, ^</td><td>Match a, pop</td></tr>
+        <tr><td>q1 (pop)</td><td>b</td><td>b</td><td>q1, ^</td><td>Match b, pop</td></tr>
+        <tr><td>q1</td><td>ε</td><td>Z₀</td><td>q2, Z₀</td><td>ACCEPT</td></tr>
+      </table>
+      </div>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Trace: abcba</div>
+      <div class="stack-box">
+q0, abcba, Z₀  → push 'a' → aZ₀
+q0, bcba,  aZ₀ → push 'b' → baZ₀
+q0, cba,   baZ₀→ read 'c' → switch to q1, stack: baZ₀
+q1, ba,    baZ₀→ read 'b', top=b → match, pop → aZ₀
+q1, a,     aZ₀ → read 'a', top=a → match, pop → Z₀
+q1, ε,     Z₀  → <span class="act">ACCEPT ✓</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- PDA 6: Balanced brackets -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">6. Balanced Strings of Brackets — Grammar: S → SS | [S] | {S} | Λ</div>
+      <div class="step-u5"><div class="step-lbl-u5">Strategy</div>
+      <p>Push opening bracket ([, {) when seen. Pop and match when closing bracket (], }) is seen. Accept when input done and stack = Z₀.</p>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Input</th><th class="u5">Stack Top</th><th class="u5">Move</th><th class="u5">Action</th></tr>
+        <tr><td>q0</td><td>[</td><td>Z₀</td><td>q0, [Z₀</td><td>Push [</td></tr>
+        <tr><td>q0</td><td>[</td><td>[</td><td>q0, [[</td><td>Push [</td></tr>
+        <tr><td>q0</td><td>[</td><td>{</td><td>q0, [{</td><td>Push [</td></tr>
+        <tr><td>q0</td><td>{</td><td>Z₀</td><td>q0, {Z₀</td><td>Push {</td></tr>
+        <tr><td>q0</td><td>{</td><td>[</td><td>q0, {[</td><td>Push {</td></tr>
+        <tr><td>q0</td><td>{</td><td>{</td><td>q0, {{</td><td>Push {</td></tr>
+        <tr><td>q0</td><td>]</td><td>[</td><td>q0, ^</td><td>Pop [ (matched)</td></tr>
+        <tr><td>q0</td><td>}</td><td>{</td><td>q0, ^</td><td>Pop { (matched)</td></tr>
+        <tr><td>q0</td><td>ε</td><td>Z₀</td><td>qf, Z₀</td><td>ACCEPT (all matched)</td></tr>
+      </table>
+      </div>
+      </div>
+    </div>
+
+    <!-- PDA 7: a^i b^j c^k j=i or j=k -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">7. L = { aⁱ bʲ cᵏ | i,j,k ≥ 1 and (j=i or j=k) }</div>
+      <div class="step-u5"><div class="step-lbl-u5">Strategy</div>
+      <p>This uses NPDA with two non-deterministic choices:</p>
+      <ul>
+        <li><strong>Path 1 (j=i):</strong> Push i a's, pop one per b, then consume all c's freely.</li>
+        <li><strong>Path 2 (j=k):</strong> Consume all a's freely, push j b's, pop one per c.</li>
+      </ul>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table (j=i path)</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Input</th><th class="u5">Stack Top</th><th class="u5">Move</th><th class="u5">Action</th></tr>
+        <tr><td>q0</td><td>a</td><td>Z₀</td><td>q0, aZ₀</td><td>Push a</td></tr>
+        <tr><td>q0</td><td>a</td><td>a</td><td>q0, aa</td><td>Push a</td></tr>
+        <tr><td>q0</td><td>b</td><td>a</td><td>q1, ^</td><td>Pop a (j=i branch)</td></tr>
+        <tr><td>q1</td><td>b</td><td>a</td><td>q1, ^</td><td>Pop a</td></tr>
+        <tr><td>q1</td><td>c</td><td>Z₀</td><td>q1, Z₀</td><td>Consume c freely</td></tr>
+        <tr><td>q1</td><td>ε</td><td>Z₀</td><td>qf, Z₀</td><td>ACCEPT</td></tr>
+      </table>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q7: PDA Traces -->
+<div class="qcard" id="pda-trace">
+  <div class="qcard-head-u5">
+    <span class="qnum-u5">Q7</span>
+    Trace strings through PDA designs
+    <span class="tag tag-pda">PDA</span>
+  </div>
+  <div class="ans">
+
+    <!-- Trace: more a's than b's: abbabaa -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">Trace "abbabaa" on PDA for n_a(w) &gt; n_b(w)</div>
+      <div class="stack-box">
+<span class="st">State</span>   <span class="inp">Remaining Input</span>   <span class="act">Stack</span>      Action
+q0      abbabaa           Z₀         read 'a' → push a
+q0      bbabaa            aZ₀        read 'b' → pop a (a cancels b)
+q0      babaa             Z₀         read 'b' → push b (b dominating)
+q0      abaa              bZ₀        read 'a' → pop b (a cancels b)
+q0      baa               Z₀         read 'b' → push b
+q0      aa                bZ₀        read 'a' → pop b
+q0      a                 Z₀         read 'a' → push a
+q0      ε                 aZ₀        ε-move, top=a → go to qf
+qf      ε                 aZ₀        <span class="act">ACCEPT ✓ (a's remain — more a's than b's)</span>
+
+Count check: a=4, b=3 → n_a > n_b ✓
+      </div>
+    </div>
+
+    <!-- Trace: abcba on palindrome PDA -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">Trace "abcba" on PDA for L = {xcxᴿ}</div>
+      <div class="stack-box">
+<span class="st">State</span>   <span class="inp">Input</span>      <span class="act">Stack</span>       Action
+q0      abcba      Z₀          read 'a' → push a → aZ₀
+q0      bcba       aZ₀         read 'b' → push b → baZ₀
+q0      cba        baZ₀        read 'c' → switch to q1 (no stack change)
+q1      ba         baZ₀        read 'b', top=b → match, pop → aZ₀
+q1      a          aZ₀         read 'a', top=a → match, pop → Z₀
+q1      ε          Z₀          <span class="act">ACCEPT ✓</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q8: Turing Machine -->
+<div class="qcard" id="tm">
+  <div class="qcard-head-u5">
+    <span class="qnum-u5">Q8</span>
+    Introduction to Turing Machine — Definition, Structure &amp; TM as Language Acceptor
+    <span class="tag tag-tm">TM</span>
+  </div>
+  <div class="ans">
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">What is a Turing Machine?</div>
+      <p>A <strong>Turing Machine (TM)</strong> is a mathematical model of computation that consists of:</p>
+      <ul>
+        <li>An <strong>infinite tape</strong> divided into cells, each holding one symbol</li>
+        <li>A <strong>read/write head</strong> that can read, write, and move left (L) or right (R)</li>
+        <li>A <strong>finite control</strong> (set of states) with a transition function</li>
+        <li>Special symbols: blank (Δ), and tape alphabet Γ</li>
+      </ul>
+    </div>
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">Formal Definition: TM = (Q, Σ, Γ, δ, q₀, B, F)</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">Symbol</th><th class="u5">Meaning</th></tr>
+        <tr><td>Q</td><td>Finite set of states</td></tr>
+        <tr><td>Σ</td><td>Input alphabet (Σ ⊆ Γ, B ∉ Σ)</td></tr>
+        <tr><td>Γ</td><td>Tape alphabet (includes Σ and blank B)</td></tr>
+        <tr><td>δ</td><td>Transition function: Q × Γ → Q × Γ × {L, R, S}</td></tr>
+        <tr><td>q₀</td><td>Initial state (q₀ ∈ Q)</td></tr>
+        <tr><td>B (or Δ)</td><td>Blank symbol (B ∈ Γ, B ∉ Σ)</td></tr>
+        <tr><td>F</td><td>Set of final/accepting states (F ⊆ Q)</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">Transition Notation</div>
+      <div class="box">
+Format:  current_symbol | write_symbol, Direction
+
+Examples:
+  a | A, R   → read 'a', write 'A', move Right
+  b | B, L   → read 'b', write 'B', move Left
+  Δ | Δ, S   → read blank, write blank, Stay (halt)
+  a | a, R   → read 'a', write 'a' (no change), move Right
+      </div>
+    </div>
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">TM as Language Acceptor</div>
+      <p>A TM accepts a language L when:</p>
+      <ul>
+        <li>For every string <strong>w ∈ L</strong>: TM halts in an <strong>accepting state</strong></li>
+        <li>For strings <strong>w ∉ L</strong>: TM either halts in a <strong>rejecting state</strong> OR loops forever</li>
+      </ul>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">Language Class</th><th class="u5">TM Behaviour</th></tr>
+        <tr><td>Recursive (Decidable)</td><td>TM always halts — accepts or rejects every string</td></tr>
+        <tr><td>Recursively Enumerable</td><td>TM halts and accepts strings in L; may loop on strings not in L</td></tr>
+        <tr><td>Not RE</td><td>No TM exists for the language</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">Comparison: FA vs PDA vs TM</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">Feature</th><th class="u5">Finite Automaton</th><th class="u5">PDA</th><th class="u5">Turing Machine</th></tr>
+        <tr><td>Memory</td><td>None (just states)</td><td>Stack (LIFO, infinite)</td><td>Infinite tape (random access)</td></tr>
+        <tr><td>Language Class</td><td>Regular</td><td>Context-Free</td><td>Recursively Enumerable</td></tr>
+        <tr><td>Grammar Type</td><td>Type 3</td><td>Type 2</td><td>Type 0</td></tr>
+        <tr><td>Can write?</td><td>No</td><td>No (only stack)</td><td>Yes (on tape)</td></tr>
+        <tr><td>Head movement</td><td>Right only</td><td>Right only (input head)</td><td>Left and Right</td></tr>
+      </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q9: TM Designs -->
+<div class="qcard" id="tm-designs">
+  <div class="qcard-head-u5">
+    <span class="qnum-u5">Q9</span>
+    Design Turing Machines for various languages
+    <span class="tag tag-tm">TM</span>
+  </div>
+  <div class="ans">
+
+    <!-- TM 1: a^n b^n -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">1. TM for L = { aⁿbⁿ | n ≥ 1 }</div>
+      <div class="step-u5"><div class="step-lbl-u5">Logic / Algorithm</div>
+      <ol>
+        <li>Read leftmost 'a', replace with 'A'</li>
+        <li>Move right to the first 'b'</li>
+        <li>Replace 'b' with 'B'</li>
+        <li>Move left back to the leftmost 'a'</li>
+        <li>Repeat steps 1–4 until no more 'a' remains</li>
+        <li>Verify no 'b' remains — if clean, accept</li>
+      </ol>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Read</th><th class="u5">Write</th><th class="u5">Move</th><th class="u5">Next State</th><th class="u5">Action</th></tr>
+        <tr><td>q0</td><td>a</td><td>A</td><td>R</td><td>q1</td><td>Mark 'a', go find 'b'</td></tr>
+        <tr><td>q0</td><td>B</td><td>B</td><td>R</td><td>q4</td><td>No more a's — verify</td></tr>
+        <tr><td>q1</td><td>a</td><td>a</td><td>R</td><td>q1</td><td>Skip a's</td></tr>
+        <tr><td>q1</td><td>B</td><td>B</td><td>R</td><td>q1</td><td>Skip already-marked b's</td></tr>
+        <tr><td>q1</td><td>b</td><td>B</td><td>L</td><td>q2</td><td>Mark 'b', go back left</td></tr>
+        <tr><td>q2</td><td>a</td><td>a</td><td>L</td><td>q2</td><td>Move left over a's</td></tr>
+        <tr><td>q2</td><td>B</td><td>B</td><td>L</td><td>q2</td><td>Move left over B's</td></tr>
+        <tr><td>q2</td><td>A</td><td>A</td><td>R</td><td>q0</td><td>Found marked A — go right to repeat</td></tr>
+        <tr><td>q4</td><td>B</td><td>B</td><td>R</td><td>q4</td><td>Skip B's</td></tr>
+        <tr><td>q4</td><td>Δ</td><td>Δ</td><td>S</td><td>h_a</td><td>ACCEPT — all matched</td></tr>
+      </table>
+      </div>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Tape Trace: aabb</div>
+      <div class="stack-box">
+Initial:  [ a | a | b | b | Δ ]
+Step 1:   [ A | a | b | b | Δ ]  q0: a→A, move R → q1
+Step 2:   [ A | a | b | b | Δ ]  q1: skip 'a', move R
+Step 3:   [ A | a | B | b | Δ ]  q1: b→B, move L → q2
+Step 4:   [ A | a | B | b | Δ ]  q2: move left over a
+Step 5:   [ A | a | B | b | Δ ]  q2: see A → q0, move R
+Step 6:   [ A | A | B | b | Δ ]  q0: a→A, move R → q1
+Step 7:   [ A | A | B | B | Δ ]  q1: b→B, move L → q2
+Step 8:   back to q0, see A again, move R → q0 again
+Step 9:   q0 sees B → go to q4
+Step 10:  q4 scans all B's → sees Δ → <span class="act">ACCEPT ✓</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- TM 2: Palindromes -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">2. TM for Palindromes over {a, b} — Both Even &amp; Odd Length</div>
+      <div class="step-u5"><div class="step-lbl-u5">Logic / Algorithm</div>
+      <ol>
+        <li>Read leftmost symbol, replace with Δ (erase)</li>
+        <li>Move right to the rightmost symbol</li>
+        <li>If it matches the leftmost symbol → replace with Δ and repeat</li>
+        <li>If it does not match → REJECT</li>
+        <li>If only Δ remains → ACCEPT (even palindrome)<br>
+            If one symbol remains → ACCEPT (odd palindrome — middle character)</li>
+      </ol>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Transition Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Read</th><th class="u5">Write</th><th class="u5">Move</th><th class="u5">Next</th><th class="u5">Description</th></tr>
+        <tr><td>q0</td><td>a</td><td>Δ</td><td>R</td><td>q1</td><td>Erase leftmost 'a', go right seeking 'a'</td></tr>
+        <tr><td>q0</td><td>b</td><td>Δ</td><td>R</td><td>q2</td><td>Erase leftmost 'b', go right seeking 'b'</td></tr>
+        <tr><td>q0</td><td>Δ</td><td>Δ</td><td>R</td><td>h_a</td><td>Nothing left → ACCEPT (even pal)</td></tr>
+        <tr><td>q1</td><td>a</td><td>a</td><td>R</td><td>q1</td><td>Move right over a's and b's</td></tr>
+        <tr><td>q1</td><td>b</td><td>b</td><td>R</td><td>q1</td><td>—</td></tr>
+        <tr><td>q1</td><td>Δ</td><td>Δ</td><td>L</td><td>q3</td><td>Reached right end</td></tr>
+        <tr><td>q3</td><td>a</td><td>Δ</td><td>L</td><td>q5</td><td>Rightmost is 'a' — matches! Erase.</td></tr>
+        <tr><td>q3</td><td>b</td><td>—</td><td>—</td><td>h_r</td><td>Mismatch → REJECT</td></tr>
+        <tr><td>q3</td><td>Δ</td><td>Δ</td><td>R</td><td>h_a</td><td>Single symbol left → ACCEPT (odd pal)</td></tr>
+        <tr><td>q5</td><td>a</td><td>a</td><td>L</td><td>q5</td><td>Move left back to start</td></tr>
+        <tr><td>q5</td><td>b</td><td>b</td><td>L</td><td>q5</td><td>—</td></tr>
+        <tr><td>q5</td><td>Δ</td><td>Δ</td><td>R</td><td>q0</td><td>Back at left edge — repeat</td></tr>
+        <tr><td>q2</td><td>a</td><td>a</td><td>R</td><td>q2</td><td>Move right (seeking rightmost 'b')</td></tr>
+        <tr><td>q2</td><td>b</td><td>b</td><td>R</td><td>q2</td><td>—</td></tr>
+        <tr><td>q2</td><td>Δ</td><td>Δ</td><td>L</td><td>q4</td><td>Reached right end</td></tr>
+        <tr><td>q4</td><td>b</td><td>Δ</td><td>L</td><td>q5</td><td>Rightmost is 'b' — match! Erase.</td></tr>
+        <tr><td>q4</td><td>a</td><td>—</td><td>—</td><td>h_r</td><td>Mismatch → REJECT</td></tr>
+        <tr><td>q4</td><td>Δ</td><td>Δ</td><td>R</td><td>h_a</td><td>Single 'b' left → ACCEPT (odd pal)</td></tr>
+      </table>
+      </div>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Trace: "aa" (even palindrome)</div>
+      <div class="stack-box">
+Initial: [ a | a | Δ ]   head at pos 0
+q0: read 'a' → write Δ, R → q1   tape: [ Δ | a | Δ ]
+q1: read 'a' → move R → q1
+q1: read Δ   → move L → q3
+q3: read 'a' → write Δ, L → q5  tape: [ Δ | Δ | Δ ]
+q5: read Δ   → move R → q0
+q0: read Δ   → <span class="act">ACCEPT ✓</span> (even palindrome)
+      </div>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Trace: "bab" (odd palindrome)</div>
+      <div class="stack-box">
+Initial: [ b | a | b | Δ ]
+q0: read 'b' → Δ, R → q2        tape: [ Δ | a | b | Δ ]
+q2: skip 'a', 'b' → reach Δ → L → q4
+q4: read 'b' → Δ, L → q5        tape: [ Δ | a | Δ | Δ ]
+q5: read 'a' → L → q5
+q5: read Δ   → R → q0
+q0: read 'a' → Δ, R → q1        tape: [ Δ | Δ | Δ | Δ ]
+q1: read Δ   → L → q3
+q3: read Δ   → R → h_a          <span class="act">ACCEPT ✓</span> (odd palindrome — middle char was 'a')
+      </div>
+      </div>
+    </div>
+
+    <!-- TM 3: same number 0's and 1's -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">3. TM for L = { w | equal number of 0's and 1's }</div>
+      <div class="step-u5"><div class="step-lbl-u5">Logic</div>
+      <ol>
+        <li>Find leftmost '0', replace with 'X'</li>
+        <li>Move left to find leftmost '1', replace with 'X'</li>
+        <li>Repeat until no '0' or '1' remains</li>
+        <li>Accept if tape has only X's and blanks</li>
+      </ol>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Key Transitions</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">State</th><th class="u5">Read</th><th class="u5">Write</th><th class="u5">Move</th><th class="u5">Next</th><th class="u5">Action</th></tr>
+        <tr><td>q0</td><td>0</td><td>X</td><td>L</td><td>q1</td><td>Mark '0', go find '1'</td></tr>
+        <tr><td>q0</td><td>X</td><td>X</td><td>R</td><td>q0</td><td>Skip X's</td></tr>
+        <tr><td>q0</td><td>Δ</td><td>Δ</td><td>R</td><td>h_a</td><td>No more 0's → ACCEPT</td></tr>
+        <tr><td>q1</td><td>1</td><td>X</td><td>L</td><td>q2</td><td>Mark '1'</td></tr>
+        <tr><td>q1</td><td>0</td><td>0</td><td>L</td><td>q1</td><td>Skip 0's</td></tr>
+        <tr><td>q1</td><td>X</td><td>X</td><td>L</td><td>q1</td><td>Skip X's</td></tr>
+        <tr><td>q1</td><td>Δ</td><td>Δ</td><td>R</td><td>h_r</td><td>No '1' found → REJECT</td></tr>
+        <tr><td>q2</td><td>X</td><td>X</td><td>L</td><td>q2</td><td>Move back left</td></tr>
+        <tr><td>q2</td><td>Δ</td><td>Δ</td><td>R</td><td>q0</td><td>Restart from left</td></tr>
+      </table>
+      </div>
+      </div>
+    </div>
+
+    <!-- TM 4: a^n b^n c^n -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">4. TM for L = { aⁿbⁿcⁿ | n ≥ 1 }</div>
+      <div class="step-u5"><div class="step-lbl-u5">Logic</div>
+      <ol>
+        <li>Mark leftmost 'a' as 'X', move right to first 'b'</li>
+        <li>Mark 'b' as 'Y', move right to first 'c'</li>
+        <li>Mark 'c' as 'Z', move left back to leftmost 'a'</li>
+        <li>Repeat until all a's, b's, c's are marked</li>
+        <li>Accept if only X, Y, Z and blanks remain</li>
+      </ol>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Tape Trace: "abc"</div>
+      <div class="stack-box">
+[ a  | b  | c  | Δ ]
+[ X  | b  | c  | Δ ]  → marked 'a'
+[ X  | Y  | c  | Δ ]  → marked 'b'
+[ X  | Y  | Z  | Δ ]  → marked 'c'
+Move left → back to start
+No more a's → scan: only X,Y,Z,Δ → <span class="act">ACCEPT ✓</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- TM 5: Copy a string -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">5. TM to Copy a String</div>
+      <div class="step-u5"><div class="step-lbl-u5">Logic</div>
+      <p>For input "ab", produce "ab Δ ab" (copy separated by blank).</p>
+      <ol>
+        <li>Read leftmost symbol, replace with uppercase (A or B) to mark as processed</li>
+        <li>Move right past all symbols and blanks to end</li>
+        <li>Write the original symbol at the end (building the copy)</li>
+        <li>Move back left to the next unprocessed symbol</li>
+        <li>Repeat; when all processed, restore uppercase to lowercase</li>
+      </ol>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Tape Progress: "ab"</div>
+      <div class="stack-box">
+Initial:  [ a  | b  | Δ  | Δ  | Δ  ]
+Step 1:   [ A  | b  | Δ  | Δ  | Δ  ]  mark 'a' → A, move right
+Step 2:   [ A  | b  | Δ  | a  | Δ  ]  write 'a' at end (copy)
+Step 3:   [ A  | B  | Δ  | a  | Δ  ]  mark 'b' → B, move right
+Step 4:   [ A  | B  | Δ  | a  | b  ]  write 'b' at end (copy)
+Step 5:   [ a  | b  | Δ  | a  | b  ]  restore A→a, B→b
+Final:    <span class="act">ACCEPT ✓ — "ab" copied to "ab Δ ab"</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- TM 6: Delete a symbol -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">6. TM to Delete a Symbol</div>
+      <div class="step-u5"><div class="step-lbl-u5">Logic (delete first 'b' from "abababb")</div>
+      <ol>
+        <li>Find the symbol to delete, write Δ (blank)</li>
+        <li>Move right — for each remaining symbol, shift it one cell to the left</li>
+        <li>Continue until end of string (Δ encountered)</li>
+      </ol>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Tape Trace: Delete 'b' from "aab"</div>
+      <div class="stack-box">
+Initial: [ a | a | b | Δ ]
+Find 'b': write Δ
+         [ a | a | Δ | Δ ]
+Shift left: Move right symbol by symbol shifting each one left
+         [ a | a | Δ | Δ ]  → no symbols after → done
+Result:  [ a | a | Δ | Δ ]  <span class="act">ACCEPT ✓</span>
+
+For "abababb" deleting first 'b':
+Before:  [ a | b | a | b | a | b | b | Δ ]
+After:   [ a | a | b | a | b | b | Δ | Δ ]  ← each symbol after deleted 'b' shifted left
+      </div>
+      </div>
+    </div>
+
+    <!-- TM 7: TM for SS (xx) -->
+    <div class="subq-u5">
+      <div class="subq-title-u5">7. TM for L = { SS | S ∈ {a,b}* } — String repeated twice</div>
+      <div class="step-u5"><div class="step-lbl-u5">Logic</div>
+      <ol>
+        <li><strong>Find middle:</strong> Use two pointers (zigzag) to locate the middle of the string. Convert to uppercase.</li>
+        <li><strong>Compare halves:</strong> Compare first half (lowercase) against second half (uppercase). Match symbol by symbol.</li>
+        <li><strong>Accept:</strong> If both halves match completely.</li>
+      </ol>
+      </div>
+      <div class="step-u5"><div class="step-lbl-u5">Tape Trace: "aa" (S = "a")</div>
+      <div class="stack-box">
+Input:   [ a | a | Δ ]
+Step 1 — Find middle (convert 2nd half to uppercase):
+         [ a | A | Δ ]
+Step 2 — Compare: first 'a' vs 'A' → match
+         [ Δ | Δ | Δ ]  (erase both matched symbols)
+No symbols remain → <span class="act">ACCEPT ✓</span>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q10: Decidability & Halting Problem -->
+<div class="qcard" id="decidability">
+  <div class="qcard-head-u5">
+    <span class="qnum-u5">Q10</span>
+    Decidability, Undecidability &amp; the Halting Problem
+    <span class="tag tag-tm">TM</span>
+  </div>
+  <div class="ans">
+
+    <div class="step-u5">
+      <div class="step-lbl-u5">Summary Table</div>
+      <div class="tscroll">
+      <table class="even-u5">
+        <tr><th class="u5">Language Type</th><th class="u5">TM Behaviour</th><th class="u5">Also Called</th></tr>
+        <tr><td><strong>Recursive Language</strong></td><td>TM always halts — accepts strings in L, rejects strings not in L</td><td>Decidable Language</td></tr>
+        <tr><td><strong>Recursively Enumerable</strong></td><td>TM halts &amp; accepts strings in L; may loop (never halt) for strings not in L</td><td>Partially Decidable</td></tr>
+        <tr><td><strong>Undecidable Language</strong></td><td>No TM exists that always gives correct yes/no answer</td><td>Not decidable</td></tr>
+        <tr><td><strong>Not RE</strong></td><td>No TM exists at all for this language</td><td>Not even partially decidable</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="subq-u5">
+      <div class="subq-title-u5">The Halting Problem</div>
+      <p>The <strong>Halting Problem</strong> asks: <em>"Given any program P and input I, will P eventually halt (terminate) when run on I, or will it loop forever?"</em></p>
+
+      <div class="step-u5"><div class="step-lbl-u5">Why it is Undecidable — Proof by Contradiction</div>
+      <div class="box">
+Assume a TM  H  exists that solves halting:
+  H(P, I) = "YES"  if P halts on I
+  H(P, I) = "NO"   if P loops forever on I
+
+Construct a new TM  D  using H:
+  D(P) :
+    if H(P, P) = "YES"  →  D loops forever
+    if H(P, P) = "NO"   →  D halts
+
+Now run D on itself: D(D)
+  If H(D,D) = "YES" (D halts on D)  → D loops  ← CONTRADICTION
+  If H(D,D) = "NO"  (D loops on D)  → D halts  ← CONTRADICTION
+
+Both cases lead to contradiction → H cannot exist.
+∴ The Halting Problem is UNDECIDABLE.
+      </div>
+      </div>
+
+      <div class="step-u5"><div class="step-lbl-u5">Practical Implication</div>
+      <p>We can never write a general-purpose program that, given <em>any</em> source code, can determine with certainty whether that code will halt or run forever. This is a fundamental limitation of computation — not just a limitation of current technology.</p>
+      <p>Many real-world problems are <em>reducible</em> to the halting problem, proving they too are undecidable (e.g., virus detection in its general form, verifying arbitrary program properties).</p>
+      </div>
+    </div>
+
+    <div class="subq-u5">
+      <div class="subq-title-u5">Universal Turing Machine (UTM)</div>
+      <p>A <strong>Universal Turing Machine</strong> is a TM that can simulate any other TM. It takes as input the description (encoding) of a TM M and an input string w, and simulates M on w.</p>
+      <div class="step-u5"><div class="step-lbl-u5">Church-Turing Thesis</div>
+      <p>The <strong>Church-Turing Thesis</strong> states: <em>"Any effectively computable function can be computed by a Turing Machine."</em></p>
+      <ul>
+        <li>This is a <strong>thesis</strong>, not a theorem — it cannot be formally proven, but no counterexample has ever been found.</li>
+        <li>It implies that TMs capture the full power of computation — anything computable by any computer is also computable by some TM.</li>
+        <li>Equivalent models: Lambda calculus, recursive functions, register machines — all compute the same class of functions.</li>
+      </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer style="background:#4a148c;color:#fff;text-align:center;padding:18px;margin-top:20px;font-size:.9em;">
+  ATCC Solved Question Bank — Unit 4 &amp; Unit 5 &nbsp;|&nbsp; Prof. Nidhi K. Chitroda / Prof. Dixita B. Kagathara, CE Dept — Darshan University
+</footer>
+
+</body>
+</html>

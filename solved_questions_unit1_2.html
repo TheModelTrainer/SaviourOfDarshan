@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATCC - Solved Questions: Unit 1 & Unit 2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #222; }
+  header {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    color: white; padding: 28px 32px;
+    text-align: center;
+  }
+  header h1 { font-size: 1.9em; letter-spacing: 1px; }
+  header p { margin-top: 6px; font-size: 1em; opacity: 0.85; }
+
+  nav {
+    background: #1565c0; padding: 12px 24px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  nav a {
+    color: #fff; text-decoration: none; font-size: 0.88em;
+    background: rgba(255,255,255,0.15); padding: 5px 14px;
+    border-radius: 20px; transition: background 0.2s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.3); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+  .unit-header {
+    background: linear-gradient(90deg, #1565c0, #42a5f5);
+    color: white; padding: 16px 24px; border-radius: 10px;
+    margin: 30px 0 18px; font-size: 1.4em; font-weight: bold;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .unit-badge {
+    background: white; color: #1565c0;
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 1em; flex-shrink: 0;
+  }
+
+  .question-card {
+    background: white; border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.09);
+    margin-bottom: 28px; overflow: hidden;
+  }
+  .question-header {
+    background: #e3f2fd; padding: 14px 20px;
+    border-left: 5px solid #1565c0;
+    font-weight: bold; font-size: 1em; color: #0d47a1;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .q-num {
+    background: #1565c0; color: white;
+    border-radius: 50%; width: 26px; height: 26px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.82em; flex-shrink: 0; margin-top: 1px;
+  }
+  .answer { padding: 20px; }
+  .sub-q {
+    background: #f5f5f5; border-radius: 8px;
+    padding: 16px; margin-bottom: 16px; border-left: 4px solid #42a5f5;
+  }
+  .sub-q-title { font-weight: bold; color: #1565c0; margin-bottom: 10px; font-size: 0.95em; }
+
+  table {
+    border-collapse: collapse; width: 100%;
+    margin: 10px 0; font-size: 0.9em;
+  }
+  th {
+    background: #1565c0; color: white;
+    padding: 9px 14px; text-align: center;
+  }
+  td { padding: 8px 14px; border: 1px solid #ddd; text-align: center; }
+  tr:nth-child(even) td { background: #f0f7ff; }
+
+  .grammar-box {
+    background: #1a1a2e; color: #e0e0ff;
+    border-radius: 8px; padding: 14px 18px;
+    font-family: monospace; font-size: 0.93em;
+    margin: 10px 0; line-height: 1.7;
+  }
+  .grammar-box .prod { color: #80cbc4; }
+  .grammar-box .nt { color: #ffcc80; }
+  .grammar-box .t { color: #a5d6a7; }
+
+  .step {
+    background: #f9fbe7; border-radius: 8px;
+    padding: 14px 16px; margin: 10px 0;
+    border-left: 4px solid #c6e03b;
+  }
+  .step-label {
+    font-weight: bold; color: #558b2f; margin-bottom: 8px;
+    text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.5px;
+  }
+
+  .derivation {
+    background: #fff8e1; border-radius: 8px;
+    padding: 14px 18px; margin: 10px 0;
+    border-left: 4px solid #ffc107;
+    font-family: monospace; font-size: 0.92em; line-height: 1.9;
+  }
+  .derivation .arrow { color: #e65100; font-weight: bold; }
+
+  .parse-table { overflow-x: auto; margin: 10px 0; }
+
+  .highlight { background: #fff9c4; padding: 2px 6px; border-radius: 3px; }
+  .note {
+    background: #e8f5e9; border-radius: 6px; padding: 10px 14px;
+    color: #2e7d32; font-size: 0.9em; margin: 10px 0;
+    border-left: 4px solid #4caf50;
+  }
+  .error-cell { background: #ffebee !important; color: #c62828; font-weight: bold; }
+  .accept-cell { background: #e8f5e9 !important; color: #1b5e20; font-weight: bold; }
+  .shift-cell { background: #e3f2fd !important; }
+  .reduce-cell { background: #fff8e1 !important; }
+
+  .shift-reduce-table td:first-child { text-align: left; font-family: monospace; white-space: nowrap; }
+  .shift-reduce-table td:last-child { text-align: left; }
+
+  code { 
+    background: #eeeeee; padding: 2px 6px; 
+    border-radius: 3px; font-family: monospace; font-size: 0.92em;
+  }
+  p { margin: 6px 0; line-height: 1.6; }
+  ul, ol { padding-left: 22px; margin: 6px 0; }
+  li { margin: 4px 0; line-height: 1.6; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  .tag {
+    display: inline-block; font-size: 0.75em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-left: 8px;
+    vertical-align: middle;
+  }
+  .tag-ambiguous { background: #ffcdd2; color: #b71c1c; }
+  .tag-ll1 { background: #c8e6c9; color: #1b5e20; }
+  .tag-slr { background: #ffe0b2; color: #e65100; }
+  .tag-lr { background: #e1bee7; color: #4a148c; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 Automata Theory &amp; Compiler Construction (ATCC)</h1>
+  <p>DU #2501CS602 &nbsp;|&nbsp; Solved Question Bank — Unit 1 &amp; Unit 2</p>
+</header>
+
+<nav>
+  <a href="#unit1">Unit 1</a>
+  <a href="#phases">Phases of Compiler</a>
+  <a href="#nfa-dfa">NFA → DFA</a>
+  <a href="#unit2">Unit 2</a>
+  <a href="#ambiguity">Ambiguity</a>
+  <a href="#leftrecursion">Left Recursion</a>
+  <a href="#ll1">LL(1) Parser</a>
+  <a href="#shiftreduce">Shift-Reduce</a>
+  <a href="#opprec">Operator Precedence</a>
+  <a href="#slr">SLR Parser</a>
+  <a href="#clr">CLR Parser</a>
+  <a href="#lalr">LALR Parser</a>
+</nav>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!--                        UNIT 1                              -->
+<!-- ============================================================ -->
+<div class="unit-header" id="unit1">
+  <div class="unit-badge">1</div>
+  Unit 1 — Lexical Analysis &amp; Automata
+</div>
+
+<!-- Q1: Phases of Compiler -->
+<div class="question-card" id="phases">
+  <div class="question-header">
+    <span class="q-num">Q1</span>
+    Explain Phases of Compiler with Output of each phase
+  </div>
+  <div class="answer">
+
+    <p>A compiler translates high-level source code into machine code through <strong>6 phases</strong>:</p>
+
+    <div class="parse-table">
+    <table>
+      <tr><th>#</th><th>Phase</th><th>Input</th><th>Output</th></tr>
+      <tr><td>1</td><td>Lexical Analysis</td><td>Source Program</td><td>Token Stream</td></tr>
+      <tr><td>2</td><td>Syntax Analysis</td><td>Token Stream</td><td>Parse Tree</td></tr>
+      <tr><td>3</td><td>Semantic Analysis</td><td>Parse Tree</td><td>Annotated Parse Tree</td></tr>
+      <tr><td>4</td><td>Intermediate Code Generation</td><td>Annotated Parse Tree</td><td>Three-Address Code (TAC)</td></tr>
+      <tr><td>5</td><td>Code Optimization</td><td>TAC</td><td>Optimized TAC</td></tr>
+      <tr><td>6</td><td>Code Generation</td><td>Optimized TAC</td><td>Machine Code</td></tr>
+    </table>
+    </div>
+
+    <!-- Sub Q1: position = initial + rate*60 -->
+    <div class="sub-q">
+      <div class="sub-q-title">Example 1: position = initial + rate * 60</div>
+      <div class="step">
+        <div class="step-label">Phase 1 — Lexical Analysis (Tokens)</div>
+        <code>id(position) = id(initial) + id(rate) * num(60)</code>
+      </div>
+      <div class="step">
+        <div class="step-label">Phase 2 — Syntax Analysis (Parse Tree)</div>
+        <p>Produces a tree rooted at <code>=</code> with left child <code>position</code> and right child <code>+</code> tree.</p>
+      </div>
+      <div class="step">
+        <div class="step-label">Phase 3 — Semantic Analysis</div>
+        <p><code>60</code> (int) is type-coerced to <code>60.0</code> (real) to match <code>rate</code> (real).</p>
+      </div>
+      <div class="step">
+        <div class="step-label">Phase 4 — Intermediate Code (TAC)</div>
+        <div class="grammar-box">
+t1 = inttoreal(60)<br>
+t2 = id(rate) * t1<br>
+t3 = id(initial) + t2<br>
+id(position) = t3
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-label">Phase 5 — Optimization</div>
+        <div class="grammar-box">
+t1 = id(rate) * 60.0<br>
+id(position) = id(initial) + t1
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-label">Phase 6 — Code Generation (Assembly)</div>
+        <div class="grammar-box">
+LDF R2, id(rate)<br>
+MULF R2, R2, #60.0<br>
+LDF R1, id(initial)<br>
+ADDF R1, R1, R2<br>
+STF id(position), R1
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Q2: A = A+B*C*2 -->
+    <div class="sub-q">
+      <div class="sub-q-title">Example 2: A = A + B * C * 2</div>
+      <div class="step"><div class="step-label">Tokens</div>
+        <code>id(A) = id(A) + id(B) * id(C) * num(2)</code>
+      </div>
+      <div class="step"><div class="step-label">Three-Address Code (TAC)</div>
+        <div class="grammar-box">
+t1 = id(B) * id(C)<br>
+t2 = t1 * 2<br>
+t3 = id(A) + t2<br>
+id(A) = t3
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Q3: F=(9/5)*C+32 -->
+    <div class="sub-q">
+      <div class="sub-q-title">Example 3: F = (9/5) * C + 32</div>
+      <div class="step"><div class="step-label">Tokens</div>
+        <code>id(F) = ( num(9) / num(5) ) * id(C) + num(32)</code>
+      </div>
+      <div class="step"><div class="step-label">Three-Address Code (TAC)</div>
+        <div class="grammar-box">
+t1 = 9 / 5<br>
+t2 = t1 * id(C)<br>
+t3 = t2 + 32<br>
+id(F) = t3
+        </div>
+      </div>
+      <div class="note">Constant folding optimization: <code>9/5 = 1.8</code>, so <code>t1 = 1.8</code></div>
+    </div>
+
+    <!-- Sub Q4: R=(b*b-4.0*a*c)/(2*a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">Example 4: R = (b*b - 4.0*a*c) / (2*a)</div>
+      <div class="step"><div class="step-label">Three-Address Code (TAC)</div>
+        <div class="grammar-box">
+t1 = id(b) * id(b)<br>
+t2 = 4.0 * id(a)<br>
+t3 = t2 * id(c)<br>
+t4 = t1 - t3<br>
+t5 = 2 * id(a)<br>
+t6 = t4 / t5<br>
+id(R) = t6
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Q5: I=p*n*r/100 -->
+    <div class="sub-q">
+      <div class="sub-q-title">Example 5: I = p * n * r / 100</div>
+      <div class="step"><div class="step-label">Three-Address Code (TAC)</div>
+        <div class="grammar-box">
+t1 = id(p) * id(n)<br>
+t2 = t1 * id(r)<br>
+t3 = t2 / 100<br>
+id(I) = t3
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q2: Token, Pattern, Lexeme -->
+<div class="question-card">
+  <div class="question-header">
+    <span class="q-num">Q2</span>
+    Define: Token, Pattern, Lexeme
+  </div>
+  <div class="answer">
+    <div class="sub-q">
+      <div class="sub-q-title">1. Token</div>
+      <p>A <strong>token</strong> is a pair (token-name, attribute-value). The token-name is an abstract symbol representing a category of lexical unit. It is the output of the lexical analyser passed to the parser.</p>
+      <p><em>Example:</em> For <code>position = initial + rate * 60</code>, tokens are: <code>&lt;id,1&gt; &lt;=> &lt;id,2&gt; &lt;+&gt; &lt;id,3&gt; &lt;*&gt; &lt;60&gt;</code></p>
+    </div>
+    <div class="sub-q">
+      <div class="sub-q-title">2. Pattern</div>
+      <p>A <strong>pattern</strong> is a rule or description that describes the set of strings that can represent a token. Usually expressed as a <em>regular expression</em>.</p>
+      <p><em>Example:</em> Pattern for identifier: <code>[a-zA-Z][a-zA-Z0-9]*</code><br>
+      Pattern for integer: <code>[0-9]+</code></p>
+    </div>
+    <div class="sub-q">
+      <div class="sub-q-title">3. Lexeme</div>
+      <p>A <strong>lexeme</strong> is the actual character sequence in the source program that matches a pattern and forms an instance of a token.</p>
+      <p><em>Example:</em> In <code>rate = 60</code>, the lexemes are: <code>rate</code> (matches identifier pattern) and <code>60</code> (matches number pattern).</p>
+    </div>
+    <div class="parse-table">
+    <table>
+      <tr><th>Token</th><th>Pattern</th><th>Lexeme(s)</th></tr>
+      <tr><td>if</td><td>if</td><td>if</td></tr>
+      <tr><td>id</td><td>[a-zA-Z][a-zA-Z0-9]*</td><td>position, rate, initial</td></tr>
+      <tr><td>num</td><td>[0-9]+(.[0-9]+)?</td><td>60, 3.14</td></tr>
+      <tr><td>relop</td><td>&lt; | &gt; | &lt;= | &gt;= | == | !=</td><td>&lt;, &gt;=, ==</td></tr>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- Q3: NFA to DFA -->
+<div class="question-card" id="nfa-dfa">
+  <div class="question-header">
+    <span class="q-num">Q3</span>
+    Construct NFA using Thompson's notation and convert to DFA (Subset Construction)
+  </div>
+  <div class="answer">
+
+    <div class="sub-q">
+      <div class="sub-q-title">Example 1: Regular Expression (a+b)*a(a+b)</div>
+      <div class="step"><div class="step-label">Step 1 — Identify Structure</div>
+        <p>RE = <code>(a+b)*</code> · <code>a</code> · <code>(a+b)</code></p>
+        <p>This recognizes all strings over {a,b} that end with either <code>aa</code> or <code>ba</code>.</p>
+      </div>
+      <div class="step"><div class="step-label">Step 2 — NFA using Thompson's Construction</div>
+        <p>States: q0 → q1 → q2 (for <code>(a+b)*</code>), q3 (after reading <code>a</code>), q4/q5 (for final <code>(a+b)</code>)</p>
+        <ul>
+          <li>q0 is initial, transitions on a/b loop back (Kleene star)</li>
+          <li>After <code>(a+b)*</code>, read <code>a</code> → q3</li>
+          <li>From q3, read a or b → accepting state q4</li>
+        </ul>
+      </div>
+      <div class="step"><div class="step-label">Step 3 — DFA via Subset Construction</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>DFA State</th><th>NFA States</th><th>On a</th><th>On b</th></tr>
+          <tr><td>A (start)</td><td>{q0}</td><td>B</td><td>A</td></tr>
+          <tr><td>B</td><td>{q0,q3}</td><td>C</td><td>D</td></tr>
+          <tr><td>C *</td><td>{q0,q3,q4}</td><td>C</td><td>D</td></tr>
+          <tr><td>D *</td><td>{q0,q4}</td><td>B</td><td>A</td></tr>
+        </table>
+        </div>
+        <div class="note">States marked * are <strong>accepting states</strong>.</div>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Example 4: Regular Expression (a|b)*abb</div>
+      <div class="step"><div class="step-label">NFA Construction (Thompson's)</div>
+        <p>This RE recognizes all strings ending with <code>abb</code>.</p>
+        <p>States: 0,1,...,10 where 10 is accepting.</p>
+        <ul>
+          <li>States 0–6: Handle <code>(a|b)*</code> (ε-transitions + a/b loops)</li>
+          <li>State 7: After reading <code>a</code></li>
+          <li>State 8: After reading <code>ab</code></li>
+          <li>State 9 (accept): After reading <code>abb</code></li>
+        </ul>
+      </div>
+      <div class="step"><div class="step-label">DFA via Subset Construction</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>DFA State</th><th>On a</th><th>On b</th><th>Accept?</th></tr>
+          <tr><td>q0 (start)</td><td>q1</td><td>q0</td><td>No</td></tr>
+          <tr><td>q1</td><td>q1</td><td>q2</td><td>No</td></tr>
+          <tr><td>q2</td><td>q1</td><td>q3</td><td>No</td></tr>
+          <tr><td>q3</td><td>q1</td><td>q0</td><td><strong>Yes</strong></td></tr>
+        </table>
+        </div>
+        <div class="note">q3 is the accepting state — reached when last three characters are <code>abb</code>.</div>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Example 7: Regular Expression (0|1)*011</div>
+      <div class="step"><div class="step-label">DFA (Subset Construction)</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>DFA State</th><th>On 0</th><th>On 1</th><th>Accept?</th></tr>
+          <tr><td>A (start)</td><td>B</td><td>A</td><td>No</td></tr>
+          <tr><td>B</td><td>B</td><td>C</td><td>No</td></tr>
+          <tr><td>C</td><td>B</td><td>D</td><td>No</td></tr>
+          <tr><td>D *</td><td>B</td><td>A</td><td><strong>Yes</strong></td></tr>
+        </table>
+        </div>
+        <div class="note">State D is accepting — the DFA accepts strings ending in <code>011</code>.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--                        UNIT 2                              -->
+<!-- ============================================================ -->
+<div class="unit-header" id="unit2">
+  <div class="unit-badge">2</div>
+  Unit 2 — Context-Free Grammars &amp; Parsing
+</div>
+
+<!-- Q: Ambiguity -->
+<div class="question-card" id="ambiguity">
+  <div class="question-header">
+    <span class="q-num">Q4</span>
+    Check whether the given grammar is ambiguous or not
+    <span class="tag tag-ambiguous">Ambiguity</span>
+  </div>
+  <div class="answer">
+
+    <!-- Sub Q1 -->
+    <div class="sub-q">
+      <div class="sub-q-title">1. S → aSbS | bSaS | ε &nbsp;&nbsp; (String: abab)</div>
+      <p><strong>Method:</strong> Try two different leftmost derivations for <code>abab</code>.</p>
+      <div class="two-col">
+        <div>
+          <div class="step"><div class="step-label">Derivation 1 (LMD)</div>
+          <div class="derivation">
+            S <span class="arrow">⟹</span> aSbS<br>
+            &nbsp;<span class="arrow">⟹</span> abSbS (a→a)<br>
+            &nbsp;<span class="arrow">⟹</span> ababS (S→ε, b→b)<br>
+            &nbsp;<span class="arrow">⟹</span> abab (S→ε)
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-label">Derivation 2 (LMD)</div>
+          <div class="derivation">
+            S <span class="arrow">⟹</span> aSbS<br>
+            &nbsp;<span class="arrow">⟹</span> aaSbSbS<br>
+            &nbsp;<span class="arrow">⟹</span> aεbSbS<br>
+            &nbsp;<span class="arrow">⟹</span> abaSabS...<br>
+            ...<span class="arrow">⟹</span> abab
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">✅ <strong>Grammar IS Ambiguous</strong> — two different leftmost derivations exist for string <code>abab</code>.</div>
+    </div>
+
+    <!-- Sub Q2 -->
+    <div class="sub-q">
+      <div class="sub-q-title">2. S → A1B, A → 0A | ε, B → 0B | 1B | ε &nbsp;&nbsp; (String: 1001)</div>
+      <p>Try two leftmost derivations for <code>1001</code>:</p>
+      <div class="two-col">
+        <div>
+          <div class="step"><div class="step-label">Derivation 1</div>
+          <div class="derivation">
+            S <span class="arrow">⟹</span> A1B<br>
+            &nbsp;<span class="arrow">⟹</span> ε1B (A→ε)<br>
+            &nbsp;<span class="arrow">⟹</span> 10B (B→0B)<br>
+            &nbsp;<span class="arrow">⟹</span> 100B (B→0B)<br>
+            &nbsp;<span class="arrow">⟹</span> 1001B (B→1B)<br>
+            &nbsp;<span class="arrow">⟹</span> 1001 (B→ε)
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-label">Derivation 2</div>
+          <div class="derivation">
+            S <span class="arrow">⟹</span> A1B<br>
+            &nbsp;<span class="arrow">⟹</span> ε1B<br>
+            &nbsp;<span class="arrow">⟹</span> 1B<br>
+            &nbsp;<span class="arrow">⟹</span> 10B<br>
+            &nbsp;<span class="arrow">⟹</span> 100B<br>
+            &nbsp;<span class="arrow">⟹</span> 1001 (different intermediate tree)
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">⚠️ Multiple parse trees possible. <strong>Grammar IS Ambiguous.</strong></div>
+    </div>
+
+    <!-- Sub Q3 -->
+    <div class="sub-q">
+      <div class="sub-q-title">3. E → E+E | E*E | id | (E) | -E &nbsp;&nbsp; (String: id+id*id)</div>
+      <div class="two-col">
+        <div>
+          <div class="step"><div class="step-label">Derivation 1 (+ has higher priority)</div>
+          <div class="derivation">
+            E <span class="arrow">⟹</span> E*E<br>
+            &nbsp;<span class="arrow">⟹</span> E+E*E<br>
+            &nbsp;<span class="arrow">⟹</span> id+E*E<br>
+            &nbsp;<span class="arrow">⟹</span> id+id*E<br>
+            &nbsp;<span class="arrow">⟹</span> id+id*id
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-label">Derivation 2 (* has higher priority)</div>
+          <div class="derivation">
+            E <span class="arrow">⟹</span> E+E<br>
+            &nbsp;<span class="arrow">⟹</span> id+E<br>
+            &nbsp;<span class="arrow">⟹</span> id+E*E<br>
+            &nbsp;<span class="arrow">⟹</span> id+id*E<br>
+            &nbsp;<span class="arrow">⟹</span> id+id*id
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">✅ <strong>Grammar IS Ambiguous</strong> — two leftmost derivations yield different parse trees (different operator precedence).</div>
+    </div>
+
+    <!-- Sub Q4 -->
+    <div class="sub-q">
+      <div class="sub-q-title">4. S → aS | Sa | ε &nbsp;&nbsp; (String: aaaa)</div>
+      <div class="two-col">
+        <div>
+          <div class="step"><div class="step-label">Derivation 1</div>
+          <div class="derivation">
+            S <span class="arrow">⟹</span> aS<br>
+            &nbsp;<span class="arrow">⟹</span> aaS<br>
+            &nbsp;<span class="arrow">⟹</span> aaaS<br>
+            &nbsp;<span class="arrow">⟹</span> aaaaSa or aaaa...
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-label">Derivation 2</div>
+          <div class="derivation">
+            S <span class="arrow">⟹</span> Sa<br>
+            &nbsp;<span class="arrow">⟹</span> Saa<br>
+            &nbsp;<span class="arrow">⟹</span> Saaa<br>
+            &nbsp;<span class="arrow">⟹</span> aaaa (different tree)
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">✅ <strong>Grammar IS Ambiguous</strong> — multiple derivations for <code>aaaa</code>.</div>
+    </div>
+
+    <!-- Sub Q5 -->
+    <div class="sub-q">
+      <div class="sub-q-title">5. S → SS+ | SS* | a &nbsp;&nbsp; (String: aa+a*)</div>
+      <div class="two-col">
+        <div>
+          <div class="step"><div class="step-label">Derivation 1</div>
+          <div class="derivation">
+            S <span class="arrow">⟹</span> SS*<br>
+            &nbsp;<span class="arrow">⟹</span> SS+S*<br>
+            &nbsp;<span class="arrow">⟹</span> aS+S*<br>
+            &nbsp;<span class="arrow">⟹</span> aa+S*<br>
+            &nbsp;<span class="arrow">⟹</span> aa+a*
+          </div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><div class="step-label">Derivation 2</div>
+          <div class="derivation">
+            S <span class="arrow">⟹</span> SS*<br>
+            &nbsp;<span class="arrow">⟹</span> aS*<br>
+            &nbsp;<span class="arrow">⟹</span> aSS+*<br>
+            &nbsp;<span class="arrow">⟹</span> aaa+* ... different tree
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">✅ <strong>Grammar IS Ambiguous.</strong></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q: Left Recursion & Left Factoring -->
+<div class="question-card" id="leftrecursion">
+  <div class="question-header">
+    <span class="q-num">Q5</span>
+    Perform Left Recursion Elimination and Left Factoring
+  </div>
+  <div class="answer">
+
+    <p><strong>Left Recursion Elimination Formula:</strong> For <code>A → Aα | β</code>, replace with:<br>
+    <code>A → βA'</code> &nbsp;&amp;&nbsp; <code>A' → αA' | ε</code></p>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Left Recursion 1: A → ABd | Aa | a &nbsp;&amp;&nbsp; B → Be | b</div>
+      <div class="grammar-box">
+<span class="nt">Original:</span>
+A → ABd | Aa | a
+B → Be | b
+
+<span class="nt">For A:</span>  α₁ = Bd,  α₂ = a,  β = a
+A  → aA'
+A' → BdA' | aA' | ε
+
+<span class="nt">For B:</span>  α = e,  β = b
+B  → bB'
+B' → eB' | ε
+
+<span class="nt">Final Grammar:</span>
+A  → aA'
+A' → BdA' | aA' | ε
+B  → bB'
+B' → eB' | ε
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Left Recursion 2: A → AAB | AC | a | b</div>
+      <div class="grammar-box">
+<span class="nt">For A:</span>  α₁ = AB, α₂ = C,  β₁ = a, β₂ = b
+A  → aA' | bA'
+A' → ABA' | CA' | ε
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Left Recursion 3: S → A | B, A → AABC | Acd | a | aa, B → Bee | b</div>
+      <div class="grammar-box">
+<span class="nt">For A:</span>  α₁ = ABC, α₂ = cd,  β₁ = a, β₂ = aa
+A  → aA' | aaA'
+A' → ABCA' | cdA' | ε
+
+<span class="nt">For B:</span>  α = ee,  β = b
+B  → bB'
+B' → eeB' | ε
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Left Recursion 4: Exp → Exp+term | Exp-term | term</div>
+      <div class="grammar-box">
+<span class="nt">For Exp:</span>  α₁ = +term, α₂ = -term,  β = term
+Exp  → term Exp'
+Exp' → +term Exp' | -term Exp' | ε
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Left Recursion 5: S → (L) | a, L → L,S | S</div>
+      <div class="grammar-box">
+<span class="nt">For L:</span>  α = ,S,  β = S
+L  → SL'
+L' → ,SL' | ε
+
+<span class="nt">Final:</span>
+S  → (L) | a
+L  → SL'
+L' → ,SL' | ε
+      </div>
+    </div>
+
+    <p style="margin-top:20px;"><strong>Left Factoring Formula:</strong> For <code>A → αβ₁ | αβ₂</code>, replace with:<br>
+    <code>A → αA'</code> &nbsp;&amp;&nbsp; <code>A' → β₁ | β₂</code></p>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Left Factoring 1: S → iEtS | iEtSeS | a</div>
+      <div class="grammar-box">
+<span class="nt">Common prefix:</span> iEtS
+S  → iEtSS' | a
+S' → eS | ε
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Left Factoring 2: A → ad | a | ab | abc | x</div>
+      <div class="grammar-box">
+<span class="nt">Common prefix:</span> a
+A  → aA' | x
+A' → d | ε | b | bc
+   → d | bA'' | ε
+A'' → c | ε
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Left Factoring 3: S → A, A → Ad | Ae | aB | aC</div>
+      <div class="grammar-box">
+<span class="nt">For A, common prefix 'a':</span>
+A  → AA' | aA''
+A' → d | e
+A'' → B | C
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q: LL(1) Parser -->
+<div class="question-card" id="ll1">
+  <div class="question-header">
+    <span class="q-num">Q6</span>
+    Construct LL(1) Parsing Table
+    <span class="tag tag-ll1">LL(1)</span>
+  </div>
+  <div class="answer">
+
+    <!-- Example 1 -->
+    <div class="sub-q">
+      <div class="sub-q-title">1. Grammar: S → aBa, B → bB | ε</div>
+      <div class="step"><div class="step-label">Step 1 — FIRST & FOLLOW</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>NT</th><th>FIRST</th><th>FOLLOW</th></tr>
+          <tr><td>S</td><td>{ a }</td><td>{ $ }</td></tr>
+          <tr><td>B</td><td>{ b, ε }</td><td>{ a } (from S → aBa, 'a' follows B)</td></tr>
+        </table>
+        </div>
+      </div>
+      <div class="step"><div class="step-label">Step 2 — Parsing Table</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>NT</th><th>a</th><th>b</th><th>$</th></tr>
+          <tr><td>S</td><td>S → aBa</td><td class="error-cell">Error</td><td class="error-cell">Error</td></tr>
+          <tr><td>B</td><td>B → ε</td><td>B → bB</td><td class="error-cell">Error</td></tr>
+        </table>
+        </div>
+      </div>
+      <div class="note">✅ No cell has multiple entries → Grammar IS LL(1).</div>
+    </div>
+
+    <!-- Example 2 -->
+    <div class="sub-q">
+      <div class="sub-q-title">2. S → aB | ε, B → bC | ε, C → cS | ε</div>
+      <div class="step"><div class="step-label">FIRST & FOLLOW</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>NT</th><th>FIRST</th><th>FOLLOW</th></tr>
+          <tr><td>S</td><td>{ a, ε }</td><td>{ $ }</td></tr>
+          <tr><td>B</td><td>{ b, ε }</td><td>{ $ }</td></tr>
+          <tr><td>C</td><td>{ c, ε }</td><td>{ $ }</td></tr>
+        </table>
+        </div>
+      </div>
+      <div class="step"><div class="step-label">Parsing Table</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>NT</th><th>a</th><th>b</th><th>c</th><th>$</th></tr>
+          <tr><td>S</td><td>S → aB</td><td class="error-cell">Error</td><td class="error-cell">Error</td><td>S → ε</td></tr>
+          <tr><td>B</td><td class="error-cell">Error</td><td>B → bC</td><td class="error-cell">Error</td><td>B → ε</td></tr>
+          <tr><td>C</td><td class="error-cell">Error</td><td class="error-cell">Error</td><td>C → cS</td><td>C → ε</td></tr>
+        </table>
+        </div>
+      </div>
+      <div class="note">✅ Grammar IS LL(1) — no conflicts.</div>
+    </div>
+
+    <!-- Example 3: E → TE' ... -->
+    <div class="sub-q">
+      <div class="sub-q-title">3. E → TA, A → +TA | ε, T → VB, B → *VB | ε, V → id | (E) &nbsp;&nbsp; [Parse: (id*id)+(id*id)]</div>
+      <div class="step"><div class="step-label">FIRST & FOLLOW</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>NT</th><th>FIRST</th><th>FOLLOW</th></tr>
+          <tr><td>E</td><td>{ id, ( }</td><td>{ $, ) }</td></tr>
+          <tr><td>A</td><td>{ +, ε }</td><td>{ $, ) }</td></tr>
+          <tr><td>T</td><td>{ id, ( }</td><td>{ +, $, ) }</td></tr>
+          <tr><td>B</td><td>{ *, ε }</td><td>{ +, $, ) }</td></tr>
+          <tr><td>V</td><td>{ id, ( }</td><td>{ *, +, $, ) }</td></tr>
+        </table>
+        </div>
+      </div>
+      <div class="step"><div class="step-label">LL(1) Parsing Table</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>NT</th><th>id</th><th>+</th><th>*</th><th>(</th><th>)</th><th>$</th></tr>
+          <tr><td>E</td><td>E→TA</td><td></td><td></td><td>E→TA</td><td></td><td></td></tr>
+          <tr><td>A</td><td></td><td>A→+TA</td><td></td><td></td><td>A→ε</td><td>A→ε</td></tr>
+          <tr><td>T</td><td>T→VB</td><td></td><td></td><td>T→VB</td><td></td><td></td></tr>
+          <tr><td>B</td><td></td><td>B→ε</td><td>B→*VB</td><td></td><td>B→ε</td><td>B→ε</td></tr>
+          <tr><td>V</td><td>V→id</td><td></td><td></td><td>V→(E)</td><td></td><td></td></tr>
+        </table>
+        </div>
+      </div>
+      <div class="step"><div class="step-label">Parsing String: (id*id)+(id*id)</div>
+        <div class="parse-table">
+        <table class="shift-reduce-table">
+          <tr><th>Stack</th><th>Input</th><th>Action</th></tr>
+          <tr><td>$E</td><td>(id*id)+(id*id)$</td><td>E→TA</td></tr>
+          <tr><td>$ATA</td><td>(id*id)+(id*id)$</td><td>T→VB</td></tr>
+          <tr><td>$ABVA</td><td>(id*id)+(id*id)$</td><td>V→(E)</td></tr>
+          <tr><td>$AB)E(A</td><td>(id*id)+(id*id)$</td><td>Match (</td></tr>
+          <tr><td>$AB)EA</td><td>id*id)+(id*id)$</td><td>E→TA</td></tr>
+          <tr><td>...</td><td>...</td><td>Continue matching...</td></tr>
+          <tr><td>$</td><td>$</td><td class="accept-cell">Accept</td></tr>
+        </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q: Shift-Reduce Parsing -->
+<div class="question-card" id="shiftreduce">
+  <div class="question-header">
+    <span class="q-num">Q7</span>
+    Apply Shift-Reduce Parser (Unambiguous Grammar)
+  </div>
+  <div class="answer">
+
+    <p>Unambiguous grammar used:</p>
+    <div class="grammar-box">
+E → E+T | E-T | T
+T → T*F | F
+F → id | (E)
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">1. Parse: id + id * id</div>
+      <div class="parse-table">
+      <table class="shift-reduce-table">
+        <tr><th>#</th><th>Stack</th><th>Input</th><th>Action</th></tr>
+        <tr><td>1</td><td>$</td><td>id+id*id$</td><td>Shift id</td></tr>
+        <tr><td>2</td><td>$id</td><td>+id*id$</td><td>Reduce F→id</td></tr>
+        <tr><td>3</td><td>$F</td><td>+id*id$</td><td>Reduce T→F</td></tr>
+        <tr><td>4</td><td>$T</td><td>+id*id$</td><td>Reduce E→T</td></tr>
+        <tr><td>5</td><td>$E</td><td>+id*id$</td><td>Shift +</td></tr>
+        <tr><td>6</td><td>$E+</td><td>id*id$</td><td>Shift id</td></tr>
+        <tr><td>7</td><td>$E+id</td><td>*id$</td><td>Reduce F→id</td></tr>
+        <tr><td>8</td><td>$E+F</td><td>*id$</td><td>Reduce T→F</td></tr>
+        <tr><td>9</td><td>$E+T</td><td>*id$</td><td>Shift * (don't reduce, * has higher precedence)</td></tr>
+        <tr><td>10</td><td>$E+T*</td><td>id$</td><td>Shift id</td></tr>
+        <tr><td>11</td><td>$E+T*id</td><td>$</td><td>Reduce F→id</td></tr>
+        <tr><td>12</td><td>$E+T*F</td><td>$</td><td>Reduce T→T*F</td></tr>
+        <tr><td>13</td><td>$E+T</td><td>$</td><td>Reduce E→E+T</td></tr>
+        <tr><td>14</td><td>$E</td><td>$</td><td class="accept-cell">Accept</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">2. Parse: id * id + id + id</div>
+      <div class="parse-table">
+      <table class="shift-reduce-table">
+        <tr><th>#</th><th>Stack</th><th>Input</th><th>Action</th></tr>
+        <tr><td>1</td><td>$</td><td>id*id+id+id$</td><td>Shift id</td></tr>
+        <tr><td>2</td><td>$id</td><td>*id+id+id$</td><td>Reduce F→id</td></tr>
+        <tr><td>3</td><td>$F</td><td>*id+id+id$</td><td>Reduce T→F</td></tr>
+        <tr><td>4</td><td>$T</td><td>*id+id+id$</td><td>Shift *</td></tr>
+        <tr><td>5</td><td>$T*</td><td>id+id+id$</td><td>Shift id</td></tr>
+        <tr><td>6</td><td>$T*id</td><td>+id+id$</td><td>Reduce F→id</td></tr>
+        <tr><td>7</td><td>$T*F</td><td>+id+id$</td><td>Reduce T→T*F</td></tr>
+        <tr><td>8</td><td>$T</td><td>+id+id$</td><td>Reduce E→T</td></tr>
+        <tr><td>9</td><td>$E</td><td>+id+id$</td><td>Shift +</td></tr>
+        <tr><td>10</td><td>$E+</td><td>id+id$</td><td>Shift id</td></tr>
+        <tr><td>11</td><td>$E+id</td><td>+id$</td><td>Reduce F→id</td></tr>
+        <tr><td>12</td><td>$E+F</td><td>+id$</td><td>Reduce T→F</td></tr>
+        <tr><td>13</td><td>$E+T</td><td>+id$</td><td>Reduce E→E+T</td></tr>
+        <tr><td>14</td><td>$E</td><td>+id$</td><td>Shift +</td></tr>
+        <tr><td>15</td><td>$E+</td><td>id$</td><td>Shift id</td></tr>
+        <tr><td>16</td><td>$E+id</td><td>$</td><td>Reduce F→id</td></tr>
+        <tr><td>17</td><td>$E+F</td><td>$</td><td>Reduce T→F</td></tr>
+        <tr><td>18</td><td>$E+T</td><td>$</td><td>Reduce E→E+T</td></tr>
+        <tr><td>19</td><td>$E</td><td>$</td><td class="accept-cell">Accept</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">3. Parse: (id + id) * id</div>
+      <div class="parse-table">
+      <table class="shift-reduce-table">
+        <tr><th>#</th><th>Stack</th><th>Input</th><th>Action</th></tr>
+        <tr><td>1</td><td>$</td><td>(id+id)*id$</td><td>Shift (</td></tr>
+        <tr><td>2</td><td>$(</td><td>id+id)*id$</td><td>Shift id</td></tr>
+        <tr><td>3</td><td>$(id</td><td>+id)*id$</td><td>Reduce F→id</td></tr>
+        <tr><td>4</td><td>$(F</td><td>+id)*id$</td><td>Reduce T→F, E→T</td></tr>
+        <tr><td>5</td><td>$(E</td><td>+id)*id$</td><td>Shift +</td></tr>
+        <tr><td>6</td><td>$(E+</td><td>id)*id$</td><td>Shift id</td></tr>
+        <tr><td>7</td><td>$(E+id</td><td>)*id$</td><td>Reduce F→id, T→F</td></tr>
+        <tr><td>8</td><td>$(E+T</td><td>)*id$</td><td>Reduce E→E+T</td></tr>
+        <tr><td>9</td><td>$(E</td><td>)*id$</td><td>Shift )</td></tr>
+        <tr><td>10</td><td>$(E)</td><td>*id$</td><td>Reduce F→(E)</td></tr>
+        <tr><td>11</td><td>$F</td><td>*id$</td><td>Reduce T→F</td></tr>
+        <tr><td>12</td><td>$T</td><td>*id$</td><td>Shift *</td></tr>
+        <tr><td>13</td><td>$T*</td><td>id$</td><td>Shift id</td></tr>
+        <tr><td>14</td><td>$T*id</td><td>$</td><td>Reduce F→id</td></tr>
+        <tr><td>15</td><td>$T*F</td><td>$</td><td>Reduce T→T*F</td></tr>
+        <tr><td>16</td><td>$T</td><td>$</td><td>Reduce E→T</td></tr>
+        <tr><td>17</td><td>$E</td><td>$</td><td class="accept-cell">Accept</td></tr>
+      </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q: Operator Precedence Parsing -->
+<div class="question-card" id="opprec">
+  <div class="question-header">
+    <span class="q-num">Q8</span>
+    Operator Precedence Parsing — LEADING, TRAILING, Precedence Table
+  </div>
+  <div class="answer">
+
+    <div class="sub-q">
+      <div class="sub-q-title">Grammar: E → E+T | T, T → T*F | F, F → (E) | id</div>
+
+      <div class="step"><div class="step-label">Step 1 — Verify Operator Grammar</div>
+        <p>An operator grammar has: (1) No ε productions, and (2) No two adjacent NTs on RHS. This grammar qualifies ✅</p>
+      </div>
+
+      <div class="step"><div class="step-label">Step 2 — LEADING and TRAILING sets</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>NT</th><th>LEADING</th><th>TRAILING</th></tr>
+          <tr><td>E</td><td>{ +, *, id, ( }</td><td>{ +, *, id, ) }</td></tr>
+          <tr><td>T</td><td>{ *, id, ( }</td><td>{ *, id, ) }</td></tr>
+          <tr><td>F</td><td>{ id, ( }</td><td>{ id, ) }</td></tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="step"><div class="step-label">Step 3 — Operator Precedence Table</div>
+        <div class="parse-table">
+        <table>
+          <tr><th></th><th>+</th><th>*</th><th>id</th><th>(</th><th>)</th><th>$</th></tr>
+          <tr><td><strong>+</strong></td><td>.&gt;</td><td>&lt;.</td><td>&lt;.</td><td>&lt;.</td><td>.&gt;</td><td>.&gt;</td></tr>
+          <tr><td><strong>*</strong></td><td>.&gt;</td><td>.&gt;</td><td>&lt;.</td><td>&lt;.</td><td>.&gt;</td><td>.&gt;</td></tr>
+          <tr><td><strong>id</strong></td><td>.&gt;</td><td>.&gt;</td><td></td><td></td><td>.&gt;</td><td>.&gt;</td></tr>
+          <tr><td><strong>(</strong></td><td>&lt;.</td><td>&lt;.</td><td>&lt;.</td><td>&lt;.</td><td>=.</td><td></td></tr>
+          <tr><td><strong>)</strong></td><td>.&gt;</td><td>.&gt;</td><td></td><td></td><td>.&gt;</td><td>.&gt;</td></tr>
+          <tr><td><strong>$</strong></td><td>&lt;.</td><td>&lt;.</td><td>&lt;.</td><td>&lt;.</td><td></td><td></td></tr>
+        </table>
+        </div>
+        <p><em>Key: &lt;. (yield), .&gt; (takes precedence/reduce), =. (equal)</em></p>
+      </div>
+
+      <div class="step"><div class="step-label">Step 4 — Parse String: id+id*id</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>Stack</th><th>Relation</th><th>Input</th><th>Action</th></tr>
+          <tr><td>$</td><td>&lt;.</td><td>id+id*id$</td><td>Shift id</td></tr>
+          <tr><td>$id</td><td>.&gt;</td><td>+id*id$</td><td>Reduce: F→id</td></tr>
+          <tr><td>$F</td><td>&lt;.</td><td>+id*id$</td><td>Reduce: T→F, E→T</td></tr>
+          <tr><td>$E</td><td>&lt;.</td><td>+id*id$</td><td>Shift +</td></tr>
+          <tr><td>$E+</td><td>&lt;.</td><td>id*id$</td><td>Shift id</td></tr>
+          <tr><td>$E+id</td><td>.&gt;</td><td>*id$</td><td>Reduce: F→id</td></tr>
+          <tr><td>$E+F</td><td>&lt;.</td><td>*id$</td><td>Reduce: T→F; Shift *</td></tr>
+          <tr><td>$E+T*</td><td>&lt;.</td><td>id$</td><td>Shift id</td></tr>
+          <tr><td>$E+T*id</td><td>.&gt;</td><td>$</td><td>Reduce: F→id</td></tr>
+          <tr><td>$E+T*F</td><td>.&gt;</td><td>$</td><td>Reduce: T→T*F</td></tr>
+          <tr><td>$E+T</td><td>.&gt;</td><td>$</td><td>Reduce: E→E+T</td></tr>
+          <tr><td>$E</td><td></td><td>$</td><td class="accept-cell">Accept</td></tr>
+        </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q: SLR Parsing -->
+<div class="question-card" id="slr">
+  <div class="question-header">
+    <span class="q-num">Q9</span>
+    Construct SLR(1) Parsing Table
+    <span class="tag tag-slr">SLR</span>
+  </div>
+  <div class="answer">
+
+    <div class="sub-q">
+      <div class="sub-q-title">Grammar: S → AA, A → aA | b</div>
+
+      <div class="step"><div class="step-label">Step 1 — Augmented Grammar</div>
+        <div class="grammar-box">
+S' → S
+S  → AA
+A  → aA | b
+        </div>
+      </div>
+
+      <div class="step"><div class="step-label">Step 2 — LR(0) Item Sets</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>State</th><th>LR(0) Items</th></tr>
+          <tr><td>I₀</td><td>S'→.S, S→.AA, A→.aA, A→.b</td></tr>
+          <tr><td>I₁</td><td>S'→S.</td></tr>
+          <tr><td>I₂</td><td>S→A.A, A→.aA, A→.b</td></tr>
+          <tr><td>I₃</td><td>A→a.A, A→.aA, A→.b</td></tr>
+          <tr><td>I₄</td><td>A→b.</td></tr>
+          <tr><td>I₅</td><td>S→AA.</td></tr>
+          <tr><td>I₆</td><td>A→aA.</td></tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="step"><div class="step-label">Step 3 — FOLLOW Sets</div>
+        <p>FOLLOW(S) = {$}, FOLLOW(A) = {a, b, $}</p>
+      </div>
+
+      <div class="step"><div class="step-label">Step 4 — SLR Parsing Table</div>
+        <div class="parse-table">
+        <table>
+          <tr><th rowspan="2">State</th><th colspan="3">Action</th><th colspan="2">Goto</th></tr>
+          <tr><th>a</th><th>b</th><th>$</th><th>S</th><th>A</th></tr>
+          <tr><td>0</td><td class="shift-cell">S3</td><td class="shift-cell">S4</td><td></td><td>1</td><td>2</td></tr>
+          <tr><td>1</td><td></td><td></td><td class="accept-cell">Accept</td><td></td><td></td></tr>
+          <tr><td>2</td><td class="shift-cell">S3</td><td class="shift-cell">S4</td><td></td><td></td><td>5</td></tr>
+          <tr><td>3</td><td class="shift-cell">S3</td><td class="shift-cell">S4</td><td></td><td></td><td>6</td></tr>
+          <tr><td>4</td><td class="reduce-cell">R3</td><td class="reduce-cell">R3</td><td class="reduce-cell">R3</td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td class="reduce-cell">R1</td><td></td><td></td></tr>
+          <tr><td>6</td><td class="reduce-cell">R2</td><td class="reduce-cell">R2</td><td class="reduce-cell">R2</td><td></td><td></td></tr>
+        </table>
+        </div>
+        <p><em>R1: S→AA, R2: A→aA, R3: A→b</em></p>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Grammar: E → E+T | T, T → T*F | F, F → (E) | id</div>
+      <div class="step"><div class="step-label">Augmented Grammar &amp; Productions</div>
+        <div class="grammar-box">
+P1: E' → E
+P2: E  → E+T
+P3: E  → T
+P4: T  → T*F
+P5: T  → F
+P6: F  → (E)
+P7: F  → id
+        </div>
+      </div>
+      <div class="step"><div class="step-label">FOLLOW Sets</div>
+        <p>FOLLOW(E) = {$, +, )}, FOLLOW(T) = {$, +, *, )}, FOLLOW(F) = {$, +, *, )}</p>
+      </div>
+      <div class="step"><div class="step-label">SLR Parsing Table (Partial — key entries)</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>State</th><th>id</th><th>+</th><th>*</th><th>(</th><th>)</th><th>$</th><th>E</th><th>T</th><th>F</th></tr>
+          <tr><td>0</td><td>S5</td><td></td><td></td><td>S4</td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><td>1</td><td></td><td>S6</td><td></td><td></td><td></td><td class="accept-cell">Acc</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td>R3</td><td>S7</td><td></td><td>R3</td><td>R3</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td>R5</td><td>R5</td><td></td><td>R5</td><td>R5</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td>S5</td><td></td><td></td><td>S4</td><td></td><td></td><td>8</td><td>2</td><td>3</td></tr>
+          <tr><td>5</td><td></td><td>R7</td><td>R7</td><td></td><td>R7</td><td>R7</td><td></td><td></td><td></td></tr>
+          <tr><td>6</td><td>S5</td><td></td><td></td><td>S4</td><td></td><td></td><td></td><td>9</td><td>3</td></tr>
+          <tr><td>7</td><td>S5</td><td></td><td></td><td>S4</td><td></td><td></td><td></td><td></td><td>10</td></tr>
+          <tr><td>8</td><td></td><td>S6</td><td></td><td></td><td>S11</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>9</td><td></td><td>R2</td><td>S7</td><td></td><td>R2</td><td>R2</td><td></td><td></td><td></td></tr>
+          <tr><td>10</td><td></td><td>R4</td><td>R4</td><td></td><td>R4</td><td>R4</td><td></td><td></td><td></td></tr>
+          <tr><td>11</td><td></td><td>R6</td><td>R6</td><td></td><td>R6</td><td>R6</td><td></td><td></td><td></td></tr>
+        </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q: CLR Parsing -->
+<div class="question-card" id="clr">
+  <div class="question-header">
+    <span class="q-num">Q10</span>
+    Construct CLR(1) Parsing Table
+    <span class="tag tag-lr">CLR</span>
+  </div>
+  <div class="answer">
+
+    <div class="sub-q">
+      <div class="sub-q-title">Grammar: S → CC, C → cC | d</div>
+      <div class="step"><div class="step-label">Augmented Grammar</div>
+        <div class="grammar-box">
+S' → S
+S  → CC
+C  → cC | d
+        </div>
+      </div>
+      <div class="step"><div class="step-label">LR(1) Item Sets (key states)</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>State</th><th>LR(1) Items [item, lookahead]</th></tr>
+          <tr><td>I₀</td><td>[S'→.S, $], [S→.CC, $], [C→.cC, c|d], [C→.d, c|d]</td></tr>
+          <tr><td>I₁</td><td>[S'→S., $]</td></tr>
+          <tr><td>I₂</td><td>[S→C.C, $], [C→.cC, $], [C→.d, $]</td></tr>
+          <tr><td>I₃</td><td>[C→c.C, c|d], [C→.cC, c|d], [C→.d, c|d]</td></tr>
+          <tr><td>I₄</td><td>[C→d., c|d]</td></tr>
+          <tr><td>I₅</td><td>[S→CC., $]</td></tr>
+          <tr><td>I₆</td><td>[C→c.C, $], [C→.cC, $], [C→.d, $]</td></tr>
+          <tr><td>I₇</td><td>[C→d., $]</td></tr>
+          <tr><td>I₈</td><td>[C→cC., c|d]</td></tr>
+          <tr><td>I₉</td><td>[C→cC., $]</td></tr>
+        </table>
+        </div>
+      </div>
+      <div class="step"><div class="step-label">CLR(1) Parsing Table</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>State</th><th>c</th><th>d</th><th>$</th><th>S</th><th>C</th></tr>
+          <tr><td>0</td><td class="shift-cell">S3</td><td class="shift-cell">S4</td><td></td><td>1</td><td>2</td></tr>
+          <tr><td>1</td><td></td><td></td><td class="accept-cell">Accept</td><td></td><td></td></tr>
+          <tr><td>2</td><td class="shift-cell">S6</td><td class="shift-cell">S7</td><td></td><td></td><td>5</td></tr>
+          <tr><td>3</td><td class="shift-cell">S3</td><td class="shift-cell">S4</td><td></td><td></td><td>8</td></tr>
+          <tr><td>4</td><td class="reduce-cell">R3</td><td class="reduce-cell">R3</td><td></td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td class="reduce-cell">R1</td><td></td><td></td></tr>
+          <tr><td>6</td><td class="shift-cell">S6</td><td class="shift-cell">S7</td><td></td><td></td><td>9</td></tr>
+          <tr><td>7</td><td></td><td></td><td class="reduce-cell">R3</td><td></td><td></td></tr>
+          <tr><td>8</td><td class="reduce-cell">R2</td><td class="reduce-cell">R2</td><td></td><td></td><td></td></tr>
+          <tr><td>9</td><td></td><td></td><td class="reduce-cell">R2</td><td></td><td></td></tr>
+        </table>
+        </div>
+        <p><em>R1: S→CC, R2: C→cC, R3: C→d</em></p>
+      </div>
+      <div class="note">✅ No conflicts → Grammar is CLR(1). CLR is more powerful than SLR but produces more states than LALR.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Q: LALR Parsing -->
+<div class="question-card" id="lalr">
+  <div class="question-header">
+    <span class="q-num">Q11</span>
+    Construct LALR(1) Parsing Table
+    <span class="tag tag-lr">LALR</span>
+  </div>
+  <div class="answer">
+
+    <div class="sub-q">
+      <div class="sub-q-title">Grammar: S → CC, C → cC | d (same as CLR example above)</div>
+      <div class="step"><div class="step-label">LALR Construction from CLR</div>
+        <p>In CLR we have states I₃, I₆ with same core items (differ only in lookaheads), and similarly I₄ &amp; I₇, I₈ &amp; I₉.</p>
+        <p>LALR merges these: <strong>I₃₆ = I₃ ∪ I₆</strong>, <strong>I₄₇ = I₄ ∪ I₇</strong>, <strong>I₈₉ = I₈ ∪ I₉</strong></p>
+      </div>
+      <div class="step"><div class="step-label">Merged States</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>LALR State</th><th>Merged From</th><th>LR(1) Items</th></tr>
+          <tr><td>I₃₆</td><td>I₃ + I₆</td><td>[C→c.C, c|d|$], [C→.cC, c|d|$], [C→.d, c|d|$]</td></tr>
+          <tr><td>I₄₇</td><td>I₄ + I₇</td><td>[C→d., c|d|$]</td></tr>
+          <tr><td>I₈₉</td><td>I₈ + I₉</td><td>[C→cC., c|d|$]</td></tr>
+        </table>
+        </div>
+      </div>
+      <div class="step"><div class="step-label">LALR(1) Parsing Table</div>
+        <div class="parse-table">
+        <table>
+          <tr><th>State</th><th>c</th><th>d</th><th>$</th><th>S</th><th>C</th></tr>
+          <tr><td>0</td><td class="shift-cell">S36</td><td class="shift-cell">S47</td><td></td><td>1</td><td>2</td></tr>
+          <tr><td>1</td><td></td><td></td><td class="accept-cell">Accept</td><td></td><td></td></tr>
+          <tr><td>2</td><td class="shift-cell">S36</td><td class="shift-cell">S47</td><td></td><td></td><td>5</td></tr>
+          <tr><td>36</td><td class="shift-cell">S36</td><td class="shift-cell">S47</td><td></td><td></td><td>89</td></tr>
+          <tr><td>47</td><td class="reduce-cell">R3</td><td class="reduce-cell">R3</td><td class="reduce-cell">R3</td><td></td><td></td></tr>
+          <tr><td>5</td><td></td><td></td><td class="reduce-cell">R1</td><td></td><td></td></tr>
+          <tr><td>89</td><td class="reduce-cell">R2</td><td class="reduce-cell">R2</td><td class="reduce-cell">R2</td><td></td><td></td></tr>
+        </table>
+        </div>
+        <div class="note">✅ LALR has fewer states than CLR (7 vs 10 states). No conflicts → Grammar is LALR(1).</div>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Key Comparison: SLR vs CLR vs LALR</div>
+      <div class="parse-table">
+      <table>
+        <tr><th>Property</th><th>SLR(1)</th><th>LALR(1)</th><th>CLR(1)</th></tr>
+        <tr><td>Lookahead</td><td>FOLLOW sets</td><td>Merged lookaheads</td><td>Exact lookaheads</td></tr>
+        <tr><td>Power</td><td>Weakest</td><td>Middle</td><td>Most powerful</td></tr>
+        <tr><td>States</td><td>Fewest</td><td>Same as SLR</td><td>Most</td></tr>
+        <tr><td>Conflicts</td><td>Most likely</td><td>Fewer</td><td>Fewest</td></tr>
+        <tr><td>Practical Use</td><td>Rare</td><td>Most used (yacc)</td><td>Uncommon</td></tr>
+      </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Synthesized / Inherited Attributes -->
+<div class="question-card">
+  <div class="question-header">
+    <span class="q-num">Q12</span>
+    Synthesized &amp; Inherited Attributes — Annotated Parse Tree
+  </div>
+  <div class="answer">
+    <div class="sub-q">
+      <div class="sub-q-title">Definitions</div>
+      <p><strong>Synthesized Attribute:</strong> Attribute whose value is defined by the attribute values at the <em>children</em> of the same node in the parse tree. Information flows bottom-up.</p>
+      <p><strong>Inherited Attribute:</strong> Attribute whose value is defined by the attribute values of the <em>parent or siblings</em> in the parse tree. Information flows top-down.</p>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Example 1: Parse 3*5+4 (using grammar E → E+T | T, T → T*F | F, F → digit)</div>
+      <p>Grammar with SDT rules:</p>
+      <div class="grammar-box">
+E → E₁+T   { E.val = E₁.val + T.val }
+E → T       { E.val = T.val }
+T → T₁*F   { T.val = T₁.val * F.val }
+T → F       { T.val = F.val }
+F → digit   { F.val = digit.lexval }
+      </div>
+      <div class="step"><div class="step-label">Annotated Parse Tree for 3*5+4</div>
+        <div class="grammar-box">
+E.val=19
+├── E.val=15
+│   └── T.val=15
+│       ├── T.val=3
+│       │   └── F.val=3
+│       │       └── digit.lexval=3
+│       ├── *
+│       └── F.val=5
+│           └── digit.lexval=5
+├── +
+└── T.val=4
+    └── F.val=4
+        └── digit.lexval=4
+
+Evaluation:
+  F.val=3, T.val=3
+  F.val=5
+  T.val = 3 * 5 = 15
+  F.val=4, T.val=4
+  E.val = 15 + 4 = 19 ✓
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Example 2: (3+4)*(5+6)</div>
+      <div class="grammar-box">
+E.val = 77
+├── T.val = 77
+│   ├── T.val = 7
+│   │   └── F.val = 7
+│   │       └── (E.val=7)
+│   │           ├── E.val=3, +, T.val=4
+│   │           3 + 4 = 7
+│   ├── *
+│   └── F.val = 11
+│       └── (E.val=11)
+│           ├── E.val=5, +, T.val=6
+│           5 + 6 = 11
+7 * 11 = 77 ✓
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<footer style="background:#1a237e;color:white;text-align:center;padding:18px;margin-top:20px;font-size:0.9em;">
+  ATCC Solved Question Bank — Unit 1 &amp; Unit 2 &nbsp;|&nbsp; Prof. Dixita B. Kagathara, CE Dept
+</footer>
+
+</body>
+</html>

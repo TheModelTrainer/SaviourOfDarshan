@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATCC – Solved Questions: Unit 2 (Remaining) & Unit 3</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1a1a1a;line-height:1.65}
+
+  /* ── HEADER ── */
+  header{background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 60%,#388e3c 100%);color:#fff;padding:30px 32px;text-align:center}
+  header h1{font-size:1.9em;letter-spacing:.5px}
+  header p{margin-top:7px;font-size:.95em;opacity:.88}
+
+  /* ── NAV ── */
+  nav{background:#2e7d32;padding:12px 22px;display:flex;flex-wrap:wrap;gap:9px}
+  nav a{color:#fff;text-decoration:none;font-size:.84em;background:rgba(255,255,255,.18);padding:5px 14px;border-radius:20px;transition:background .2s}
+  nav a:hover{background:rgba(255,255,255,.32)}
+
+  /* ── LAYOUT ── */
+  .container{max-width:1120px;margin:0 auto;padding:28px 18px}
+
+  /* ── UNIT HEADERS ── */
+  .unit-banner{background:linear-gradient(90deg,#2e7d32,#66bb6a);color:#fff;padding:16px 24px;border-radius:10px;margin:32px 0 18px;display:flex;align-items:center;gap:14px;font-size:1.3em;font-weight:700}
+  .unit-badge{background:#fff;color:#2e7d32;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1em;flex-shrink:0}
+
+  /* ── QUESTION CARDS ── */
+  .qcard{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.09);margin-bottom:28px;overflow:hidden}
+  .qcard-head{background:#e8f5e9;padding:14px 20px;border-left:5px solid #2e7d32;font-weight:700;font-size:.97em;color:#1b5e20;display:flex;align-items:flex-start;gap:10px}
+  .qnum{background:#2e7d32;color:#fff;border-radius:50%;min-width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;font-size:.8em;flex-shrink:0;margin-top:1px}
+  .ans{padding:20px}
+
+  /* ── SUB QUESTION ── */
+  .subq{background:#f9fbe7;border-radius:8px;padding:16px;margin-bottom:16px;border-left:4px solid #aed581}
+  .subq-title{font-weight:700;color:#33691e;margin-bottom:10px;font-size:.93em}
+
+  /* ── STEPS ── */
+  .step{background:#f1f8e9;border-radius:7px;padding:13px 16px;margin:8px 0;border-left:4px solid #8bc34a}
+  .step-lbl{font-weight:700;color:#558b2f;font-size:.82em;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+
+  /* ── CODE/GRAMMAR BOX ── */
+  .box{background:#1a2733;color:#e0f2f1;border-radius:8px;padding:14px 18px;font-family:monospace;font-size:.91em;margin:9px 0;line-height:1.8;overflow-x:auto}
+  .box .k{color:#80cbc4}   /* keyword / NT */
+  .box .t{color:#a5d6a7}   /* terminal */
+  .box .c{color:#ffcc80}   /* comment */
+  .box .r{color:#ef9a9a}   /* result */
+
+  /* ── DERIVATION ── */
+  .deriv{background:#fff8e1;border-radius:7px;padding:13px 18px;margin:8px 0;border-left:4px solid #ffc107;font-family:monospace;font-size:.9em;line-height:2}
+  .arr{color:#e65100;font-weight:700}
+
+  /* ── TABLES ── */
+  .tscroll{overflow-x:auto;margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:.88em}
+  th{background:#2e7d32;color:#fff;padding:9px 13px;text-align:center}
+  td{padding:7px 13px;border:1px solid #ddd;text-align:center;vertical-align:middle}
+  tr:nth-child(even) td{background:#f1f8e9}
+  .td-l{text-align:left;font-family:monospace;white-space:nowrap}
+  .td-action{text-align:left}
+
+  /* colour-coded cells */
+  .s{background:#e3f2fd!important}         /* shift */
+  .r2{background:#fff8e1!important}        /* reduce */
+  .acc{background:#e8f5e9!important;color:#1b5e20;font-weight:700}
+  .err{background:#ffebee!important;color:#b71c1c;font-size:.78em}
+
+  /* ── NOTES / TAGS ── */
+  .note{background:#e8f5e9;border-radius:6px;padding:10px 14px;color:#2e7d32;font-size:.89em;margin:10px 0;border-left:4px solid #4caf50}
+  .warn{background:#fff8e1;border-radius:6px;padding:10px 14px;color:#e65100;font-size:.89em;margin:10px 0;border-left:4px solid #ff9800}
+  .tag{display:inline-block;font-size:.72em;font-weight:700;padding:2px 9px;border-radius:10px;margin-left:9px;vertical-align:middle}
+  .tag-u2{background:#c8e6c9;color:#1b5e20}
+  .tag-u3{background:#b3e5fc;color:#01579b}
+  .tag-dag{background:#e1bee7;color:#6a1b9a}
+
+  /* ── TWO COLUMN ── */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+
+  /* ── DAG / TREE art ── */
+  .tree{background:#fff;border:1px solid #c8e6c9;border-radius:8px;padding:14px;font-family:monospace;font-size:.88em;line-height:1.9;margin:10px 0;color:#1a1a1a}
+  .tree .node{color:#1565c0;font-weight:700}
+  .tree .leaf{color:#2e7d32}
+
+  code{background:#eeeeee;padding:2px 6px;border-radius:3px;font-family:monospace;font-size:.91em}
+  p{margin:6px 0}
+  ul,ol{padding-left:22px;margin:6px 0}
+  li{margin:4px 0}
+  hr{border:none;border-top:2px solid #c8e6c9;margin:18px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 ATCC — Automata Theory &amp; Compiler Construction</h1>
+  <p>DU #2501CS602 &nbsp;|&nbsp; Solved Question Bank — <strong>Unit 2 (Remaining)</strong> &amp; <strong>Unit 3</strong></p>
+</header>
+
+<nav>
+  <a href="#rdp">Recursive Descent Parsing</a>
+  <a href="#sdt">Syntax Directed Translation</a>
+  <a href="#annot">Annotated Parse Tree</a>
+  <a href="#u3">Unit 3</a>
+  <a href="#tac">Three Address Code</a>
+  <a href="#tac-forms">TAC Representations</a>
+  <a href="#dag">DAG Construction</a>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════
+     UNIT 2  –  REMAINING TOPICS
+     ══════════════════════════════════════════════════ -->
+<div class="unit-banner" id="u2">
+  <div class="unit-badge">2</div>
+  Unit 2 — Remaining Topics: Parsing &amp; Syntax-Directed Translation
+</div>
+
+<!-- ──────────────────────────────────────────────── -->
+<!-- Q: Recursive Descent Parsing                     -->
+<!-- ──────────────────────────────────────────────── -->
+<div class="qcard" id="rdp">
+  <div class="qcard-head">
+    <span class="qnum">Q1</span>
+    Write a short note on Recursive Descent Parsing method
+    <span class="tag tag-u2">Unit 2</span>
+  </div>
+  <div class="ans">
+
+    <p><strong>Recursive Descent Parsing</strong> is a <em>top-down</em> parsing technique that uses a set of recursive procedures to parse an input string. Each non-terminal of the grammar has a corresponding procedure that tries to match the non-terminal with the input.</p>
+
+    <div class="step">
+      <div class="step-lbl">Key Properties</div>
+      <ul>
+        <li>It is a <strong>predictive parser</strong> — at each step, it decides which production to use based on the current input symbol (look-ahead).</li>
+        <li>No backtracking is needed if the grammar is LL(1).</li>
+        <li>Implemented directly in a programming language (e.g., C, Java) as a function for each non-terminal.</li>
+        <li>The grammar must be <strong>free of left recursion</strong> and <strong>left-factored</strong> before writing the parser.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">Example Grammar</div>
+      <div class="box">
+S  → aBa
+B  → bB | ε
+      </div>
+      <p>For each non-terminal, we write a procedure:</p>
+      <div class="box">
+<span class="c">/* procedure for S */</span>
+void S() {
+    match('a');    <span class="c">// consume 'a' from input</span>
+    B();           <span class="c">// call B's procedure</span>
+    match('a');    <span class="c">// consume 'a' from input</span>
+}
+
+<span class="c">/* procedure for B */</span>
+void B() {
+    if (lookahead == 'b') {
+        match('b');    <span class="c">// consume 'b'</span>
+        B();           <span class="c">// recursive call</span>
+    }
+    <span class="c">// else: B → ε (do nothing)</span>
+}
+
+void match(char t) {
+    if (lookahead == t)
+        lookahead = nextToken();
+    else
+        error();
+}
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">Tracing "abba" with the parser above</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Call Stack</th><th>Remaining Input</th><th>Action</th></tr>
+        <tr><td>S()</td><td>abba$</td><td>match 'a'</td></tr>
+        <tr><td>B()</td><td>bba$</td><td>lookahead='b' → match 'b', call B()</td></tr>
+        <tr><td>B()</td><td>ba$</td><td>lookahead='b' → match 'b', call B()</td></tr>
+        <tr><td>B()</td><td>a$</td><td>lookahead='a' → B→ε (return)</td></tr>
+        <tr><td>S() resumes</td><td>a$</td><td>match 'a' ✓</td></tr>
+        <tr><td>—</td><td>$</td><td class="acc">Accept</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">Advantages &amp; Disadvantages</div>
+      <div class="two">
+        <div>
+          <strong style="color:#2e7d32">Advantages</strong>
+          <ul>
+            <li>Simple and easy to implement</li>
+            <li>Code closely mirrors the grammar</li>
+            <li>Easy to add error recovery</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:#c62828">Disadvantages</strong>
+          <ul>
+            <li>Fails on left-recursive grammars</li>
+            <li>Requires left-factoring</li>
+            <li>Not suitable for all grammars</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────── -->
+<!-- Q: Syntax Directed Translation                   -->
+<!-- ──────────────────────────────────────────────── -->
+<div class="qcard" id="sdt">
+  <div class="qcard-head">
+    <span class="qnum">Q2</span>
+    Explain Syntax Directed Translation (SDT) Scheme with example
+    <span class="tag tag-u2">Unit 2</span>
+  </div>
+  <div class="ans">
+
+    <p><strong>Syntax-Directed Translation (SDT)</strong> is a method of associating semantic actions (rules) with grammar productions. These actions compute attribute values and generate intermediate code during parsing.</p>
+
+    <div class="step">
+      <div class="step-lbl">Key Concepts</div>
+      <ul>
+        <li><strong>Attribute:</strong> A value associated with a grammar symbol (e.g., <code>E.val</code>).</li>
+        <li><strong>Synthesized attribute:</strong> Value computed from children → bottom-up flow.</li>
+        <li><strong>Inherited attribute:</strong> Value computed from parent/siblings → top-down flow.</li>
+        <li><strong>Semantic rule:</strong> A rule attached to a production that computes attribute values.</li>
+        <li><strong>Annotated parse tree:</strong> A parse tree with attribute values at each node.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">SDT Scheme — Grammar &amp; Semantic Rules</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Production</th><th>Semantic Rule (Action)</th></tr>
+        <tr><td>E → E₁ + T</td><td>E.val = E₁.val + T.val</td></tr>
+        <tr><td>E → T</td><td>E.val = T.val</td></tr>
+        <tr><td>T → T₁ * F</td><td>T.val = T₁.val * F.val</td></tr>
+        <tr><td>T → F</td><td>T.val = F.val</td></tr>
+        <tr><td>F → (E)</td><td>F.val = E.val</td></tr>
+        <tr><td>F → digit</td><td>F.val = digit.lexval</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">Example: Evaluate 3 + 4 * 5</div>
+      <div class="tree">
+<span class="node">E</span>.val = 23
+├── <span class="node">E</span>.val = 3
+│   └── <span class="node">T</span>.val = 3
+│       └── <span class="node">F</span>.val = 3
+│           └── <span class="leaf">digit</span>.lexval = 3
+├── <span class="leaf">+</span>
+└── <span class="node">T</span>.val = 20
+    ├── <span class="node">T</span>.val = 4
+    │   └── <span class="node">F</span>.val = 4
+    │       └── <span class="leaf">digit</span>.lexval = 4
+    ├── <span class="leaf">*</span>
+    └── <span class="node">F</span>.val = 5
+        └── <span class="leaf">digit</span>.lexval = 5
+
+Evaluation (bottom-up):
+  F.val = 3  →  T.val = 3  →  E.val = 3
+  F.val = 4, F.val = 5  →  T.val = 4*5 = 20
+  E.val = 3 + 20 = 23  ✓
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">Example: Generating Three-Address Code via SDT</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Production</th><th>Semantic Action</th></tr>
+        <tr><td>S → id = E</td><td>emit(id.place '=' E.place)</td></tr>
+        <tr><td>E → E₁ + E₂</td><td>E.place = newtemp(); emit(E.place '=' E₁.place '+' E₂.place)</td></tr>
+        <tr><td>E → E₁ * E₂</td><td>E.place = newtemp(); emit(E.place '=' E₁.place '*' E₂.place)</td></tr>
+        <tr><td>E → -E₁</td><td>E.place = newtemp(); emit(E.place '=' 'uminus' E₁.place)</td></tr>
+        <tr><td>E → (E₁)</td><td>E.place = E₁.place</td></tr>
+        <tr><td>E → id</td><td>E.place = id.place</td></tr>
+      </table>
+      </div>
+      <p>For <code>a = b * -c + b * -c</code>:</p>
+      <div class="box">
+t1 = uminus c     <span class="c">// -c</span>
+t2 = b * t1       <span class="c">// b * -c</span>
+t3 = uminus c     <span class="c">// -c</span>
+t4 = b * t3       <span class="c">// b * -c</span>
+t5 = t2 + t4      <span class="c">// sum</span>
+a  = t5           <span class="c">// assignment</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────── -->
+<!-- Q: Annotated Parse Tree                          -->
+<!-- ──────────────────────────────────────────────── -->
+<div class="qcard" id="annot">
+  <div class="qcard-head">
+    <span class="qnum">Q3</span>
+    Discuss Synthesized &amp; Inherited Attributes — Draw Annotated Parse Tree
+    <span class="tag tag-u2">Unit 2</span>
+  </div>
+  <div class="ans">
+
+    <div class="subq">
+      <div class="subq-title">1. Annotated Parse Tree for: 3 * 5 + 4</div>
+      <p>Grammar: E → E+T | T, T → T*F | F, F → digit</p>
+      <div class="tree">
+<span class="node">E</span>.val = <span class="r" style="color:#c62828;font-weight:700">19</span>
+├── <span class="node">E</span>.val = 15
+│   └── <span class="node">T</span>.val = 15
+│       ├── <span class="node">T</span>.val = 3
+│       │   └── <span class="node">F</span>.val = 3
+│       │       └── <span class="leaf">3</span>  (digit.lexval = 3)
+│       ├── <span class="leaf">*</span>
+│       └── <span class="node">F</span>.val = 5
+│           └── <span class="leaf">5</span>  (digit.lexval = 5)
+├── <span class="leaf">+</span>
+└── <span class="node">T</span>.val = 4
+    └── <span class="node">F</span>.val = 4
+        └── <span class="leaf">4</span>  (digit.lexval = 4)
+      </div>
+      <div class="note">Evaluation: F(3)=3 → T(3)=3; F(5)=5 → T(3*5)=15 → E=15; F(4)=4 → T=4; E = 15+4 = <strong>19</strong> ✓</div>
+    </div>
+
+    <div class="subq">
+      <div class="subq-title">2. Annotated Parse Tree for: (3 + 4) * (5 + 6)</div>
+      <div class="tree">
+<span class="node">E</span>.val = <span class="r" style="color:#c62828;font-weight:700">77</span>
+└── <span class="node">T</span>.val = 77
+    ├── <span class="node">T</span>.val = 7
+    │   └── <span class="node">F</span>.val = 7
+    │       └── ( <span class="node">E</span>.val = 7 )
+    │           ├── <span class="node">E</span>.val = 3
+    │           │   └── T → F → <span class="leaf">3</span>
+    │           ├── <span class="leaf">+</span>
+    │           └── <span class="node">T</span>.val = 4
+    │               └── F → <span class="leaf">4</span>
+    ├── <span class="leaf">*</span>
+    └── <span class="node">F</span>.val = 11
+        └── ( <span class="node">E</span>.val = 11 )
+            ├── <span class="node">E</span>.val = 5
+            │   └── T → F → <span class="leaf">5</span>
+            ├── <span class="leaf">+</span>
+            └── <span class="node">T</span>.val = 6
+                └── F → <span class="leaf">6</span>
+      </div>
+      <div class="note">Evaluation: (3+4)=7, (5+6)=11, 7×11 = <strong>77</strong> ✓</div>
+    </div>
+
+    <div class="subq">
+      <div class="subq-title">3. Annotated Parse Tree for: 1 * 2 * (3 + 4)</div>
+      <div class="tree">
+<span class="node">E</span>.val = <span class="r" style="color:#c62828;font-weight:700">14</span>
+└── <span class="node">T</span>.val = 14
+    ├── <span class="node">T</span>.val = 2
+    │   ├── <span class="node">T</span>.val = 1
+    │   │   └── F → <span class="leaf">1</span>
+    │   ├── <span class="leaf">*</span>
+    │   └── <span class="node">F</span>.val = 2
+    │       └── <span class="leaf">2</span>
+    ├── <span class="leaf">*</span>
+    └── <span class="node">F</span>.val = 7
+        └── ( <span class="node">E</span>.val = 7 )
+            ├── E → T → F → <span class="leaf">3</span>   (val=3)
+            ├── <span class="leaf">+</span>
+            └── T → F → <span class="leaf">4</span>   (val=4)
+      </div>
+      <div class="note">Evaluation: 1×2=2, (3+4)=7, 2×7 = <strong>14</strong> ✓</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     UNIT 3  –  INTERMEDIATE CODE GENERATION
+     ══════════════════════════════════════════════════ -->
+<div class="unit-banner" id="u3">
+  <div class="unit-badge">3</div>
+  Unit 3 — Intermediate Code Generation: Three-Address Code &amp; DAG
+</div>
+
+<!-- ──────────────────────────────────────────────── -->
+<!-- Overview / Intro                                  -->
+<!-- ──────────────────────────────────────────────── -->
+<div class="qcard" id="tac">
+  <div class="qcard-head">
+    <span class="qnum">Q4</span>
+    Discuss various representations of Three-Address Code (TAC)
+    <span class="tag tag-u3">Unit 3</span>
+  </div>
+  <div class="ans">
+
+    <p><strong>Three-Address Code (TAC)</strong> is an intermediate representation where each instruction has <em>at most three operands</em>: at most two on the right-hand side and one on the left-hand side.</p>
+    <p>General form: &nbsp;<code>x = y op z</code> &nbsp;where x, y, z are names, constants, or temporaries.</p>
+
+    <div class="step">
+      <div class="step-lbl">Three Representations of TAC</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Representation</th><th>Description</th><th>Storage</th></tr>
+        <tr><td><strong>Quadruples</strong></td><td>4 fields: op, arg1, arg2, result</td><td>Table with 4 columns per row</td></tr>
+        <tr><td><strong>Triples</strong></td><td>3 fields: op, arg1, arg2; result implicit (position)</td><td>Table with 3 columns, position = result</td></tr>
+        <tr><td><strong>Indirect Triples</strong></td><td>List of pointers to triples</td><td>Pointer array + triple table</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Example 1 -->
+    <div class="subq">
+      <div class="subq-title">Example 1: a = b * -c + b * -c</div>
+
+      <div class="step">
+        <div class="step-lbl">Step 1 — Generate TAC Statements</div>
+        <div class="box">
+t1 = minus c       <span class="c">// unary minus: -c</span>
+t2 = b * t1        <span class="c">// b * (-c)</span>
+t3 = minus c       <span class="c">// -c again</span>
+t4 = b * t3        <span class="c">// b * (-c) again</span>
+t5 = t2 + t4       <span class="c">// sum of both</span>
+a  = t5            <span class="c">// final assignment</span>
+        </div>
+      </div>
+
+      <div class="two">
+        <div>
+          <div class="step">
+            <div class="step-lbl">Quadruples Table</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+              <tr><td>0</td><td>minus</td><td>c</td><td>—</td><td>t1</td></tr>
+              <tr><td>1</td><td>*</td><td>b</td><td>t1</td><td>t2</td></tr>
+              <tr><td>2</td><td>minus</td><td>c</td><td>—</td><td>t3</td></tr>
+              <tr><td>3</td><td>*</td><td>b</td><td>t3</td><td>t4</td></tr>
+              <tr><td>4</td><td>+</td><td>t2</td><td>t4</td><td>t5</td></tr>
+              <tr><td>5</td><td>=</td><td>t5</td><td>—</td><td>a</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="step">
+            <div class="step-lbl">Triples Table</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+              <tr><td>(0)</td><td>minus</td><td>c</td><td>—</td></tr>
+              <tr><td>(1)</td><td>*</td><td>b</td><td>(0)</td></tr>
+              <tr><td>(2)</td><td>minus</td><td>c</td><td>—</td></tr>
+              <tr><td>(3)</td><td>*</td><td>b</td><td>(2)</td></tr>
+              <tr><td>(4)</td><td>+</td><td>(1)</td><td>(3)</td></tr>
+              <tr><td>(5)</td><td>=</td><td>a</td><td>(4)</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-lbl">Indirect Triples</div>
+        <div class="two">
+          <div>
+            <strong>Pointer List:</strong>
+            <div class="tscroll">
+            <table>
+              <tr><th>Pos</th><th>Pointer</th></tr>
+              <tr><td>0</td><td>(0)</td></tr>
+              <tr><td>1</td><td>(1)</td></tr>
+              <tr><td>2</td><td>(2)</td></tr>
+              <tr><td>3</td><td>(3)</td></tr>
+              <tr><td>4</td><td>(4)</td></tr>
+              <tr><td>5</td><td>(5)</td></tr>
+            </table>
+            </div>
+          </div>
+          <div>
+            <strong>Triple Table:</strong> same as Triples above<br>
+            <div class="note" style="margin-top:8px">Advantage of Indirect Triples: Reordering can be done by rearranging the pointer list without changing the triple table — important for optimization.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Example 2 -->
+    <div class="subq">
+      <div class="subq-title">Example 2: a * -(b + c)</div>
+      <div class="step">
+        <div class="step-lbl">TAC Statements</div>
+        <div class="box">
+t1 = b + c        <span class="c">// b + c</span>
+t2 = minus t1     <span class="c">// -(b+c)</span>
+t3 = a * t2       <span class="c">// a * -(b+c)</span>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="step">
+            <div class="step-lbl">Quadruples</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+              <tr><td>0</td><td>+</td><td>b</td><td>c</td><td>t1</td></tr>
+              <tr><td>1</td><td>minus</td><td>t1</td><td>—</td><td>t2</td></tr>
+              <tr><td>2</td><td>*</td><td>a</td><td>t2</td><td>t3</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="step">
+            <div class="step-lbl">Triples</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+              <tr><td>(0)</td><td>+</td><td>b</td><td>c</td></tr>
+              <tr><td>(1)</td><td>minus</td><td>(0)</td><td>—</td></tr>
+              <tr><td>(2)</td><td>*</td><td>a</td><td>(1)</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Example 3 -->
+    <div class="subq">
+      <div class="subq-title">Example 3: a + a * (b − c) + (b − c) * d</div>
+      <div class="step">
+        <div class="step-lbl">TAC Statements</div>
+        <div class="box">
+t1 = b - c        <span class="c">// b-c</span>
+t2 = a * t1       <span class="c">// a*(b-c)</span>
+t3 = a + t2       <span class="c">// a + a*(b-c)</span>
+t4 = b - c        <span class="c">// b-c (again)</span>
+t5 = t4 * d       <span class="c">// (b-c)*d</span>
+t6 = t3 + t5      <span class="c">// final result</span>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="step">
+            <div class="step-lbl">Quadruples</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+              <tr><td>0</td><td>-</td><td>b</td><td>c</td><td>t1</td></tr>
+              <tr><td>1</td><td>*</td><td>a</td><td>t1</td><td>t2</td></tr>
+              <tr><td>2</td><td>+</td><td>a</td><td>t2</td><td>t3</td></tr>
+              <tr><td>3</td><td>-</td><td>b</td><td>c</td><td>t4</td></tr>
+              <tr><td>4</td><td>*</td><td>t4</td><td>d</td><td>t5</td></tr>
+              <tr><td>5</td><td>+</td><td>t3</td><td>t5</td><td>t6</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="step">
+            <div class="step-lbl">Triples</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+              <tr><td>(0)</td><td>-</td><td>b</td><td>c</td></tr>
+              <tr><td>(1)</td><td>*</td><td>a</td><td>(0)</td></tr>
+              <tr><td>(2)</td><td>+</td><td>a</td><td>(1)</td></tr>
+              <tr><td>(3)</td><td>-</td><td>b</td><td>c</td></tr>
+              <tr><td>(4)</td><td>*</td><td>(3)</td><td>d</td></tr>
+              <tr><td>(5)</td><td>+</td><td>(2)</td><td>(4)</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Example 4 -->
+    <div class="subq">
+      <div class="subq-title">Example 4: ans = a + b * c / 2.0</div>
+      <div class="step">
+        <div class="step-lbl">TAC (respecting operator precedence: * and / before +)</div>
+        <div class="box">
+t1 = b * c        <span class="c">// b*c</span>
+t2 = t1 / 2.0     <span class="c">// (b*c)/2.0</span>
+t3 = a + t2       <span class="c">// a + (b*c/2.0)</span>
+ans = t3          <span class="c">// assignment</span>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="step">
+            <div class="step-lbl">Quadruples</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+              <tr><td>0</td><td>*</td><td>b</td><td>c</td><td>t1</td></tr>
+              <tr><td>1</td><td>/</td><td>t1</td><td>2.0</td><td>t2</td></tr>
+              <tr><td>2</td><td>+</td><td>a</td><td>t2</td><td>t3</td></tr>
+              <tr><td>3</td><td>=</td><td>t3</td><td>—</td><td>ans</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="step">
+            <div class="step-lbl">Triples</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+              <tr><td>(0)</td><td>*</td><td>b</td><td>c</td></tr>
+              <tr><td>(1)</td><td>/</td><td>(0)</td><td>2.0</td></tr>
+              <tr><td>(2)</td><td>+</td><td>a</td><td>(1)</td></tr>
+              <tr><td>(3)</td><td>=</td><td>ans</td><td>(2)</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Example 5 -->
+    <div class="subq">
+      <div class="subq-title">Example 5: x = -a * b + -a * b</div>
+      <div class="step">
+        <div class="step-lbl">TAC Statements</div>
+        <div class="box">
+t1 = minus a      <span class="c">// -a</span>
+t2 = t1 * b       <span class="c">// -a * b</span>
+t3 = minus a      <span class="c">// -a (again)</span>
+t4 = t3 * b       <span class="c">// -a * b (again)</span>
+t5 = t2 + t4      <span class="c">// (-a*b) + (-a*b)</span>
+x  = t5
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="step">
+            <div class="step-lbl">Quadruples</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+              <tr><td>0</td><td>minus</td><td>a</td><td>—</td><td>t1</td></tr>
+              <tr><td>1</td><td>*</td><td>t1</td><td>b</td><td>t2</td></tr>
+              <tr><td>2</td><td>minus</td><td>a</td><td>—</td><td>t3</td></tr>
+              <tr><td>3</td><td>*</td><td>t3</td><td>b</td><td>t4</td></tr>
+              <tr><td>4</td><td>+</td><td>t2</td><td>t4</td><td>t5</td></tr>
+              <tr><td>5</td><td>=</td><td>t5</td><td>—</td><td>x</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="step">
+            <div class="step-lbl">Triples</div>
+            <div class="tscroll">
+            <table>
+              <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th></tr>
+              <tr><td>(0)</td><td>minus</td><td>a</td><td>—</td></tr>
+              <tr><td>(1)</td><td>*</td><td>(0)</td><td>b</td></tr>
+              <tr><td>(2)</td><td>minus</td><td>a</td><td>—</td></tr>
+              <tr><td>(3)</td><td>*</td><td>(2)</td><td>b</td></tr>
+              <tr><td>(4)</td><td>+</td><td>(1)</td><td>(3)</td></tr>
+              <tr><td>(5)</td><td>=</td><td>x</td><td>(4)</td></tr>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Example 6 -->
+    <div class="subq">
+      <div class="subq-title">Example 6: -(a*b) + (c+d) − (a+b+c+d)</div>
+      <div class="step">
+        <div class="step-lbl">TAC Statements</div>
+        <div class="box">
+t1 = a * b            <span class="c">// a*b</span>
+t2 = minus t1         <span class="c">// -(a*b)</span>
+t3 = c + d            <span class="c">// c+d</span>
+t4 = t2 + t3          <span class="c">// -(a*b) + (c+d)</span>
+t5 = a + b            <span class="c">// a+b</span>
+t6 = t5 + c           <span class="c">// a+b+c</span>
+t7 = t6 + d           <span class="c">// a+b+c+d</span>
+t8 = t4 - t7          <span class="c">// final result</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-lbl">Quadruples</div>
+        <div class="tscroll">
+        <table>
+          <tr><th>#</th><th>op</th><th>arg1</th><th>arg2</th><th>result</th></tr>
+          <tr><td>0</td><td>*</td><td>a</td><td>b</td><td>t1</td></tr>
+          <tr><td>1</td><td>minus</td><td>t1</td><td>—</td><td>t2</td></tr>
+          <tr><td>2</td><td>+</td><td>c</td><td>d</td><td>t3</td></tr>
+          <tr><td>3</td><td>+</td><td>t2</td><td>t3</td><td>t4</td></tr>
+          <tr><td>4</td><td>+</td><td>a</td><td>b</td><td>t5</td></tr>
+          <tr><td>5</td><td>+</td><td>t5</td><td>c</td><td>t6</td></tr>
+          <tr><td>6</td><td>+</td><td>t6</td><td>d</td><td>t7</td></tr>
+          <tr><td>7</td><td>-</td><td>t4</td><td>t7</td><td>t8</td></tr>
+        </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────── -->
+<!-- Q: TAC Representations (Quadruples / Triples)   -->
+<!-- ──────────────────────────────────────────────── -->
+<div class="qcard" id="tac-forms">
+  <div class="qcard-head">
+    <span class="qnum">Q5</span>
+    Types of TAC Representations — Detailed Comparison
+    <span class="tag tag-u3">Unit 3</span>
+  </div>
+  <div class="ans">
+
+    <div class="step">
+      <div class="step-lbl">1. Quadruples</div>
+      <p>Each instruction is stored as a record with <strong>four fields</strong>: <code>(op, arg1, arg2, result)</code>.</p>
+      <ul>
+        <li>Temporary names are explicit in the result field.</li>
+        <li>Easy to reorder code for optimization.</li>
+        <li>Uses more memory (4 fields per instruction).</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">2. Triples</div>
+      <p>Each instruction stored with <strong>three fields</strong>: <code>(op, arg1, arg2)</code>. The result is identified by its position (line number) in the table.</p>
+      <ul>
+        <li>Saves memory — no explicit result field needed.</li>
+        <li>Difficult to reorder instructions (positions are used as references).</li>
+        <li>Arguments can be variable names or references to other triples.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">3. Indirect Triples</div>
+      <p>A <strong>list of pointers</strong> to triples is maintained separately. The triple table itself is the same as triples.</p>
+      <ul>
+        <li>Best for optimization — only the pointer list needs reordering, not the triple table.</li>
+        <li>Avoids updating all references when an instruction is moved.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">Comparison Summary</div>
+      <div class="tscroll">
+      <table>
+        <tr><th>Property</th><th>Quadruples</th><th>Triples</th><th>Indirect Triples</th></tr>
+        <tr><td>Fields per record</td><td>4</td><td>3</td><td>3 + pointer</td></tr>
+        <tr><td>Temporaries stored</td><td>Explicitly</td><td>Implicitly (by position)</td><td>Implicitly</td></tr>
+        <tr><td>Reordering ease</td><td>Easy</td><td>Hard</td><td>Easy (reorder pointers)</td></tr>
+        <tr><td>Memory usage</td><td>Higher</td><td>Lower</td><td>Medium</td></tr>
+        <tr><td>Used in practice</td><td>Yes (common)</td><td>Less common</td><td>Used in optimizing compilers</td></tr>
+      </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────── -->
+<!-- Q: DAG Construction                              -->
+<!-- ──────────────────────────────────────────────── -->
+<div class="qcard" id="dag">
+  <div class="qcard-head">
+    <span class="qnum">Q6</span>
+    Construct DAG (Directed Acyclic Graph) for given statements
+    <span class="tag tag-dag">DAG</span>
+  </div>
+  <div class="ans">
+
+    <p>A <strong>DAG</strong> is a directed acyclic graph representation of a basic block that identifies <em>common sub-expressions</em>. Nodes represent operators and leaves represent identifiers/constants. Shared sub-expressions share nodes — making redundant computation visible.</p>
+
+    <div class="step">
+      <div class="step-lbl">Algorithm to Build a DAG</div>
+      <ol>
+        <li>For each leaf (id/const), create a leaf node if it doesn't exist.</li>
+        <li>For each instruction <code>t = x op y</code>:
+          <ul>
+            <li>Find (or create) node for <code>x</code> and node for <code>y</code>.</li>
+            <li>Check if a node with <code>op</code>, left=x-node, right=y-node already exists.</li>
+            <li>If yes → reuse it (common sub-expression). If no → create a new node.</li>
+            <li>Attach the label <code>t</code> to this node.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <hr>
+
+    <!-- DAG Example 1 -->
+    <div class="subq">
+      <div class="subq-title">Example 1: a = b * -c + b * -c</div>
+
+      <div class="step">
+        <div class="step-lbl">TAC Instructions</div>
+        <div class="box">
+(1) t1 = minus c
+(2) t2 = b * t1
+(3) t3 = minus c    <span class="c">← same as (1): common sub-expression</span>
+(4) t4 = b * t3     <span class="c">← same as (2): common sub-expression</span>
+(5) t5 = t2 + t4
+(6) a  = t5
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-lbl">DAG Construction — Node by Node</div>
+        <div class="tscroll">
+        <table>
+          <tr><th>Step</th><th>Instruction</th><th>Node Created / Reused</th><th>Notes</th></tr>
+          <tr><td>1</td><td>t1 = minus c</td><td>Node N1: (minus, c)</td><td>Label: t1</td></tr>
+          <tr><td>2</td><td>t2 = b * t1</td><td>Node N2: (*, b, N1)</td><td>Label: t2</td></tr>
+          <tr><td>3</td><td>t3 = minus c</td><td><strong>Reuse N1</strong></td><td>Common sub-expr: t3 also labels N1</td></tr>
+          <tr><td>4</td><td>t4 = b * t3</td><td><strong>Reuse N2</strong></td><td>Common sub-expr: t4 also labels N2</td></tr>
+          <tr><td>5</td><td>t5 = t2 + t4</td><td>Node N3: (+, N2, N2)</td><td>Both children = N2</td></tr>
+          <tr><td>6</td><td>a = t5</td><td>Label 'a' → N3</td><td>Final result</td></tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-lbl">DAG Diagram</div>
+        <div class="tree">
+<span class="node">N3 [+]  [a, t5]</span>
+├─── <span class="node">N2 [*]  [b, t2, t4]</span>
+│    ├─── <span class="leaf">b</span>
+│    └─── <span class="node">N1 [minus]  [t1, t3]</span>
+│         └─── <span class="leaf">c</span>
+└─── <span class="node">N2 [*]  (same node, shared)</span>
+
+Explanation:
+  N1 = -c          (shared by t1 and t3)
+  N2 = b * N1      (shared by t2 and t4)
+  N3 = N2 + N2     (i.e., 2 * (b * (-c)))
+  a  → N3
+        </div>
+        <div class="note">✅ <strong>Optimization:</strong> Instead of computing b*(-c) twice, the DAG shows it is computed once. The optimized code becomes: <code>t1=-c; t2=b*t1; t5=t2+t2; a=t5</code> — saving two operations!</div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- DAG Example 2 -->
+    <div class="subq">
+      <div class="subq-title">Example 2: a + a * (b − c) + (b − c) * d</div>
+
+      <div class="step">
+        <div class="step-lbl">TAC Instructions</div>
+        <div class="box">
+(1) t1 = b - c
+(2) t2 = a * t1
+(3) t3 = a + t2
+(4) t4 = b - c      <span class="c">← same as (1): common sub-expression</span>
+(5) t5 = t4 * d
+(6) t6 = t3 + t5
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-lbl">DAG Construction — Node by Node</div>
+        <div class="tscroll">
+        <table>
+          <tr><th>Step</th><th>Instruction</th><th>Node Created / Reused</th><th>Notes</th></tr>
+          <tr><td>1</td><td>t1 = b - c</td><td>Node N1: (-, b, c)</td><td>Label: t1</td></tr>
+          <tr><td>2</td><td>t2 = a * t1</td><td>Node N2: (*, a, N1)</td><td>Label: t2</td></tr>
+          <tr><td>3</td><td>t3 = a + t2</td><td>Node N3: (+, a, N2)</td><td>Label: t3</td></tr>
+          <tr><td>4</td><td>t4 = b - c</td><td><strong>Reuse N1</strong></td><td>b-c is common; t4 also labels N1</td></tr>
+          <tr><td>5</td><td>t5 = t4 * d</td><td>Node N4: (*, N1, d)</td><td>Label: t5</td></tr>
+          <tr><td>6</td><td>t6 = t3 + t5</td><td>Node N5: (+, N3, N4)</td><td>Label: t6 (final result)</td></tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-lbl">DAG Diagram</div>
+        <div class="tree">
+<span class="node">N5 [+]  [t6]</span>
+├─── <span class="node">N3 [+]  [t3]</span>
+│    ├─── <span class="leaf">a</span>
+│    └─── <span class="node">N2 [*]  [t2]</span>
+│         ├─── <span class="leaf">a</span>
+│         └─── <span class="node">N1 [-]  [t1, t4]  ← SHARED</span>
+│              ├─── <span class="leaf">b</span>
+│              └─── <span class="leaf">c</span>
+└─── <span class="node">N4 [*]  [t5]</span>
+     ├─── <span class="node">N1 [-]  (same N1 node, shared)</span>
+     └─── <span class="leaf">d</span>
+
+N1 = b-c  is shared between t1 and t4.
+        </div>
+        <div class="note">✅ <strong>Optimization:</strong> (b-c) computed only once. Optimized code: <code>t1=b-c; t2=a*t1; t3=a+t2; t5=t1*d; t6=t3+t5</code> — saves one subtraction.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-lbl">Optimized Code Generated from DAG</div>
+        <div class="box">
+<span class="c">/* Original: 6 instructions */</span>
+t1 = b - c
+t2 = a * t1
+t3 = a + t2
+<span class="r">t4 = b - c   ← ELIMINATED (reuse t1)</span>
+t5 = t1 * d  <span class="c">← uses t1 directly</span>
+t6 = t3 + t5
+
+<span class="c">/* Optimized: 5 instructions */</span>
+t1 = b - c
+t2 = a * t1
+t3 = a + t2
+t5 = t1 * d
+t6 = t3 + t5
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────── -->
+<!-- Q: TAC for Intermediate Representations (bonus)  -->
+<!-- ──────────────────────────────────────────────── -->
+<div class="qcard">
+  <div class="qcard-head">
+    <span class="qnum">Q7</span>
+    Types of Three-Address Statements — Complete Reference
+    <span class="tag tag-u3">Unit 3</span>
+  </div>
+  <div class="ans">
+    <p>Three-address statements cover all common operations in a source program:</p>
+    <div class="tscroll">
+    <table>
+      <tr><th>Type</th><th>Example TAC</th><th>Meaning</th></tr>
+      <tr><td>Assignment (binary op)</td><td><code>x = y op z</code></td><td>Compute y op z, store in x</td></tr>
+      <tr><td>Assignment (unary op)</td><td><code>x = op y</code></td><td>Unary minus, logical NOT, etc.</td></tr>
+      <tr><td>Copy</td><td><code>x = y</code></td><td>Copy value of y into x</td></tr>
+      <tr><td>Unconditional jump</td><td><code>goto L</code></td><td>Jump to label L</td></tr>
+      <tr><td>Conditional jump</td><td><code>if x relop y goto L</code></td><td>Jump if condition is true</td></tr>
+      <tr><td>Procedure call</td><td><code>param x</code> / <code>call p, n</code></td><td>Pass parameter / call procedure p with n args</td></tr>
+      <tr><td>Return</td><td><code>return y</code></td><td>Return value y from procedure</td></tr>
+      <tr><td>Indexed copy (read)</td><td><code>x = y[i]</code></td><td>Read from array y at index i</td></tr>
+      <tr><td>Indexed copy (write)</td><td><code>x[i] = y</code></td><td>Write y into array x at index i</td></tr>
+      <tr><td>Address / pointer</td><td><code>x = &amp;y</code> / <code>x = *y</code> / <code>*x = y</code></td><td>Address-of, dereference, store via pointer</td></tr>
+    </table>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">TAC for an if-else Statement</div>
+      <div class="box">
+<span class="c">/* Source code */</span>
+if (a &lt; b)
+    x = y + z;
+else
+    x = y - z;
+
+<span class="c">/* Three-Address Code */</span>
+    if a &lt; b goto L1
+    t1 = y - z
+    x  = t1
+    goto L2
+L1: t2 = y + z
+    x  = t2
+L2: ...
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-lbl">TAC for a while loop</div>
+      <div class="box">
+<span class="c">/* Source code */</span>
+while (i &lt;= 20)
+    a[i] = b[i] + c;
+
+<span class="c">/* Three-Address Code */</span>
+L1: if i &gt; 20 goto L2
+    t1 = i * 4         <span class="c">// compute address of a[i]</span>
+    t2 = i * 4         <span class="c">// compute address of b[i]</span>
+    t3 = b[t2]
+    t4 = t3 + c
+    a[t1] = t4
+    i  = i + 1
+    goto L1
+L2: ...
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer style="background:#1b5e20;color:#fff;text-align:center;padding:18px;margin-top:20px;font-size:.9em;">
+  ATCC Solved Question Bank — Unit 2 (Remaining) &amp; Unit 3 &nbsp;|&nbsp; Prof. Dixita B. Kagathara / Prof. Nidhi K. Chitroda, CE Dept — Darshan University
+</footer>
+
+</body>
+</html>
