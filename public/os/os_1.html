@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Unit 1 – Exam Prep Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --surface3: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #ffa657;
+    --accent4: #ff7b72;
+    --accent5: #bc8cff;
+    --teal: #39d0d8;
+    --yellow: #e3b341;
+    --pink: #f778ba;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #0f1f3d 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(88,166,255,0.1);
+    border: 1px solid rgba(88,166,255,0.3);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #e6edf3 0%, #58a6ff 60%, #39d0d8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .tag {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .tag-blue  { background: rgba(88,166,255,0.1); border-color: rgba(88,166,255,0.3); color: var(--accent); }
+  .tag-green { background: rgba(63,185,80,0.1);  border-color: rgba(63,185,80,0.3);  color: var(--accent2); }
+  .tag-orange{ background: rgba(255,166,87,0.1); border-color: rgba(255,166,87,0.3); color: var(--accent3); }
+  .tag-purple{ background: rgba(188,140,255,0.1);border-color: rgba(188,140,255,0.3);color: var(--accent5); }
+  .tag-teal  { background: rgba(57,208,216,0.1); border-color: rgba(57,208,216,0.3); color: var(--teal); }
+  .tag-pink  { background: rgba(247,120,186,0.1);border-color: rgba(247,120,186,0.3);color: var(--pink); }
+
+  /* ─── LAYOUT ─── */
+  .wrapper {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 0;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 0 80px;
+  }
+
+  /* ─── SIDEBAR / TOC ─── */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 28px 20px;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .sidebar h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li { margin-bottom: 4px; }
+  .toc-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .toc-list a:hover { background: var(--surface3); color: var(--text); }
+  .toc-list .toc-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--border);
+  }
+  .toc-list a:hover .toc-dot { background: var(--accent); }
+  .toc-section { margin-top: 20px; }
+
+  /* ─── MAIN CONTENT ─── */
+  .main { padding: 40px 40px 40px 48px; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 60px 0 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface3);
+    padding: 4px 10px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow);
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .card p { color: var(--muted); margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* ─── HIGHLIGHT BOXES ─── */
+  .box {
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    border-left: 4px solid;
+  }
+  .box-def   { background: rgba(88,166,255,0.06);  border-color: var(--accent);  }
+  .box-tip   { background: rgba(63,185,80,0.06);   border-color: var(--accent2); }
+  .box-warn  { background: rgba(255,123,114,0.06); border-color: var(--accent4); }
+  .box-mem   { background: rgba(188,140,255,0.06); border-color: var(--accent5); }
+  .box-analogy{ background: rgba(57,208,216,0.06); border-color: var(--teal);   }
+  .box-exam  { background: rgba(255,166,87,0.06);  border-color: var(--accent3); }
+
+  .box-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .box-def   .box-label { color: var(--accent); }
+  .box-tip   .box-label { color: var(--accent2); }
+  .box-warn  .box-label { color: var(--accent4); }
+  .box-mem   .box-label { color: var(--accent5); }
+  .box-analogy .box-label { color: var(--teal); }
+  .box-exam  .box-label { color: var(--accent3); }
+
+  .box p, .box li { color: var(--text); font-size: 14px; line-height: 1.65; }
+  .box ul { padding-left: 18px; }
+  .box ul li { margin-bottom: 5px; }
+
+  /* ─── KEYWORD HIGHLIGHT ─── */
+  .kw { color: var(--teal); font-weight: 600; }
+  .kw-orange { color: var(--accent3); font-weight: 600; }
+  .kw-pink { color: var(--pink); font-weight: 600; }
+  .kw-green { color: var(--accent2); font-weight: 600; }
+  .kw-purple { color: var(--accent5); font-weight: 600; }
+
+  /* ─── STEPS ─── */
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    min-width: 28px; height: 28px;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .steps li p { color: var(--muted); font-size: 14px; margin: 0; }
+  .steps li strong { color: var(--text); display: block; }
+
+  /* ─── TABLE ─── */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 20px; border-radius: var(--radius); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th {
+    background: var(--surface3);
+    padding: 11px 16px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td { padding: 11px 16px; color: var(--text); border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface3); }
+
+  /* ─── QUESTION BANK ─── */
+  .qbank { margin-bottom: 32px; }
+  .qbank-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .qbank-badge {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 6px 16px;
+    border-radius: 8px;
+  }
+  .q3  { background: rgba(57,208,216,0.15); color: var(--teal); }
+  .q4  { background: rgba(255,166,87,0.15); color: var(--accent3); }
+  .q7  { background: rgba(188,140,255,0.15); color: var(--accent5); }
+  .qbank-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+
+  .q-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .q-item:hover { border-color: var(--accent); background: var(--surface2); }
+  .q-item .q-text { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .q-item .q-hint { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .q-answer {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    padding: 16px 20px;
+    display: none;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: -10px;
+    margin-bottom: 10px;
+  }
+  .q-answer.open { display: block; }
+  .q-answer strong { color: var(--text); }
+  .q-answer h4 { color: var(--accent); font-size: 13px; margin: 12px 0 6px; font-family: 'Syne', sans-serif; }
+
+  /* ─── GENERATION CARDS ─── */
+  .gen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .gen-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .gen-card:hover { border-color: var(--accent); }
+  .gen-card .gen-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--border);
+    position: absolute;
+    right: 12px; top: 8px;
+    line-height: 1;
+  }
+  .gen-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; position: relative; }
+  .gen-card .gen-year { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .gen-card ul { list-style: none; padding: 0; }
+  .gen-card ul li { font-size: 12.5px; color: var(--muted); padding: 3px 0; display: flex; gap: 6px; }
+  .gen-card ul li::before { content: '›'; color: var(--accent); flex-shrink: 0; }
+  .g1 { border-top: 3px solid #ff7b72; } .g1 h4 { color: #ff7b72; }
+  .g2 { border-top: 3px solid #ffa657; } .g2 h4 { color: #ffa657; }
+  .g3 { border-top: 3px solid #e3b341; } .g3 h4 { color: #e3b341; }
+  .g4 { border-top: 3px solid #3fb950; } .g4 h4 { color: #3fb950; }
+
+  /* ─── OS TYPES ─── */
+  .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .type-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: all 0.2s;
+  }
+  .type-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .type-card .type-icon { font-size: 24px; margin-bottom: 10px; }
+  .type-card h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .type-card p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .type-card .type-ex { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); }
+
+  /* ─── OS STRUCTURE ─── */
+  .struct-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: stretch;
+  }
+  .struct-icon { font-size: 28px; flex-shrink: 0; display: flex; align-items: center; }
+  .struct-body { flex: 1; }
+  .struct-body h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .struct-body p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* ─── SYSCALL STEPS ─── */
+  .syscall-steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .sc-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+  }
+  .sc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--bg);
+    background: var(--accent);
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .sc-mode {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .user-mode { background: rgba(63,185,80,0.15); color: var(--accent2); }
+  .kernel-mode { background: rgba(88,166,255,0.15); color: var(--accent); }
+
+  /* ─── COMPARE TABLE ─── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .compare-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .compare-col .col-head {
+    padding: 12px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .compare-col .col-body { padding: 12px 16px; }
+  .compare-col .col-body p { font-size: 13px; color: var(--muted); margin-bottom: 8px; line-height: 1.6; }
+  .c-mp  .col-head { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .c-mpr .col-head { background: rgba(63,185,80,0.15);  color: var(--accent2); }
+  .c-mt  .col-head { background: rgba(188,140,255,0.15);color: var(--accent5); }
+
+  /* ─── REVISION CARDS ─── */
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .rev-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rev-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .rev-card.rc1::before { background: var(--accent); }
+  .rev-card.rc2::before { background: var(--accent2); }
+  .rev-card.rc3::before { background: var(--accent3); }
+  .rev-card.rc4::before { background: var(--accent5); }
+  .rev-card.rc5::before { background: var(--teal); }
+  .rev-card.rc6::before { background: var(--pink); }
+  .rev-card.rc7::before { background: var(--yellow); }
+  .rev-card.rc8::before { background: var(--accent4); }
+  .rev-card h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .rev-card ul { list-style: none; padding: 0; }
+  .rev-card ul li { font-size: 13px; color: var(--text); padding: 4px 0; display: flex; gap: 8px; align-items: flex-start; border-bottom: 1px solid var(--border); }
+  .rev-card ul li:last-child { border-bottom: none; }
+  .rev-card ul li::before { content: '→'; color: var(--muted); flex-shrink: 0; margin-top: 1px; }
+
+  /* ─── CODE BLOCK ─── */
+  .code-block {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+  .code-block .code-comment { color: var(--muted); }
+  .code-block .code-kw { color: var(--accent); }
+  .code-block .code-fn { color: var(--yellow); }
+  .code-block .code-str { color: var(--accent3); }
+
+  /* ─── PILL LIST ─── */
+  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--surface3);
+    color: var(--muted);
+  }
+
+  /* ─── IMP LIST ─── */
+  .imp-list { list-style: none; padding: 0; }
+  .imp-list li {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+    align-items: flex-start;
+  }
+  .imp-list li:last-child { border-bottom: none; }
+  .imp-list li .imp-n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: var(--surface3);
+    color: var(--muted);
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── DIVIDER ─── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* ─── EMOJI ICON ─── */
+  .ei { font-style: normal; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .wrapper { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .main { padding: 24px 20px; }
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── SECTION INTRO ─── */
+  .section-intro { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+  /* ─── TOPIC TITLE ─── */
+  .topic-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topic-title span {
+    display: inline-block;
+    width: 5px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ─── SUBHEADING ─── */
+  .subh { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--accent); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<div class="hero">
+  <div class="hero-badge">2301CS601 · Unit 1 · Exam Prep</div>
+  <h1>Operating System<br>Complete Study Guide</h1>
+  <p>Zero to exam-ready in one session — definitions, analogies, key points, and structured answers for every question type.</p>
+  <div class="hero-tags">
+    <span class="tag tag-teal">3-Mark Questions</span>
+    <span class="tag tag-orange">4-Mark Questions</span>
+    <span class="tag tag-purple">7-Mark Questions</span>
+    <span class="tag tag-green">Memory Tricks</span>
+    <span class="tag tag-blue">Quick Revision</span>
+    <span class="tag tag-pink">Exam Tips</span>
+  </div>
+</div>
+
+<!-- ══════════════ LAYOUT ══════════════ -->
+<div class="wrapper">
+
+<!-- ─── SIDEBAR ─── -->
+<aside class="sidebar">
+  <h2>📖 Table of Contents</h2>
+  <ul class="toc-list">
+    <li><a href="#s1"><div class="toc-dot"></div>1. What is OS?</a></li>
+    <li><a href="#s2"><div class="toc-dot"></div>2. Roles of OS</a></li>
+    <li><a href="#s3"><div class="toc-dot"></div>3. Objectives of OS</a></li>
+    <li><a href="#s4"><div class="toc-dot"></div>4. Generations of OS</a></li>
+    <li><a href="#s5"><div class="toc-dot"></div>5. OS Services</a></li>
+    <li><a href="#s6"><div class="toc-dot"></div>6. Types of OS</a></li>
+    <li><a href="#s7"><div class="toc-dot"></div>7. System Calls</a></li>
+    <li><a href="#s8"><div class="toc-dot"></div>8. OS Structure</a></li>
+    <li><a href="#s9"><div class="toc-dot"></div>9. Multi-P vs Multi-P vs Multi-T</a></li>
+    <li><a href="#s10"><div class="toc-dot"></div>10. Time Sharing OS</a></li>
+    <li><a href="#s11"><div class="toc-dot"></div>11. Parallel Processing OS</a></li>
+    <li><a href="#s12"><div class="toc-dot"></div>12. Distributed OS</a></li>
+    <li class="toc-section"><a href="#qbank"><div class="toc-dot"></div>📝 Question Bank</a></li>
+    <li><a href="#quick"><div class="toc-dot"></div>⚡ Quick Revision</a></li>
+  </ul>
+</aside>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 1: WHAT IS OS              -->
+<!-- ═══════════════════════════════════ -->
+<section id="s1">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>What is an Operating System?</h2>
+  </div>
+
+  <p class="section-intro">Start from zero: a computer has hardware (CPU, RAM, hard disk, keyboard, printer). Someone needs to control and manage all of it. That "someone" is the OS.</p>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Exam-Ready Definition</div>
+    <p>An <span class="kw">Operating System (OS)</span> is a collection of software (programs) that <span class="kw">manages hardware resources</span> and provides various <span class="kw">services to users and programs</span>. It acts as an <span class="kw">intermediary</span> between the hardware and the user.</p>
+  </div>
+
+  <div class="topic-title"><span></span>Key Concepts</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🔧 Program vs Software</h3>
+      <p><strong>Program:</strong> A piece of code / set of instructions that performs a <em>single specific</em> task.</p>
+      <p><strong>Software:</strong> A <em>collection of programs</em> that together perform complex tasks. OS is a software.</p>
+    </div>
+    <div class="card">
+      <h3>🌐 Examples of OS</h3>
+      <div class="pill-list">
+        <span class="pill">Windows 11</span>
+        <span class="pill">macOS</span>
+        <span class="pill">Ubuntu</span>
+        <span class="pill">Android 16</span>
+        <span class="pill">iOS</span>
+        <span class="pill">Kali Linux</span>
+        <span class="pill">Fedora</span>
+      </div>
+      <p style="font-size:13px; color:var(--muted);">Latest Windows: <strong>11 (v25H2, 2025)</strong>. Latest Android: <strong>Android 16 (June 2025)</strong>.</p>
+    </div>
+  </div>
+
+  <div class="topic-title"><span></span>Where OS Sits — Kernel Mode & User Mode</div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧭 Analogy — The Security Guard</div>
+    <p>Think of a bank. The public (user programs) can come to the counter. But only the bank manager (kernel) can access the vault (hardware). The OS is the system that decides who goes where.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Kernel Mode</th><th>User Mode</th></tr></thead>
+      <tbody>
+        <tr><td>Access to Hardware</td><td><span class="kw-green">Complete access</span></td><td><span class="kw-orange">Limited access</span></td></tr>
+        <tr><td>Instructions</td><td>All machine instructions</td><td>Only a subset</td></tr>
+        <tr><td>Privilege Level</td><td>High</td><td>Low</td></tr>
+        <tr><td>What runs here</td><td>OS kernel</td><td>User applications</td></tr>
+        <tr><td>Tasks</td><td>Memory mgmt, process mgmt, I/O, interrupts</td><td>Running apps, file operations, UI</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick</div>
+    <p><strong>K</strong>ernel = <strong>K</strong>ing (has all power). <strong>U</strong>ser mode = <strong>U</strong>sual person (limited).</p>
+    <p style="margin-top:6px;"><strong>Mode switch trigger:</strong> A <span class="kw">TRAP instruction</span> (system call) moves from User → Kernel mode.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 2: ROLES OF OS            -->
+<!-- ═══════════════════════════════════ -->
+<section id="s2">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Roles of Operating System</h2>
+  </div>
+
+  <p class="section-intro">The OS plays two primary roles: it makes complex hardware look simple (Extended Machine), and it manages shared resources fairly (Resource Manager).</p>
+
+  <div class="topic-title"><span></span>Role 1: OS as an Extended Machine</div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>OS as an <span class="kw">Extended Machine</span> means the OS <span class="kw">hides the complex hardware details</span> from users and gives them an easy, friendly interface so they can use the computer without knowing how the hardware works.</p>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧭 Analogy — Driving a Car</div>
+    <p>You press the accelerator to go faster. You don't need to understand the engine, transmission, fuel injection, or mechanics. The car hides all that complexity. <strong>OS does the same for hardware!</strong></p>
+  </div>
+
+  <div class="card">
+    <h3>📂 Example: Copying file from Pen Drive to HDD</h3>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div>
+        <div class="subh">What User Does</div>
+        <ul class="imp-list">
+          <li><span class="imp-n">1</span>Right-click → Copy</li>
+          <li><span class="imp-n">2</span>Right-click → Paste</li>
+          <li><span class="imp-n">Done!</span>That's it.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="subh">What OS Does (Hidden)</div>
+        <ul class="imp-list">
+          <li><span class="imp-n">a</span>Reads electrical signals from pen drive</li>
+          <li><span class="imp-n">b</span>Converts to bytes</li>
+          <li><span class="imp-n">c</span>Locates free sectors on HDD</li>
+          <li><span class="imp-n">d</span>Writes data to disk blocks</li>
+          <li><span class="imp-n">e</span>Updates directories & metadata</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-tip">
+    <div class="box-label">✅ Key Points for Revision</div>
+    <ul>
+      <li>OS is called an Extended Machine because it provides an interface between hardware and user.</li>
+      <li>Hides low-level hardware complexity (machine instructions, I/O operations).</li>
+      <li>Presents a beautiful, simple interface to users.</li>
+      <li>If users had to handle hardware directly: programs would be hardware-dependent and extremely long.</li>
+    </ul>
+  </div>
+
+  <div class="topic-title"><span></span>Role 2: OS as a Resource Manager</div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>OS as a <span class="kw">Resource Manager</span> means the OS controls and allocates computer resources (CPU, memory, I/O devices) among multiple programs/users <span class="kw">fairly, safely, and efficiently</span>.</p>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧭 Analogy — Bank Teller</div>
+    <p>Many customers arrive at a bank (processes). There is one teller (CPU) or one printer. The bank manager (OS) decides who gets served in what order, prevents two customers from grabbing the same resource, and ensures everyone gets service fairly.</p>
+  </div>
+
+  <div class="card">
+    <h3>⚖️ 4 Goals of Resource Management</h3>
+    <ul class="imp-list">
+      <li><span class="imp-n">1</span><div><strong>Fair Allocation:</strong> Resources are given equally to all processes (e.g., printer serves P1, then P2, then P3 in order).</div></li>
+      <li><span class="imp-n">2</span><div><strong>Protection from cross-access:</strong> One process cannot mess with another's allocated resource.</div></li>
+      <li><span class="imp-n">3</span><div><strong>Synchronization:</strong> Operations are done in the correct order so results are consistent (e.g., 7+9-6×4/2 = 4, not a wrong result).</div></li>
+      <li><span class="imp-n">4</span><div><strong>Deadlock prevention:</strong> OS detects & resolves situations where two processes are waiting for each other forever.</div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🔄 Two Ways of Sharing Resources</h3>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px;">
+      <div class="box box-tip" style="margin-bottom:0">
+        <div class="box-label">Time Sharing (CPU)</div>
+        <p>CPU is given to each process for a <span class="kw-green">small time slice</span> in turn. Like a time-sharing rotation.</p>
+      </div>
+      <div class="box box-warn" style="margin-bottom:0">
+        <div class="box-label">Space Sharing (Memory)</div>
+        <p>Memory is divided into <span class="kw-orange">partitions</span>. Each process occupies a different part simultaneously.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick</div>
+    <p><strong>FPSD</strong> = <strong>F</strong>air allocation, <strong>P</strong>rotection, <strong>S</strong>ynchronization, <strong>D</strong>eadlock prevention — the 4 goals of resource management!</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 3: OBJECTIVES             -->
+<!-- ═══════════════════════════════════ -->
+<section id="s3">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Objectives / Goals of OS</h2>
+  </div>
+
+  <div class="card">
+    <h3>7 Key Objectives</h3>
+    <ul class="imp-list">
+      <li><span class="imp-n">1</span><div><strong>Convenient to use:</strong> Double-click a photo → opens instantly. No commands needed.</div></li>
+      <li><span class="imp-n">2</span><div><strong>Hide hardware details:</strong> When you press Save, you don't know which sector stores the file. OS hides that.</div></li>
+      <li><span class="imp-n">3</span><div><strong>Convenient interface (GUI):</strong> Desktop, icons, taskbar, mouse pointer — just click to open apps.</div></li>
+      <li><span class="imp-n">4</span><div><strong>Intermediary:</strong> When you click Print → OS takes your request and tells the printer what to do.</div></li>
+      <li><span class="imp-n">5</span><div><strong>Manage resources:</strong> When Chrome + Word + VLC run together, OS manages CPU/RAM/disk for each.</div></li>
+      <li><span class="imp-n">6</span><div><strong>Track & mediate resource requests:</strong> Two programs want the printer → OS queues them, sends in order.</div></li>
+      <li><span class="imp-n">7</span><div><strong>Efficient & fair sharing:</strong> YouTube + WhatsApp + Chrome → OS gives fair CPU time, RAM, bandwidth to all.</div></li>
+    </ul>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick — "CHIP-MEF"</div>
+    <p><strong>C</strong>onvenient use · <strong>H</strong>ide hardware · <strong>I</strong>nterface · <strong>P</strong>roxy (intermediary) · <strong>M</strong>anage resources · <strong>E</strong>nsure tracking · <strong>F</strong>air sharing</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 4: GENERATIONS            -->
+<!-- ═══════════════════════════════════ -->
+<section id="s4">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Generations of Operating System</h2>
+  </div>
+
+  <div class="gen-grid">
+    <div class="gen-card g1">
+      <div class="gen-num">1</div>
+      <h4>First Generation</h4>
+      <div class="gen-year">1945 – 1955</div>
+      <ul>
+        <li>Technology: Vacuum Tubes</li>
+        <li>Input: Plug-boards</li>
+        <li>Speed: Very Slow</li>
+        <li>Size: Room-sized</li>
+        <li>Examples: ENIAC, IBM 650</li>
+        <li>No OS — manually operated</li>
+      </ul>
+    </div>
+    <div class="gen-card g2">
+      <div class="gen-num">2</div>
+      <h4>Second Generation</h4>
+      <div class="gen-year">1955 – 1965</div>
+      <ul>
+        <li>Technology: Transistors</li>
+        <li>Systems: Mainframes</li>
+        <li>Processing: Batch System</li>
+        <li>Speed: Faster than 1st</li>
+        <li>Size: Smaller</li>
+        <li>Cards → Tape → Process → Print</li>
+      </ul>
+    </div>
+    <div class="gen-card g3">
+      <div class="gen-num">3</div>
+      <h4>Third Generation</h4>
+      <div class="gen-year">1965 – 1980</div>
+      <ul>
+        <li>Technology: ICs (Integrated Circuits)</li>
+        <li>Feature: Multiprogramming introduced</li>
+        <li>Multiple programs in memory at once</li>
+        <li>Speed: Faster & more efficient</li>
+        <li>Size: Smaller than 2nd</li>
+      </ul>
+    </div>
+    <div class="gen-card g4">
+      <div class="gen-num">4</div>
+      <h4>Fourth Generation</h4>
+      <div class="gen-year">1980 – Present</div>
+      <ul>
+        <li>Technology: LSI / Microprocessors</li>
+        <li>Personal Computers (PCs) emerged</li>
+        <li>Thousands of transistors on one chip</li>
+        <li>Speed: Much faster</li>
+        <li>Portable and affordable</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick — "VTIM"</div>
+    <p><strong>V</strong>acuum tubes → <strong>T</strong>ransistors → <strong>I</strong>ntegrated circuits → <strong>M</strong>icroprocessors (LSI). Each generation = smaller, faster, cheaper!</p>
+  </div>
+
+  <div class="box box-exam">
+    <div class="box-label">📝 Possible 3-Mark Q</div>
+    <p>List and briefly describe the four generations of operating systems. <em>(Mention: technology used, approximate years, key feature)</em></p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 5: OS SERVICES            -->
+<!-- ═══════════════════════════════════ -->
+<section id="s5">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>OS Services / Functions</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>An OS is a <span class="kw">collection of software that manages hardware resources and provides various services to users and programs</span>.</p>
+  </div>
+
+  <div class="topic-title"><span></span>8 Core Services</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>▶️ 1. Program Development & Execution</h3>
+      <p>Provides <strong>editors and debuggers</strong> to help programmers write programs. Loads a program into memory, assigns CPU time, runs it, and terminates it safely.</p>
+      <div class="box box-analogy" style="margin-top:10px; margin-bottom:0;">
+        <div class="box-label" style="font-size:10px;">Example</div>
+        <p style="font-size:13px;">Click YouTube → OS loads the app, gives it CPU time, opens on screen.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🧠 2. Memory Management</h3>
+      <p>OS manages <strong>memory hierarchy</strong>. Tracks which parts of memory are <strong>in use vs free</strong>. Allocates memory when a program needs it; <strong>de-allocates</strong> when done.</p>
+    </div>
+    <div class="card">
+      <h3>🖨️ 3. Access to I/O Devices</h3>
+      <p>Users cannot control I/O devices directly (for security & efficiency). OS <strong>controls I/O devices</strong> and provides them to programs as needed.</p>
+      <div class="box box-analogy" style="margin-top:10px; margin-bottom:0;">
+        <div class="box-label" style="font-size:10px;">Analogy</div>
+        <p style="font-size:13px;">OS acts like a <strong>traffic controller</strong> — managing who uses which device when.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📁 4. Controlled Access to Files</h3>
+      <p>Provides a <strong>directory hierarchy</strong> for organizing files. Gives commands/UI to <strong>read, write, modify</strong> files. Handles space allocation, block writing, directory update.</p>
+    </div>
+    <div class="card">
+      <h3>⚠️ 5. Error Detection & Response</h3>
+      <p>OS constantly <strong>checks for errors</strong> in CPU, I/O, or memory. Takes corrective action to ensure consistent computing. E.g., app using too much RAM → OS warns / terminates it.</p>
+    </div>
+    <div class="card">
+      <h3>📊 6. Accounting (Resource Tracking)</h3>
+      <p>Keeps track of which users/processes use which resources and how much. Usage statistics help <strong>reconfigure the system</strong> for better performance.</p>
+      <div class="box box-analogy" style="margin-top:10px; margin-bottom:0;">
+        <div class="box-label" style="font-size:10px;">Example</div>
+        <p style="font-size:13px;">Task Manager → Chrome: 25% CPU, Word: 120 MB RAM, VLC: 5% Disk.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🔒 7. Protection & Security</h3>
+      <p>Ensures all access to system resources is <strong>controlled</strong>. Users must <strong>authenticate</strong> (PIN, fingerprint, password) before gaining access.</p>
+    </div>
+    <div class="card">
+      <h3>📡 8. Communication</h3>
+      <p>In multitasking, processes need to communicate. OS enables <strong>inter-process communication (IPC)</strong> via <strong>shared memory</strong> or message passing.</p>
+    </div>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick — "PMAECAPC"</div>
+    <p><strong>P</strong>rogram execution · <strong>M</strong>emory management · <strong>A</strong>ccess to I/O · <strong>E</strong>rror detection · <strong>C</strong>ontrolled file access · <strong>A</strong>ccounting · <strong>P</strong>rotection · <strong>C</strong>ommunication</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 6: TYPES OF OS            -->
+<!-- ═══════════════════════════════════ -->
+<section id="s6">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Types of Operating Systems</h2>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="type-icon">🏢</div>
+      <h4>Mainframe OS</h4>
+      <p>Room-sized computers in large corporations. Offers <strong>Batch, Transaction Processing, and Timesharing</strong>. Used in banks, government, airlines.</p>
+      <div class="type-ex">Examples: OS/390, OS/360</div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">🖥️</div>
+      <h4>Server OS</h4>
+      <p>Runs on large PCs or mainframes. Serves <strong>multiple users over a network</strong>. Provides print, file, and web services.</p>
+      <div class="type-ex">Examples: Linux, Windows Server, Solaris</div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">⚡</div>
+      <h4>Multiprocessor OS</h4>
+      <p>Computer with <strong>2 or more CPUs</strong>. Also called parallel/multicomputer. Needs special features for communication and consistency.</p>
+      <div class="type-ex">Examples: Windows, Linux</div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">💻</div>
+      <h4>Personal Computer OS</h4>
+      <p>Installed on PCs and laptops. Supports a <strong>single user</strong> well. Used for word processing, spreadsheets, internet.</p>
+      <div class="type-ex">Examples: Windows Vista, Linux, macOS</div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">📱</div>
+      <h4>Handheld OS (PDA)</h4>
+      <p>For <strong>pocket-sized devices</strong> (PDAs). Handles address book, memo, telephony, digital photography.</p>
+      <div class="type-ex">Examples: Symbian OS, Palm OS</div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">🔌</div>
+      <h4>Embedded OS</h4>
+      <p>Installed in ATMs, printers, washing machines, calculators. <strong>Cannot install new software</strong>. Fixed-purpose.</p>
+      <div class="type-ex">Examples: QNX, VxWorks</div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">📡</div>
+      <h4>Sensor Node OS</h4>
+      <p>Tiny nodes with CPU, RAM, ROM + environmental sensors. Used for <strong>forest fire detection, temperature sensing</strong>. Wireless communication.</p>
+      <div class="type-ex">Examples: TinyOS</div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">⏱️</div>
+      <h4>Real-Time OS (RTOS)</h4>
+      <p>Time is a key parameter. <strong>Hard RTOS:</strong> missing deadline = catastrophe (airbag, ICU ventilator). <strong>Soft RTOS:</strong> slight delay acceptable (Netflix, ATM).</p>
+      <div class="type-ex">Examples: e-Cos</div>
+    </div>
+    <div class="type-card">
+      <div class="type-icon">💳</div>
+      <h4>Smart Card OS</h4>
+      <p>Smallest OS. Runs on <strong>credit card-sized devices</strong> with CPU chip. Limited processing power. Used in debit/credit cards.</p>
+      <div class="type-ex">Examples: Java-based ROM interpreters</div>
+    </div>
+  </div>
+
+  <div class="topic-title"><span></span>Hard RTOS vs Soft RTOS</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Hard Real-Time OS</th><th>Soft Real-Time OS</th></tr></thead>
+      <tbody>
+        <tr><td>Deadline missed</td><td><span class="kw-orange">Catastrophic (injury/damage)</span></td><td><span class="kw-green">Acceptable (minor degradation)</span></td></tr>
+        <tr><td>Use cases</td><td>Airbag deployment, ICU ventilator, missile guidance</td><td>Netflix streaming, ATM cash withdrawal</td></tr>
+        <tr><td>Tolerance</td><td>Zero</td><td>Slight delay okay</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick — Types of OS</div>
+    <p><strong>"Main Servers Multi-Process People, Hands Embed Sensor Real Smart"</strong><br>
+    Mainframe → Server → Multiprocessor → PC → Handheld → Embedded → Sensor Node → Real-Time → Smart Card</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 7: SYSTEM CALLS           -->
+<!-- ═══════════════════════════════════ -->
+<section id="s7">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>System Calls</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>A <span class="kw">system call</span> is a <span class="kw">request made by a user-level program to the operating system's kernel</span> to perform privileged operations or access hardware. It provides an interface between a process and the OS via an <span class="kw">API (Application Program Interface)</span>.</p>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧭 Analogy — Printing at a Shop</div>
+    <p>You want a printout. You don't operate the printer yourself — you give the shopkeeper (OS) your file, they handle the machine. MS Word sends a "print request" (system call) to the OS, which then talks to the printer hardware.</p>
+  </div>
+
+  <div class="topic-title"><span></span>5 Types of System Calls</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Purpose</th><th>Functions</th></tr></thead>
+      <tbody>
+        <tr><td><span class="kw">Process Control</span></td><td>Create/terminate processes</td><td>End, abort, load, execute, create/terminate process, wait/signal, allocate/free memory</td></tr>
+        <tr><td><span class="kw-green">File Management</span></td><td>Handle file operations</td><td>Create/delete file, open/close, read/write, reposition, get/set file attributes</td></tr>
+        <tr><td><span class="kw-orange">Device Management</span></td><td>Manage I/O devices</td><td>Request/release device, attach/detach, get/set device attributes</td></tr>
+        <tr><td><span class="kw-purple">Information Maintenance</span></td><td>Transfer info between OS and program</td><td>Get/set time & date, get process/device attributes</td></tr>
+        <tr><td><span class="kw" style="color:var(--pink)">Communication</span></td><td>Interprocess communication (IPC)</td><td>Create/delete connections, send/receive messages, transfer status info</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="topic-title"><span></span>Steps in a System Call (Read System Call)</div>
+
+  <div class="code-block">
+<span class="code-comment">/* Unix Read System Call */</span>
+<span class="code-kw">count</span> = <span class="code-fn">read</span>(<span class="code-str">fd</span>, <span class="code-str">buffer</span>, <span class="code-str">nbytes</span>);
+<span class="code-comment">// fd     = file descriptor (ID of opened file)</span>
+<span class="code-comment">// buffer = where data is stored after reading</span>
+<span class="code-comment">// nbytes = number of bytes to read</span>
+  </div>
+
+  <div class="syscall-steps">
+    <div class="sc-step"><div class="sc-num">1</div><div>User program <strong>pushes parameters</strong> (nbytes, &amp;buffer, fd) onto the stack</div><span class="sc-mode user-mode">User Mode</span></div>
+    <div class="sc-step"><div class="sc-num">2</div><div>Program <strong>calls the library function</strong> read() — a normal function call</div><span class="sc-mode user-mode">User Mode</span></div>
+    <div class="sc-step"><div class="sc-num">3</div><div>Library procedure <strong>places system call number</strong> in a register (so OS knows which call)</div><span class="sc-mode user-mode">User Mode</span></div>
+    <div class="sc-step"><div class="sc-num">4</div><div>Library executes a <strong>TRAP instruction</strong> → switches CPU from User Mode → Kernel Mode</div><span class="sc-mode kernel-mode">User → Kernel</span></div>
+    <div class="sc-step"><div class="sc-num">5</div><div>Kernel <strong>examines system call number</strong> and dispatches to the correct handler (via syscall table)</div><span class="sc-mode kernel-mode">Kernel Mode</span></div>
+    <div class="sc-step"><div class="sc-num">6</div><div><strong>System call handler runs</strong> — performs the actual operation (reads the file)</div><span class="sc-mode kernel-mode">Kernel Mode</span></div>
+    <div class="sc-step"><div class="sc-num">7</div><div>Kernel prepares <strong>return value</strong> (bytes read or error code)</div><span class="sc-mode kernel-mode">Kernel Mode</span></div>
+    <div class="sc-step"><div class="sc-num">8</div><div>OS executes <strong>return instruction</strong> → switches back from Kernel Mode → User Mode</div><span class="sc-mode user-mode">Kernel → User</span></div>
+    <div class="sc-step"><div class="sc-num">9</div><div>Library function <strong>clears stack</strong> and returns result to user program</div><span class="sc-mode user-mode">User Mode</span></div>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick — System Call Flow</div>
+    <p><strong>Push → Call → Number → TRAP → Dispatch → Handle → Return → Switch Back → Clear</strong></p>
+    <p style="margin-top:6px; font-size:13px; color:var(--muted);">Key: TRAP instruction is what causes User → Kernel mode switch!</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 8: OS STRUCTURE           -->
+<!-- ═══════════════════════════════════ -->
+<section id="s8">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2>OS Structure</h2>
+  </div>
+
+  <p class="section-intro">OS Structure describes how the OS is internally organized and how its different parts (modules) communicate.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🏗️ 1. Monolithic System</h3>
+      <p>The entire OS runs as a <span class="kw">single large program in kernel mode</span>. All procedures are linked together into one executable binary. Each procedure can call any other.</p>
+      <div class="box box-analogy" style="margin-top:12px; margin-bottom:0;">
+        <div class="box-label" style="font-size:10px;">3 Parts</div>
+        <p style="font-size:13px;"><strong>Main procedure</strong> → invokes requested service<br><strong>Service procedures</strong> → carry out system calls<br><strong>Utility procedures</strong> → help service procedures</p>
+      </div>
+      <p style="margin-top:10px; font-size:13px;"><span class="tag tag-green" style="display:inline-block;">Example: Linux</span></p>
+    </div>
+    <div class="card">
+      <h3>🥞 2. Layered System</h3>
+      <p>OS is organized as a <span class="kw">hierarchy of layers</span>. Each layer provides services to the layer above and uses services of the layer below. THE system was the first to use this.</p>
+      <div class="tbl-wrap" style="margin-top:10px; margin-bottom:0;">
+        <table>
+          <tbody>
+            <tr><td style="font-family:var(--mono);font-size:12px;">Layer 5</td><td style="font-size:12px;">Operator</td></tr>
+            <tr><td style="font-family:var(--mono);font-size:12px;">Layer 4</td><td style="font-size:12px;">User Programs</td></tr>
+            <tr><td style="font-family:var(--mono);font-size:12px;">Layer 3</td><td style="font-size:12px;">I/O Management</td></tr>
+            <tr><td style="font-family:var(--mono);font-size:12px;">Layer 2</td><td style="font-size:12px;">Process Communication</td></tr>
+            <tr><td style="font-family:var(--mono);font-size:12px;">Layer 1</td><td style="font-size:12px;">Memory Management</td></tr>
+            <tr><td style="font-family:var(--mono);font-size:12px;">Layer 0</td><td style="font-size:12px;">Processor Allocation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🔬 3. Microkernel System</h3>
+      <p>Puts as <span class="kw">little as possible in kernel mode</span> (only essential functions). Rest runs in user mode. Bugs in one module don't crash the whole system.</p>
+      <p style="font-size:13px;"><strong>Kernel contains only:</strong> System call handler + Clock (scheduler needs it)</p>
+      <p style="font-size:13px;"><strong>Advantage:</strong> Bug in audio driver → sound stops, but system doesn't crash!</p>
+      <p style="margin-top:8px; font-size:13px;"><span class="tag tag-blue" style="display:inline-block;">Example: Windows, MINIX 3, QNX</span></p>
+    </div>
+    <div class="card">
+      <h3>🔗 4. Client-Server Model</h3>
+      <p>Processes divided into <span class="kw">Servers (provide services)</span> and <span class="kw">Clients (use services)</span>. They communicate via <strong>message passing</strong> over LAN/WAN. Client sends request → Server processes → sends back answer.</p>
+    </div>
+    <div class="card">
+      <h3>🖥️ 5. Virtual Machines</h3>
+      <p>A <span class="kw">virtual machine</span> is a "computer inside a computer." Created by software called a <span class="kw">Hypervisor / VMM</span> (Virtual Machine Monitor). Run multiple OS on one physical machine. Types: VM/370, Java Virtual Machine (JVM).</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Structure</th><th>Key Feature</th><th>Advantage</th><th>Disadvantage</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Monolithic</strong></td><td>Single large program in kernel</td><td>Fast communication between modules</td><td>Bug crashes entire OS</td></tr>
+        <tr><td><strong>Layered</strong></td><td>Hierarchical layers</td><td>Clean structure, easy to debug</td><td>Slow (each layer must communicate)</td></tr>
+        <tr><td><strong>Microkernel</strong></td><td>Minimal kernel + user-mode modules</td><td>Highly reliable, secure</td><td>Slower due to message passing</td></tr>
+        <tr><td><strong>Client-Server</strong></td><td>Message passing between processes</td><td>Scalable, distributed-friendly</td><td>Overhead of message passing</td></tr>
+        <tr><td><strong>Virtual Machine</strong></td><td>Software emulates hardware</td><td>Multiple OS on one machine</td><td>Performance overhead</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick</div>
+    <p><strong>Monolithic = One Big Block</strong> (Linux) | <strong>Micro = Tiny Kernel</strong> (Windows) | <strong>Layered = Onion</strong> | <strong>Client-Server = Restaurant</strong> (client orders, server delivers)</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 9: MULTI COMPARE          -->
+<!-- ═══════════════════════════════════ -->
+<section id="s9">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2>Multiprogramming vs Multiprocessing vs Multitasking</h2>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-col c-mp">
+      <div class="col-head">Multiprogramming</div>
+      <div class="col-body">
+        <p><strong>Definition:</strong> Concurrent residency of <em>more than one program in main memory</em>.</p>
+        <p><strong>CPUs:</strong> One</p>
+        <p><strong>Idea:</strong> When one program waits for I/O, CPU switches to another.</p>
+        <p><strong>Goal:</strong> Keep CPU busy all the time.</p>
+        <p><strong>Example:</strong> Watching a movie while a file downloads. OS keeps both in memory, switches between them.</p>
+      </div>
+    </div>
+    <div class="compare-col c-mpr">
+      <div class="col-head">Multiprocessing</div>
+      <div class="col-body">
+        <p><strong>Definition:</strong> System with <em>more than one CPU/processor</em> running processes in parallel.</p>
+        <p><strong>CPUs:</strong> More than one</p>
+        <p><strong>Idea:</strong> True parallelism — multiple processes execute at the exact same time.</p>
+        <p><strong>Goal:</strong> Faster performance for heavy workloads.</p>
+        <p><strong>Example:</strong> Quad-core laptop — one core renders Chrome, another runs antivirus.</p>
+      </div>
+    </div>
+    <div class="compare-col c-mt">
+      <div class="col-head">Multitasking</div>
+      <div class="col-body">
+        <p><strong>Definition:</strong> Execution of multiple tasks simultaneously by <em>sharing CPU time</em> (time slices).</p>
+        <p><strong>CPUs:</strong> One</p>
+        <p><strong>Idea:</strong> Each task gets a small time slice (e.g., 10ms), switching so fast it <em>feels</em> simultaneous.</p>
+        <p><strong>Goal:</strong> Good user experience with many tasks.</p>
+        <p><strong>Example:</strong> Playing music while chatting on WhatsApp on your phone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Multiprogramming</th><th>Multiprocessing</th><th>Multitasking</th></tr></thead>
+      <tbody>
+        <tr><td>No. of CPUs</td><td>One</td><td>More than one</td><td>One</td></tr>
+        <tr><td>Programs in memory</td><td>Multiple</td><td>Multiple</td><td>Multiple</td></tr>
+        <tr><td>True parallelism</td><td>No</td><td>Yes</td><td>No (rapid switching)</td></tr>
+        <tr><td>CPU switch trigger</td><td>I/O wait</td><td>N/A (runs simultaneously)</td><td>Time slice expiry</td></tr>
+        <tr><td>Main benefit</td><td>CPU utilization</td><td>Speed, throughput</td><td>User experience</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Memory Trick</div>
+    <p><strong>Multi-Programming</strong> = Multiple programs wait in Memory → CPU switches when I/O happens.<br>
+    <strong>Multi-Processing</strong> = Multiple Processors → True parallel (real-time same moment).<br>
+    <strong>Multi-Tasking</strong> = Multiple Tasks → Time sliced, rapid switch → feels simultaneous.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 10: TIME SHARING OS       -->
+<!-- ═══════════════════════════════════ -->
+<section id="s10">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2>Time Sharing Operating System</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>A <span class="kw">Time-Sharing OS</span> allows <span class="kw">multiple users to share a system simultaneously</span> by dividing CPU time into <span class="kw">fixed time slices (quantum)</span>. Each user's task gets a tiny turn; switching is so fast it seems simultaneous to everyone.</p>
+  </div>
+
+  <div class="card">
+    <h3>⚙️ How it Works</h3>
+    <ol class="steps">
+      <li><strong>CPU allocates fixed time slices (quantum)</strong><p>e.g., 10ms per user request</p></li>
+      <li><strong>Task doesn't finish?</strong><p>It waits for its next turn in the queue</p></li>
+      <li><strong>Fair execution</strong><p>No single user monopolizes the CPU</p></li>
+      <li><strong>Switching is extremely fast</strong><p>Feels simultaneous to all users</p></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>📍 Real-World Examples</h3>
+    <ul class="imp-list">
+      <li><span class="imp-n">🎓</span>College server: Multiple students log in simultaneously to check results, download assignments, give MCQ exams</li>
+      <li><span class="imp-n">🎮</span>Online Multi-User Gaming (many players on one server)</li>
+      <li><span class="imp-n">🏦</span>ATM Networks — multiple ATMs connected to one banking server</li>
+      <li><span class="imp-n">✈️</span>Train/Airline Reservation Systems</li>
+    </ul>
+  </div>
+
+  <div class="box box-mem">
+    <div class="box-label">🧠 Key Terms</div>
+    <p><span class="kw">Time quantum / Time slice</span> = fixed time a user gets. <span class="kw">Context switch</span> = OS saving current state and switching to next user. <span class="kw">Multitasking</span> = one user version of time-sharing.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 11: PARALLEL PROCESSING   -->
+<!-- ═══════════════════════════════════ -->
+<section id="s11">
+  <div class="section-header">
+    <span class="section-num">11</span>
+    <h2>Parallel Processing OS</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>A <span class="kw">Parallel Processing OS (PPOS)</span> is designed to manage <span class="kw">multiple processors (CPUs) simultaneously</span>, enabling tasks to be executed <span class="kw">in parallel rather than sequentially</span>, enhancing speed and efficiency.</p>
+  </div>
+
+  <div class="card">
+    <h3>📍 Real-World Examples</h3>
+    <ul class="imp-list">
+      <li><span class="imp-n">🌦️</span><div><strong>Weather Forecasting:</strong> Huge data (temperature, wind, humidity, satellite images) → divided among hundreds of processors → each calculates part → combined result.</div></li>
+      <li><span class="imp-n">🤖</span>AI & Machine Learning model training (training large neural networks)</li>
+      <li><span class="imp-n">₿</span>Cryptocurrency Mining (Bitcoin, Ethereum)</li>
+    </ul>
+  </div>
+
+  <div class="box box-tip">
+    <div class="box-label">✅ Key Feature</div>
+    <p>Extremely fast. Generally used by a <span class="kw-green">single user for heavy computations</span>. Multiple CPUs work simultaneously on parts of the same problem.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- SECTION 12: DISTRIBUTED OS        -->
+<!-- ═══════════════════════════════════ -->
+<section id="s12">
+  <div class="section-header">
+    <span class="section-num">12</span>
+    <h2>Distributed Operating System</h2>
+  </div>
+
+  <div class="box box-def">
+    <div class="box-label">📘 Definition</div>
+    <p>A <span class="kw">Distributed OS</span> runs on <span class="kw">multiple machines</span> and enables them to work together as a <span class="kw">single, integrated system</span>. It is an extension of the Network OS that supports higher levels of communication and integration.</p>
+  </div>
+
+  <div class="box box-analogy">
+    <div class="box-label">🧭 Analogy — Restaurant Chain</div>
+    <p>Different branches (machines) of a restaurant chain work independently but share the same menu, inventory, and billing system. From outside, it looks like one restaurant.</p>
+  </div>
+
+  <div class="card">
+    <h3>📍 Real-World Examples</h3>
+    <ul class="imp-list">
+      <li><span class="imp-n">🏧</span><div><strong>ATM Banking:</strong> You insert card at any ATM in India → info fetched from server in another city → ATMs, branches, and database servers all work together = Distributed OS.</div></li>
+      <li><span class="imp-n">🎮</span>Online Multiplayer Games (PUBG, Free Fire, Fortnite) — game servers distributed globally</li>
+      <li><span class="imp-n">☁️</span>Cloud Storage: Google Drive, Dropbox, OneDrive — files stored across many servers</li>
+      <li><span class="imp-n">📱</span>Social Media: Facebook, Instagram, WhatsApp — massive distributed server infrastructure</li>
+    </ul>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Time Sharing OS</th><th>Parallel Processing OS</th><th>Distributed OS</th></tr></thead>
+      <tbody>
+        <tr><td>No. of CPUs/Machines</td><td>One CPU, many users</td><td>Multiple CPUs, one machine</td><td>Multiple machines</td></tr>
+        <tr><td>Location</td><td>Single location</td><td>Single location</td><td>Geographically distributed</td></tr>
+        <tr><td>Main goal</td><td>Share CPU time fairly</td><td>Parallel heavy computation</td><td>Machines work as one system</td></tr>
+        <tr><td>Communication</td><td>Rapid context switch</td><td>Shared memory / buses</td><td>Network message passing</td></tr>
+        <tr><td>Example</td><td>College server, ATM network</td><td>Weather forecasting, AI training</td><td>Google Drive, PUBG servers</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- QUESTION BANK                     -->
+<!-- ═══════════════════════════════════ -->
+<section id="qbank">
+  <div class="section-header">
+    <span class="section-num">📝</span>
+    <h2>Question Bank with Structured Answers</h2>
+  </div>
+
+  <p class="section-intro">Click on any question to expand a structured exam-ready answer. 3-mark = short, 4-mark = medium, 7-mark = full structured answer.</p>
+
+  <!-- 3 MARK QUESTIONS -->
+  <div class="qbank">
+    <div class="qbank-header">
+      <span class="qbank-badge q3">3 Marks</span>
+      <span class="qbank-label">Short answer — 5-7 lines</span>
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q3_1')">
+      <div class="q-text">Q1. Define Operating System. (3M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q3_1">
+      <strong>Definition:</strong> An Operating System (OS) is a collection of software that manages hardware resources and provides various services to users and programs. It acts as an intermediary between the hardware and the user.<br><br>
+      <strong>Key points:</strong><br>
+      1. Manages resources: CPU, memory, I/O devices.<br>
+      2. Provides user interface (GUI / CLI).<br>
+      3. Acts as mediator between user and hardware.<br>
+      <strong>Examples:</strong> Windows, Linux, Android, macOS.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q3_2')">
+      <div class="q-text">Q2. What are the four generations of OS? (3M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q3_2">
+      <strong>1st Generation (1945-55):</strong> Vacuum tubes, plug-boards. No OS. Examples: ENIAC, IBM 650.<br>
+      <strong>2nd Generation (1955-65):</strong> Transistors, Mainframes, Batch Processing.<br>
+      <strong>3rd Generation (1965-80):</strong> Integrated Circuits (ICs), Multiprogramming introduced.<br>
+      <strong>4th Generation (1980-present):</strong> LSI / Microprocessors, Personal Computers (PCs).<br><br>
+      <em>Memory trick: VTIM — Vacuum → Transistor → IC → Microprocessor</em>
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q3_3')">
+      <div class="q-text">Q3. Differentiate Kernel Mode and User Mode. (3M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q3_3">
+      <strong>Kernel Mode:</strong><br>
+      - Has complete access to all hardware.<br>
+      - Can execute any machine instruction.<br>
+      - High privilege. OS runs here.<br><br>
+      <strong>User Mode:</strong><br>
+      - Limited access to hardware.<br>
+      - Can execute only a subset of instructions.<br>
+      - Low privilege. User applications run here.<br><br>
+      <strong>Switch:</strong> A TRAP instruction (system call) switches User Mode → Kernel Mode.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q3_4')">
+      <div class="q-text">Q4. List 5 types of System Calls with examples. (3M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q3_4">
+      1. <strong>Process Control:</strong> Create/terminate processes. (e.g., fork, exec)<br>
+      2. <strong>File Management:</strong> Create, open, read, write files. (e.g., open, read, write)<br>
+      3. <strong>Device Management:</strong> Request/release devices. (e.g., ioctl)<br>
+      4. <strong>Information Maintenance:</strong> Get/set time and date, process attributes.<br>
+      5. <strong>Communication (IPC):</strong> Send/receive messages between processes.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q3_5')">
+      <div class="q-text">Q5. Differentiate Multiprogramming, Multiprocessing, and Multitasking. (3M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q3_5">
+      <strong>Multiprogramming:</strong> Multiple programs in memory; one CPU; CPU switches on I/O wait. Goal: CPU utilization.<br><br>
+      <strong>Multiprocessing:</strong> Multiple CPUs; true parallel execution. Goal: Speed/throughput.<br><br>
+      <strong>Multitasking:</strong> One CPU; time-sliced switching between tasks; appears simultaneous. Goal: Good user experience.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q3_6')">
+      <div class="q-text">Q6. What is a system call? Give one example. (3M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q3_6">
+      <strong>System Call:</strong> A system call is a request made by a user-level program to the OS kernel to perform privileged operations or access hardware. It provides the interface between a process and the OS.<br><br>
+      <strong>Example (Read System Call):</strong><br>
+      <code>count = read(fd, buffer, nbytes);</code><br>
+      When a program needs to read a file, it cannot directly access the disk. It sends a read() system call → OS handles the disk access → returns data to program.
+    </div>
+  </div>
+
+  <!-- 4 MARK QUESTIONS -->
+  <div class="qbank">
+    <div class="qbank-header">
+      <span class="qbank-badge q4">4 Marks</span>
+      <span class="qbank-label">Medium answer — with internal choice</span>
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q4_1')">
+      <div class="q-text">Q1. Explain OS as an Extended Machine. (4M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q4_1">
+      <h4>Introduction</h4>
+      OS as an Extended Machine means the OS hides complex hardware details and gives the user a simple, friendly interface.<br><br>
+      <h4>Explanation</h4>
+      <strong>Problem without OS:</strong> Inside a computer, operations are done at the machine-language level — dealing with electrical signals, disk sectors, memory addresses. This is very complex.<br><br>
+      <strong>Example — Copying a file (Pen Drive to HDD):</strong><br>
+      What user does: Right-click → Copy → Paste (2 steps).<br>
+      What OS does internally: Reads electrical signals, converts to bytes, locates free HDD sectors, writes data blocks, updates file system directories — all automatically.<br><br>
+      <strong>Why it is called "Extended Machine":</strong><br>
+      Because OS extends the bare hardware to provide a more powerful and usable machine. It provides commands like read, write, save, close — making interaction easy.<br><br>
+      <h4>Conclusion</h4>
+      OS hides hardware complexity and presents a beautiful interface, making the computer usable without technical knowledge of hardware.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q4_2')">
+      <div class="q-text">Q2. Explain OS as a Resource Manager. (4M) [OR: Discuss role of OS as resource manager.]</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q4_2">
+      <h4>Introduction</h4>
+      OS as a Resource Manager controls and allocates computer resources (CPU, memory, I/O devices) among multiple processes fairly, safely, and efficiently.<br><br>
+      <h4>Resources managed</h4>
+      CPU, RAM, Hard Disk, I/O devices (mouse, keyboard, printer, scanner).<br><br>
+      <h4>4 Key Goals</h4>
+      1. <strong>Fair Allocation:</strong> Resources are given equally. (Printer serves P1, then P2, then P3 in order.)<br>
+      2. <strong>Protection from cross-access:</strong> One process cannot access another's resources.<br>
+      3. <strong>Synchronization:</strong> Ensures operations execute in correct order for consistent results.<br>
+      4. <strong>Deadlock handling:</strong> OS detects and resolves deadlocks (two processes waiting for each other).<br><br>
+      <h4>Two Sharing Methods</h4>
+      - <strong>Time Sharing (CPU):</strong> CPU given in small time slices to each process.<br>
+      - <strong>Space Sharing (Memory):</strong> Memory divided into partitions; multiple processes occupy different parts simultaneously.<br><br>
+      <h4>Conclusion</h4>
+      OS acts as a fair and efficient resource manager ensuring all processes get their needed resources without conflicts.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q4_3')">
+      <div class="q-text">Q3. List and explain different types of System Calls. (4M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q4_3">
+      <h4>5 Types of System Calls</h4>
+      <strong>1. Process Control:</strong> Used to create, load, execute, and terminate processes. Functions: end, abort, fork, exec, wait.<br><br>
+      <strong>2. File Management:</strong> Used to create, delete, open, close, read, write files. Functions: open(), read(), write(), close(), delete().<br><br>
+      <strong>3. Device Management:</strong> Used to request and release I/O devices. Functions: ioctl(), read/write device, attach/detach.<br><br>
+      <strong>4. Information Maintenance:</strong> Used to transfer information between OS and user programs. Functions: get/set time, get/set process attributes.<br><br>
+      <strong>5. Communication (IPC):</strong> Used for inter-process communication via shared memory or message passing. Functions: send(), receive(), create/delete connections.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q4_4')">
+      <div class="q-text">Q4. Explain Time Sharing OS and Parallel Processing OS. (4M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q4_4">
+      <h4>Time Sharing OS</h4>
+      Allows multiple users to share a system simultaneously by dividing CPU time into fixed time slices (quantum).<br>
+      - CPU gives each user's task a tiny turn.<br>
+      - Switching is so fast it feels simultaneous.<br>
+      - Example: College server where 100 students access results simultaneously.<br><br>
+      <h4>Parallel Processing OS</h4>
+      Manages multiple processors simultaneously; tasks execute in parallel (truly, at the same time).<br>
+      - Used for heavy single-user computations.<br>
+      - Example: Weather forecasting — data is divided among hundreds of processors, each calculates part simultaneously.<br><br>
+      <h4>Key Difference</h4>
+      Time-sharing = one CPU, many users, rapid switching. Parallel = multiple CPUs, one user, simultaneous processing.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q4_5')">
+      <div class="q-text">Q5. Differentiate Monolithic Kernel and Microkernel. (4M)</div>
+      <div class="q-hint">▾ Click to see answer</div>
+    </div>
+    <div class="q-answer" id="q4_5">
+      <strong>Monolithic Kernel:</strong><br>
+      - Entire OS runs as a single large program in kernel mode.<br>
+      - All modules (file system, device drivers, memory mgmt) are in kernel space.<br>
+      - Fast communication between modules.<br>
+      - Bug in one module can crash the entire OS.<br>
+      - Example: Linux.<br><br>
+      <strong>Microkernel:</strong><br>
+      - Only minimal functions run in kernel mode (system call handler, clock).<br>
+      - All other modules (device drivers, file systems) run in user mode.<br>
+      - More reliable: bug in audio driver → sound stops, OS doesn't crash.<br>
+      - Slightly slower (message passing overhead).<br>
+      - Example: Windows, MINIX 3, QNX, Symbian.
+    </div>
+  </div>
+
+  <!-- 7 MARK QUESTIONS -->
+  <div class="qbank">
+    <div class="qbank-header">
+      <span class="qbank-badge q7">7 Marks</span>
+      <span class="qbank-label">Long structured answer — Intro + Explanation + Conclusion</span>
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q7_1')">
+      <div class="q-text">Q1. Explain different Services / Functions provided by Operating System. (7M)</div>
+      <div class="q-hint">▾ Click to see full structured answer</div>
+    </div>
+    <div class="q-answer" id="q7_1">
+      <h4>Introduction</h4>
+      An Operating System (OS) is a collection of software that manages hardware resources and provides various services to users and programs. These services make the computer easy to use and secure.<br><br>
+      <h4>1. Program Development and Execution</h4>
+      OS provides editors and debuggers to help programmers write programs. It loads a program into memory, assigns CPU time, runs it, and terminates it safely. Example: Double-clicking YouTube → OS loads it, gives CPU time, opens it.<br><br>
+      <h4>2. Memory Management</h4>
+      OS manages the memory hierarchy. It keeps track of which memory areas are in use and which are free. It allocates memory to programs when needed and de-allocates it when the program finishes.<br><br>
+      <h4>3. Access to I/O Devices (Resource Allocation)</h4>
+      Users cannot control I/O devices directly (for efficiency and protection). OS controls these devices and provides them to programs as required. Example: OS acts like a traffic controller managing device access.<br><br>
+      <h4>4. Controlled Access to Files</h4>
+      OS provides a directory hierarchy for easy file management. It provides commands/UI to read, write, modify files. It handles space allocation, block writing, and directory updates internally.<br><br>
+      <h4>5. Error Detection and Response</h4>
+      OS constantly checks for errors in CPU, I/O devices, and memory. It takes corrective action to ensure correct and consistent computing. Examples: Low battery warning, "Device not recognized," app using too much RAM.<br><br>
+      <h4>6. Accounting</h4>
+      OS keeps track of which users/processes use which resources and how much. This data is used to reconfigure the system for better performance. Example: Task Manager showing Chrome using 25% CPU, Word using 120MB RAM.<br><br>
+      <h4>7. Protection and Security</h4>
+      OS ensures all access to system resources is controlled. Users must authenticate (PIN, fingerprint, password) before access is granted. Prevents unauthorized access to data and resources.<br><br>
+      <h4>8. Communication</h4>
+      In multitasking environments, processes need to communicate and exchange information. OS performs inter-process communication (IPC) via shared memory or message passing.<br><br>
+      <h4>Conclusion</h4>
+      The OS provides a wide range of services that make computing efficient, safe, and user-friendly. Each service addresses a specific need — from running programs to protecting data — making the OS the backbone of any computer system.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q7_2')">
+      <div class="q-text">Q2. Explain different Types of Operating Systems. (7M)</div>
+      <div class="q-hint">▾ Click to see full structured answer</div>
+    </div>
+    <div class="q-answer" id="q7_2">
+      <h4>Introduction</h4>
+      Operating systems are designed for different hardware environments and use cases. Based on their purpose and design, OS can be classified into several types.<br><br>
+      <h4>1. Mainframe OS</h4>
+      Found in room-sized computers in large corporations. Offers Batch Processing, Transaction Processing, and Timesharing. Used in banks (Aadhaar database, income tax), airlines, government. Examples: OS/390, OS/360.<br><br>
+      <h4>2. Server OS</h4>
+      Runs on large PCs, workstations, or mainframes. Serves multiple users over a network. Provides print, file, and web services. Examples: Linux, Windows Server, Solaris.<br><br>
+      <h4>3. Multiprocessor OS</h4>
+      System with two or more CPUs. Also called parallel computers. Needs special features for communication and consistency. Examples: Windows, Linux.<br><br>
+      <h4>4. Personal Computer OS</h4>
+      Installed on desktops and laptops. Designed for a single user. Used for word processing, internet, spreadsheets. Examples: Windows, macOS, Linux.<br><br>
+      <h4>5. Embedded OS</h4>
+      Installed in dedicated devices: ATMs, printers, washing machines, calculators. Cannot install new software. Fixed-purpose OS. Examples: QNX, VxWorks.<br><br>
+      <h4>6. Real-Time OS (RTOS)</h4>
+      Time is a critical parameter. Hard RTOS: missing deadline = catastrophic (airbag deployment, ICU ventilator). Soft RTOS: slight delay acceptable (Netflix, ATM). Example: e-Cos.<br><br>
+      <h4>7. Smart Card OS</h4>
+      Smallest OS. Runs on credit card-sized devices with a CPU chip. Used in debit/credit cards. Limited processing power. Often Java-based (JVM interpreter in ROM).<br><br>
+      <h4>Conclusion</h4>
+      Each type of OS is designed to meet specific requirements — from simple embedded systems to complex distributed mainframes. Choosing the right OS depends on the hardware capabilities, application requirements, and performance needs.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q7_3')">
+      <div class="q-text">Q3. What is OS? Give the view of OS as Extended Machine and Resource Manager. (7M)</div>
+      <div class="q-hint">▾ Click to see full structured answer</div>
+    </div>
+    <div class="q-answer" id="q7_3">
+      <h4>Introduction</h4>
+      An Operating System (OS) is a collection of software that manages hardware resources and provides various services to users and programs. It lies between the hardware and the user, acting as a bridge.<br><br>
+      <h4>OS as Extended Machine</h4>
+      The OS hides complex hardware details from users and gives them a simple, friendly interface.<br><br>
+      <strong>Why needed:</strong> Inside a computer, operations happen at the machine-language level — dealing with electrical signals, disk sectors, memory addresses. This is very complex and hardware-dependent.<br><br>
+      <strong>Example — Copy file (Pen Drive to HDD):</strong><br>
+      User does: Right-click → Copy → Paste.<br>
+      OS does internally: Reads electrical signals, converts to bytes, locates free sectors, writes data, updates directories.<br><br>
+      <strong>Conclusion for this role:</strong> OS is called an Extended Machine because it extends bare hardware into a usable, programmer-friendly environment by hiding all low-level complexity.<br><br>
+      <h4>OS as Resource Manager</h4>
+      OS controls and allocates resources (CPU, Memory, I/O devices) among multiple programs fairly, safely, and efficiently.<br><br>
+      <strong>4 Resource Management Goals:</strong><br>
+      1. Fair Allocation: Resources shared equally.<br>
+      2. Protection: No cross-process access.<br>
+      3. Synchronization: Correct order of operations.<br>
+      4. Deadlock handling: Detects and resolves deadlocks.<br><br>
+      <strong>Two sharing methods:</strong><br>
+      - Time Sharing (CPU): Each process gets time slices.<br>
+      - Space Sharing (Memory): Memory divided into partitions.<br><br>
+      <h4>Conclusion</h4>
+      The OS plays two crucial roles: as an Extended Machine, it simplifies hardware interaction; as a Resource Manager, it ensures fair and efficient use of all system resources. Together, these roles make the OS the most essential software in a computer system.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q7_4')">
+      <div class="q-text">Q4. What is System Call? Explain steps for system call execution with example. (7M)</div>
+      <div class="q-hint">▾ Click to see full structured answer</div>
+    </div>
+    <div class="q-answer" id="q7_4">
+      <h4>Introduction</h4>
+      A system call is a request made by a user-level program to the OS kernel to perform privileged operations or access hardware. It provides the interface between a process and the OS via an API (Application Program Interface).<br><br>
+      <h4>Types of System Calls</h4>
+      Process Control, File Management, Device Management, Information Maintenance, Communication.<br><br>
+      <h4>Example: Read System Call</h4>
+      <code>count = read(fd, buffer, nbytes);</code><br>
+      fd = file descriptor, buffer = storage location for data, nbytes = number of bytes to read.<br><br>
+      <h4>Steps in System Call Execution</h4>
+      <strong>Step 1-3 (User Mode):</strong> User program pushes parameters (nbytes, &buffer, fd) onto the stack.<br>
+      <strong>Step 4 (User Mode):</strong> Program calls the library function read() — a normal function call.<br>
+      <strong>Step 5 (User Mode):</strong> Library procedure places the system call number in a CPU register.<br>
+      <strong>Step 6 (Switch):</strong> Library executes a TRAP instruction → CPU switches from User Mode to Kernel Mode.<br>
+      <strong>Step 7 (Kernel Mode):</strong> Kernel examines system call number, dispatches to correct handler using the syscall table.<br>
+      <strong>Step 8 (Kernel Mode):</strong> System call handler executes (reads the file).<br>
+      <strong>Step 9 (Kernel Mode):</strong> Kernel prepares return value (bytes read / error code), executes return instruction → switches back to User Mode.<br>
+      <strong>Step 10-11 (User Mode):</strong> Library clears stack, returns result to user program.<br><br>
+      <h4>Conclusion</h4>
+      System calls are the only legal mechanism for user programs to access hardware through the OS. The TRAP instruction is the key that switches CPU modes, ensuring security and proper resource access.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q7_5')">
+      <div class="q-text">Q5. Explain OS Structure: Monolithic vs Microkernel. (7M)</div>
+      <div class="q-hint">▾ Click to see full structured answer</div>
+    </div>
+    <div class="q-answer" id="q7_5">
+      <h4>Introduction</h4>
+      OS Structure describes how the OS is internally organized and how its different modules communicate. The choice of structure affects performance, reliability, and maintainability.<br><br>
+      <h4>Monolithic System</h4>
+      The entire OS runs as a single large program in kernel mode. All modules are linked together in one binary. Each procedure can call any other procedure directly.<br><br>
+      <strong>Three components:</strong><br>
+      1. Main procedure — invokes requested service.<br>
+      2. Service procedures — carry out system calls.<br>
+      3. Utility procedures — help service procedures.<br><br>
+      <strong>Advantages:</strong> Fast inter-module communication (direct calls). Good performance.<br>
+      <strong>Disadvantage:</strong> Bug in one module → entire OS can crash.<br>
+      <strong>Example:</strong> Linux.<br><br>
+      <h4>Microkernel System</h4>
+      Minimal functions in kernel mode (system call handler + clock). All other modules (device drivers, file system) run in user mode as separate processes.<br><br>
+      <strong>Principle:</strong> Keep as little as possible in kernel mode, because bugs in kernel bring down the whole system.<br><br>
+      <strong>How it works:</strong> Each module runs as a user-mode process. They communicate via message passing.<br><br>
+      <strong>Example of reliability:</strong> Bug in audio driver → sound stops, but the whole OS does NOT crash. The bug is isolated.<br><br>
+      <strong>Advantages:</strong> High reliability, security, modularity.<br>
+      <strong>Disadvantage:</strong> Slightly slower (message passing overhead).<br>
+      <strong>Examples:</strong> Windows, MINIX 3, QNX, Symbian, K42.<br><br>
+      <h4>Comparison Table</h4>
+      Monolithic: fast, single program, less reliable. Microkernel: slower, modular, highly reliable.<br><br>
+      <h4>Conclusion</h4>
+      Monolithic systems prioritize performance by placing everything in kernel mode, while microkernel systems prioritize reliability and security by isolating modules in user mode. Modern OS like Windows use a hybrid approach.
+    </div>
+
+    <div class="q-item" onclick="toggleAnswer('q7_6')">
+      <div class="q-text">Q6. Explain Time Sharing OS, Parallel Processing OS, and Distributed OS. (7M)</div>
+      <div class="q-hint">▾ Click to see full structured answer</div>
+    </div>
+    <div class="q-answer" id="q7_6">
+      <h4>Introduction</h4>
+      Different environments require different OS designs. Time-sharing, Parallel Processing, and Distributed OS are three important types designed for multi-user, multi-processor, and multi-machine environments respectively.<br><br>
+      <h4>Time Sharing OS</h4>
+      Allows multiple users to share a system simultaneously by dividing CPU time into fixed time slices (quantum). Each user's task gets a tiny turn; switching is so fast it feels simultaneous.<br><br>
+      How it works: CPU gives each process a quantum → if not finished, goes back to queue → next process gets turn.<br>
+      Example: College server with 100 students checking results simultaneously. ATM networks. Online ticket reservation.<br><br>
+      <h4>Parallel Processing OS</h4>
+      Manages multiple processors (CPUs) simultaneously. Tasks execute in parallel (truly, at the same time) rather than sequentially. Extremely fast; used for heavy single-user computations.<br><br>
+      Example: Weather forecasting — massive data split among hundreds of processors, each calculates part, results combined. Also: AI/ML model training, Cryptocurrency mining.<br><br>
+      <h4>Distributed OS</h4>
+      Runs on multiple machines and enables them to work together as a single integrated system. An extension of Network OS with higher levels of communication and integration.<br><br>
+      Example: ATM Banking — insert card at any ATM → data fetched from a server in another city → ATMs, branches, and bank database servers all work together. Also: Google Drive, Facebook, PUBG game servers.<br><br>
+      <h4>Comparison</h4>
+      Time-sharing: 1 CPU, many users, time-sliced. Parallel: multiple CPUs, 1 machine, simultaneous. Distributed: multiple machines, appear as 1 system.<br><br>
+      <h4>Conclusion</h4>
+      These three OS types solve different computational challenges. Time-sharing maximizes single-machine user throughput, Parallel Processing maximizes computation speed, and Distributed OS enables seamless multi-machine collaboration at scale.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ -->
+<!-- QUICK REVISION                    -->
+<!-- ═══════════════════════════════════ -->
+<section id="quick">
+  <div class="section-header">
+    <span class="section-num">⚡</span>
+    <h2>Quick Revision Section</h2>
+  </div>
+
+  <p class="section-intro">Review this section the night before / morning of the exam. All key points condensed.</p>
+
+  <div class="rev-grid">
+    <div class="rev-card rc1">
+      <h4>OS Definition</h4>
+      <ul>
+        <li>Collection of software managing hardware + providing services</li>
+        <li>Intermediary between hardware and user</li>
+        <li>2 roles: Extended Machine + Resource Manager</li>
+        <li>Kernel Mode (complete access) vs User Mode (limited)</li>
+        <li>TRAP instruction = User → Kernel mode switch</li>
+      </ul>
+    </div>
+    <div class="rev-card rc2">
+      <h4>Generations (VTIM)</h4>
+      <ul>
+        <li>1st (1945-55): Vacuum tubes, ENIAC, IBM 650</li>
+        <li>2nd (1955-65): Transistors, Mainframes, Batch</li>
+        <li>3rd (1965-80): ICs, Multiprogramming</li>
+        <li>4th (1980-now): LSI/Microprocessors, PCs</li>
+      </ul>
+    </div>
+    <div class="rev-card rc3">
+      <h4>OS Services (8)</h4>
+      <ul>
+        <li>Program Development & Execution</li>
+        <li>Memory Management (allocate/de-allocate)</li>
+        <li>I/O Device Access</li>
+        <li>Controlled File Access</li>
+        <li>Error Detection & Response</li>
+        <li>Accounting (resource tracking)</li>
+        <li>Protection & Security</li>
+        <li>Communication (IPC)</li>
+      </ul>
+    </div>
+    <div class="rev-card rc4">
+      <h4>System Calls</h4>
+      <ul>
+        <li>Request from program → OS kernel</li>
+        <li>5 types: Process, File, Device, Info, Communication</li>
+        <li>read(fd, buffer, nbytes) — Unix example</li>
+        <li>TRAP = trigger for kernel mode</li>
+        <li>Steps 1-11 (Push → Call → Number → TRAP → Dispatch → Handle → Return → Switch → Clear)</li>
+      </ul>
+    </div>
+    <div class="rev-card rc5">
+      <h4>OS Structure</h4>
+      <ul>
+        <li>Monolithic: single large kernel (Linux)</li>
+        <li>Layered: hierarchy of 6 layers</li>
+        <li>Microkernel: minimal kernel (Windows, MINIX 3)</li>
+        <li>Client-Server: message passing</li>
+        <li>Virtual Machine: hypervisor/VMM</li>
+      </ul>
+    </div>
+    <div class="rev-card rc6">
+      <h4>Multi- Comparison</h4>
+      <ul>
+        <li>Multiprogramming: 1 CPU, many programs, I/O switch</li>
+        <li>Multiprocessing: multiple CPUs, true parallel</li>
+        <li>Multitasking: 1 CPU, time-sliced, feels simultaneous</li>
+      </ul>
+    </div>
+    <div class="rev-card rc7">
+      <h4>Types of OS</h4>
+      <ul>
+        <li>Mainframe: banks, govt (OS/390)</li>
+        <li>Server: multi-user network (Linux, Solaris)</li>
+        <li>Multiprocessor: 2+ CPUs</li>
+        <li>PC OS: single user (Windows)</li>
+        <li>Embedded: ATMs, washers (QNX)</li>
+        <li>Hard RTOS: airbag, ICU (zero tolerance)</li>
+        <li>Soft RTOS: Netflix, ATM (delay OK)</li>
+        <li>Smart Card: credit/debit cards</li>
+      </ul>
+    </div>
+    <div class="rev-card rc8">
+      <h4>Time/Parallel/Distributed</h4>
+      <ul>
+        <li>Time Sharing: 1 CPU, many users, quantum-based (college server)</li>
+        <li>Parallel: multiple CPUs, heavy computation (weather, AI)</li>
+        <li>Distributed: multiple machines = 1 system (ATM network, Google Drive)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic-title" style="margin-top:32px;"><span></span>Important Questions from IMP Slide</div>
+
+  <div class="card">
+    <ul class="imp-list">
+      <li><span class="imp-n">7M</span>What is OS? Differentiate Monolithic Kernel and Micro Kernel.</li>
+      <li><span class="imp-n">7M</span>Explain different service/functions provided by OS.</li>
+      <li><span class="imp-n">4M</span>Discuss role of OS as a resource manager.</li>
+      <li><span class="imp-n">7M</span>Explain different types of operating system.</li>
+      <li><span class="imp-n">7M</span>What is OS? Give the view of OS as an extended machine.</li>
+      <li><span class="imp-n">7M</span>What is system call? Explain steps for system call execution.</li>
+      <li><span class="imp-n">4M</span>List out types of OS and explain Batch OS and Time Sharing OS in brief.</li>
+      <li><span class="imp-n">4M</span>Differentiate multiprogramming, multiprocessing and multitasking.</li>
+      <li><span class="imp-n">7M</span>Explain Time Sharing OS, Parallel Processing OS and Distributed OS.</li>
+    </ul>
+  </div>
+
+  <div class="box box-exam">
+    <div class="box-label">🔥 Last-Minute Exam Tips</div>
+    <ul>
+      <li><strong>Always write definition first</strong> — even in 3-mark answers, start with a crisp definition.</li>
+      <li><strong>Use examples</strong> — every concept becomes clearer with a real-world example. Examiners love it.</li>
+      <li><strong>7-mark structure:</strong> Intro (2 lines) + Explanation (numbered points) + Conclusion (2 lines).</li>
+      <li><strong>Draw a diagram</strong> where possible — Layered OS table, Client-Server diagram, Syscall flow diagram = easy marks.</li>
+      <li><strong>Key keywords to use:</strong> intermediary, kernel, user mode, TRAP, time slice, quantum, fair allocation, synchronization, deadlock, monolithic, microkernel, IPC.</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center; padding:40px 0 20px; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:12px;">
+    Good luck tomorrow! 🎯 You've got this.<br>
+    <span style="color:var(--border);">OS Unit 1 · 2301CS601 · Exam Prep Guide</span>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+</script>
+</body>
+</html>

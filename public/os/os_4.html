@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Unit 4 – Memory Management | Exam Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d2e;
+    --surface2: #252840;
+    --border: #2e3150;
+    --accent: #6c63ff;
+    --accent2: #00d2ff;
+    --accent3: #ff6584;
+    --accent4: #43e97b;
+    --accent5: #f7971e;
+    --text: #e8eaf6;
+    --text-muted: #8b90b8;
+    --text-dim: #555c8a;
+    --mark: #6c63ff22;
+    --tip-bg: #1a2e1a;
+    --tip-border: #43e97b;
+    --warn-bg: #2e1a1a;
+    --warn-border: #ff6584;
+    --info-bg: #1a2233;
+    --info-border: #00d2ff;
+    --def-bg: #1e1a33;
+    --def-border: #6c63ff;
+    --ana-bg: #2a2010;
+    --ana-border: #f7971e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0f1117 0%, #1a1040 50%, #0f2030 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 60% 40%, #6c63ff18 0%, transparent 60%),
+                radial-gradient(ellipse at 30% 70%, #00d2ff10 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--mark);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #a89fff 50%, #00d2ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .hero-tag {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .hero-tag.blue { border-color: var(--accent2); color: var(--accent2); }
+  .hero-tag.purple { border-color: var(--accent); color: var(--accent); }
+  .hero-tag.green { border-color: var(--accent4); color: var(--accent4); }
+  .hero-tag.orange { border-color: var(--accent5); color: var(--accent5); }
+
+  /* ── LAYOUT ── */
+  .layout { display: flex; max-width: 1400px; margin: 0 auto; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 270px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 30px 20px;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .sidebar h3 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    padding-left: 4px;
+  }
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .sidebar a:hover {
+    background: var(--mark);
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .sidebar a .num {
+    background: var(--surface2);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sidebar-divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+  /* ── MAIN CONTENT ── */
+  .main { flex: 1; padding: 40px; max-width: 1100px; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 60px;
+    scroll-margin-top: 30px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent5);
+    margin: 14px 0 6px;
+  }
+  .card p, .card li { color: var(--text-muted); margin-bottom: 6px; }
+  .card ul, .card ol { padding-left: 20px; }
+  .card li { margin-bottom: 4px; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card-grid .card { margin-bottom: 0; }
+
+  /* ── HIGHLIGHT BOXES ── */
+  .box {
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-left: 4px solid;
+    font-size: 14px;
+  }
+  .box-def { background: var(--def-bg); border-color: var(--def-border); }
+  .box-tip { background: var(--tip-bg); border-color: var(--tip-border); }
+  .box-warn { background: var(--warn-bg); border-color: var(--warn-border); }
+  .box-info { background: var(--info-bg); border-color: var(--info-border); }
+  .box-ana { background: var(--ana-bg); border-color: var(--ana-border); }
+  .box-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .box-def .box-label { color: var(--accent); }
+  .box-tip .box-label { color: var(--accent4); }
+  .box-warn .box-label { color: var(--accent3); }
+  .box-info .box-label { color: var(--accent2); }
+  .box-ana .box-label { color: var(--accent5); }
+  .box p { color: var(--text); margin: 0; }
+  .box ul { color: var(--text); padding-left: 20px; }
+  .box li { margin-bottom: 4px; }
+
+  /* ── KEYWORD ── */
+  .kw { background: #6c63ff25; color: #a89fff; padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 0.9em; }
+  .kw2 { background: #00d2ff18; color: #00d2ff; padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 0.9em; }
+  .kw3 { background: #ff658420; color: #ff9dae; padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 0.9em; }
+  .kw4 { background: #43e97b20; color: #43e97b; padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 0.9em; }
+  .kw5 { background: #f7971e20; color: #f7971e; padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 0.9em; }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 16px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead { background: var(--surface2); }
+  th { padding: 12px 16px; text-align: left; color: var(--accent2); font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+  td { padding: 10px 16px; border-top: 1px solid var(--border); color: var(--text-muted); vertical-align: top; }
+  tr:hover td { background: #ffffff04; }
+
+  /* ── EXAM QUESTION BADGES ── */
+  .q-section { margin: 28px 0; }
+  .q-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .q-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .q-3 { color: var(--accent4); }
+  .q-4 { color: var(--accent2); }
+  .q-7 { color: var(--accent3); }
+  .q-list { list-style: none; padding: 0; }
+  .q-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .q-list li:last-child { border-bottom: none; }
+  .q-badge {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-top: 3px;
+  }
+  .qb-3 { background: #43e97b20; color: var(--accent4); border: 1px solid var(--accent4); }
+  .qb-4 { background: #00d2ff18; color: var(--accent2); border: 1px solid var(--accent2); }
+  .qb-7 { background: #ff658418; color: var(--accent3); border: 1px solid var(--accent3); }
+
+  /* ── 7-MARK STRUCTURED ANSWER ── */
+  .answer-7 {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .answer-7-header {
+    background: var(--surface2);
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .answer-7-body { padding: 18px 22px; }
+  .answer-part {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .answer-part:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .answer-part-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent5);
+    margin-bottom: 8px;
+  }
+  .answer-part p { color: var(--text-muted); }
+  .answer-part ul { color: var(--text-muted); padding-left: 20px; }
+  .answer-part li { margin-bottom: 4px; }
+
+  /* ── STEP LIST ── */
+  .steps { counter-reset: step; padding: 0; list-style: none; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step);
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .steps li p { color: var(--text-muted); margin: 0; }
+
+  /* ── MEMORY TRICK ── */
+  .trick {
+    background: linear-gradient(135deg, #1e1040, #0f2030);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .trick-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .trick p { color: var(--text); }
+
+  /* ── REVISION CARD ── */
+  .revision-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .rev-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .rev-card:nth-child(2n) { border-top-color: var(--accent2); }
+  .rev-card:nth-child(3n) { border-top-color: var(--accent3); }
+  .rev-card:nth-child(4n) { border-top-color: var(--accent4); }
+  .rev-card:nth-child(5n) { border-top-color: var(--accent5); }
+  .rev-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .rev-card ul { padding-left: 18px; }
+  .rev-card li { color: var(--text-muted); font-size: 13px; margin-bottom: 4px; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .flow-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+  }
+  .flow-box.highlight { border-color: var(--accent); color: var(--accent); }
+  .flow-arrow { color: var(--text-dim); font-size: 18px; }
+
+  /* ── COMPARISON ── */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .compare-col { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .compare-col h4 { font-size: 13px; font-weight: 700; margin-bottom: 12px; text-align: center; padding: 6px; border-radius: 8px; }
+  .compare-col.left h4 { background: #6c63ff20; color: var(--accent); }
+  .compare-col.right h4 { background: #00d2ff18; color: var(--accent2); }
+  .compare-col li { color: var(--text-muted); font-size: 13.5px; margin-bottom: 5px; }
+
+  /* ── PAGE FAULT TABLE ── */
+  .pf-ref { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .pf-fault { color: var(--accent3); font-weight: 700; }
+  .pf-hit { color: var(--accent4); }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--accent);
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    box-shadow: 0 4px 20px #6c63ff50;
+    transition: transform 0.2s;
+    z-index: 99;
+  }
+  .back-top:hover { transform: translateY(-3px); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { padding: 24px 20px; }
+    .compare { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── MISC ── */
+  strong { color: var(--text); }
+  code { font-family: 'JetBrains Mono', monospace; background: var(--surface2); padding: 2px 6px; border-radius: 4px; font-size: 12px; color: var(--accent2); }
+  .divider { height: 1px; background: var(--border); margin: 30px 0; }
+  .emoji { font-size: 1.1em; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tag { background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); font-size: 12px; padding: 3px 10px; border-radius: 12px; }
+  p { margin-bottom: 10px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-badge">📚 Exam Prep · Theory · 2301CS601</div>
+  <h1>OS Unit 4 — Memory Management</h1>
+  <p class="hero-sub">Complete study guide from zero to exam-ready · Darshan University</p>
+  <div class="hero-tags">
+    <span class="hero-tag purple">3-Mark Questions</span>
+    <span class="hero-tag blue">4-Mark Questions</span>
+    <span class="hero-tag" style="border-color:#ff6584;color:#ff6584;">7-Mark Questions</span>
+    <span class="hero-tag green">Memory Tricks</span>
+    <span class="hero-tag orange">Quick Revision</span>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR TOC -->
+  <nav class="sidebar">
+    <h3>Table of Contents</h3>
+    <a href="#s1"><span class="num">1</span> Memory Basics</a>
+    <a href="#s2"><span class="num">2</span> Memory Abstraction</a>
+    <a href="#s3"><span class="num">3</span> Logical vs Physical</a>
+    <a href="#s4"><span class="num">4</span> Free Memory Mgmt</a>
+    <a href="#s5"><span class="num">5</span> Memory Allocation</a>
+    <a href="#s6"><span class="num">6</span> Virtual Memory</a>
+    <a href="#s7"><span class="num">7</span> Paging</a>
+    <a href="#s8"><span class="num">8</span> Page Replacement</a>
+    <a href="#s9"><span class="num">9</span> Segmentation</a>
+    <div class="sidebar-divider"></div>
+    <a href="#questions"><span class="num">Q</span> All Exam Questions</a>
+    <a href="#revision"><span class="num">R</span> Quick Revision</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 1: MEMORY BASICS
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s1">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Concept of Memory</h2>
+      </div>
+
+      <div class="box box-def">
+        <div class="box-label">📖 Exam Definition</div>
+        <p><strong>Computer memory</strong> is any physical device capable of <kw>storing information</kw> temporarily or permanently. It is where the computer keeps data that the CPU needs to access.</p>
+      </div>
+
+      <div class="box box-ana">
+        <div class="box-label">🍔 Real-Life Analogy</div>
+        <p>Think of memory like a <strong>kitchen counter</strong> (RAM) vs a <strong>refrigerator</strong> (HDD). The counter holds what you're currently cooking (fast, temporary). The fridge stores everything else (slower, permanent). RAM = counter, HDD = fridge.</p>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Types of Memory</h3>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>🔵 RAM (Volatile)</h3>
+          <p><span class="kw">Random Access Memory</span> — fast, temporary. Loses data when power is off.</p>
+          <p>Example: Your running programs</p>
+        </div>
+        <div class="card">
+          <h3>🟣 ROM (Non-Volatile)</h3>
+          <p><span class="kw">Read Only Memory</span> — permanent. Keeps data even when power is off.</p>
+          <p>Example: BIOS firmware</p>
+        </div>
+        <div class="card">
+          <h3>💾 PROM</h3>
+          <p><span class="kw">Programmable ROM</span> — write once, can't erase. Like CD-R.</p>
+        </div>
+        <div class="card">
+          <h3>☀️ EPROM</h3>
+          <p><span class="kw">Erasable PROM</span> — erased by ultraviolet light. Like CD-RW.</p>
+        </div>
+        <div class="card">
+          <h3>⚡ EEPROM</h3>
+          <p><span class="kw">Electrically Erasable PROM</span> — erased by electrical charge. Example: Pen Drive / Flash memory.</p>
+        </div>
+        <div class="card">
+          <h3>🖥️ BIOS</h3>
+          <p>Firmware stored in ROM/EEPROM. First program that runs when you switch on the computer. Does <span class="kw">POST</span> (Power-On Self Test), then loads OS.</p>
+        </div>
+      </div>
+
+      <div class="box box-tip">
+        <div class="box-label">💡 Memory Hierarchy (Fast → Slow)</div>
+        <ul>
+          <li>Registers (fastest, smallest, most expensive)</li>
+          <li>Cache Memory (L1, L2, L3)</li>
+          <li>RAM (Main Memory)</li>
+          <li>Secondary Storage: HDD/SSD (slowest, largest, cheapest)</li>
+        </ul>
+      </div>
+
+      <div class="trick">
+        <div class="trick-label">🧠 Memory Trick — BIOS Steps</div>
+        <p><strong>"Power On → BIOS → POST → Boot Device → Bootloader → OS"</strong><br>
+        Mnemonic: <em>"Pretty Basic People Boot Operating Systems"</em></p>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> Differentiate between RAM and ROM.</li>
+          <li><span class="q-badge qb-3">3M</span> What is BIOS? What type of memory is it stored in?</li>
+          <li><span class="q-badge qb-3">3M</span> Explain memory hierarchy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 2: MEMORY ABSTRACTION
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s2">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Memory Abstraction</h2>
+      </div>
+
+      <div class="box box-def">
+        <div class="box-label">📖 Exam Definition</div>
+        <p><strong>Memory abstraction</strong> is a concept where the OS hides the complexity of physical memory and provides programs a simple, <kw>logical view</kw> of memory. Each program thinks it has its own private memory space.</p>
+      </div>
+
+      <div class="box box-ana">
+        <div class="box-label">🍔 Analogy</div>
+        <p>Without abstraction: everyone shares one whiteboard and overwrites each other's work. With abstraction: everyone gets their own personal notebook — they don't see others' notebooks at all!</p>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">No Memory Abstraction (Old Model)</h3>
+
+      <div class="card">
+        <p>Programs use physical RAM addresses directly. If two programs use the same address — <span class="kw3">CRASH!</span> Only one program runs at a time.</p>
+        <h4>Swapping (to run multiple programs):</h4>
+        <ol class="steps">
+          <li><p>OS saves entire memory to disk</p></li>
+          <li><p>OS loads next program</p></li>
+          <li><p>OS runs that program</p></li>
+          <li><p>Repeat for each program</p></li>
+        </ol>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Multiprogramming with Fixed Partitions</h3>
+
+      <div class="card">
+        <p>Memory is divided into <span class="kw">fixed-size partitions</span> (can be equal or unequal). Each partition holds exactly one process.</p>
+        <h4>Key Points:</h4>
+        <ul>
+          <li>Partition boundaries are <strong>not movable</strong></li>
+          <li>If no free partition of required size → process waits in queue</li>
+          <li>Two queue strategies: <span class="kw2">Single Input Queue</span> or <span class="kw2">Multiple Input Queues</span></li>
+          <li>Disadvantage: <span class="kw3">Internal Fragmentation</span> — wasted space inside partition</li>
+        </ul>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Multiprogramming with Dynamic Partitions</h3>
+
+      <div class="card">
+        <p>Process is allocated <span class="kw">exactly as much memory as it requires</span>. Initially entire memory is one free partition.</p>
+        <h4>Key Points:</h4>
+        <ul>
+          <li>Better utilization than fixed partitions</li>
+          <li>When a process terminates, its space is freed</li>
+          <li>Adjacent free partitions are <strong>merged</strong> together</li>
+          <li>Disadvantage: <span class="kw3">External Fragmentation</span> — many small scattered holes</li>
+        </ul>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Memory Compaction</h3>
+
+      <div class="card">
+        <h3>🗜️ Memory Compaction</h3>
+        <p>When swapping creates multiple holes, the OS can combine them by <span class="kw">moving all processes downward</span> as far as possible. This creates one large free hole.</p>
+        <p><strong>Disadvantage:</strong> Requires a lot of CPU time.</p>
+      </div>
+
+      <div class="trick">
+        <div class="trick-label">🧠 Memory Trick</div>
+        <p><strong>Fixed vs Dynamic:</strong><br>
+        Fixed = "Pre-cut pizza slices" (same or different sizes, but cut before ordering)<br>
+        Dynamic = "Cut when ordered" (exactly what you need)</p>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> What is memory abstraction? Why is it needed?</li>
+          <li><span class="q-badge qb-3">3M</span> What is swapping?</li>
+          <li><span class="q-badge qb-3">3M</span> What is memory compaction?</li>
+        </ul>
+        <div class="q-section-title q-4" style="margin-top:16px;">4-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> Explain multiprogramming with fixed partitions. (OR: dynamic partitions)</li>
+          <li><span class="q-badge qb-4">4M</span> Explain swapping and fragmentation in detail.</li>
+        </ul>
+        <div class="q-section-title q-7" style="margin-top:16px;">7-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-7">7M</span> Explain multiprogramming with fixed partitions in detail with diagrams.</li>
+        </ul>
+      </div>
+
+      <div class="answer-7">
+        <div class="answer-7-header">📝 7-Mark Model Answer: Multiprogramming with Fixed Partitions</div>
+        <div class="answer-7-body">
+          <div class="answer-part">
+            <div class="answer-part-label">Introduction (1-2 marks)</div>
+            <p>Multiprogramming allows multiple processes to reside in memory simultaneously. In fixed partition multiprogramming, physical memory is divided into several fixed-sized partitions, each capable of holding exactly one process. This enables multiple programs to run "simultaneously" by the OS switching between them.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Main Explanation (4-5 marks)</div>
+            <ul>
+              <li>Memory is divided into partitions of <strong>equal or unequal size</strong> (unequal preferred for better utilization)</li>
+              <li>Each partition can accommodate <strong>exactly one process</strong></li>
+              <li>Partition boundaries are <strong>fixed and not movable</strong></li>
+              <li>When a process needs memory, the OS finds a free partition big enough to hold it</li>
+              <li>If no suitable free partition is available, the process waits in a queue</li>
+              <li><strong>Single Input Queue:</strong> All processes wait in one queue, OS picks best fit</li>
+              <li><strong>Multiple Input Queues:</strong> Each partition has its own queue; processes go to smallest partition that can hold them</li>
+              <li>Disadvantage: <span class="kw3">Internal Fragmentation</span> — when a small process occupies a large partition, space is wasted</li>
+            </ul>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Conclusion (1 mark)</div>
+            <p>Fixed partition multiprogramming was one of the earliest methods for memory management. Though simple to implement, it suffers from internal fragmentation, leading to the development of dynamic partition schemes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 3: LOGICAL VS PHYSICAL ADDRESS
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s3">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Logical &amp; Physical Address</h2>
+      </div>
+
+      <div class="compare">
+        <div class="compare-col left">
+          <h4>🔵 Logical Address (Virtual)</h4>
+          <ul>
+            <li>Generated by the <strong>CPU</strong></li>
+            <li>Also called Virtual Address</li>
+            <li>Generated by the program/process</li>
+            <li>Program thinks this is the real address</li>
+            <li>Each process has its own logical address space</li>
+            <li>Requires translation to physical</li>
+          </ul>
+        </div>
+        <div class="compare-col right">
+          <h4>🟢 Physical Address (Real)</h4>
+          <ul>
+            <li>Generated by the <strong>MMU</strong></li>
+            <li>Actual location in RAM</li>
+            <li>Not visible to user program</li>
+            <li>Only OS and MMU know this</li>
+            <li>Obtained after address translation</li>
+            <li>No translation needed — it IS the location</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box box-ana">
+        <div class="box-label">🍔 Analogy</div>
+        <p>Logical address = your <strong>house number in your own naming system</strong> (e.g., you call it "Room 5"). Physical address = the <strong>actual GPS coordinates</strong> of that room. The MMU acts like a GPS translator that converts "Room 5" → actual coordinates.</p>
+      </div>
+
+      <div class="box box-def">
+        <div class="box-label">📖 MMU — Memory Management Unit</div>
+        <p>The <kw>MMU</kw> is a hardware device that converts (maps) logical addresses to physical addresses. It sits between the CPU and RAM.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-box highlight">CPU</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">Logical Address</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box highlight">MMU</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">Physical Address</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box highlight">RAM</div>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Why Use Both? (Problem with Direct Physical Addresses)</h3>
+
+      <div class="card">
+        <p>If Program A was written expecting to be loaded at address 1000, but the OS loads it at 5000 next time, the instruction <code>Access address 1200</code> would now access the <strong>wrong program's memory</strong> → crash, wrong output, security violation.</p>
+        <h4>Solution: Use Logical Addresses + MMU Translation</h4>
+        <p>The program always uses addresses starting from 0 (logical). The MMU adds the correct base address to get the physical location. This way, the program always works correctly regardless of where it's loaded in RAM.</p>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Base and Limit Registers</h3>
+
+      <div class="card">
+        <ul>
+          <li><span class="kw">Base Register</span>: Holds the start address of a program in physical memory</li>
+          <li><span class="kw">Limit Register</span>: Holds the length/size of the program</li>
+          <li>For every memory access: Base is added to logical address. Result compared to Limit (must be less)</li>
+          <li>Only OS can modify Base and Limit registers → <span class="kw4">security</span></li>
+        </ul>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Dynamic Relocation</h3>
+
+      <div class="card">
+        <h3>⚡ Dynamic Relocation</h3>
+        <p>Address translation is done <span class="kw">during execution</span> (at runtime). Steps:</p>
+        <ol class="steps">
+          <li><p>Hardware adds Base Register value to virtual address → physical address</p></li>
+          <li><p>Hardware compares address with Limit Register (must be ≤ limit)</p></li>
+          <li><p>If test fails → <span class="kw3">Address Trap Error</span></p></li>
+        </ol>
+      </div>
+
+      <div class="box box-info">
+        <div class="box-label">ℹ️ Static Relocation</div>
+        <p>Adding a constant to all addresses <strong>at load time</strong> (before execution). Slow and requires extra program information. Rarely used.</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Logical Address</th><th>Physical Address</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Generated by</td><td>CPU</td><td>MMU</td></tr>
+            <tr><td>Visible to</td><td>User/Program</td><td>Hardware only</td></tr>
+            <tr><td>Address Space</td><td>Virtual address space</td><td>Physical Memory</td></tr>
+            <tr><td>Requires Translation?</td><td>Yes (via MMU)</td><td>No</td></tr>
+            <tr><td>Also called</td><td>Virtual address</td><td>Real address</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> What is a logical address? What is a physical address?</li>
+          <li><span class="q-badge qb-3">3M</span> What is dynamic relocation?</li>
+          <li><span class="q-badge qb-3">3M</span> Explain Base and Limit registers.</li>
+        </ul>
+        <div class="q-section-title q-4" style="margin-top:16px;">4-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> Differentiate between logical address and physical address. Why are both needed?</li>
+        </ul>
+        <div class="q-section-title q-7" style="margin-top:16px;">7-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-7">7M</span> Explain the concept of logical and physical address mapping with role of MMU.</li>
+        </ul>
+      </div>
+
+      <div class="answer-7">
+        <div class="answer-7-header">📝 7-Mark Model Answer: Logical vs Physical Address + MMU</div>
+        <div class="answer-7-body">
+          <div class="answer-part">
+            <div class="answer-part-label">Introduction</div>
+            <p>In a multiprogramming environment, multiple processes reside in memory. To manage them safely and efficiently, the OS uses two kinds of addresses: Logical (Virtual) and Physical. The translation between them is handled by a hardware unit called the MMU.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Logical Address</div>
+            <p>A logical address is generated by the CPU while a program is running. It is also called a virtual address. The program itself uses logical addresses — it does not know where it is actually located in RAM. Every process has its own logical address space starting from 0.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Physical Address</div>
+            <p>A physical address is the actual location in RAM. Only the OS and MMU have access to physical addresses. User programs never deal with physical addresses directly.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">MMU and Address Translation</div>
+            <ul>
+              <li>The MMU (Memory Management Unit) is a hardware device that performs address translation</li>
+              <li>It uses <strong>Base Register</strong> (start of process in RAM) and <strong>Limit Register</strong> (length of process)</li>
+              <li>Physical Address = Logical Address + Base Register</li>
+              <li>If Logical Address ≥ Limit → Address Trap (protection violation)</li>
+              <li>Flow: CPU → Logical Address → MMU → Physical Address → RAM</li>
+            </ul>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Benefits &amp; Conclusion</div>
+            <ul>
+              <li>Security: program cannot access other programs' memory</li>
+              <li>Flexibility: program works regardless of where it is loaded in RAM</li>
+              <li>Multitasking: many programs can run together safely</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 4: FREE MEMORY MANAGEMENT
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s4">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Managing Free Memory</h2>
+      </div>
+
+      <div class="box box-info">
+        <div class="box-label">ℹ️ Two Methods to Track Free Memory</div>
+        <ul>
+          <li><kw>Bitmaps</kw> — memory divided into units; each unit = 1 bit (0=free, 1=used)</li>
+          <li><kw>Linked Lists</kw> — list of segments, each entry = Hole (H) or Process (P), start address, length, pointer</li>
+        </ul>
+      </div>
+
+      <div class="compare">
+        <div class="compare-col left">
+          <h4>🗺️ Bitmap Method</h4>
+          <ul>
+            <li>Memory divided into equal <strong>allocation units</strong></li>
+            <li>Each unit → 1 bit: 0=free, 1=occupied</li>
+            <li>Simple to understand</li>
+            <li>Problem: searching for k consecutive 0-bits is <strong>slow</strong></li>
+            <li>Smaller unit size → larger bitmap</li>
+          </ul>
+        </div>
+        <div class="compare-col right">
+          <h4>🔗 Linked List Method</h4>
+          <ul>
+            <li>List of P (process) and H (hole) entries</li>
+            <li>Each entry: type | start | length | next pointer</li>
+            <li>Sorted by address</li>
+            <li>Updating is easy when process terminates</li>
+            <li>Adjacent holes are merged automatically</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box box-tip">
+        <div class="box-label">💡 Linked List — What happens when process terminates?</div>
+        <ul>
+          <li><strong>Neighbors = P, P:</strong> P is replaced by H → one hole created</li>
+          <li><strong>Neighbors = P, H or H, P:</strong> P + adjacent H merged → one hole</li>
+          <li><strong>Neighbors = H, H:</strong> All three (H + P + H) merge → one big hole</li>
+        </ul>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> Explain bitmap method of managing free memory.</li>
+          <li><span class="q-badge qb-3">3M</span> How does OS track free memory? Name two methods.</li>
+        </ul>
+        <div class="q-section-title q-4" style="margin-top:16px;">4-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> How can free space be managed by OS? Explain linked list method.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain bitmap and linked list methods with advantages and disadvantages.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 5: MEMORY ALLOCATION ALGORITHMS
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s5">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Memory Allocation Algorithms</h2>
+      </div>
+
+      <div class="box box-info">
+        <div class="box-label">ℹ️ Four Algorithms</div>
+        <p>These algorithms decide <strong>which free hole/block</strong> to assign to a process when multiple free holes exist.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>1️⃣ First Fit</h3>
+          <p>Starts from <span class="kw">beginning</span> of memory. Allocates the <span class="kw4">first hole</span> that is big enough.</p>
+          <h4>✅ Pros:</h4>
+          <ul><li>Fastest (searches as little as possible)</li></ul>
+          <h4>❌ Cons:</h4>
+          <ul><li>May allocate a very large hole to a small process</li></ul>
+        </div>
+        <div class="card">
+          <h3>2️⃣ Next Fit</h3>
+          <p>Like First Fit but starts searching from where it <span class="kw">last left off</span>.</p>
+          <h4>✅ Pros:</h4>
+          <ul><li>Smaller search time than First Fit (sometimes)</li></ul>
+          <h4>❌ Cons:</h4>
+          <ul><li>Must track last allotted hole; slightly worse performance than First Fit</li></ul>
+        </div>
+        <div class="card">
+          <h3>3️⃣ Best Fit</h3>
+          <p>Searches <span class="kw">entire memory</span>. Allocates the <span class="kw4">smallest hole</span> that is large enough.</p>
+          <h4>✅ Pros:</h4>
+          <ul><li>Less memory waste</li></ul>
+          <h4>❌ Cons:</h4>
+          <ul><li>Slowest; creates many tiny useless holes</li></ul>
+        </div>
+        <div class="card">
+          <h3>4️⃣ Worst Fit</h3>
+          <p>Searches <span class="kw">entire memory</span>. Allocates the <span class="kw4">largest hole</span>.</p>
+          <h4>✅ Pros:</h4>
+          <ul><li>Leaves bigger leftover holes (useful for future)</li></ul>
+          <h4>❌ Cons:</h4>
+          <ul><li>Slowest; only works with dynamic partitioning</li></ul>
+        </div>
+      </div>
+
+      <div class="trick">
+        <div class="trick-label">🧠 Memory Trick</div>
+        <p><strong>"F-N-B-W"</strong> → <em>"Friendly Neighbours Buy Watermelons"</em><br>
+        First fit = Friendly (grabs first available)<br>
+        Next fit = Neighbours (continues from neighbour spot)<br>
+        Best fit = Buy (buys exact size needed)<br>
+        Worst fit = Watermelons (picks the biggest one)</p>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Worked Example (from slides)</h3>
+      <p style="color:var(--text-muted)">Free blocks: <strong>350KB, 200KB, 450KB, 100KB, 600KB</strong> | Processes: <strong>115KB, 500KB, 358KB, 90KB, 210KB</strong></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Process</th><th>Size</th><th>First Fit Block</th><th>Best Fit Block</th><th>Worst Fit Block</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>P1</td><td>115KB</td><td>350KB (left: 235)</td><td>200KB (left: 85)</td><td>600KB (left: 485)</td></tr>
+            <tr><td>P2</td><td>500KB</td><td>600KB (left: 100)</td><td>600KB (left: 100)</td><td class="pf-fault">❌ Not Allocated</td></tr>
+            <tr><td>P3</td><td>358KB</td><td>450KB (left: 92)</td><td>450KB (left: 92)</td><td>485KB (left: 127)</td></tr>
+            <tr><td>P4</td><td>90KB</td><td>235KB (left: 145)</td><td>92KB (left: 2)</td><td>450KB (left: 360)</td></tr>
+            <tr><td>P5</td><td>210KB</td><td class="pf-fault">❌ Not Allocated</td><td>350KB (left: 140)</td><td>360KB (left: 150)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box box-tip">
+        <div class="box-label">💡 Conclusion from Example</div>
+        <p><strong>Best Fit</strong> allocated all 5 processes successfully. <strong>First Fit</strong> failed P5. <strong>Worst Fit</strong> failed P2. Best Fit is most efficient for memory utilization.</p>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-4">4-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> Explain First Fit and Best Fit memory allocation with example.</li>
+          <li><span class="q-badge qb-4">4M</span> Compare all four memory allocation algorithms.</li>
+        </ul>
+        <div class="q-section-title q-7" style="margin-top:16px;">7-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-7">7M</span> Given six partitions of 300KB, 600KB, 350KB, 200KB, 750KB, 125KB — how would First Fit, Best Fit, and Worst Fit place processes of 115KB, 500KB, 358KB, 200KB, 375KB? Which is most efficient?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 6: VIRTUAL MEMORY
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s6">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Virtual Memory</h2>
+      </div>
+
+      <div class="box box-def">
+        <div class="box-label">📖 Exam Definition</div>
+        <p><strong>Virtual memory</strong> is a technique that gives a process the illusion of having more memory than physically available. It does this by using <kw>hard disk space</kw> as an extension of RAM. The OS keeps only the actively used parts of a program in RAM; the rest stays on disk.</p>
+      </div>
+
+      <div class="box box-ana">
+        <div class="box-label">🍔 Analogy</div>
+        <p>Imagine you have a small desk (RAM) and a filing cabinet (HDD). You can only work on what's on your desk. When you need something from the cabinet, you swap out what's on the desk to make room. Virtual memory works the same way — your "desk" seems bigger than it really is!</p>
+      </div>
+
+      <div class="card">
+        <h3>🔑 Key Concepts</h3>
+        <ul>
+          <li>Each program has its own <span class="kw">address space</span>, broken into <span class="kw">pages</span></li>
+          <li>Physical memory is divided into <span class="kw2">page frames</span></li>
+          <li>Virtual address space is divided into equally-sized <span class="kw2">pages</span></li>
+          <li>Only the <strong>currently needed pages</strong> are in RAM; rest are on disk</li>
+          <li>Virtual memory works best in <strong>multiprogramming</strong> systems</li>
+        </ul>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> What is virtual memory? Why is it needed?</li>
+        </ul>
+        <div class="q-section-title q-4" style="margin-top:16px;">4-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> Explain virtual memory and TLB.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 7: PAGING
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s7">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>Paging</h2>
+      </div>
+
+      <div class="box box-def">
+        <div class="box-label">📖 Exam Definition</div>
+        <p><strong>Paging</strong> is a memory management technique where a process is divided into fixed-size units called <kw>pages</kw>, and physical memory is divided into fixed-size units called <kw>frames</kw>. Pages are loaded into frames when needed.</p>
+      </div>
+
+      <div class="box box-ana">
+        <div class="box-label">🍔 Analogy</div>
+        <p>Think of a book (process) divided into chapters (pages). A library (RAM) has slots (frames) of fixed size. You can place any chapter into any slot — they don't need to be on the same shelf! The librarian (OS) keeps a table of which chapter is in which slot.</p>
+      </div>
+
+      <div class="card">
+        <h3>🔑 Key Points of Paging</h3>
+        <ul>
+          <li>Process is divided into <span class="kw">pages</span> (virtual); RAM is divided into <span class="kw2">frames</span> (physical)</li>
+          <li>Page size = Frame size (always equal)</li>
+          <li>Pages can be stored at <strong>non-contiguous</strong> frames in memory</li>
+          <li>Only required pages are brought into main memory (<span class="kw">demand paging</span>)</li>
+          <li>OS maintains a <span class="kw">Page Table</span> to track page → frame mapping</li>
+          <li>MMU handles conversion of virtual (page) address to physical (frame) address</li>
+        </ul>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Page Table Structure</h3>
+
+      <div class="card">
+        <h3>📋 Page Table Entry Fields</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Bit/Field</th><th>Name</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="kw">Frame Number</span></td><td>Page Frame Number</td><td>Which physical frame holds this page</td></tr>
+              <tr><td><span class="kw2">P/A bit</span></td><td>Present/Absent</td><td>1 = page is in RAM; 0 = page is NOT in RAM (Page Fault!)</td></tr>
+              <tr><td><span class="kw3">Protection</span></td><td>Protection bits</td><td>0 = read/write; 1 = read only</td></tr>
+              <tr><td><span class="kw5">M</span></td><td>Modified (Dirty bit)</td><td>1 = page has been modified, must write back to disk</td></tr>
+              <tr><td><span class="kw4">R</span></td><td>Referenced bit</td><td>Set whenever page is accessed; helps page replacement</td></tr>
+              <tr><td><span class="kw">CD</span></td><td>Caching Disabled</td><td>Important for memory-mapped device registers</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Virtual Address → Physical Address Conversion</h3>
+
+      <div class="card">
+        <p>Virtual address is split into two parts:</p>
+        <ul>
+          <li><span class="kw">Virtual Page Number</span> (higher bits) — used to index into Page Table</li>
+          <li><span class="kw2">Offset</span> (lower bits) — byte position within that page</li>
+        </ul>
+        <h4>Steps:</h4>
+        <ol class="steps">
+          <li><p>CPU generates virtual address = (Page Number, Offset)</p></li>
+          <li><p>Page Number is used as index into Page Table</p></li>
+          <li><p>Check Present/Absent bit. If 0 → <span class="kw3">Page Fault</span></p></li>
+          <li><p>If 1 → get Frame Number from Page Table</p></li>
+          <li><p>Physical Address = Frame Number + Offset</p></li>
+        </ol>
+        <div class="box box-info" style="margin-top:12px;">
+          <div class="box-label">📐 Example</div>
+          <p>16-bit address, 4KB page size → upper 4 bits = page number (0-15), lower 12 bits = offset (0-4095).<br>
+          Incoming: 8196 → binary → Virtual page 2, offset 4 → Frame 6 (from page table) → Physical: 24580</p>
+        </div>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Demand Paging</h3>
+
+      <div class="card">
+        <h3>📦 Demand Paging</h3>
+        <p>Pages are brought into RAM <span class="kw">only when required</span> (demanded) by the CPU — not all at once.</p>
+        <h4>Page Fault Handling Steps:</h4>
+        <ol class="steps">
+          <li><p>CPU tries to access page → checks page table → P/A bit = 0 (<span class="kw3">Page Fault!</span>)</p></li>
+          <li><p>Trap is generated → control goes to OS</p></li>
+          <li><p>OS puts process in <strong>waiting/blocked state</strong></p></li>
+          <li><p>OS searches backing store (disk) for the page</p></li>
+          <li><p>OS loads the page from disk into a free frame in RAM</p></li>
+          <li><p>OS updates page table entry (P/A bit = 1, frame number filled)</p></li>
+          <li><p>Process resumes execution</p></li>
+        </ol>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">TLB — Translation Lookaside Buffer</h3>
+
+      <div class="box box-def">
+        <div class="box-label">📖 Problem: Why TLB is Needed</div>
+        <p>Without TLB, every memory access requires <strong>2 memory references</strong> (1 for page table + 1 for actual data) → performance halved! TLB solves this.</p>
+      </div>
+
+      <div class="card">
+        <h3>⚡ TLB (Translation Lookaside Buffer)</h3>
+        <p>A <span class="kw">hardware cache</span> (very fast) that stores recent page → frame mappings. Like a "quick-reference cheat sheet" for the MMU.</p>
+        <h4>TLB Hit (Page IS in TLB):</h4>
+        <ol class="steps">
+          <li><p>CPU generates virtual address</p></li>
+          <li><p>Check TLB → found!</p></li>
+          <li><p>Get frame number directly from TLB → fast!</p></li>
+        </ol>
+        <h4>TLB Miss (Page NOT in TLB):</h4>
+        <ol class="steps">
+          <li><p>CPU generates virtual address</p></li>
+          <li><p>Check TLB → not found</p></li>
+          <li><p>Go to Page Table in memory → get frame number</p></li>
+          <li><p>Update TLB with new entry (using FIFO/LRU if TLB full)</p></li>
+        </ol>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Solutions for Large Page Tables</h3>
+
+      <div class="compare">
+        <div class="compare-col left">
+          <h4>🏗️ Multilevel Page Table</h4>
+          <ul>
+            <li>Page table is split into multiple levels</li>
+            <li>E.g., 32-bit address → PT1 (10 bits) + PT2 (10 bits) + Offset (12 bits)</li>
+            <li>Saves memory — only needed page table parts are in RAM</li>
+          </ul>
+        </div>
+        <div class="compare-col right">
+          <h4>🔄 Inverted Page Table</h4>
+          <ul>
+            <li>One entry per frame (not per page)</li>
+            <li>Entry: Frame# | Page# | Process ID | Chain Pointer</li>
+            <li>Uses hash function to find frame</li>
+            <li>Saves memory for large address spaces</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="trick">
+        <div class="trick-label">🧠 Memory Trick</div>
+        <p><strong>Paging = "Divide the Book"</strong><br>
+        Page = chapter of your book (process)<br>
+        Frame = library shelf slot (RAM slot)<br>
+        Page Table = library catalogue<br>
+        TLB = your personal bookmark list (shortcuts!)<br>
+        Demand Paging = "fetch chapter only when you need to read it"</p>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> What is paging? What is a page fault?</li>
+          <li><span class="q-badge qb-3">3M</span> What is demand paging?</li>
+          <li><span class="q-badge qb-3">3M</span> Explain TLB.</li>
+          <li><span class="q-badge qb-3">3M</span> What is a page table? List its fields.</li>
+        </ul>
+        <div class="q-section-title q-4" style="margin-top:16px;">4-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> Explain paging mechanism with page table and MMU.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain virtual address to physical address conversion with example.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain TLB hit and miss with steps.</li>
+          <li><span class="q-badge qb-4">4M</span> Compare multilevel page table and inverted page table.</li>
+        </ul>
+        <div class="q-section-title q-7" style="margin-top:16px;">7-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-7">7M</span> What is paging? Explain paging mechanism in MMU with example.</li>
+          <li><span class="q-badge qb-7">7M</span> Explain demand paging and thrashing.</li>
+        </ul>
+      </div>
+
+      <div class="answer-7">
+        <div class="answer-7-header">📝 7-Mark Model Answer: Paging Mechanism</div>
+        <div class="answer-7-body">
+          <div class="answer-part">
+            <div class="answer-part-label">Introduction</div>
+            <p>Paging is a memory management technique that eliminates external fragmentation by dividing both the process and physical memory into fixed-size units. It allows non-contiguous memory allocation while giving the process a contiguous view.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Core Concept</div>
+            <ul>
+              <li>Process is divided into fixed-size <strong>pages</strong>; RAM is divided into equal-size <strong>frames</strong></li>
+              <li>Page size = Frame size (set by OS, typically 4KB)</li>
+              <li>OS maintains a <strong>Page Table</strong> for each process mapping pages to frames</li>
+              <li>Pages are loaded on demand (<strong>demand paging</strong>)</li>
+            </ul>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Address Translation by MMU</div>
+            <ul>
+              <li>Virtual address = (Virtual Page Number | Offset)</li>
+              <li>MMU uses VPN to index into Page Table → gets Frame Number</li>
+              <li>Physical Address = Frame Number + Offset</li>
+              <li>If Present/Absent bit = 0 → Page Fault → OS loads page from disk</li>
+            </ul>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Example (from slides)</div>
+            <p>16-bit virtual address space (0 to 64KB), page size = 4KB → 16 virtual pages. Physical RAM = 32KB → 8 frames. Virtual address 8196 → VPN=2, Offset=4 → Frame 6 → Physical address 24580.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Conclusion</div>
+            <p>Paging solves external fragmentation and allows efficient multiprogramming. Its main overhead is the extra memory reference for the page table, solved by the TLB hardware cache.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 8: PAGE REPLACEMENT ALGORITHMS
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s8">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <h2>Page Replacement Algorithms</h2>
+      </div>
+
+      <div class="box box-info">
+        <div class="box-label">ℹ️ Why Page Replacement?</div>
+        <p>When a page fault occurs and RAM is full, the OS must remove (replace) one existing page to bring in the new page. The algorithm it uses is the <kw>Page Replacement Algorithm</kw>.</p>
+      </div>
+
+      <!-- FIFO -->
+      <div class="card">
+        <h3>1️⃣ FIFO — First In First Out</h3>
+        <p>The <span class="kw">oldest page</span> (arrived first) is replaced. OS maintains a queue — newest at tail, oldest at head. On page fault, remove head, add new page at tail.</p>
+        <h4>Key Points:</h4>
+        <ul>
+          <li>Simplest algorithm</li>
+          <li>May replace frequently used old pages → bad performance</li>
+          <li>Suffers from <span class="kw3">Belady's Anomaly</span></li>
+        </ul>
+        <div class="box box-warn" style="margin-top:12px;">
+          <div class="box-label">⚠️ Belady's Anomaly</div>
+          <p>In FIFO, <strong>increasing the number of frames can INCREASE page faults</strong> (counterintuitive!). Does NOT occur in Optimal or LRU.</p>
+        </div>
+      </div>
+
+      <!-- OPTIMAL -->
+      <div class="card">
+        <h3>2️⃣ Optimal Page Replacement</h3>
+        <p>Replace the page that will <span class="kw">not be used for the longest time in the future</span>. Gives minimum possible page faults.</p>
+        <h4>Key Points:</h4>
+        <ul>
+          <li>Gives best possible results (minimum page faults)</li>
+          <li><span class="kw3">Unrealizable</span> in practice — OS cannot predict future page references</li>
+          <li>Used as a <strong>benchmark</strong> to compare other algorithms</li>
+          <li>Does NOT suffer from Belady's Anomaly</li>
+        </ul>
+      </div>
+
+      <!-- LRU -->
+      <div class="card">
+        <h3>3️⃣ LRU — Least Recently Used</h3>
+        <p>Replace the page that has <span class="kw">not been used for the longest time in the past</span>. Based on principle: recently used pages will likely be used again soon.</p>
+        <h4>Key Points:</h4>
+        <ul>
+          <li>Good approximation to Optimal</li>
+          <li>Requires maintaining a linked list sorted by last use → time-consuming</li>
+          <li>Does NOT suffer from Belady's Anomaly</li>
+          <li>Reference bits or stack can be used to implement</li>
+        </ul>
+      </div>
+
+      <!-- NRU -->
+      <div class="card">
+        <h3>4️⃣ NRU — Not Recently Used</h3>
+        <p>Uses <span class="kw">R (Referenced)</span> and <span class="kw">M (Modified)</span> bits to classify pages into 4 classes. Replaces a random page from the <strong>lowest numbered non-empty class</strong>.</p>
+        <h4>4 Classes (memorize this!):</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Class</th><th>R</th><th>M</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><span class="kw4">0 (Best to replace)</span></td><td>0</td><td>0</td><td>Not referenced, not modified</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>Not referenced, modified</td></tr>
+              <tr><td>2</td><td>1</td><td>0</td><td>Referenced, not modified</td></tr>
+              <tr><td><span class="kw3">3 (Worst to replace)</span></td><td>1</td><td>1</td><td>Referenced, modified</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECOND CHANCE -->
+      <div class="card">
+        <h3>5️⃣ Second Chance Algorithm</h3>
+        <p>Modified FIFO. Before evicting the oldest page, check its <span class="kw">R bit</span>. If R=0 → evict it. If R=1 → clear R, move to back of queue (give it a "second chance"), check next.</p>
+        <h4>Special Case:</h4>
+        <ul>
+          <li>If ALL pages have R=1 → all get their R cleared → degenerates to FIFO</li>
+        </ul>
+      </div>
+
+      <!-- CLOCK -->
+      <div class="card">
+        <h3>6️⃣ Clock Algorithm</h3>
+        <p>Improvement over Second Chance. All page frames arranged in a <span class="kw">circular list (clock)</span>. A "hand" (pointer) sweeps around. If R=0 → evict. If R=1 → clear R, advance hand.</p>
+        <h4>Advantage:</h4>
+        <ul><li>More efficient than Second Chance (no list reshuffling)</li></ul>
+      </div>
+
+      <div class="trick">
+        <div class="trick-label">🧠 Memory Trick — Page Faults Comparison</div>
+        <p><strong>Optimal &lt; LRU &lt; FIFO</strong> (in terms of page faults, fewer = better)<br>
+        <em>"Optimal Lazy Fox"</em> — Optimal is best (fewest faults), FIFO is worst.<br>
+        <strong>Belady's Anomaly</strong> = "More frames, more faults" — only in <strong>FIFO</strong>, not LRU or Optimal.</p>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">FIFO Worked Example</h3>
+      <p style="color:var(--text-muted)">Reference string: <code>7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1</code> | 3 Frames | <strong>15 Page Faults</strong></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Ref</th><th>7</th><th>0</th><th>1</th><th>2</th><th>0</th><th>3</th><th>0</th><th>4</th><th>2</th><th>3</th><th>0</th><th>3</th><th>2</th><th>1</th><th>2</th><th>0</th><th>1</th><th>7</th><th>0</th><th>1</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>F1</td><td>7</td><td>7</td><td>7</td><td>2</td><td>2</td><td>2</td><td>2</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>7</td><td>7</td></tr>
+            <tr><td>F2</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+            <tr><td>F3</td><td>-</td><td>-</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+            <tr style="background:#ff658412;"><td><strong>Fault?</strong></td>
+              <td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">LRU Worked Example</h3>
+      <p style="color:var(--text-muted)">Same reference string | 3 Frames | <strong>12 Page Faults</strong></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Ref</th><th>7</th><th>0</th><th>1</th><th>2</th><th>0</th><th>3</th><th>0</th><th>4</th><th>2</th><th>3</th><th>0</th><th>3</th><th>2</th><th>1</th><th>2</th><th>0</th><th>1</th><th>7</th><th>0</th><th>1</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>F1</td><td>7</td><td>7</td><td>7</td><td>2</td><td>2</td><td>2</td><td>2</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>F2</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>F3</td><td>-</td><td>-</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>7</td><td>7</td><td>7</td></tr>
+            <tr style="background:#ff658412;"><td><strong>Fault?</strong></td>
+              <td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-hit">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Optimal Worked Example</h3>
+      <p style="color:var(--text-muted)">Reference: <code>7,0,1,2,0,3,0,4,2,3,0,3,2,0,2,0,1,7,0,1</code> | 3 Frames | <strong>9 Page Faults</strong></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Ref</th><th>7</th><th>0</th><th>1</th><th>2</th><th>0</th><th>3</th><th>0</th><th>4</th><th>2</th><th>3</th><th>0</th><th>3</th><th>2</th><th>0</th><th>2</th><th>0</th><th>1</th><th>7</th><th>0</th><th>1</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>F1</td><td>7</td><td>7</td><td>7</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>F2</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>F3</td><td>-</td><td>-</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>7</td><td>7</td><td>7</td></tr>
+            <tr style="background:#ff658412;"><td><strong>Fault?</strong></td>
+              <td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-hit">-</td><td class="pf-hit">-</td><td class="pf-hit">-</td><td class="pf-hit">-</td><td class="pf-fault">F</td><td class="pf-fault">F</td><td class="pf-hit">-</td><td class="pf-hit">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box box-tip">
+        <div class="box-label">💡 Quick Comparison</div>
+        <ul>
+          <li>FIFO = 15 page faults | LRU = 12 page faults | Optimal = 9 page faults</li>
+          <li>Optimal is always best but unrealizable; LRU is the best practical algorithm</li>
+        </ul>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> What is Belady's Anomaly? Explain with example.</li>
+          <li><span class="q-badge qb-3">3M</span> Explain NRU algorithm and its 4 classes.</li>
+          <li><span class="q-badge qb-3">3M</span> Explain Second Chance page replacement.</li>
+        </ul>
+        <div class="q-section-title q-4" style="margin-top:16px;">4-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> Compare FIFO, LRU, and Optimal page replacement algorithms.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain Clock page replacement algorithm.</li>
+        </ul>
+        <div class="q-section-title q-7" style="margin-top:16px;">7-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-7">7M</span> List different page replacement algorithms. Discuss in terms of page faults. (70120304230321201701, 3 frames, FIFO/LRU/Optimal)</li>
+          <li><span class="q-badge qb-7">7M</span> What is Belady's Anomaly? Explain with reference string 1,2,3,4,1,2,5,1,2,3,4,5 using FIFO with 3 and 4 frames.</li>
+        </ul>
+      </div>
+
+      <div class="answer-7">
+        <div class="answer-7-header">📝 7-Mark Model Answer: Page Replacement Algorithms</div>
+        <div class="answer-7-body">
+          <div class="answer-part">
+            <div class="answer-part-label">Introduction</div>
+            <p>When a page fault occurs and RAM is full, the OS must choose a page to evict. The algorithm that decides which page to replace is called a page replacement algorithm. The goal is to minimize page faults.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">FIFO (First In First Out)</div>
+            <p>Replaces the page that has been in memory the longest. OS maintains a queue. Simple but not always efficient — may remove frequently used pages. Suffers from Belady's Anomaly.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Optimal</div>
+            <p>Replaces the page that will not be used for the longest future time. Gives minimum page faults but is unrealizable because the OS cannot know future references. Used as a benchmark.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">LRU (Least Recently Used)</div>
+            <p>Replaces the page not used for the longest time in the past. Good approximation to Optimal. Requires a linked list sorted by usage time — updated on every access. Does NOT suffer from Belady's Anomaly.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">NRU (Not Recently Used)</div>
+            <p>Uses R and M bits to categorize pages into 4 classes (0-3). Evicts a random page from the lowest non-empty class. Simple approximation with low overhead.</p>
+          </div>
+          <div class="answer-part">
+            <div class="answer-part-label">Conclusion</div>
+            <p>Optimal gives fewest faults but is unrealizable. LRU is the best practical algorithm. FIFO is the simplest but worst performer. Page replacement is crucial for efficient virtual memory management.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 9: SEGMENTATION
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="s9">
+      <div class="section-header">
+        <div class="section-num">9</div>
+        <h2>Segmentation</h2>
+      </div>
+
+      <div class="box box-def">
+        <div class="box-label">📖 Exam Definition</div>
+        <p><strong>Segmentation</strong> is a memory management technique where each process is divided into <kw>variable-length segments</kw> (unlike paging which uses fixed-size pages). Each segment represents a logical unit: main function, subroutines, data structures, etc.</p>
+      </div>
+
+      <div class="box box-ana">
+        <div class="box-label">🍔 Analogy</div>
+        <p>If Paging = cutting a book into equal-sized chapters, then Segmentation = cutting a book into meaningful sections (Introduction, Chapter 1, Bibliography) — each a different size but logically meaningful.</p>
+      </div>
+
+      <div class="card">
+        <h3>🔑 Key Points</h3>
+        <ul>
+          <li>Each segment has a different size (variable-length)</li>
+          <li>Segments are loaded into <strong>non-contiguous memory</strong> (each segment is contiguous internally)</li>
+          <li>OS maintains a <span class="kw">Segment Map Table</span> per process</li>
+          <li>Segment Map Table has: Segment No, Size, Memory Start Address</li>
+          <li>A memory reference = Segment Number + Offset within segment</li>
+          <li>Different segments can be <strong>shared</strong> between processes</li>
+        </ul>
+      </div>
+
+      <h3 style="color:var(--accent2);margin:20px 0 12px;">Paging vs Segmentation</h3>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Paging</th><th>Segmentation</th></tr></thead>
+          <tbody>
+            <tr><td>Unit size</td><td>Fixed (pages)</td><td>Variable (segments)</td></tr>
+            <tr><td>Purpose</td><td>Large address space without more RAM</td><td>Logical division + sharing + protection</td></tr>
+            <tr><td>Programmer awareness</td><td>Transparent (programmer doesn't know)</td><td>Programmer is aware</td></tr>
+            <tr><td>Procedure/data separation</td><td>Not possible</td><td>Possible — separate protection</td></tr>
+            <tr><td>Procedure sharing</td><td>Not available</td><td>Available</td></tr>
+            <tr><td>Recompilation on change</td><td>Must recompile entire program</td><td>Only affected segment recompiled</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="trick">
+        <div class="trick-label">🧠 Memory Trick</div>
+        <p><strong>Paging = pages in a dictionary</strong> (all same size, you don't care about content boundaries)<br>
+        <strong>Segmentation = sections in a textbook</strong> (Introduction, Chapters, Appendix — different sizes, logically meaningful)<br><br>
+        Key difference: Paging is invisible to the programmer; Segmentation is visible.</p>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> What is segmentation? What is a segment map table?</li>
+        </ul>
+        <div class="q-section-title q-4" style="margin-top:16px;">4-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> Compare paging and segmentation.</li>
+        </ul>
+        <div class="q-section-title q-7" style="margin-top:16px;">7-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-7">7M</span> Explain segmentation. Compare paging and segmentation in detail.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         ALL EXAM QUESTIONS
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="questions">
+      <div class="section-header">
+        <div class="section-num">Q</div>
+        <h2>All Likely Exam Questions</h2>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-3">3-Mark Questions</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-3">3M</span> Differentiate between RAM and ROM.</li>
+          <li><span class="q-badge qb-3">3M</span> What is BIOS? What type of memory stores BIOS?</li>
+          <li><span class="q-badge qb-3">3M</span> What is memory abstraction? Why is it needed?</li>
+          <li><span class="q-badge qb-3">3M</span> What is swapping?</li>
+          <li><span class="q-badge qb-3">3M</span> What is memory compaction?</li>
+          <li><span class="q-badge qb-3">3M</span> Differentiate logical address and physical address.</li>
+          <li><span class="q-badge qb-3">3M</span> What is dynamic relocation?</li>
+          <li><span class="q-badge qb-3">3M</span> Explain bitmap method of free memory management.</li>
+          <li><span class="q-badge qb-3">3M</span> What is paging? What is a page fault?</li>
+          <li><span class="q-badge qb-3">3M</span> What is demand paging?</li>
+          <li><span class="q-badge qb-3">3M</span> Explain TLB.</li>
+          <li><span class="q-badge qb-3">3M</span> What is virtual memory?</li>
+          <li><span class="q-badge qb-3">3M</span> Explain NRU and its 4 classes.</li>
+          <li><span class="q-badge qb-3">3M</span> What is Belady's Anomaly?</li>
+          <li><span class="q-badge qb-3">3M</span> What is segmentation?</li>
+        </ul>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-4">4-Mark Questions (with internal choice)</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-4">4M</span> Explain multiprogramming with fixed partitions OR dynamic partitions.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain swapping and fragmentation in detail.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain logical vs physical address with MMU.</li>
+          <li><span class="q-badge qb-4">4M</span> How can free space be managed by OS? Explain linked list method.</li>
+          <li><span class="q-badge qb-4">4M</span> Compare First Fit, Best Fit, Worst Fit algorithms OR Explain with example.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain paging mechanism OR Explain virtual address to physical address conversion.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain TLB hit and miss with steps OR Explain virtual memory and TLB.</li>
+          <li><span class="q-badge qb-4">4M</span> Compare multilevel page table and inverted page table.</li>
+          <li><span class="q-badge qb-4">4M</span> Compare FIFO, LRU, and Optimal page replacement.</li>
+          <li><span class="q-badge qb-4">4M</span> Explain Clock algorithm OR Second Chance algorithm.</li>
+          <li><span class="q-badge qb-4">4M</span> Compare paging and segmentation.</li>
+        </ul>
+      </div>
+
+      <div class="q-section">
+        <div class="q-section-title q-7">7-Mark Questions (with internal choice)</div>
+        <ul class="q-list">
+          <li><span class="q-badge qb-7">7M</span> Explain multiprogramming with fixed partitions in detail.</li>
+          <li><span class="q-badge qb-7">7M</span> Explain logical and physical address mapping with role of MMU.</li>
+          <li><span class="q-badge qb-7">7M</span> What is paging? Explain paging mechanism in MMU with example.</li>
+          <li><span class="q-badge qb-7">7M</span> Explain demand paging and thrashing.</li>
+          <li><span class="q-badge qb-7">7M</span> List different page replacement algorithms. Discuss in terms of page faults.</li>
+          <li><span class="q-badge qb-7">7M</span> What is Belady's Anomaly? Explain with reference string 1,2,3,4,1,2,5,1,2,3,4,5 using FIFO with 3 and 4 frames.</li>
+          <li><span class="q-badge qb-7">7M</span> Given partitions: 300KB, 600KB, 350KB, 200KB, 750KB, 125KB — apply First Fit, Best Fit, Worst Fit for processes 115KB, 500KB, 358KB, 200KB, 375KB. Which is most efficient?</li>
+          <li><span class="q-badge qb-7">7M</span> Consider reference string 0,2,1,6,4,0,1,0,3,1,2,1 with 4 frames. Calculate page faults for FIFO and Optimal.</li>
+          <li><span class="q-badge qb-7">7M</span> Explain segmentation and compare with paging.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         QUICK REVISION SECTION
+    ══════════════════════════════════════════════════ -->
+    <section class="section" id="revision">
+      <div class="section-header">
+        <div class="section-num">R</div>
+        <h2>⚡ Quick Revision Section</h2>
+      </div>
+
+      <div class="box box-warn">
+        <div class="box-label">🔥 Most Important Keywords — Highlight These!</div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:var(--accent);color:var(--accent);">RAM / ROM / BIOS</span>
+          <span class="tag" style="border-color:var(--accent2);color:var(--accent2);">Memory Abstraction</span>
+          <span class="tag" style="border-color:var(--accent3);color:var(--accent3);">Swapping</span>
+          <span class="tag" style="border-color:var(--accent4);color:var(--accent4);">Logical Address</span>
+          <span class="tag" style="border-color:var(--accent5);color:var(--accent5);">Physical Address</span>
+          <span class="tag" style="border-color:var(--accent);color:var(--accent);">MMU</span>
+          <span class="tag" style="border-color:var(--accent2);color:var(--accent2);">Base Register</span>
+          <span class="tag" style="border-color:var(--accent3);color:var(--accent3);">Limit Register</span>
+          <span class="tag" style="border-color:var(--accent4);color:var(--accent4);">Bitmap / Linked List</span>
+          <span class="tag" style="border-color:var(--accent5);color:var(--accent5);">First/Best/Worst Fit</span>
+          <span class="tag" style="border-color:var(--accent);color:var(--accent);">Virtual Memory</span>
+          <span class="tag" style="border-color:var(--accent2);color:var(--accent2);">Page / Frame</span>
+          <span class="tag" style="border-color:var(--accent3);color:var(--accent3);">Page Table</span>
+          <span class="tag" style="border-color:var(--accent4);color:var(--accent4);">TLB</span>
+          <span class="tag" style="border-color:var(--accent5);color:var(--accent5);">Page Fault</span>
+          <span class="tag" style="border-color:var(--accent);color:var(--accent);">Demand Paging</span>
+          <span class="tag" style="border-color:var(--accent2);color:var(--accent2);">FIFO/LRU/Optimal</span>
+          <span class="tag" style="border-color:var(--accent3);color:var(--accent3);">Belady's Anomaly</span>
+          <span class="tag" style="border-color:var(--accent4);color:var(--accent4);">NRU (R & M bits)</span>
+          <span class="tag" style="border-color:var(--accent5);color:var(--accent5);">Segmentation</span>
+          <span class="tag" style="border-color:var(--accent);color:var(--accent);">Segment Map Table</span>
+          <span class="tag" style="border-color:var(--accent2);color:var(--accent2);">Multilevel/Inverted Page Table</span>
+        </div>
+      </div>
+
+      <div class="revision-grid">
+        <div class="rev-card">
+          <h4>🧠 Memory Types</h4>
+          <ul>
+            <li>RAM = volatile, fast</li>
+            <li>ROM = non-volatile, permanent</li>
+            <li>PROM = write once (CD-R)</li>
+            <li>EPROM = UV light erase (CD-RW)</li>
+            <li>EEPROM = electrical erase (Pendrive)</li>
+            <li>BIOS = stored in ROM/EEPROM</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>📦 Partitioning</h4>
+          <ul>
+            <li>Fixed = equal/unequal partition sizes</li>
+            <li>Dynamic = exact size allocation</li>
+            <li>Fixed → Internal Fragmentation</li>
+            <li>Dynamic → External Fragmentation</li>
+            <li>Compaction = merging holes</li>
+            <li>Swapping = disk ↔ RAM exchange</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>📍 Address Types</h4>
+          <ul>
+            <li>Logical = CPU generated, virtual</li>
+            <li>Physical = actual RAM location</li>
+            <li>MMU = translates L → P</li>
+            <li>Base register = process start addr</li>
+            <li>Limit register = process size</li>
+            <li>Physical = Logical + Base</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>🗺️ Free Memory Tracking</h4>
+          <ul>
+            <li>Bitmap: 0=free, 1=used per unit</li>
+            <li>Linked list: H (hole) or P (process)</li>
+            <li>List entry: type | start | length | ptr</li>
+            <li>On terminate: adjacent holes merge</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>🏠 Allocation Algorithms</h4>
+          <ul>
+            <li>First Fit = fastest, search from start</li>
+            <li>Next Fit = continue from last spot</li>
+            <li>Best Fit = smallest sufficient hole</li>
+            <li>Worst Fit = largest hole</li>
+            <li>Best Fit = best utilization overall</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>📄 Paging</h4>
+          <ul>
+            <li>Process → pages; RAM → frames</li>
+            <li>Page size = Frame size</li>
+            <li>Page Table maps pages → frames</li>
+            <li>P/A bit: 0=page fault, 1=present</li>
+            <li>Dirty bit (M): page modified</li>
+            <li>R bit: page recently referenced</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>⚡ TLB</h4>
+          <ul>
+            <li>Hardware cache for page table</li>
+            <li>TLB Hit = fast (1 reference)</li>
+            <li>TLB Miss = slow (2 references)</li>
+            <li>If TLB full: FIFO/LRU replacement</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>🔄 Page Replacement</h4>
+          <ul>
+            <li>FIFO = oldest page out, 15 faults*</li>
+            <li>Optimal = furthest future use, 9 faults*</li>
+            <li>LRU = least recently used, 12 faults*</li>
+            <li>NRU = lowest R+M class evicted</li>
+            <li>2nd Chance = check R bit before FIFO</li>
+            <li>Clock = circular 2nd chance</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>🚨 Belady's Anomaly</h4>
+          <ul>
+            <li>More frames → more page faults in FIFO</li>
+            <li>Counterintuitive behavior!</li>
+            <li>Does NOT occur in LRU or Optimal</li>
+            <li>Ref: 1,2,3,4,1,2,5,1,2,3,4,5</li>
+            <li>3 frames: 9 faults; 4 frames: 10 faults</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>📐 Segmentation</h4>
+          <ul>
+            <li>Variable-size segments (unlike pages)</li>
+            <li>Each segment = logical unit</li>
+            <li>Segment Map Table: Seg#, Size, Addr</li>
+            <li>Programmer is aware of segments</li>
+            <li>Allows sharing between processes</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>⚔️ Paging vs Segmentation</h4>
+          <ul>
+            <li>Paging = fixed size; Seg = variable size</li>
+            <li>Paging = hidden from programmer; Seg = visible</li>
+            <li>Paging = no sharing; Seg = sharing allowed</li>
+            <li>Paging = no separation of code/data; Seg = yes</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>🔢 NRU Classes (must know!)</h4>
+          <ul>
+            <li>Class 0: R=0, M=0 → Replace first!</li>
+            <li>Class 1: R=0, M=1</li>
+            <li>Class 2: R=1, M=0</li>
+            <li>Class 3: R=1, M=1 → Replace last</li>
+            <li>Remove from lowest non-empty class</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box box-tip" style="margin-top:30px;">
+        <div class="box-label">🎯 Last-Minute Tips for Tomorrow's Exam</div>
+        <ul>
+          <li><strong>For 3-mark definitions:</strong> Write definition + 2-3 key points</li>
+          <li><strong>For 4-mark answers:</strong> Definition + explanation + small diagram/table + example</li>
+          <li><strong>For 7-mark answers:</strong> Intro + detailed explanation + diagram + example + conclusion</li>
+          <li><strong>Always mention:</strong> FIFO faults(15) &gt; LRU faults(12) &gt; Optimal faults(9)</li>
+          <li><strong>Remember:</strong> Belady's Anomaly = FIFO only! More frames → more faults</li>
+          <li><strong>Page fault steps:</strong> Trap → OS → Blocked → Find in disk → Load → Update table → Resume</li>
+          <li><strong>Physical = Logical + Base Register</strong> — write this formula in every address question</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- BACK TO TOP -->
+<a href="#top" class="back-top" title="Back to top">↑</a>
+
+</body>
+</html>

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATCC Unit 1 – Last Hour Revision Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --accent: #7c3aed;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #7c3aed 60%, #2563eb 100%);
+    color: white;
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 8px; position: relative; }
+  .hero p  { font-size: 1.05rem; opacity: 0.85; position: relative; }
+  .hero-meta { margin-top: 20px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .hero-meta span {
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* TOC */
+  .toc-wrapper { background: white; border-bottom: 2px solid var(--border); padding: 24px 32px; }
+  .toc-wrapper h2 { font-size: 1rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; }
+  .toc a {
+    text-decoration: none;
+    background: var(--bg);
+    color: var(--primary-dark);
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .toc a:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  /* SECTION HEADERS */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin: 40px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary);
+  }
+  .section-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+
+  .subsection { font-size: 1.1rem; font-weight: 700; color: var(--accent); margin: 22px 0 10px; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 4px solid;
+    display: flex;
+    gap: 12px;
+  }
+  .callout-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-body strong { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+  .callout-body p, .callout-body ul { font-size: 0.88rem; }
+  .callout.info    { background: #eff6ff; border-color: var(--primary); color: #1e3a8a; }
+  .callout.success { background: #ecfdf5; border-color: var(--success); color: #064e3b; }
+  .callout.warning { background: #fffbeb; border-color: var(--warning); color: #78350f; }
+  .callout.danger  { background: #fef2f2; border-color: var(--danger); color: #7f1d1d; }
+  .callout.purple  { background: #f5f3ff; border-color: var(--accent); color: #3b0764; }
+
+  /* DEFINITION */
+  .def-box {
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 12px 0;
+  }
+  .def-term { font-weight: 700; color: var(--primary-dark); font-size: 1rem; margin-bottom: 4px; }
+  .def-body { font-size: 0.9rem; }
+
+  /* BULLETS */
+  ul.points { padding-left: 0; list-style: none; }
+  ul.points li { padding: 5px 0 5px 24px; position: relative; font-size: 0.92rem; }
+  ul.points li::before { content: '▸'; position: absolute; left: 0; color: var(--primary); font-size: 0.85rem; top: 6px; }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { background: linear-gradient(135deg, var(--primary-dark), var(--accent)); color: white; padding: 11px 14px; text-align: left; font-weight: 600; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr:hover td { background: #eff6ff; }
+
+  /* CODE / FORMULA */
+  .code-block {
+    background: var(--code-bg);
+    color: #e2e8f0;
+    font-family: 'Fira Code', monospace;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    margin: 12px 0;
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+  .code-block .comment { color: #94a3b8; }
+  .code-block .highlight { color: #fbbf24; font-weight: 600; }
+  .code-block .keyword { color: #818cf8; }
+  .code-block .op { color: #34d399; }
+
+  code {
+    background: #e0e7ff;
+    color: var(--primary-dark);
+    font-family: 'Fira Code', monospace;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.85em;
+  }
+
+  /* PHASE FLOW */
+  .phase-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 16px 0;
+  }
+  .phase-item {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .phase-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    flex-shrink: 0;
+  }
+  .phase-dot {
+    width: 18px; height: 18px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--primary);
+    flex-shrink: 0;
+    margin-top: 18px;
+  }
+  .phase-line { width: 2px; background: #c7d2fe; flex: 1; }
+  .phase-card {
+    flex: 1;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 6px 0 6px 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: transform 0.15s;
+  }
+  .phase-card:hover { transform: translateX(4px); border-color: var(--primary); }
+  .phase-card .phase-name { font-weight: 700; color: var(--primary-dark); font-size: 0.95rem; }
+  .phase-card .phase-desc { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+  .phase-card .phase-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 5px;
+  }
+  .badge-analysis { background: #dbeafe; color: #1e40af; }
+  .badge-synthesis { background: #d1fae5; color: #065f46; }
+
+  /* TOKEN TABLE */
+  .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+  .token-chip {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .token-chip .t-type { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .token-chip .t-val { font-weight: 700; font-size: 1rem; color: var(--primary-dark); margin-top: 4px; font-family: 'Fira Code', monospace; }
+
+  /* REGEX TABLE */
+  .regex-row { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); align-items: center; font-size: 0.88rem; }
+  .regex-row:last-child { border-bottom: none; }
+  .regex-exp { font-family: 'Fira Code', monospace; background: #1e293b; color: #34d399; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; }
+
+  /* BADGE */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-purple { background: #ede9fe; color: #6d28d9; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-orange { background: #ffedd5; color: #c2410c; }
+
+  /* HIGHLIGHT TERM */
+  .hl { font-weight: 700; color: var(--primary); }
+  .hl-orange { font-weight: 700; color: var(--warning); }
+  .hl-purple { font-weight: 700; color: var(--accent); }
+  .hl-green  { font-weight: 700; color: var(--success); }
+
+  /* QUICK REVISION */
+  .qr-section {
+    background: linear-gradient(135deg, #1e40af, #7c3aed);
+    color: white;
+    border-radius: 16px;
+    padding: 30px 28px;
+    margin-top: 40px;
+  }
+  .qr-section h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; }
+  .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .qr-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .qr-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+  .qr-card ul { padding-left: 16px; font-size: 0.83rem; opacity: 0.92; }
+  .qr-card li { margin-bottom: 4px; }
+
+  /* EXAM Q */
+  .exam-section { background: white; border-radius: 16px; border: 2px solid var(--danger); padding: 28px; margin-top: 20px; }
+  .exam-section h2 { color: var(--danger); font-size: 1.4rem; font-weight: 800; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .exam-q { padding: 12px 16px; margin-bottom: 10px; border-radius: 10px; background: #fff5f5; border-left: 3px solid var(--danger); font-size: 0.9rem; }
+  .exam-q .marks { float: right; background: var(--danger); color: white; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+
+  /* COMPARISON */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+  .compare-col { border-radius: 12px; padding: 16px; }
+  .compare-col.left { background: #eff6ff; border: 1px solid #93c5fd; }
+  .compare-col.right { background: #f0fdf4; border: 1px solid #86efac; }
+  .compare-col h3 { font-weight: 700; font-size: 0.95rem; margin-bottom: 10px; }
+  .compare-col.left h3 { color: var(--primary-dark); }
+  .compare-col.right h3 { color: var(--success); }
+  @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+
+  /* SCROLL TOP */
+  .scroll-top { position: fixed; bottom: 24px; right: 24px; background: var(--primary); color: white; border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 12px rgba(37,99,235,0.4); display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⏱️ Last-Hour Revision Guide</div>
+  <h1>Automata Theory & Compiler Construction</h1>
+  <p>Unit 1 — Introduction to Compiler, Regular Languages & Lexical Analysis &nbsp;|&nbsp; DU #2501CS602</p>
+  <div class="hero-meta">
+    <span>📚 10 Topics</span>
+    <span>🔍 Lexical Analysis</span>
+    <span>🤖 Finite Automata</span>
+    <span>🔄 NFA ↔ DFA</span>
+    <span>⚡ DFA Minimization</span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc-wrapper">
+  <h2>📌 Jump to Section</h2>
+  <div class="toc">
+    <a href="#translators">Translators</a>
+    <a href="#phases">Phases of Compiler</a>
+    <a href="#lexical">Lexical Analysis</a>
+    <a href="#token">Token / Pattern / Lexeme</a>
+    <a href="#regex">Regular Expressions</a>
+    <a href="#fa">Finite Automata</a>
+    <a href="#thompson">RE → NFA (Thompson's)</a>
+    <a href="#nfadfa">NFA → DFA (Subset)</a>
+    <a href="#minimize">DFA Minimization</a>
+    <a href="#pumping">Pumping Lemma</a>
+    <a href="#qr">Quick Revision</a>
+    <a href="#exam">Exam Questions</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- =============================== -->
+  <!-- 1. TRANSLATION PROCESS          -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="translators"><span class="section-icon">🔄</span> Translation Process & Types of Translators</h2>
+
+  <div class="def-box">
+    <div class="def-term">🔁 Translator</div>
+    <div class="def-body">A translator is a program that takes one form of a program as input and converts it into another form. It may also report errors found during translation.</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="subsection">🖥️ Compiler</div>
+      <ul class="points">
+        <li>Reads an <span class="hl">entire source program</span> written in a high-level language</li>
+        <li>Translates it into an equivalent <span class="hl">target program</span> (usually machine code)</li>
+        <li>Error messages are displayed <strong>after entire program is scanned</strong></li>
+        <li>Generates <strong>intermediate code</strong></li>
+        <li><strong>Example:</strong> C compiler (gcc)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="subsection">🔁 Interpreter</div>
+      <ul class="points">
+        <li>Translates and executes source code <span class="hl">line by line</span></li>
+        <li>Error is shown immediately for each interpreted statement</li>
+        <li>Does <strong>not</strong> generate intermediate code</li>
+        <li>Lower memory requirement</li>
+        <li><strong>Examples:</strong> Python, Ruby, Basic</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="subsection">⚙️ Assembler</div>
+      <ul class="points">
+        <li>Takes <span class="hl">assembly language</span> (low-level) as input</li>
+        <li>Generates <span class="hl">machine code</span> (binary) as output</li>
+        <li>Example: Converting <code>MOV id3, R1</code> → binary <code>0000 1100 0010</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsection">⚖️ Compiler vs Interpreter — Key Differences</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Aspect</th><th>Compiler</th><th>Interpreter</th></tr>
+      <tr><td>Translation</td><td>Entire program at once</td><td>One statement at a time</td></tr>
+      <tr><td>Intermediate Code</td><td>✅ Generates</td><td>❌ Does not generate</td></tr>
+      <tr><td>Error Display</td><td>After entire scan</td><td>After each statement</td></tr>
+      <tr><td>Memory</td><td>More required</td><td>Less required</td></tr>
+      <tr><td>Speed</td><td>Faster execution</td><td>Slower (re-interpreted each run)</td></tr>
+      <tr><td>Examples</td><td>C, C++, Java</td><td>Python, Ruby, Basic</td></tr>
+    </table>
+  </div>
+
+  <!-- =============================== -->
+  <!-- 2. PHASES OF COMPILER           -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="phases"><span class="section-icon">🏗️</span> Analysis-Synthesis Model & Phases of Compiler</h2>
+
+  <div class="callout info">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>Two-Part Model</strong>
+      <p>Compilation is divided into <strong>Analysis Phase</strong> (front-end, breaks down source) and <strong>Synthesis Phase</strong> (back-end, builds target program from intermediate representation).</p>
+    </div>
+  </div>
+
+  <div class="phase-flow">
+    <div class="phase-item">
+      <div class="phase-connector"><div class="phase-dot"></div><div class="phase-line"></div></div>
+      <div class="phase-card">
+        <span class="phase-badge badge-analysis">Analysis Phase</span>
+        <div class="phase-name">1. Lexical Analysis (Scanner)</div>
+        <div class="phase-desc">Reads characters → groups into <strong>tokens</strong>. Strips whitespace & comments. E.g., <code>position = initial + rate * 60</code> → 7 tokens.</div>
+      </div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-connector"><div class="phase-dot"></div><div class="phase-line"></div></div>
+      <div class="phase-card">
+        <span class="phase-badge badge-analysis">Analysis Phase</span>
+        <div class="phase-name">2. Syntax Analysis (Parser)</div>
+        <div class="phase-desc">Checks grammar rules → builds a <strong>Parse Tree</strong>. Also called Hierarchical Analysis. Reports syntax errors.</div>
+      </div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-connector"><div class="phase-dot"></div><div class="phase-line"></div></div>
+      <div class="phase-card">
+        <span class="phase-badge badge-analysis">Analysis Phase</span>
+        <div class="phase-name">3. Semantic Analysis</div>
+        <div class="phase-desc">Determines <em>meaning</em>. Checks type compatibility, scope, matching parentheses/if-else. Inserts type conversions (e.g., int → real).</div>
+      </div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-connector"><div class="phase-dot"></div><div class="phase-line"></div></div>
+      <div class="phase-card">
+        <span class="phase-badge badge-synthesis">Synthesis Phase</span>
+        <div class="phase-name">4. Intermediate Code Generation</div>
+        <div class="phase-desc">Produces <strong>Three-Address Code</strong> — each instruction has at most 3 operands. Easy to produce & easy to translate to target. E.g., <code>t1 = inttoreal(60)</code></div>
+      </div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-connector"><div class="phase-dot"></div><div class="phase-line"></div></div>
+      <div class="phase-card">
+        <span class="phase-badge badge-synthesis">Synthesis Phase</span>
+        <div class="phase-name">5. Code Optimization</div>
+        <div class="phase-desc">Improves intermediate code for <strong>faster execution</strong> or <strong>less memory</strong>. E.g., eliminates redundant temporaries, constant folding.</div>
+      </div>
+    </div>
+    <div class="phase-item">
+      <div class="phase-connector"><div class="phase-dot"></div></div>
+      <div class="phase-card">
+        <span class="phase-badge badge-synthesis">Synthesis Phase</span>
+        <div class="phase-name">6. Code Generation</div>
+        <div class="phase-desc">Translates optimized intermediate code into <strong>machine instructions</strong>. E.g., <code>MOV id3, R2 / MUL #60.0, R2</code>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-icon">📝</div>
+    <div class="callout-body">
+      <strong>Worked Example: <code>position = initial + rate * 60</code></strong>
+      <p><strong>Lexical:</strong> id1 = id2 + id3 * 60 (7 tokens)<br>
+      <strong>Syntax:</strong> Parse tree with = at root<br>
+      <strong>Semantic:</strong> 60 (int) gets converted → 60.0 (real)<br>
+      <strong>3-Address Code:</strong> t1=inttoreal(60), t2=id3*t1, t3=id2+t2, id1=t3<br>
+      <strong>Optimized:</strong> t1=id3*60.0, id1=id2+t1<br>
+      <strong>Machine Code:</strong> MOV id3,R2 / MUL #60.0,R2 / MOV id2,R1 / ADD R2,R1 / MOV R1,id1</p>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- 3. LEXICAL ANALYSIS             -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="lexical"><span class="section-icon">🔍</span> Lexical Analysis (Scanner)</h2>
+
+  <div class="def-box">
+    <div class="def-term">📖 Definition</div>
+    <div class="def-body">Lexical Analysis is the <strong>first phase</strong> of the compiler, also called <em>linear analysis</em> or <em>scanning</em>. It converts the high-level source program into a sequence of <strong>tokens</strong>.</div>
+  </div>
+
+  <div class="card">
+    <div class="subsection">🔗 Interaction of Scanner & Parser</div>
+    <ul class="points">
+      <li>The <strong>Parser</strong> sends a "Get next token" command to the Lexical Analyzer</li>
+      <li>The Lexical Analyzer reads input characters until it identifies the <strong>next token</strong></li>
+      <li>The token is returned to the parser</li>
+      <li>Lexical analyzer also <strong>strips out</strong>: comments, whitespace (blanks, tabs, newlines)</li>
+      <li>The <strong>Symbol Table</strong> is shared between both components</li>
+    </ul>
+    <div class="callout warning" style="margin-top:12px;">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body"><strong>Remember:</strong> Lexical Analysis does NOT check grammar — it only identifies tokens. Grammar checking is Syntax Analysis's job.</div>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- 4. TOKEN / PATTERN / LEXEMES    -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="token"><span class="section-icon">🏷️</span> Token, Pattern & Lexeme</h2>
+
+  <div class="card-grid">
+    <div class="card" style="border-top: 4px solid var(--primary);">
+      <div class="subsection" style="color:var(--primary);">🔖 Token</div>
+      <p style="font-size:0.9rem;">A <strong>sequence of characters</strong> having a collective meaning. Tokens are the categories/types recognized by the compiler.</p>
+      <br>
+      <p style="font-size:0.85rem;"><strong>Token Categories:</strong></p>
+      <ul class="points">
+        <li>Identifier</li>
+        <li>Keyword</li>
+        <li>Operator</li>
+        <li>Special symbol</li>
+        <li>Constant</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top: 4px solid var(--accent);">
+      <div class="subsection" style="color:var(--accent);">📐 Pattern</div>
+      <p style="font-size:0.9rem;">The <strong>set of rules</strong> describing what strings constitute a token.</p>
+      <br>
+      <p style="font-size:0.85rem;"><strong>Examples:</strong></p>
+      <ul class="points">
+        <li>"non-empty sequence of digits" → Constant</li>
+        <li>"letter followed by letters or digits" → Identifier</li>
+        <li>Patterns are described using <strong>Regular Expressions</strong></li>
+      </ul>
+    </div>
+    <div class="card" style="border-top: 4px solid var(--success);">
+      <div class="subsection" style="color:var(--success);">🔤 Lexeme</div>
+      <p style="font-size:0.9rem;">The actual <strong>sequence of characters</strong> in the source code that matches a pattern for a token.</p>
+      <br>
+      <p style="font-size:0.85rem;"><strong>Examples:</strong></p>
+      <ul class="points">
+        <li><code>rate</code>, <code>DU</code>, <code>count</code>, <code>Flag</code> → Lexemes of Identifier</li>
+        <li><code>45</code>, <code>3.14</code> → Lexemes of Constant</li>
+        <li><code>=</code>, <code>+</code>, <code>*</code> → Lexemes of Operator</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout purple">
+    <div class="callout-icon">🧩</div>
+    <div class="callout-body">
+      <strong>Analogy: total = sum + 45</strong>
+      <p>
+        <strong>Tokens:</strong> Identifier1, Operator1, Identifier2, Operator2, Constant1<br>
+        <strong>Lexemes:</strong> <code>total</code>, <code>=</code>, <code>sum</code>, <code>+</code>, <code>45</code><br>
+        <strong>Patterns:</strong> letter(letter|digit)* for identifiers; digits for constants
+      </p>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- 5. REGULAR EXPRESSIONS          -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="regex"><span class="section-icon">📐</span> Regular Expressions</h2>
+
+  <div class="def-box">
+    <div class="def-term">📖 Definition</div>
+    <div class="def-body">A <strong>regular expression (RE)</strong> is a sequence of characters that defines a pattern/language over an alphabet Σ.</div>
+  </div>
+
+  <div class="subsection">⚙️ Key Operators & Precedence</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Operator</th><th>Symbol</th><th>Meaning</th><th>Precedence</th><th>Associativity</th></tr>
+      <tr><td>Kleene Star</td><td><code>*</code></td><td>Zero or more occurrences</td><td>1 (Highest)</td><td>Left</td></tr>
+      <tr><td>Concatenation</td><td>(none / juxtaposition)</td><td>One after another</td><td>2</td><td>Left</td></tr>
+      <tr><td>Union / Alternation</td><td><code>|</code> or <code>+</code></td><td>Either one or the other</td><td>3 (Lowest)</td><td>Left</td></tr>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>Shorthand Notations</strong>
+      <p><code>a*</code> → Zero or more <em>a</em>'s &nbsp;|&nbsp; <code>a+</code> → One or more <em>a</em>'s &nbsp;|&nbsp; <code>a?</code> → Zero or one <em>a</em> &nbsp;|&nbsp; <code>Σ</code> → Alphabet</p>
+    </div>
+  </div>
+
+  <div class="subsection">📋 Regular Expression Examples</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Pattern Description</th><th>Regular Expression</th></tr>
+      <tr><td>Zero or more occurrences of a or b</td><td><code>(a|b)*</code></td></tr>
+      <tr><td>One or more occurrences of a or b</td><td><code>(a|b)+</code></td></tr>
+      <tr><td>Binary number ending with 0</td><td><code>(0|1)*0</code></td></tr>
+      <tr><td>Binary number ending with 1</td><td><code>(0|1)*1</code></td></tr>
+      <tr><td>Binary number starting and ending with 1, length ≥ 2</td><td><code>1(0|1)*1</code></td></tr>
+      <tr><td>String starting and ending with same character (over {a,b})</td><td><code>a(a|b)*a | b(a|b)*b | a | b</code></td></tr>
+      <tr><td>Strings containing both 11 and 00 as substrings</td><td><code>(0|1)*00(0|1)*11(0|1)* | (0|1)*11(0|1)*00(0|1)*</code></td></tr>
+      <tr><td>C identifier</td><td><code>(letter | _)(letter | digit | _)*</code></td></tr>
+    </table>
+  </div>
+
+  <!-- =============================== -->
+  <!-- 6. FINITE AUTOMATA              -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="fa"><span class="section-icon">🤖</span> Finite Automata (FA)</h2>
+
+  <div class="def-box">
+    <div class="def-term">📖 Finite Automata</div>
+    <div class="def-body">A Finite Automaton is a mathematical model of a machine that can be in one of a finite number of states at any given time. It reads input symbols and transitions between states.</div>
+  </div>
+
+  <div class="subsection">🗺️ Notation / Symbols</div>
+  <div class="token-grid">
+    <div class="token-chip"><div class="t-type">Circle</div><div class="t-val">⭕ State</div></div>
+    <div class="token-chip"><div class="t-type">Arrow</div><div class="t-val">→ Transition</div></div>
+    <div class="token-chip"><div class="t-type">Arrow→</div><div class="t-val">▶ Start State</div></div>
+    <div class="token-chip"><div class="t-type">Double Circle</div><div class="t-val">◎ Final State</div></div>
+  </div>
+
+  <div class="subsection">🔀 Applications of Finite Automata</div>
+  <div class="card">
+    <ul class="points">
+      <li><strong>Lexical analysis phase</strong> of a compiler (most important!)</li>
+      <li>Design of <strong>digital circuits</strong></li>
+      <li><strong>String matching</strong> algorithms</li>
+      <li><strong>Communication protocols</strong> for information exchange</li>
+    </ul>
+  </div>
+
+  <div class="subsection">⚖️ DFA vs NFA</div>
+  <div class="compare-grid">
+    <div class="compare-col left">
+      <h3>🟦 DFA (Deterministic FA)</h3>
+      <ul class="points">
+        <li>For each state, <strong>exactly one</strong> transition per input symbol</li>
+        <li>No ε (epsilon) transitions</li>
+        <li>Easier to implement in hardware/software</li>
+        <li>Transition function: δ(state, input) → exactly one state</li>
+        <li><strong>Test:</strong> For each state, each symbol leads to exactly one state</li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h3>🟩 NFA (Non-deterministic FA)</h3>
+      <ul class="points">
+        <li>For a state, <strong>zero, one, or multiple</strong> transitions per symbol</li>
+        <li>Can have ε (epsilon) transitions</li>
+        <li>Easier to construct from regular expressions</li>
+        <li>Transition function: δ(state, input) → set of states</li>
+        <li><strong>Test:</strong> Any state with 0 or 2+ transitions on same symbol = NFA</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>DFA vs NFA Identification Tip</strong>
+      <p>Check each state: if any state has <strong>more than one</strong> outgoing edge for the <em>same symbol</em>, OR has <strong>no edge</strong> for some symbol, it's an NFA. If every state has exactly one outgoing edge for each symbol → DFA.</p>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- 7. RE TO NFA (THOMPSON'S)       -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="thompson"><span class="section-icon">🔨</span> Regular Expression → NFA (Thompson's Construction)</h2>
+
+  <div class="callout info">
+    <div class="callout-icon">📖</div>
+    <div class="callout-body">
+      <strong>Thompson's Rules — 3 Basic Constructions</strong>
+      <p>Every regular expression can be broken into atomic parts and built bottom-up using these three rules.</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card" style="border-top: 3px solid var(--primary);">
+      <div class="subsection">Rule 1: Single Symbol <code>a</code></div>
+      <p style="font-size:0.88rem;">Create two states: <strong>start → accept</strong> with transition labeled <code>a</code>.</p>
+      <div class="code-block">→ (q0) --a--> ((q1))</div>
+    </div>
+    <div class="card" style="border-top: 3px solid var(--success);">
+      <div class="subsection">Rule 2: Concatenation <code>st</code></div>
+      <p style="font-size:0.88rem;">Connect NFA(s) and NFA(t) with an ε-transition: <code>N(s) --ε--> N(t)</code></p>
+      <div class="code-block">N(s) --ε--> N(t)</div>
+    </div>
+    <div class="card" style="border-top: 3px solid var(--accent);">
+      <div class="subsection">Rule 3: Union <code>s|t</code></div>
+      <p style="font-size:0.88rem;">Add new start and accept states. Connect start→N(s) and start→N(t) with ε; connect both accept states → new accept with ε.</p>
+      <div class="code-block">    ε→ N(s) →ε
+start             →accept
+    ε→ N(t) →ε</div>
+    </div>
+    <div class="card" style="border-top: 3px solid var(--warning);">
+      <div class="subsection">Rule 4: Kleene Star <code>s*</code></div>
+      <p style="font-size:0.88rem;">Add new start and accept. Add ε loops: start→N(s)→accept, also start→accept directly (for empty string), and accept→start (loop back).</p>
+      <div class="code-block">start →ε→ N(s) →ε→ accept
+  ↑_____ε loop_____↑
+  start →ε→ accept (empty)</div>
+    </div>
+  </div>
+
+  <div class="subsection">📌 Example: <code>a*b</code></div>
+  <div class="code-block">
+<span class="comment">-- Build NFA for a* --</span>
+<span class="highlight">States for a*:</span> 1 →ε→ 2 --a--> 3 →ε→ 4
+                  ↑___________ε___________↑
+1 →ε→ 4 (epsilon skip for zero a's)
+
+<span class="comment">-- Then concatenate with b --</span>
+<span class="highlight">Final:</span> [NFA for a*] →ε→ (start_b) --b--> (accept)
+  </div>
+
+  <!-- =============================== -->
+  <!-- 8. NFA TO DFA (SUBSET)          -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="nfadfa"><span class="section-icon">🔄</span> NFA → DFA (Subset Construction Method)</h2>
+
+  <div class="callout success">
+    <div class="callout-icon">🗝️</div>
+    <div class="callout-body">
+      <strong>Core Idea</strong>
+      <p>Each <strong>DFA state</strong> corresponds to a <strong>set of NFA states</strong> (a "subset"). We use the concept of <strong>ε-closure</strong> and <strong>Move</strong> to compute transitions.</p>
+    </div>
+  </div>
+
+  <div class="subsection">📐 Key Definitions</div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="subsection" style="font-size:0.95rem;">ε-closure(state)</div>
+      <p style="font-size:0.88rem;">The set of all NFA states reachable from a given state using only <strong>ε-transitions</strong> (including the state itself).</p>
+    </div>
+    <div class="card">
+      <div class="subsection" style="font-size:0.95rem;">Move(T, a)</div>
+      <p style="font-size:0.88rem;">The set of NFA states reachable from any state in set T by consuming symbol <strong>a</strong> (on a single non-ε edge).</p>
+    </div>
+  </div>
+
+  <div class="subsection">📋 Subset Construction Algorithm</div>
+  <div class="card">
+    <ul class="points">
+      <li><strong>Step 1:</strong> Compute ε-closure(start state of NFA) → this is the <strong>start state A</strong> of DFA</li>
+      <li><strong>Step 2:</strong> For each DFA state T and each input symbol <em>a</em>, compute: <code>U = ε-closure(Move(T, a))</code></li>
+      <li><strong>Step 3:</strong> If U is not already a DFA state, add it as a new state</li>
+      <li><strong>Step 4:</strong> Add transition: <code>T --a--> U</code> in the DFA transition table</li>
+      <li><strong>Step 5:</strong> Repeat until no new states are discovered</li>
+      <li><strong>Accepting States:</strong> Any DFA state that contains an NFA accepting state is a DFA accepting state</li>
+    </ul>
+  </div>
+
+  <div class="subsection">📊 Worked Example: <code>(a|b)*abb</code></div>
+  <div class="callout purple">
+    <div class="callout-icon">🔎</div>
+    <div class="callout-body">
+      <strong>Final DFA Transition Table for (a|b)*abb</strong>
+      <p>NFA accepting state = 10. DFA state E contains 10, so E is the accepting state.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>DFA State</th><th>NFA States</th><th>On <em>a</em></th><th>On <em>b</em></th><th>Accepting?</th></tr>
+      <tr><td><strong>A</strong> (start)</td><td>{0,1,2,4,7}</td><td>B</td><td>C</td><td>No</td></tr>
+      <tr><td><strong>B</strong></td><td>{1,2,3,4,6,7,8}</td><td>B</td><td>D</td><td>No</td></tr>
+      <tr><td><strong>C</strong></td><td>{1,2,4,5,6,7}</td><td>B</td><td>C</td><td>No</td></tr>
+      <tr><td><strong>D</strong></td><td>{1,2,4,5,6,7,9}</td><td>B</td><td>E</td><td>No</td></tr>
+      <tr><td><strong>E ✅</strong></td><td>{1,2,4,5,6,7,10}</td><td>B</td><td>C</td><td><strong>Yes</strong> (contains 10)</td></tr>
+    </table>
+  </div>
+
+  <!-- =============================== -->
+  <!-- 9. DFA MINIMIZATION             -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="minimize"><span class="section-icon">⚡</span> DFA Minimization</h2>
+
+  <div class="def-box">
+    <div class="def-term">🎯 Goal</div>
+    <div class="def-body">Find the DFA with the <strong>minimum number of states</strong> that accepts the same language as the original DFA. Uses the <strong>Table-Filling / Partition Refinement</strong> method.</div>
+  </div>
+
+  <div class="subsection">🔧 Minimization Algorithm (Partition Refinement)</div>
+  <div class="card">
+    <ul class="points">
+      <li><strong>Step 1 — Initial Partition:</strong> Split states into two groups: <em>accepting states</em> (F) and <em>non-accepting states</em> (Q−F)</li>
+      <li><strong>Step 2 — Refine:</strong> For each group, check if all states go to the <em>same group</em> on each input. If not, split the group.</li>
+      <li><strong>Step 3 — Repeat:</strong> Keep refining until no more splits are possible</li>
+      <li><strong>Step 4 — Build minimized DFA:</strong> Each group becomes one state. Choose a <em>representative</em> for each group.</li>
+    </ul>
+  </div>
+
+  <div class="subsection">📊 Example: Minimizing DFA for <code>(a|b)*abb</code></div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>DFA State</th><th>On <em>a</em></th><th>On <em>b</em></th></tr>
+      <tr><td><strong>A</strong> (start)</td><td>B</td><td>A (was C, merged with A)</td></tr>
+      <tr><td><strong>B</strong></td><td>B</td><td>D</td></tr>
+      <tr><td><strong>D</strong></td><td>B</td><td>E</td></tr>
+      <tr><td><strong>E ✅</strong></td><td>B</td><td>A (was C, merged with A)</td></tr>
+    </table>
+  </div>
+  <div class="callout info">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>Result:</strong> States C and A were merged (both non-accepting, same behavior). The minimized DFA has <strong>4 states</strong> instead of 5.
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- 10. PUMPING LEMMA               -->
+  <!-- =============================== -->
+  <h2 class="section-title" id="pumping"><span class="section-icon">💉</span> Pumping Lemma for Regular Languages</h2>
+
+  <div class="def-box">
+    <div class="def-term">📖 Pumping Lemma Statement</div>
+    <div class="def-body">
+      If L is a <strong>regular language</strong>, then there exists a pumping length <em>p</em> such that any string <em>s</em> in L with |s| ≥ p can be split into three parts <em>s = xyz</em> satisfying:
+      <ol style="padding-left:18px; margin-top:8px; font-size:0.9rem;">
+        <li>|y| ≥ 1 &nbsp;(y is non-empty)</li>
+        <li>|xy| ≤ p &nbsp;(xy fits within first p characters)</li>
+        <li>For all i ≥ 0, xy<sup>i</sup>z ∈ L &nbsp;(pumping y keeps string in L)</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-icon">🚨</div>
+    <div class="callout-body">
+      <strong>How to use the Pumping Lemma (to prove a language is NOT regular)</strong>
+      <p>Assume L is regular → there exists pumping length p → pick a string s ∈ L with |s| ≥ p → show that for ALL ways to split s = xyz (satisfying conditions), pumping y leads to a string <strong>not</strong> in L → <strong>Contradiction!</strong> → L is not regular.</p>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-icon">✅</div>
+    <div class="callout-body">
+      <strong>Classic Example: L = {aⁿbⁿ | n ≥ 1} is NOT regular</strong>
+      <p>Choose s = aᵖbᵖ. For any split xyz where |xy| ≤ p, y consists only of a's. Pumping y (xy²z) gives more a's than b's → not in L. Contradiction!</p>
+    </div>
+  </div>
+
+  <!-- =============================== -->
+  <!-- QUICK REVISION                  -->
+  <!-- =============================== -->
+  <div class="qr-section" id="qr">
+    <h2>⚡ Quick Revision — Most Important Takeaways</h2>
+    <div class="qr-grid">
+      <div class="qr-card">
+        <h3>🔄 Translators</h3>
+        <ul>
+          <li>Compiler = whole program, generates intermediate code</li>
+          <li>Interpreter = line by line, no intermediate code</li>
+          <li>Assembler = assembly → machine code</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h3>🏗️ 6 Compiler Phases</h3>
+        <ul>
+          <li>Lexical → Syntax → Semantic (Analysis)</li>
+          <li>ICG → Optimization → Code Gen (Synthesis)</li>
+          <li>ICG uses Three-Address Code</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h3>🏷️ Token/Pattern/Lexeme</h3>
+        <ul>
+          <li>Token = category (Identifier, Keyword…)</li>
+          <li>Pattern = rule (RE) describing valid tokens</li>
+          <li>Lexeme = actual character string matched</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h3>📐 Regular Expressions</h3>
+        <ul>
+          <li>* = zero or more, + = one or more</li>
+          <li>Precedence: * > concatenation > |</li>
+          <li>All left-associative</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h3>🤖 DFA vs NFA</h3>
+        <ul>
+          <li>DFA: exactly one transition per symbol per state</li>
+          <li>NFA: 0, 1, or many; can have ε-moves</li>
+          <li>Both recognize the same languages (regular)</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h3>🔨 Thompson's Rules</h3>
+        <ul>
+          <li>Symbol a → two states with 'a' edge</li>
+          <li>Concatenation → ε between N(s) and N(t)</li>
+          <li>Union → new start/accept with ε forks</li>
+          <li>Star → ε loop + ε skip</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h3>🔄 Subset Construction</h3>
+        <ul>
+          <li>Start: ε-closure(NFA start state)</li>
+          <li>For each symbol: ε-closure(Move(state, symbol))</li>
+          <li>DFA accepts if NFA accept state ∈ subset</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h3>⚡ DFA Minimization</h3>
+        <ul>
+          <li>Initial partition: {accepting}, {non-accepting}</li>
+          <li>Refine by splitting distinguishable states</li>
+          <li>Merge states with identical behavior</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h3>💉 Pumping Lemma</h3>
+        <ul>
+          <li>Used to PROVE languages are not regular</li>
+          <li>s = xyz; |y|≥1, |xy|≤p, xyⁱz ∈ L ∀i≥0</li>
+          <li>Classic: {aⁿbⁿ} is not regular</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div><!-- /container -->
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Smooth highlight on section scroll
+  document.querySelectorAll('.toc a').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const id = this.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 — Clustering | ML&DL Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1526;
+    --bg3: #151c30;
+    --surface: #1a2238;
+    --surface2: #202840;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8eaf0;
+    --muted: #8892aa;
+    --dim: #5a6278;
+    --accent: #4f8ef7;
+    --accent2: #7c6af7;
+    --teal: #2dd4bf;
+    --amber: #f59e0b;
+    --green: #34d399;
+    --red: #f87171;
+    --pink: #f472b6;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --glow-blue: 0 0 40px rgba(79,142,247,0.15);
+    --glow-teal: 0 0 40px rgba(45,212,191,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0;
+    width: 240px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    z-index: 100;
+    overflow-y: auto;
+    padding: 0 0 2rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface2) transparent;
+  }
+
+  .sidebar-logo {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+  }
+  .sidebar-logo .unit-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sidebar-logo h1 {
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .sidebar-logo p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .nav-section {
+    padding: 0.5rem 1rem;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+    margin-top: 0.5rem;
+  }
+
+  .nav-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0.6rem 1.5rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    position: relative;
+  }
+  .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .nav-link.active { color: var(--accent); border-left-color: var(--accent); background: rgba(79,142,247,0.07); }
+  .nav-link .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor; opacity: 0.5; flex-shrink: 0;
+  }
+  .nav-link.active .dot { opacity: 1; }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    margin-left: 240px;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    padding: 5rem 4rem 4rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(79,142,247,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 30%, rgba(124,106,247,0.06) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--border2) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border2) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-eyebrow .pulse {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 0%, #a8b8d8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .hero-stat .label { font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    padding: 3rem 4rem;
+    border-bottom: 1px solid var(--border);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .section.visible { opacity: 1; transform: none; }
+
+  .section-header {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--dim);
+    padding-top: 6px;
+    min-width: 32px;
+  }
+  .section-title-wrap {}
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  /* ─── CARDS ─── */
+  .card-grid { display: grid; gap: 1rem; }
+  .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  }
+  .card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+  .card.accent-blue { border-top: 2px solid var(--accent); }
+  .card.accent-teal { border-top: 2px solid var(--teal); }
+  .card.accent-amber { border-top: 2px solid var(--amber); }
+  .card.accent-green { border-top: 2px solid var(--green); }
+  .card.accent-red { border-top: 2px solid var(--red); }
+  .card.accent-pink { border-top: 2px solid var(--pink); }
+  .card.accent-purple { border-top: 2px solid var(--accent2); }
+
+  .card h3 {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .card h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 0.5rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ─── HIGHLIGHT BOX ─── */
+  .highlight {
+    background: rgba(79,142,247,0.06);
+    border: 1px solid rgba(79,142,247,0.15);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .highlight.green {
+    background: rgba(52,211,153,0.06);
+    border-color: rgba(52,211,153,0.15);
+    border-left-color: var(--green);
+  }
+  .highlight.amber {
+    background: rgba(245,158,11,0.06);
+    border-color: rgba(245,158,11,0.15);
+    border-left-color: var(--amber);
+  }
+  .highlight.red {
+    background: rgba(248,113,113,0.06);
+    border-color: rgba(248,113,113,0.15);
+    border-left-color: var(--red);
+  }
+  .highlight.teal {
+    background: rgba(45,212,191,0.06);
+    border-color: rgba(45,212,191,0.15);
+    border-left-color: var(--teal);
+  }
+
+  /* ─── FORMULA ─── */
+  .formula {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--teal);
+    margin: 0.75rem 0;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.8;
+  }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+  .badge.blue { background: rgba(79,142,247,0.12); color: var(--accent); border: 1px solid rgba(79,142,247,0.2); }
+  .badge.teal { background: rgba(45,212,191,0.12); color: var(--teal); border: 1px solid rgba(45,212,191,0.2); }
+  .badge.amber { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+  .badge.green { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .badge.red { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+  .badge.pink { background: rgba(244,114,182,0.12); color: var(--pink); border: 1px solid rgba(244,114,182,0.2); }
+  .badge.purple { background: rgba(124,106,247,0.12); color: var(--accent2); border: 1px solid rgba(124,106,247,0.2); }
+
+  /* ─── LIST ─── */
+  .list { list-style: none; }
+  .list li {
+    font-size: 14px; color: var(--muted);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.6;
+  }
+  .list li:last-child { border-bottom: none; }
+  .list li::before { content: '→'; color: var(--accent); font-size: 12px; margin-top: 2px; flex-shrink: 0; }
+  .list li strong { color: var(--text); font-weight: 500; }
+
+  /* ─── STEP LIST ─── */
+  .steps { display: flex; flex-direction: column; gap: 0.75rem; }
+  .step {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--accent); flex-shrink: 0; margin-top: 2px;
+  }
+  .step-content { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .step-content strong { color: var(--text); font-weight: 500; }
+
+  /* ─── COMPARE TABLE ─── */
+  .compare-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .compare-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border2);
+  }
+  .compare-table td {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { font-weight: 500; color: var(--text); }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ─── MCQ TIP ─── */
+  .mcq-tip {
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.15);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 13px;
+    color: var(--amber);
+    display: flex; gap: 8px; align-items: flex-start;
+    line-height: 1.6;
+  }
+  .mcq-tip::before { content: '⚡'; flex-shrink: 0; }
+
+  /* ─── ALGO BOX ─── */
+  .algo {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+  .algo-header {
+    background: var(--surface2);
+    padding: 8px 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.05em;
+  }
+  .algo pre {
+    padding: 1rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.8;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .algo pre .kw { color: var(--accent2); }
+  .algo pre .fn { color: var(--accent); }
+  .algo pre .cm { color: var(--dim); }
+  .algo pre .val { color: var(--teal); }
+
+  /* ─── VISUAL DIAGRAM ─── */
+  .diagram-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* ─── QUICK REF CHEAT SHEET ─── */
+  .cheatsheet {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .cheat-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .cheat-icon {
+    width: 20px; height: 20px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; flex-shrink: 0; margin-top: 1px;
+    font-family: var(--font-mono);
+  }
+  .cheat-icon.blue { background: rgba(79,142,247,0.15); color: var(--accent); }
+  .cheat-icon.green { background: rgba(52,211,153,0.15); color: var(--green); }
+  .cheat-icon.amber { background: rgba(245,158,11,0.15); color: var(--amber); }
+  .cheat-item p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .cheat-item p strong { color: var(--text); font-weight: 500; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .hero, .section { padding: 2rem 1.5rem; }
+    .card-grid.cols-2, .card-grid.cols-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+  /* ─── SECTION COLORS ─── */
+  .c-blue { color: var(--accent); }
+  .c-teal { color: var(--teal); }
+  .c-amber { color: var(--amber); }
+  .c-green { color: var(--green); }
+  .c-red { color: var(--red); }
+  .c-pink { color: var(--pink); }
+  .c-purple { color: var(--accent2); }
+  .c-muted { color: var(--muted); }
+
+  /* ─── INLINE CODE ─── */
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--teal);
+  }
+
+  /* ─── BIG DEFINITION ─── */
+  .big-def {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin: 1rem 0;
+  }
+  .big-def .term {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .big-def .def { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ─── LINKAGE VISUAL ─── */
+  .linkage-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 1rem;
+  }
+  .linkage-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+  .linkage-item .name {
+    font-size: 13px; font-weight: 500; color: var(--text);
+    margin-bottom: 4px;
+  }
+  .linkage-item .formula-short {
+    font-family: var(--font-mono); font-size: 12px; color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .linkage-item .desc { font-size: 12px; color: var(--muted); }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    height: 3px; background: var(--surface2);
+    border-radius: 2px; overflow: hidden; margin: 6px 0 0;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ─── SECTION IDs for nav ─── */
+  #intro, #overview, #kmeans, #kmedoids, #hierarchical, #birch, #chameleon, #density, #outliers, #quickref {
+    scroll-margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR ─── -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="unit-tag">2501CS633 · ML&DL</div>
+    <h1>Unit 4<br>Clustering</h1>
+    <p>Prof. Jayesh D. Vagadiya</p>
+  </div>
+
+  <div class="nav-section">Topics</div>
+  <a href="#intro" class="nav-link active"><span class="dot"></span>Introduction</a>
+  <a href="#overview" class="nav-link"><span class="dot"></span>Method Overview</a>
+
+  <div class="nav-section">Algorithms</div>
+  <a href="#kmeans" class="nav-link"><span class="dot"></span>K-Means</a>
+  <a href="#kmedoids" class="nav-link"><span class="dot"></span>K-Medoids (PAM)</a>
+  <a href="#hierarchical" class="nav-link"><span class="dot"></span>Hierarchical</a>
+  <a href="#birch" class="nav-link"><span class="dot"></span>BIRCH</a>
+  <a href="#chameleon" class="nav-link"><span class="dot"></span>CHAMELEON</a>
+  <a href="#density" class="nav-link"><span class="dot"></span>DBSCAN</a>
+
+  <div class="nav-section">Concepts</div>
+  <a href="#outliers" class="nav-link"><span class="dot"></span>Outliers</a>
+  <a href="#quickref" class="nav-link"><span class="dot"></span>Quick Reference</a>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="pulse"></span>
+        Exam Study Guide
+      </div>
+      <h1>Unit 4<br><span>Clustering</span></h1>
+      <p class="hero-sub">Complete notes on Clustering algorithms, Hierarchical methods, Density-based clustering, Outlier detection, and more — explained simply for your MCQ exam.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">8</div>
+          <div class="label">Algorithms</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">66</div>
+          <div class="label">Slides Covered</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">MCQ</div>
+          <div class="label">Ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 1. INTRODUCTION -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="intro">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-blue">Foundation</div>
+        <div class="section-title">Introduction to Clustering</div>
+      </div>
+    </div>
+
+    <div class="big-def">
+      <div class="term">What is Clustering?</div>
+      <div class="def">Clustering is the process of <strong style="color:#e8eaf0">partitioning a set of data objects into subsets (clusters)</strong> such that objects within the same cluster are similar to each other, and objects in different clusters are dissimilar. It is an <strong style="color:#e8eaf0">unsupervised learning</strong> technique — no predefined labels are used.</div>
+    </div>
+
+    <div class="card-grid cols-2" style="margin-bottom:1rem">
+      <div class="card accent-blue">
+        <span class="badge blue">Unsupervised</span>
+        <h3>Clustering</h3>
+        <p>No predefined classes. The algorithm discovers structure by itself. Also called <em>learning by observation</em>.</p>
+        <p>Example: grouping customers by buying behavior without any prior labels.</p>
+      </div>
+      <div class="card accent-teal">
+        <span class="badge teal">Supervised</span>
+        <h3>Classification (for comparison)</h3>
+        <p>Predefined classes are available. The model learns from labeled training examples.</p>
+        <p>Example: classifying emails as spam or not-spam using labeled data.</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>A good clustering method produces:</strong><br>
+      High <strong>intra-class similarity</strong> (objects inside the same cluster are very similar) and low <strong>inter-class similarity</strong> (objects in different clusters are very different).
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Real-World Applications</h3>
+    <div class="card-grid cols-3">
+      <div class="card">
+        <h4>Marketing</h4>
+        <p>Group customers with similar buying behavior from large purchase databases.</p>
+      </div>
+      <div class="card">
+        <h4>Biology</h4>
+        <p>Classify plants and animals based on shared properties under observation.</p>
+      </div>
+      <div class="card">
+        <h4>Insurance</h4>
+        <p>Identify groups of policy holders with high average claim costs.</p>
+      </div>
+      <div class="card">
+        <h4>City Planning</h4>
+        <p>Group houses by type, value, and geographical location.</p>
+      </div>
+      <div class="card">
+        <h4>Libraries</h4>
+        <p>Cluster books by topics and information for better organization.</p>
+      </div>
+      <div class="card">
+        <h4>Fraud Detection</h4>
+        <p>Outliers in clusters help detect credit card fraud and criminal activities in e-commerce.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 2. METHOD OVERVIEW -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="overview">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-teal">Big Picture</div>
+        <div class="section-title">Overview of Clustering Methods</div>
+      </div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Method Type</th>
+          <th>Key Idea</th>
+          <th>Examples</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Partitioning</td>
+          <td>Divide into K groups; each object belongs to exactly one group</td>
+          <td>K-Means, K-Medoids (PAM)</td>
+          <td>Small to medium datasets; spherical clusters</td>
+        </tr>
+        <tr>
+          <td>Hierarchical</td>
+          <td>Build a tree (dendrogram) of nested clusters</td>
+          <td>AGNES, DIANA, BIRCH, CHAMELEON</td>
+          <td>When you need a visual hierarchy; no K required</td>
+        </tr>
+        <tr>
+          <td>Density-Based</td>
+          <td>Clusters = dense regions separated by sparse areas</td>
+          <td>DBSCAN, OPTICS, DENCLUE</td>
+          <td>Arbitrary shapes; noisy data</td>
+        </tr>
+        <tr>
+          <td>Grid-Based</td>
+          <td>Quantize space into cells; operations on grid, not objects</td>
+          <td>STING, CLIQUE</td>
+          <td>Fast processing; independent of data count</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="mcq-tip">Key MCQ fact: Most partitioning methods are <strong>distance-based</strong>. Distance-based methods can ONLY find <strong>spherical-shaped clusters</strong>. Density-based methods find clusters of <strong>any shape</strong>.</div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 3. K-MEANS -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="kmeans">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-blue">Partitioning Method</div>
+        <div class="section-title">K-Means Algorithm</div>
+      </div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div>
+        <div class="card accent-blue" style="margin-bottom:1rem">
+          <span class="badge blue">Core Concept</span>
+          <h3>What is K-Means?</h3>
+          <p>K-Means divides data into <strong>K clusters</strong>. The center of each cluster is the <strong>centroid</strong> — the mathematical mean (average) of all points in that cluster. Points are assigned to whichever centroid is nearest.</p>
+          <div class="highlight">Centroid = average position of all points in a cluster. It may NOT be an actual data point.</div>
+        </div>
+
+        <div class="card accent-teal">
+          <span class="badge teal">Distance Formula</span>
+          <h3>Euclidean Distance</h3>
+          <div class="formula">ED = √( (Xo − Xc)² + (Yo − Yc)² )
+
+Where:
+  Xo, Yo = coordinates of the data point
+  Xc, Yc = coordinates of the cluster centroid</div>
+          <p>A point is assigned to the cluster whose centroid gives the <strong>minimum Euclidean distance</strong>.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="card accent-amber">
+          <span class="badge amber">Algorithm Steps</span>
+          <h3>How K-Means Works</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content"><strong>Choose K</strong> — decide the number of clusters you want.</div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content"><strong>Initialize</strong> — randomly pick K objects as initial cluster centers (centroids).</div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-content"><strong>Assign</strong> — assign each remaining object to the nearest centroid using Euclidean distance.</div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-content"><strong>Update</strong> — recalculate each centroid as the mean of all objects now in that cluster.</div>
+            </div>
+            <div class="step">
+              <div class="step-num">5</div>
+              <div class="step-content"><strong>Repeat</strong> — steps 3 & 4 until no object changes its cluster (assignments are stable).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Initial Centroid Selection Methods</h3>
+    <div class="card-grid cols-3">
+      <div class="card">
+        <span class="badge blue">Method 1</span>
+        <h3>Dynamically Chosen</h3>
+        <p>Use the first K data items as initial centroids. Good when the dataset is expected to grow over time.</p>
+      </div>
+      <div class="card">
+        <span class="badge teal">Method 2</span>
+        <h3>Randomly Chosen</h3>
+        <p>Pick random values within the range [min, max] of the dataset. Most common approach.</p>
+      </div>
+      <div class="card">
+        <span class="badge amber">Method 3</span>
+        <h3>Upper and Lower Bounds</h3>
+        <p>Use the highest and lowest data values as initial cluster centers. Good for bounded data.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card-grid cols-2">
+      <div class="card accent-red">
+        <span class="badge red">Weaknesses</span>
+        <h3>Problems with K-Means</h3>
+        <ul class="list">
+          <li><strong>Outlier sensitivity:</strong> One extreme point can drag the centroid far from the cluster, distorting the result.</li>
+          <li><strong>Only spherical clusters:</strong> Cannot detect non-spherical (irregular) shapes.</li>
+          <li><strong>K must be predefined:</strong> You must specify the number of clusters before running.</li>
+          <li><strong>Results depend on initialization:</strong> Different starting centroids may give different final clusters.</li>
+        </ul>
+      </div>
+      <div class="card accent-green">
+        <span class="badge green">Worked Example Summary</span>
+        <h3>K=2 Example (from slides)</h3>
+        <p>With K=2, centroids start at (1,1) and (5,7).</p>
+        <div class="formula">Iteration 1:
+  K1 centroid → (1.83, 2.33)
+  K2 centroid → (4.12, 5.37)
+
+Iteration 2:
+  K1 centroid → (1.25, 1.5)
+  K2 centroid → (3.9, 5.1)
+
+Iteration 3:
+  No cluster change → STOP</div>
+        <div class="mcq-tip">The algorithm stops when the cluster assignments don't change between iterations.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 4. K-MEDOIDS -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="kmedoids">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-purple">Partitioning Method</div>
+        <div class="section-title">K-Medoids (PAM Algorithm)</div>
+      </div>
+    </div>
+
+    <div class="big-def">
+      <div class="term">Why K-Medoids?</div>
+      <div class="def">K-Means is sensitive to outliers because the mean shifts towards extreme values. K-Medoids solves this by using a <strong style="color:#e8eaf0">medoid</strong> — the most centrally located <em>actual data point</em> in a cluster — as the representative. This makes it <strong style="color:#e8eaf0">robust to outliers</strong>. The algorithm is called <strong style="color:#e8eaf0">PAM (Partitioning Around Medoids)</strong>.</div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card accent-purple">
+        <span class="badge purple">Key Difference</span>
+        <h3>Medoid vs Centroid</h3>
+        <table class="compare-table" style="margin-top:0.5rem">
+          <tr><th>Property</th><th>K-Means (Centroid)</th><th>K-Medoids (Medoid)</th></tr>
+          <tr><td>Representative</td><td>Mean — virtual point</td><td>Actual data point</td></tr>
+          <tr><td>Outlier effect</td><td>High sensitivity</td><td>Robust</td></tr>
+          <tr><td>Distance used</td><td>Euclidean</td><td>Manhattan (typically)</td></tr>
+          <tr><td>Speed</td><td>Faster</td><td>Slower</td></tr>
+        </table>
+      </div>
+
+      <div class="card accent-teal">
+        <span class="badge teal">PAM Steps</span>
+        <h3>Algorithm</h3>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Initialize:</strong> Arbitrarily choose K objects as seeds (initial medoids).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Assign:</strong> Assign each remaining object to its nearest medoid (min dissimilarity).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Try swap:</strong> Randomly select a non-medoid object as a candidate replacement.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Calculate swap cost:</strong> New Total Cost − Old Total Cost.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Decide:</strong> If swap cost &lt; 0 → do the swap (improvement!). Else → reject.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Repeat</strong> until no beneficial swap exists.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card accent-amber">
+      <span class="badge amber">Swap Cost Logic — Key MCQ!</span>
+      <h3>When to Accept a Swap?</h3>
+      <div class="formula">Swap Cost = New Total Cost − Previous Total Cost
+
+If Swap Cost &lt; 0  →  ACCEPT the swap (new medoid is better)
+If Swap Cost ≥ 0  →  REJECT the swap (old medoid is better or equal)
+
+Total Cost = sum of all minimum dissimilarities between each
+             non-medoid point and its nearest medoid</div>
+      <p>The dissimilarity used in PAM is typically <strong>Manhattan distance:</strong> <code>|X1 − X2| + |Y1 − Y2|</code></p>
+      <div class="mcq-tip">In the slide example: Old cost = 20, New cost = 22. Swap cost = +2 (positive) → reject the swap. Final medoids remain (4,5) and (8,5).</div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 5. HIERARCHICAL -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="hierarchical">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-teal">Hierarchical Method</div>
+        <div class="section-title">Hierarchical Clustering</div>
+      </div>
+    </div>
+
+    <div class="big-def">
+      <div class="term">What is Hierarchical Clustering?</div>
+      <div class="def">Creates a <strong style="color:#e8eaf0">hierarchical decomposition</strong> of data — a tree of clusters called a <strong style="color:#e8eaf0">dendrogram</strong>. Unlike K-Means, you don't need to specify K in advance. You can cut the dendrogram at any level to get any number of clusters. Once a merge/split happens, it <strong style="color:#e8eaf0">cannot be undone</strong>.</div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card accent-blue">
+        <span class="badge blue">AGNES</span>
+        <h3>Agglomerative (Bottom-Up)</h3>
+        <ul class="list">
+          <li><strong>Start:</strong> Each object is its own cluster (N clusters).</li>
+          <li><strong>Merge:</strong> Repeatedly merge the two closest clusters.</li>
+          <li><strong>End:</strong> All objects in one cluster, OR termination condition met.</li>
+        </ul>
+        <div class="highlight">Think of it as: start with individuals → form teams → form departments → form company.</div>
+      </div>
+      <div class="card accent-teal">
+        <span class="badge teal">DIANA</span>
+        <h3>Divisive (Top-Down)</h3>
+        <ul class="list">
+          <li><strong>Start:</strong> All objects in one big cluster.</li>
+          <li><strong>Split:</strong> Repeatedly split the most heterogeneous cluster.</li>
+          <li><strong>End:</strong> Each object is its own cluster, OR termination condition met.</li>
+        </ul>
+        <div class="highlight">Think of it as: start with company → split into departments → teams → individuals.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Dendrogram</h3>
+    <div class="card" style="margin-bottom:1rem">
+      <p>A <strong>dendrogram</strong> is a tree diagram showing the order and distance at which clusters were merged (in AGNES) or split (in DIANA).</p>
+      <div class="highlight teal">To get K clusters from a dendrogram: <strong>cut the tree at the height where it has exactly K branches</strong>. Each branch below the cut is one cluster.</div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Distance Measures Between Clusters (Linkage)</h3>
+    <div class="linkage-grid">
+      <div class="linkage-item">
+        <div class="name">Single Linkage</div>
+        <div class="formula-short">dist = min(tip, tjq)</div>
+        <div class="desc">Distance between the <strong>two closest points</strong> across the two clusters. Tends to produce chain-like clusters.</div>
+      </div>
+      <div class="linkage-item">
+        <div class="name">Complete Linkage</div>
+        <div class="formula-short">dist = max(tip, tjq)</div>
+        <div class="desc">Distance between the <strong>two farthest points</strong> across the two clusters. Produces compact clusters.</div>
+      </div>
+      <div class="linkage-item">
+        <div class="name">Average Linkage</div>
+        <div class="formula-short">dist = avg(tip, tjq)</div>
+        <div class="desc">Average distance between <strong>all pairs</strong> of points across clusters. Good middle ground.</div>
+      </div>
+      <div class="linkage-item">
+        <div class="name">Centroid Linkage</div>
+        <div class="formula-short">dist = dist(Ci, Cj)</div>
+        <div class="desc">Distance between the <strong>centroids</strong> of the two clusters.</div>
+      </div>
+    </div>
+
+    <div class="mcq-tip" style="margin-top:1rem">MCQ Memory Trick: <strong>Single = min, Complete = max, Average = avg, Centroid = center-to-center.</strong></div>
+
+    <div class="divider"></div>
+
+    <div class="card accent-red">
+      <span class="badge red">Weaknesses</span>
+      <h3>Problems with Hierarchical Methods</h3>
+      <ul class="list">
+        <li><strong>Cannot undo:</strong> Once a merge/split decision is made, it cannot be reversed.</li>
+        <li><strong>Expensive:</strong> Time complexity is at least O(n²), doesn't scale for large data.</li>
+        <li><strong>Sensitive to noise and outliers</strong> at the early merging steps.</li>
+      </ul>
+      <p style="margin-top:0.75rem;color:var(--muted);font-size:14px">Solutions: <strong>BIRCH</strong> (uses CF-tree, O(n)) and <strong>CHAMELEON</strong> (uses dynamic modeling) address these weaknesses.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 6. BIRCH -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="birch">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-green">Hierarchical + Partitioning</div>
+        <div class="section-title">BIRCH Algorithm</div>
+      </div>
+    </div>
+
+    <div class="big-def">
+      <div class="term">BIRCH — Balanced Iterative Reducing and Clustering Using Hierarchies</div>
+      <div class="def">BIRCH is designed for clustering <strong style="color:#e8eaf0">large numeric datasets efficiently</strong>. It builds a compressed data structure called a <strong style="color:#e8eaf0">CF-Tree (Clustering Feature Tree)</strong> that summarizes the data, then clusters the summaries. It scales <strong style="color:#e8eaf0">linearly — O(n)</strong> and works in a single scan of the data.</div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card accent-green">
+        <span class="badge green">CF = (N, LS, SS)</span>
+        <h3>Clustering Feature Vector</h3>
+        <p>Each cluster is summarized by three numbers:</p>
+        <div class="formula">N  = number of data points in the cluster
+
+LS = Linear Sum = Σ Xi  (sum of all points)
+
+SS = Square Sum = Σ Xi² (sum of squares of points)</div>
+        <div class="highlight green">Example: Points (3,4), (2,6), (4,5)<br>N=3, LS=(3+2+4, 4+6+5)=(9,15), SS=(9+4+16, 16+36+25)=(29,77)<br>→ CF = (3, (9,15), (29,77))</div>
+        <div class="mcq-tip">CF tuples can be added: CF1 + CF2 = (N1+N2, LS1+LS2, SS1+SS2). This is the key insight!</div>
+      </div>
+
+      <div class="card accent-blue">
+        <span class="badge blue">CF-Tree Structure</span>
+        <h3>Two Key Parameters</h3>
+        <div class="card-grid cols-2" style="margin-bottom:0.75rem">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem">
+            <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px">Branching Factor B</div>
+            <div style="font-size:12px;color:var(--muted)">Max children per non-leaf node. Controls tree width.</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem">
+            <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px">Threshold T</div>
+            <div style="font-size:12px;color:var(--muted)">Max diameter of sub-clusters at leaf nodes.</div>
+          </div>
+        </div>
+        <p>Non-leaf nodes store <strong>sums of CFs</strong> of their children. Leaf nodes hold the actual sub-cluster data within threshold T.</p>
+        <p style="margin-top:0.5rem">BIRCH processes each point: find closest leaf entry → add point → if diameter &gt; T, split the leaf.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card accent-amber">
+      <span class="badge amber">Centroid, Radius, Diameter</span>
+      <h3>Cluster Measurements</h3>
+      <div class="formula">Centroid Cm = ΣXi / N
+(mean position of the cluster — the "middle")
+
+Radius Rm  = √( Σ(Xi − Cm)² / N )
+(avg distance from centroid to any cluster point)
+
+Diameter Dm = √( Σ Σ (Xi − Xj)² / N(N−1) )
+(avg distance between ALL pairs of points in cluster)</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card accent-red">
+      <span class="badge red">BIRCH Weaknesses</span>
+      <h3>Limitations</h3>
+      <ul class="list">
+        <li>Handles <strong>only numeric data</strong> — cannot handle categorical attributes.</li>
+        <li>Sensitive to <strong>insertion order</strong> — different orders may give different results.</li>
+        <li>Clusters tend to be <strong>spherical</strong> due to use of radius/diameter.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 7. CHAMELEON -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="chameleon">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-pink">Hierarchical — Dynamic</div>
+        <div class="section-title">CHAMELEON Algorithm</div>
+      </div>
+    </div>
+
+    <div class="big-def">
+      <div class="term">CHAMELEON — Hierarchical Clustering Using Dynamic Modeling</div>
+      <div class="def">CHAMELEON determines cluster similarity using <strong style="color:#e8eaf0">two measures simultaneously</strong>: how well connected objects are within a cluster (<strong style="color:#e8eaf0">interconnectivity</strong>), and how close they are to each other (<strong style="color:#e8eaf0">proximity</strong>). This makes it adaptable to clusters of different shapes and densities.</div>
+    </div>
+
+    <div class="card-grid cols-3">
+      <div class="card accent-pink">
+        <span class="badge pink">Step 1</span>
+        <h3>Build KNN Graph</h3>
+        <p>Construct a <strong>K-Nearest-Neighbor sparse graph</strong>. Each node = a data object. Two nodes are connected if one is among the K closest neighbors of the other.</p>
+      </div>
+      <div class="card accent-blue">
+        <span class="badge blue">Step 2</span>
+        <h3>Partition the Graph</h3>
+        <p>Use a graph partitioning algorithm to split the KNN graph into a <strong>large number of small sub-clusters</strong>.</p>
+      </div>
+      <div class="card accent-teal">
+        <span class="badge teal">Step 3</span>
+        <h3>Merge Partitions</h3>
+        <p>Use agglomerative hierarchical clustering to <strong>iteratively merge sub-clusters</strong> based on combined interconnectivity and proximity scores.</p>
+      </div>
+    </div>
+
+    <div class="mcq-tip" style="margin-top:1rem">CHAMELEON is better than BIRCH and K-Means for <strong>irregular-shaped clusters</strong> because it considers both connectivity and closeness, not just distance to a centroid.</div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 8. DBSCAN -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="density">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-amber">Density-Based</div>
+        <div class="section-title">DBSCAN Algorithm</div>
+      </div>
+    </div>
+
+    <div class="big-def">
+      <div class="term">DBSCAN — Density-Based Spatial Clustering of Applications with Noise</div>
+      <div class="def">DBSCAN finds clusters as <strong style="color:#e8eaf0">dense regions of objects</strong> in space separated by low-density regions. It can discover clusters of <strong style="color:#e8eaf0">any arbitrary shape</strong>, handles <strong style="color:#e8eaf0">noise automatically</strong>, and does <strong style="color:#e8eaf0">NOT require K</strong> to be specified in advance.</div>
+    </div>
+
+    <div class="card-grid cols-2" style="margin-bottom:1rem">
+      <div class="card accent-amber">
+        <span class="badge amber">Two Parameters</span>
+        <h3>Eps (ε) and MinPts</h3>
+        <div class="formula">Eps (ε) = Maximum radius of the neighborhood
+         around a point
+
+MinPts  = Minimum number of points that must be
+          within the ε-neighborhood for a point to
+          be considered a core point</div>
+        <div class="highlight amber">These two parameters completely control how DBSCAN behaves. The user must set them based on the dataset.</div>
+      </div>
+
+      <div class="card accent-blue">
+        <span class="badge blue">Three Point Types</span>
+        <h3>Core, Border, Noise</h3>
+        <ul class="list">
+          <li><strong>Core point:</strong> Has ≥ MinPts objects within its ε-neighborhood (including itself). The "dense" points.</li>
+          <li><strong>Border point:</strong> Falls within ε of a core point, but has fewer than MinPts neighbors itself.</li>
+          <li><strong>Noise point:</strong> Not a core point AND not within ε of any core point. Treated as an outlier — belongs to no cluster.</li>
+        </ul>
+        <div class="mcq-tip">Noise points in DBSCAN = outliers. This is one of DBSCAN's biggest advantages!</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Key DBSCAN Terminology (High MCQ Probability!)</h3>
+    <div class="card-grid cols-3">
+      <div class="card">
+        <span class="badge blue">Term 1</span>
+        <h3>Directly Density-Reachable</h3>
+        <p>Point <strong>p</strong> is directly density-reachable from core point <strong>q</strong> if p is within the ε-neighborhood of q.</p>
+        <p style="font-size:12px;color:var(--dim);margin-top:6px">Simple: p is close enough to q, and q has enough neighbors.</p>
+      </div>
+      <div class="card">
+        <span class="badge teal">Term 2</span>
+        <h3>Density-Reachable</h3>
+        <p>Point <strong>p</strong> is density-reachable from <strong>q</strong> if there is a <em>chain</em> of directly density-reachable points connecting q to p.</p>
+        <p style="font-size:12px;color:var(--dim);margin-top:6px">Like a relay — you can hop from q to p step by step.</p>
+      </div>
+      <div class="card">
+        <span class="badge amber">Term 3</span>
+        <h3>Density-Connected</h3>
+        <p>Points <strong>p</strong> and <strong>q</strong> are density-connected if there exists a point <strong>o</strong> such that both p and q are density-reachable from o.</p>
+        <p style="font-size:12px;color:var(--dim);margin-top:6px">Like two people connected through a mutual friend.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="algo">
+      <div class="algo-header">DBSCAN Pseudocode</div>
+      <pre><span class="kw">mark all</span> objects as <span class="val">unvisited</span>;
+<span class="kw">do</span>
+    randomly select an <span class="val">unvisited</span> object p;
+    mark p as <span class="val">visited</span>;
+    <span class="kw">if</span> ε-neighborhood of p has ≥ MinPts objects <span class="kw">then</span>
+        create new cluster C, add p to C;
+        N = all objects in ε-neighborhood of p;
+        <span class="kw">for each</span> point p' in N
+            <span class="kw">if</span> p' is <span class="val">unvisited</span>
+                mark p' as visited;
+                <span class="kw">if</span> ε-neighborhood of p' has ≥ MinPts points
+                    add those points to N;  <span class="cm">// expand the cluster</span>
+            <span class="kw">if</span> p' not in any cluster → add p' to C;
+        <span class="kw">end for</span>
+        output C;
+    <span class="kw">else</span> mark p as <span class="val">NOISE</span>;
+<span class="kw">until</span> no object is unvisited;</pre>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Other Density-Based Methods</h3>
+    <div class="card-grid cols-2">
+      <div class="card">
+        <span class="badge teal">OPTICS</span>
+        <h3>Ordering Points to Identify Clustering Structure</h3>
+        <p>Extension of DBSCAN that handles clusters of varying density. Produces an ordering of points that reveals the cluster structure.</p>
+      </div>
+      <div class="card">
+        <span class="badge green">DENCLUE</span>
+        <h3>Clustering Based on Density Distribution Functions</h3>
+        <p>Uses mathematical density functions to model clusters. Handles arbitrary shapes and noise.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 9. OUTLIERS -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="outliers">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-red">Anomaly Detection</div>
+        <div class="section-title">Outlier Detection</div>
+      </div>
+    </div>
+
+    <div class="big-def">
+      <div class="term">What is an Outlier?</div>
+      <div class="def">An outlier is a data object that <strong style="color:#e8eaf0">deviates significantly from the rest of the data</strong>, as if it were generated by a completely different mechanism. Outliers are <em>interesting</em> — they often represent fraud, errors, or rare events. This is different from <strong style="color:#e8eaf0">noise</strong>, which is just random error and should be removed before outlier detection.</div>
+    </div>
+
+    <div class="highlight red" style="margin-bottom:1.5rem">
+      <strong>Critical Distinction:</strong> Noise = random error (uninteresting, remove it). Outlier = genuinely unusual point (interesting, investigate it). Noise should be cleaned BEFORE doing outlier detection.
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Three Types of Outliers</h3>
+    <div class="card-grid cols-3" style="margin-bottom:1.5rem">
+      <div class="card accent-red">
+        <span class="badge red">Type 1</span>
+        <h3>Global Outlier (Point Anomaly)</h3>
+        <p>A point that deviates significantly from the <strong>entire dataset</strong>. Simplest type. Most outlier detection methods target this type.</p>
+        <div class="highlight red">Example: A salary of ₹50 Cr in a dataset where everyone earns ₹5–30 LPA.</div>
+      </div>
+      <div class="card accent-amber">
+        <span class="badge amber">Type 2</span>
+        <h3>Contextual Outlier (Conditional)</h3>
+        <p>A point that is only unusual <strong>in a specific context</strong>. Not an outlier in all situations — depends on context.</p>
+        <div class="highlight amber">Example: 28°C is an outlier in Toronto in winter, but perfectly normal in Toronto in summer.</div>
+        <p style="font-size:12px;margin-top:8px">Has two attribute types: <strong>Contextual</strong> (time, location) + <strong>Behavioral</strong> (temperature, value).</p>
+      </div>
+      <div class="card accent-pink">
+        <span class="badge pink">Type 3</span>
+        <h3>Collective Outlier</h3>
+        <p>A <strong>group</strong> of points that collectively deviate, even if individual points look normal on their own.</p>
+        <div class="highlight" style="background:rgba(244,114,182,0.06);border-color:rgba(244,114,182,0.15);border-left-color:var(--pink)">Example: A cluster of unusually concentrated network packets (DoS attack) when each individual packet looks normal.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Outlier Detection Methods</h3>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th>Method</th><th>Approach</th><th>Strength</th><th>Weakness</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Supervised</td>
+          <td>Train a classifier using labeled normal + outlier examples</td>
+          <td>High accuracy when labeled data is available</td>
+          <td>Imbalanced classes (outliers are rare)</td>
+        </tr>
+        <tr>
+          <td>Unsupervised</td>
+          <td>Find clusters; points far from all clusters = outliers</td>
+          <td>No labels needed</td>
+          <td>Cannot detect collective outliers well</td>
+        </tr>
+        <tr>
+          <td>Semi-Supervised</td>
+          <td>Few labeled + many unlabeled examples combined</td>
+          <td>Practical for real-world where labels are scarce</td>
+          <td>May not cover all outlier types</td>
+        </tr>
+        <tr>
+          <td>Statistical</td>
+          <td>Fit a model (e.g., Gaussian); low-probability points = outliers</td>
+          <td>Mathematically principled</td>
+          <td>Depends on whether the assumption holds</td>
+        </tr>
+        <tr>
+          <td>Proximity-Based</td>
+          <td>Outlier = far from its nearest neighbors</td>
+          <td>Intuitive; no model assumptions needed</td>
+          <td>Hard to define proximity for all data types</td>
+        </tr>
+        <tr>
+          <td>Clustering-Based</td>
+          <td>Normal = large dense clusters; outliers = tiny/no clusters</td>
+          <td>Builds on existing clustering methods</td>
+          <td>Very expensive computationally</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="mcq-tip" style="margin-top:1rem">In supervised outlier detection, <strong>Recall is more important than Accuracy</strong> — it's better to catch all outliers (even with some false positives) than to miss real outliers.</div>
+
+    <div class="divider"></div>
+
+    <div class="card accent-blue">
+      <span class="badge blue">Challenges</span>
+      <h3>Why is Outlier Detection Hard?</h3>
+      <ul class="list">
+        <li><strong>Gray area:</strong> The boundary between normal and outlier is rarely clear-cut.</li>
+        <li><strong>Application-specific:</strong> A small deviation in medical data may be critical; in marketing, large deviations are normal.</li>
+        <li><strong>Noise interference:</strong> Noise can mask outliers and blur the boundary.</li>
+        <li><strong>Understandability:</strong> Not enough to just detect — must explain WHY it's an outlier.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 10. QUICK REFERENCE -->
+  <!-- ─────────────────────────────────────────── -->
+  <section class="section" id="quickref">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <div class="section-title-wrap">
+        <div class="section-tag c-amber">Exam Prep</div>
+        <div class="section-title">Quick Reference & MCQ Cheat Sheet</div>
+      </div>
+    </div>
+
+    <div class="card accent-amber" style="margin-bottom:1.5rem">
+      <span class="badge amber">Algorithm Comparison</span>
+      <h3>All Algorithms Side-by-Side</h3>
+      <table class="compare-table" style="margin-top:0.75rem">
+        <thead>
+          <tr><th>Algorithm</th><th>Type</th><th>Needs K?</th><th>Outlier Robust?</th><th>Cluster Shape</th><th>Complexity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>K-Means</td><td>Partitioning</td><td>Yes</td><td>No</td><td>Spherical only</td><td>O(n·k·t)</td></tr>
+          <tr><td>K-Medoids (PAM)</td><td>Partitioning</td><td>Yes</td><td>Yes</td><td>Spherical only</td><td>O(n²)</td></tr>
+          <tr><td>AGNES</td><td>Hierarchical</td><td>No</td><td>No</td><td>Any</td><td>O(n²)</td></tr>
+          <tr><td>DIANA</td><td>Hierarchical</td><td>No</td><td>No</td><td>Any</td><td>O(n²)</td></tr>
+          <tr><td>BIRCH</td><td>Hier. + Part.</td><td>No</td><td>Partial</td><td>Spherical</td><td>O(n)</td></tr>
+          <tr><td>CHAMELEON</td><td>Hierarchical</td><td>No</td><td>Yes</td><td>Any (dynamic)</td><td>O(n²)</td></tr>
+          <tr><td>DBSCAN</td><td>Density</td><td>No</td><td>Yes (noise pts)</td><td>Any shape</td><td>O(n log n)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:1rem">Must-Know MCQ Facts</h3>
+    <div class="cheatsheet">
+      <div class="cheat-item"><div class="cheat-icon blue">01</div><p><strong>K-Means uses mean (centroid)</strong> — a virtual point. K-Medoids uses <strong>medoid</strong> — an actual data point.</p></div>
+      <div class="cheat-item"><div class="cheat-icon green">02</div><p><strong>K-Medoids is robust to outliers.</strong> K-Means is NOT — outliers distort the mean.</p></div>
+      <div class="cheat-item"><div class="cheat-icon amber">03</div><p><strong>AGNES = bottom-up</strong> (agglomerative). <strong>DIANA = top-down</strong> (divisive).</p></div>
+      <div class="cheat-item"><div class="cheat-icon blue">04</div><p><strong>DBSCAN does not need K.</strong> It finds the number of clusters automatically.</p></div>
+      <div class="cheat-item"><div class="cheat-icon green">05</div><p><strong>DBSCAN noise points = outliers.</strong> No cluster assignment means it's noise.</p></div>
+      <div class="cheat-item"><div class="cheat-icon amber">06</div><p><strong>BIRCH: CF = (N, LS, SS).</strong> O(n) complexity. Only handles numeric data.</p></div>
+      <div class="cheat-item"><div class="cheat-icon blue">07</div><p><strong>Single link = min, Complete = max,</strong> Average = avg, Centroid = center-to-center.</p></div>
+      <div class="cheat-item"><div class="cheat-icon green">08</div><p><strong>Global outlier = point anomaly</strong> (simplest type). Most methods target this.</p></div>
+      <div class="cheat-item"><div class="cheat-icon amber">09</div><p><strong>Noise ≠ Outlier.</strong> Noise = random error (remove it). Outlier = interesting deviation.</p></div>
+      <div class="cheat-item"><div class="cheat-icon blue">10</div><p><strong>Good clustering:</strong> High intra-class similarity + Low inter-class similarity.</p></div>
+      <div class="cheat-item"><div class="cheat-icon green">11</div><p><strong>CHAMELEON:</strong> KNN graph → partition → merge. Uses interconnectivity + proximity.</p></div>
+      <div class="cheat-item"><div class="cheat-icon amber">12</div><p><strong>Hierarchical methods CANNOT undo</strong> previous merge/split decisions.</p></div>
+      <div class="cheat-item"><div class="cheat-icon blue">13</div><p><strong>PAM swap rule:</strong> Accept swap if New Cost − Old Cost &lt; 0 (i.e., improvement).</p></div>
+      <div class="cheat-item"><div class="cheat-icon green">14</div><p><strong>Density-based methods</strong> can find arbitrary-shaped clusters. Distance-based cannot.</p></div>
+      <div class="cheat-item"><div class="cheat-icon amber">15</div><p><strong>Contextual outlier</strong> needs two attribute types: contextual (time/location) + behavioral (value).</p></div>
+      <div class="cheat-item"><div class="cheat-icon blue">16</div><p><strong>BIRCH clusters tend to be spherical</strong> because it uses radius and diameter measures.</p></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card" style="background: linear-gradient(135deg, rgba(79,142,247,0.08) 0%, rgba(124,106,247,0.08) 100%); border-color: rgba(79,142,247,0.2)">
+      <h3 style="font-size:1rem;margin-bottom:0.5rem">Good luck on your exam! 🎯</h3>
+      <p style="font-size:14px;color:var(--muted)">Remember: read questions carefully. "Robust to outliers" → K-Medoids. "Arbitrary shapes" → DBSCAN. "Needs K" → K-Means/PAM. "No K needed" → Hierarchical or DBSCAN. "Bottom-up" → AGNES. "Top-down" → DIANA.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => scrollObserver.observe(s));
+</script>
+</body>
+</html>

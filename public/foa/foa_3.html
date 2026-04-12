@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 – Trial Balance & Valuation of Inventory | Exam Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --surface3: #e8e4dd;
+    --primary: #1a3a5c;
+    --primary-light: #2a5a8c;
+    --accent: #c8431a;
+    --accent2: #e8a020;
+    --accent3: #2d7d4a;
+    --accent4: #6b3fa0;
+    --text: #1c1c1c;
+    --text-muted: #6b6460;
+    --border: #d8d3cc;
+    --shadow: 0 4px 24px rgba(26,58,92,0.08);
+    --shadow-lg: 0 12px 48px rgba(26,58,92,0.14);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ─── HERO ─────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #0f2540 0%, #1a3a5c 50%, #0d3060 100%);
+    color: white;
+    padding: 72px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(200,67,26,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(232,160,32,0.10);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-unit {
+    display: inline-block;
+    background: rgba(200,67,26,0.85);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: #f5c842; }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.72);
+    max-width: 580px;
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ─── LAYOUT ────────────────────────────────────────── */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    align-items: start;
+  }
+
+  /* ─── SIDEBAR / TOC ─────────────────────────────────── */
+  .toc {
+    position: sticky;
+    top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .toc-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .toc a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 2px;
+    transition: all 0.2s;
+  }
+  .toc a:hover {
+    background: var(--surface2);
+    color: var(--primary);
+    padding-left: 14px;
+  }
+  .toc a .num {
+    background: var(--primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .toc a.inv .num { background: var(--accent3); }
+
+  /* ─── MAIN CONTENT ──────────────────────────────────── */
+  .content { padding-left: 40px; }
+
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: linear-gradient(135deg,#1a3a5c,#2a5a8c); }
+  .icon-red  { background: linear-gradient(135deg,#c8431a,#e86040); }
+  .icon-green{ background: linear-gradient(135deg,#2d7d4a,#4caf70); }
+  .icon-purple{background: linear-gradient(135deg,#6b3fa0,#9b6fd4); }
+  .icon-gold { background: linear-gradient(135deg,#b8860b,#e8a020); }
+
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.9rem;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+
+  /* ─── CARDS ─────────────────────────────────────────── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--primary);
+    border-radius: 4px 0 0 4px;
+  }
+  .card.red::before  { background: var(--accent); }
+  .card.green::before{ background: var(--accent3); }
+  .card.gold::before { background: var(--accent2); }
+  .card.purple::before{background: var(--accent4); }
+
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card h3 .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+  }
+  .card h3 .badge.red    { background: var(--accent); }
+  .card h3 .badge.green  { background: var(--accent3); }
+  .card h3 .badge.purple { background: var(--accent4); }
+  .card h3 .badge.gold   { background: var(--accent2); color: #333; }
+  .card p { color: #444; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ─── HIGHLIGHT BOXES ───────────────────────────────── */
+  .box {
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    margin: 16px 0;
+    border-left: 4px solid;
+  }
+  .box-def {
+    background: #eef4ff;
+    border-color: #2a5a8c;
+  }
+  .box-def strong { color: #1a3a5c; }
+  .box-tip {
+    background: #f0faf3;
+    border-color: var(--accent3);
+  }
+  .box-tip strong { color: var(--accent3); }
+  .box-warn {
+    background: #fff8ee;
+    border-color: var(--accent2);
+  }
+  .box-warn strong { color: #b8700a; }
+  .box-mem {
+    background: #fdf0fb;
+    border-color: var(--accent4);
+  }
+  .box-mem strong { color: var(--accent4); }
+  .box-exam {
+    background: #fff0ee;
+    border-color: var(--accent);
+  }
+  .box-exam strong { color: var(--accent); }
+
+  .box-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* ─── ANALOGY BOX ───────────────────────────────────── */
+  .analogy {
+    background: linear-gradient(135deg, #fff9f0 0%, #fef5e4 100%);
+    border: 1px solid #f5d89a;
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    margin: 16px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .analogy-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .analogy-body { flex: 1; }
+  .analogy-body strong { color: #9b6000; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .analogy-body p { color: #5c4000; margin-top: 4px; }
+
+  /* ─── KEYWORD ───────────────────────────────────────── */
+  .kw {
+    background: linear-gradient(135deg,#1a3a5c,#2a5a8c);
+    color: white;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+  .kw.red   { background: linear-gradient(135deg,#c8431a,#e86040); }
+  .kw.green { background: linear-gradient(135deg,#2d7d4a,#4caf70); }
+  .kw.gold  { background: linear-gradient(135deg,#b8860b,#e8a020); color:#1c1c1c; }
+  .kw.purple{ background: linear-gradient(135deg,#6b3fa0,#9b6fd4); }
+
+  /* ─── STEP LIST ─────────────────────────────────────── */
+  .steps { list-style: none; padding: 0; }
+  .steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── GRID ──────────────────────────────────────────── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .mini-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+  .mini-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+  .mini-card p  { font-size: 13px; color: var(--text-muted); }
+
+  /* ─── TABLE ─────────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead { background: var(--primary); color: white; }
+  thead th { padding: 12px 14px; text-align: left; font-weight: 600; letter-spacing: 0.3px; }
+  tbody tr:nth-child(even) { background: var(--surface2); }
+  tbody td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  tbody tr:last-child td { border-bottom: none; }
+  .debit-col  { color: var(--primary); font-weight: 600; }
+  .credit-col { color: var(--accent3); font-weight: 600; }
+
+  /* ─── ERRORS GRID ───────────────────────────────────── */
+  .error-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    border-top: 4px solid var(--accent);
+  }
+  .error-card h4 {
+    font-size: 14px; font-weight: 700;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .error-card p { font-size: 13px; color: #555; }
+
+  /* ─── INVENTORY METHOD CARDS ────────────────────────── */
+  .method-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .method-card .m-badge {
+    display: inline-block;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .method-card.fifo { border-top: 5px solid #2a5a8c; }
+  .method-card.lifo { border-top: 5px solid var(--accent); }
+  .method-card.wam  { border-top: 5px solid var(--accent3); }
+  .method-card.fifo .m-badge { background: #eef4ff; color: #2a5a8c; }
+  .method-card.lifo .m-badge { background: #fff0ee; color: var(--accent); }
+  .method-card.wam  .m-badge { background: #f0faf3; color: var(--accent3); }
+  .method-card h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; }
+
+  /* ─── COMPARISON TABLE ──────────────────────────────── */
+  .compare-table table thead { background: var(--primary); }
+  .compare-table.inv table thead { background: var(--accent3); }
+
+  /* ─── REVISION CARDS ────────────────────────────────── */
+  .revision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .rev-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .rev-card::after {
+    content: '✓';
+    position: absolute;
+    top: 14px; right: 16px;
+    font-size: 16px;
+    color: var(--accent3);
+    opacity: 0.3;
+  }
+  .rev-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .rev-card ul { list-style: none; }
+  .rev-card ul li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--surface2);
+    font-size: 13px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .rev-card ul li::before { content: '→'; color: var(--primary); flex-shrink: 0; font-weight: 700; }
+  .rev-card ul li:last-child { border-bottom: none; }
+
+  /* ─── FORMULA BOX ───────────────────────────────────── */
+  .formula {
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius-sm);
+    padding: 16px 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    margin: 14px 0;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── SECTION DIVIDER ───────────────────────────────── */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+    margin: 48px 0;
+    border-radius: 2px;
+    opacity: 0.15;
+  }
+
+  /* ─── QUICK REVISION SECTION ────────────────────────── */
+  .quick-rev {
+    background: linear-gradient(135deg, #0f2540 0%, #1a3a5c 100%);
+    color: white;
+    border-radius: var(--radius);
+    padding: 40px;
+    margin-bottom: 48px;
+  }
+  .quick-rev h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+  .quick-rev p { color: rgba(255,255,255,0.65); margin-bottom: 28px; font-size: 14px; }
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .qr-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    backdrop-filter: blur(4px);
+  }
+  .qr-item .qr-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #f5c842;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .qr-item p { font-size: 13px; color: rgba(255,255,255,0.85); margin-bottom: 0; }
+
+  /* ─── SCROLL TOP ────────────────────────────────────── */
+  .scroll-top {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    background: var(--primary);
+    color: white;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    text-decoration: none;
+    transition: transform 0.2s;
+    z-index: 100;
+  }
+  .scroll-top:hover { transform: scale(1.1); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; padding: 24px 16px; }
+    .toc { position: relative; top: 0; margin-bottom: 32px; }
+    .content { padding-left: 0; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero { padding: 48px 24px 40px; }
+  }
+
+  /* ─── PROCESS FLOW ──────────────────────────────────── */
+  .flow {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    margin: 18px 0;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 100px;
+    background: var(--primary);
+    color: white;
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 10px;
+    position: relative;
+  }
+  .flow-step span { font-size: 18px; display: block; margin-bottom: 4px; }
+  .flow-arrow {
+    display: flex; align-items: center;
+    color: var(--primary-light);
+    font-size: 20px;
+    padding: 0 2px;
+  }
+
+  ul.key-points {
+    list-style: none;
+    padding: 0;
+  }
+  ul.key-points li {
+    padding: 8px 0 8px 20px;
+    border-bottom: 1px solid var(--surface2);
+    position: relative;
+    font-size: 14px;
+    color: #444;
+  }
+  ul.key-points li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  ul.key-points li:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ──────────────────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-unit">📘 Financial Accounting · Unit 3</div>
+    <h1>Trial Balance &amp; <span>Valuation of Inventory</span></h1>
+    <p class="hero-sub">Complete exam preparation notes — from absolute zero to exam-ready. Every concept explained with analogies, definitions &amp; revision tricks.</p>
+    <div class="hero-tags">
+      <span class="tag">🎯 Theory Exam</span>
+      <span class="tag">📊 Trial Balance</span>
+      <span class="tag">⚖️ FIFO · LIFO · WAM</span>
+      <span class="tag">🚨 Errors &amp; Rectification</span>
+      <span class="tag">📦 Inventory Systems</span>
+      <span class="tag">💡 Memory Tricks Included</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN LAYOUT ───────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- SIDEBAR / TOC -->
+  <aside class="toc">
+    <div class="toc-title">📋 Table of Contents</div>
+
+    <a href="#s1"><span class="num">1</span> What is a Trial Balance?</a>
+    <a href="#s2"><span class="num">2</span> Objectives of Trial Balance</a>
+    <a href="#s3"><span class="num">3</span> Advantages &amp; Limitations</a>
+    <a href="#s4"><span class="num">4</span> Methods of Preparation</a>
+    <a href="#s5"><span class="num">5</span> Format of Trial Balance</a>
+    <a href="#s6"><span class="num">6</span> Suspense Account</a>
+    <a href="#s7"><span class="num">7</span> Errors &amp; their Types</a>
+    <a href="#s8" style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;"><span class="num inv" style="background:var(--accent3)">8</span> What is Inventory?</a>
+    <a href="#s9"><span class="num inv" style="background:var(--accent3)">9</span> Inventory Record Systems</a>
+    <a href="#s10"><span class="num inv" style="background:var(--accent3)">10</span> FIFO Method</a>
+    <a href="#s11"><span class="num inv" style="background:var(--accent3)">11</span> LIFO Method</a>
+    <a href="#s12"><span class="num inv" style="background:var(--accent3)">12</span> WAM Method</a>
+    <a href="#s13"><span class="num" style="background:var(--accent)">★</span> Quick Revision</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!--  PART 1: TRIAL BALANCE                              -->
+    <!-- ════════════════════════════════════════════════════ -->
+
+    <!-- SECTION 1 -->
+    <section class="section" id="s1">
+      <div class="section-header">
+        <div class="section-icon icon-blue">📋</div>
+        <h2>What is a Trial Balance?</h2>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-icon">🧾</div>
+        <div class="analogy-body">
+          <strong>Real-Life Analogy</strong>
+          <p>Imagine you have a notebook where every purchase is written on the LEFT (debit) and every income is written on the RIGHT (credit). A Trial Balance is like <strong>adding up both sides of that notebook</strong> at the end of the year. If both totals match — great, your math is correct! If they don't — you've made an error somewhere.</p>
+        </div>
+      </div>
+
+      <div class="box box-def">
+        <span class="box-label" style="color:#1a3a5c;">📖 Exam-Ready Definition</span>
+        <p><strong>Trial Balance</strong> is a statement prepared with <span class="kw">debit</span> and <span class="kw">credit</span> balances of all ledger accounts, to verify the <span class="kw">arithmetical accuracy</span> of the books of accounts. It is prepared on a specific date (usually monthly or yearly).</p>
+      </div>
+
+      <div class="card">
+        <h3>🔑 Key Concepts to Remember</h3>
+        <ul class="key-points">
+          <li>Trial Balance is a <strong>statement</strong>, NOT an account.</li>
+          <li>It has <strong>two columns</strong>: Debit and Credit.</li>
+          <li>Debit side = all debit balances of ledger accounts.</li>
+          <li>Credit side = all credit balances of ledger accounts.</li>
+          <li>If both sides are equal → Arithmetically <strong>CORRECT</strong>.</li>
+          <li>If both sides are NOT equal → There are <strong>ERRORS</strong>.</li>
+          <li>It is prepared from the <span class="kw">Ledger</span> (not the Journal).</li>
+        </ul>
+      </div>
+
+      <div class="box box-mem">
+        <span class="box-label" style="color:var(--accent4);">🧠 Memory Trick</span>
+        <p><strong>"TB = Balance Check"</strong> → Trial Balance is just a DOUBLE-CHECK that your total debits = total credits. Like checking both pans of a weighing scale.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section" id="s2">
+      <div class="section-header">
+        <div class="section-icon icon-blue">🎯</div>
+        <h2>Objectives of Trial Balance</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>✅ <span class="badge">Objective 1</span><br>Check Arithmetical Accuracy</h3>
+          <p>Every debit must have an equivalent credit (Dual Aspect Concept). Trial Balance checks whether the total debits = total credits across all accounts.</p>
+          <div class="box box-warn" style="margin-top:10px">
+            <span class="box-label" style="color:#b8700a">⚠️ Remember</span>
+            <p>Even if TB tallies, it does NOT guarantee zero errors. Some errors can exist even when TB agrees (see Limitations).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📃 <span class="badge">Objective 2</span><br>Summarise Ledger Accounts</h3>
+          <p>Trial Balance acts as a <strong>consolidated statement</strong>. Instead of reading 100 different accounts, TB gives you a single summary of all balances on one page.</p>
+        </div>
+
+        <div class="card green">
+          <h3>📊 <span class="badge green">Objective 3</span><br>Basis for Financial Statements</h3>
+          <p>TB is the foundation for preparing:</p>
+          <ul class="key-points" style="margin-top:8px">
+            <li>Trading Account</li>
+            <li>Profit &amp; Loss Account</li>
+            <li>Balance Sheet</li>
+          </ul>
+          <p style="margin-top:8px; font-size:13px;">Without TB, it is very difficult to know profit/loss or financial position.</p>
+        </div>
+
+        <div class="card red">
+          <h3>🔍 <span class="badge red">Objective 4</span><br>Locate &amp; Rectify Errors</h3>
+          <p>When Debit ≠ Credit, TB signals that there's at least one arithmetical error. BUT it only helps find <strong>arithmetical errors</strong>, not other types (like omission errors).</p>
+        </div>
+      </div>
+
+      <div class="box box-mem">
+        <span class="box-label" style="color:var(--accent4);">🧠 Memory Trick — CSBL</span>
+        <p><strong>C</strong>heck accuracy → <strong>S</strong>ummarise ledger → <strong>B</strong>asis for financial statements → <strong>L</strong>ocate errors</p>
+        <p style="margin-top:6px;">Remember: <strong>"Can Students Be Late?"</strong> = CSBL</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section" id="s3">
+      <div class="section-header">
+        <div class="section-icon icon-blue">⚖️</div>
+        <h2>Advantages &amp; Limitations</h2>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:14px; color:var(--accent3);">✅ Advantages</h3>
+          <ul class="steps">
+            <li><span class="step-num">1</span><div><strong>Identifies Errors</strong> — Helps catch arithmetic mistakes early before they cause damage.</div></li>
+            <li><span class="step-num">2</span><div><strong>Detects Fraud</strong> — If a transaction is recorded twice, TB will go out of balance, signalling fraud.</div></li>
+            <li><span class="step-num">3</span><div><strong>Facilitates Financial Statements</strong> — Provides accurate ledger balances for P&amp;L and Balance Sheet.</div></li>
+            <li><span class="step-num">4</span><div><strong>Saves Time &amp; Effort</strong> — One summary instead of reading all accounts.</div></li>
+            <li><span class="step-num">5</span><div><strong>Decision Making</strong> — Accurate financial info for business decisions.</div></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:14px; color:var(--accent);">❌ Limitations</h3>
+          <ul class="steps">
+            <li><span class="step-num" style="background:var(--accent)">1</span><div><strong>Error of Complete Omission</strong> — If a transaction is NOT recorded at all, TB still tallies.</div></li>
+            <li><span class="step-num" style="background:var(--accent)">2</span><div><strong>Compensatory Errors</strong> — One error cancels another — TB tallies but books are wrong.</div></li>
+            <li><span class="step-num" style="background:var(--accent)">3</span><div><strong>Wrong Account / Wrong Side</strong> — Posted to wrong account but correct amount — TB tallies.</div></li>
+            <li><span class="step-num" style="background:var(--accent)">4</span><div><strong>Error of Principle</strong> — Capital expense treated as revenue — not revealed by TB.</div></li>
+            <li><span class="step-num" style="background:var(--accent)">5</span><div><strong>Error of Recording</strong> — Wrong entry in books of original entry — TB won't catch it.</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box box-exam">
+        <span class="box-label" style="color:var(--accent)">🎯 Exam Key Point</span>
+        <p><strong>A tallied Trial Balance does NOT guarantee error-free books.</strong> This is the most commonly tested concept. Always remember: TB only verifies <em>arithmetical accuracy</em>, not all types of accuracy.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section" id="s4">
+      <div class="section-header">
+        <div class="section-icon icon-blue">🛠️</div>
+        <h2>Methods of Preparation</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📊 <span class="badge">Method 1</span><br>Total Method</h3>
+          <p>Total all sides of each ledger account and transfer <strong>both the debit total and credit total</strong> to the TB.</p>
+          <div class="box box-warn" style="margin-top:10px">
+            <span class="box-label" style="color:#b8700a">⚠️ Not Generally Used</span>
+            <p>This method does not help in preparing financial statements (we need balances, not totals).</p>
+          </div>
+        </div>
+        <div class="card green">
+          <h3>✅ <span class="badge green">Method 2</span><br>Balance Method</h3>
+          <p>First <strong>balance each ledger account</strong> (find the net difference), then transfer only the balance to the TB.</p>
+          <div class="box box-tip" style="margin-top:10px">
+            <span class="box-label" style="color:var(--accent3)">✅ Commonly Used</span>
+            <p>This is the <strong>standard method</strong> used in practice because financial statements require balances, not totals.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box box-mem">
+        <span class="box-label" style="color:var(--accent4)">🧠 Quick Rule</span>
+        <p><strong>Total Method = Total of both sides | Balance Method = Only the net balance (difference)</strong></p>
+        <p style="margin-top:6px;">Think: Balance Method is like seeing your bank statement — you see the <em>net balance</em>, not every transaction total.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="section" id="s5">
+      <div class="section-header">
+        <div class="section-icon icon-blue">📄</div>
+        <h2>Format of Trial Balance</h2>
+      </div>
+
+      <div class="box box-def" style="margin-bottom:16px">
+        <span class="box-label" style="color:#1a3a5c">📐 Standard Format</span>
+        <p>Trial Balance always has 4 columns: <strong>Particulars | L.F. (Ledger Folio) | Debit ₹ | Credit ₹</strong></p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card">
+          <h3>📘 Items on DEBIT Side</h3>
+          <ul class="key-points">
+            <li>All Assets (Land, Building, Machinery, Furniture)</li>
+            <li>All Expenses (Salaries, Wages, Rent Paid)</li>
+            <li>Cash in Hand &amp; Bank Balance</li>
+            <li>Debtors, Bills Receivable</li>
+            <li>Purchases, Sales Returns</li>
+            <li>Drawings</li>
+            <li>Losses (Bad Debts)</li>
+            <li>Carriage Inwards &amp; Outwards</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>📗 Items on CREDIT Side</h3>
+          <ul class="key-points">
+            <li>Capital</li>
+            <li>All Liabilities (Loans, Bank Overdraft)</li>
+            <li>Creditors, Bills Payable</li>
+            <li>Sales, Purchase Returns</li>
+            <li>All Incomes &amp; Gains (Discount Received, Commission Received)</li>
+            <li>Advances from Customers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box box-mem">
+        <span class="box-label" style="color:var(--accent4)">🧠 Memory Trick — DEAD CLIC</span>
+        <p><strong>DEBIT side:</strong> D-Drawings, E-Expenses, A-Assets, D-Discount allowed</p>
+        <p style="margin-top:4px;"><strong>CREDIT side:</strong> C-Capital, L-Liabilities, I-Income, C-Commission Received</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Particulars</th><th>L.F.</th><th>Debit ₹</th><th>Credit ₹</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Capital</td><td>—</td><td>—</td><td class="credit-col">Credit</td></tr>
+            <tr><td>Land and Building</td><td>—</td><td class="debit-col">Debit</td><td>—</td></tr>
+            <tr><td>Machinery / Equipment</td><td>—</td><td class="debit-col">Debit</td><td>—</td></tr>
+            <tr><td>Cash in Hand / Bank</td><td>—</td><td class="debit-col">Debit</td><td>—</td></tr>
+            <tr><td>Bank Overdraft (BOD)</td><td>—</td><td>—</td><td class="credit-col">Credit</td></tr>
+            <tr><td>Debtors / Bills Receivable</td><td>—</td><td class="debit-col">Debit</td><td>—</td></tr>
+            <tr><td>Creditors / Bills Payable</td><td>—</td><td>—</td><td class="credit-col">Credit</td></tr>
+            <tr><td>Purchases</td><td>—</td><td class="debit-col">Debit</td><td>—</td></tr>
+            <tr><td>Purchase Returns</td><td>—</td><td>—</td><td class="credit-col">Credit</td></tr>
+            <tr><td>Sales</td><td>—</td><td>—</td><td class="credit-col">Credit</td></tr>
+            <tr><td>Sales Returns</td><td>—</td><td class="debit-col">Debit</td><td>—</td></tr>
+            <tr><td>Salaries / Wages</td><td>—</td><td class="debit-col">Debit</td><td>—</td></tr>
+            <tr><td>Discount Received / Commission Received</td><td>—</td><td>—</td><td class="credit-col">Credit</td></tr>
+            <tr><td>Drawings</td><td>—</td><td class="debit-col">Debit</td><td>—</td></tr>
+            <tr><td>Long-term Loan</td><td>—</td><td>—</td><td class="credit-col">Credit</td></tr>
+            <tr style="font-weight:700; background:#eef4ff"><td>TOTAL</td><td>—</td><td class="debit-col">₹ X</td><td class="credit-col">₹ X</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="section" id="s6">
+      <div class="section-header">
+        <div class="section-icon icon-gold">❓</div>
+        <h2>Suspense Account</h2>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-icon">🗂️</div>
+        <div class="analogy-body">
+          <strong>Real-Life Analogy</strong>
+          <p>Imagine you're balancing your expense diary and ₹500 is missing — you can't figure out where it went, but you need to submit the diary today. You create a temporary entry: "Mystery ₹500" — and investigate later. That's a <strong>Suspense Account</strong>. It's a parking slot for the unresolved difference in TB.</p>
+        </div>
+      </div>
+
+      <div class="box box-def">
+        <span class="box-label" style="color:#1a3a5c">📖 Exam-Ready Definition</span>
+        <p><strong>Suspense Account</strong> is a temporary account used to record the difference between debit and credit sides of the Trial Balance when the accountant cannot immediately locate the error and needs to close books quickly.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card gold">
+          <h3>📤 <span class="badge gold">If Debit Short</span></h3>
+          <p>If Debit side is short → <strong>Debit the Suspense Account</strong></p>
+          <p style="margin-top:8px;font-size:13px;">Suspense Account shows a <strong>Debit Balance</strong> → Shown on <strong>Assets side</strong> of Balance Sheet.</p>
+        </div>
+        <div class="card purple">
+          <h3>📥 <span class="badge purple">If Credit Short</span></h3>
+          <p>If Credit side is short → <strong>Credit the Suspense Account</strong></p>
+          <p style="margin-top:8px;font-size:13px;">Suspense Account shows a <strong>Credit Balance</strong> → Shown on <strong>Liabilities side</strong> of Balance Sheet.</p>
+        </div>
+      </div>
+
+      <div class="box box-tip">
+        <span class="box-label" style="color:var(--accent3)">✅ Key Points</span>
+        <ul class="key-points" style="margin-top:6px">
+          <li>Once errors are located, <strong>rectification entries</strong> are passed and the Suspense Account is <strong>closed</strong>.</li>
+          <li>If difference still exists, it goes to the <strong>Balance Sheet</strong>.</li>
+          <li>Suspense Account is opened ONLY when TB doesn't tally and books must be closed quickly.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="section" id="s7">
+      <div class="section-header">
+        <div class="section-icon icon-red">🚨</div>
+        <h2>Errors &amp; Their Types</h2>
+      </div>
+
+      <div class="card">
+        <h3>📌 Basic Rule About Errors</h3>
+        <p>Errors are of <strong>two broad categories</strong>:</p>
+        <div class="grid-2" style="margin-top:14px">
+          <div class="mini-card" style="border-top: 3px solid var(--accent)">
+            <h4>❌ Errors AFFECTING Trial Balance</h4>
+            <p>TB does NOT tally. These errors can be detected just by looking at the imbalance.</p>
+          </div>
+          <div class="mini-card" style="border-top: 3px solid var(--accent3)">
+            <h4>✅ Errors NOT Affecting Trial Balance</h4>
+            <p>TB STILL tallies even though errors exist. These are harder to detect.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin: 24px 0 14px; font-size:1.1rem; color:var(--primary)">📂 Causes of Differences in Trial Balance</h3>
+
+      <div class="grid-2">
+        <div class="error-card">
+          <h4>✏️ Casting Error</h4>
+          <p>An account has been incorrectly totalled up, or a ledger balance has been balanced incorrectly.</p>
+        </div>
+        <div class="error-card">
+          <h4>📤 Error in Carrying Forward</h4>
+          <p>Balance from previous year/page wrongly carried forward to the next page.</p>
+        </div>
+        <div class="error-card">
+          <h4>🔄 Error of Compensation</h4>
+          <p>Entry is posted on the wrong side of an account (e.g., salary posted on credit side).</p>
+        </div>
+        <div class="error-card">
+          <h4>🔢 Error of Posting</h4>
+          <p>Wrong amount posted to an account.</p>
+        </div>
+        <div class="error-card">
+          <h4>✂️ Error of Partial Omission</h4>
+          <p>Entries not recorded completely — partially missing entries cause TB to disagree.</p>
+        </div>
+        <div class="error-card">
+          <h4>📐 Error of Principle</h4>
+          <p>Technical error — e.g., using SLM depreciation but recording WDV in books.</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 28px 0 14px; font-size:1.1rem; color:var(--primary)">📋 Types of Errors (Classification)</h3>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🔢 <span class="badge">Type 1</span><br>Errors of Commission</h3>
+          <p>Errors made while recording or posting entries — wrong account, wrong amount, wrong side.</p>
+          <div class="box box-warn" style="margin-top:10px">
+            <p><strong>Example:</strong> Purchase from Ram recorded in Shyam's account.</p>
+          </div>
+        </div>
+        <div class="card red">
+          <h3>🚫 <span class="badge red">Type 2</span><br>Errors of Omission</h3>
+          <p>Transaction is completely or partially NOT recorded.</p>
+          <div class="box box-warn" style="margin-top:10px">
+            <p><strong>Example:</strong> Sales to Mr. X not recorded in the sales day book at all.</p>
+          </div>
+        </div>
+        <div class="card purple">
+          <h3>⚖️ <span class="badge purple">Type 3</span><br>Errors of Principle</h3>
+          <p>Correct amount but wrong type of account — violates accounting principles.</p>
+          <div class="box box-mem" style="margin-top:10px">
+            <p><strong>Example:</strong> Capital expenditure (buying machine) recorded as revenue expense (repairs).</p>
+          </div>
+        </div>
+        <div class="card gold">
+          <h3>🔁 <span class="badge gold">Type 4</span><br>Compensatory Errors</h3>
+          <p>Two or more errors that cancel each other out — TB tallies but books are WRONG.</p>
+          <div class="box box-warn" style="margin-top:10px">
+            <p><strong>Example:</strong> Overstated Debit by ₹500 in A, and also overstated Credit by ₹500 in B — they cancel out.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box box-exam">
+        <span class="box-label" style="color:var(--accent)">🎯 Most Exam-Tested Examples</span>
+        <ul class="key-points" style="margin-top:6px">
+          <li>Salary wrongly posted on <strong>credit side</strong> → Error of Commission (affects TB)</li>
+          <li>Rent Received wrongly posted on <strong>debit side</strong> → Error of Commission (affects TB)</li>
+          <li>Purchase from Ram recorded in Shyam's account → Error of Commission (does NOT affect TB)</li>
+          <li>Transaction not recorded at all → Error of Complete Omission (does NOT affect TB)</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!--  PART 2: VALUATION OF INVENTORY                     -->
+    <!-- ════════════════════════════════════════════════════ -->
+
+    <!-- SECTION 8 -->
+    <section class="section" id="s8">
+      <div class="section-header">
+        <div class="section-icon icon-green">📦</div>
+        <h2>What is Inventory?</h2>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-icon">🛒</div>
+        <div class="analogy-body">
+          <strong>Real-Life Analogy</strong>
+          <p>Imagine you run a grocery store. All the packets of rice, flour, and sugar sitting on your shelves that you haven't sold yet — that's your <strong>inventory</strong>. For a factory, it includes raw materials (cotton), half-finished goods (half-stitched shirts), and finished products (shirts ready to sell).</p>
+        </div>
+      </div>
+
+      <div class="box box-def">
+        <span class="box-label" style="color:#1a3a5c">📖 Exam-Ready Definition (AS-2)</span>
+        <p>According to <span class="kw green">Accounting Standard 2 (AS-2)</span>, <strong>Inventories</strong> are assets:</p>
+        <ul class="key-points" style="margin-top:8px">
+          <li><strong>Held for sale</strong> in the ordinary course of business.</li>
+          <li><strong>In the process of production</strong> for such sale (Work-in-Progress).</li>
+          <li>In the form of <strong>materials or supplies</strong> to be consumed in production.</li>
+        </ul>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px">
+        <div class="mini-card" style="border-top:3px solid var(--accent2); text-align:center">
+          <div style="font-size:32px; margin-bottom:8px">🪨</div>
+          <h4>Raw Materials</h4>
+          <p>Inputs that go into making the final product (e.g., cotton for shirts).</p>
+        </div>
+        <div class="mini-card" style="border-top:3px solid var(--accent4); text-align:center">
+          <div style="font-size:32px; margin-bottom:8px">⚙️</div>
+          <h4>Work-in-Progress</h4>
+          <p>Partially completed goods still in the production process.</p>
+        </div>
+        <div class="mini-card" style="border-top:3px solid var(--accent3); text-align:center">
+          <div style="font-size:32px; margin-bottom:8px">📦</div>
+          <h4>Finished Goods</h4>
+          <p>Completed products ready for sale to customers.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h3>🎯 Objectives of Inventory Valuation</h3>
+        <div class="grid-2" style="margin-top:14px">
+          <div>
+            <h4 style="color:var(--primary); margin-bottom:8px">1. Determine True Income</h4>
+            <p style="font-size:14px">Gross Profit = Sales − Cost of Goods Sold (COGS)</p>
+            <div class="formula" style="margin-top:8px; font-size:12px">COGS = Opening Stock + Purchases − Closing Stock</div>
+            <p style="font-size:13px; margin-top:8px; color:#555">If inventory is wrongly valued → COGS is wrong → Profit is wrong.</p>
+          </div>
+          <div>
+            <h4 style="color:var(--primary); margin-bottom:8px">2. Show True Financial Position</h4>
+            <p style="font-size:14px">Closing inventory is shown as a <strong>Current Asset</strong> in the Balance Sheet. Wrong inventory value = wrong Balance Sheet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section class="section" id="s9">
+      <div class="section-header">
+        <div class="section-icon icon-green">🗃️</div>
+        <h2>Inventory Record Systems</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📅 <span class="badge">System 1</span><br>Periodic Inventory System</h3>
+          <div class="analogy" style="margin: 12px 0 12px">
+            <div class="analogy-icon" style="font-size:20px">📷</div>
+            <div class="analogy-body">
+              <strong>Analogy</strong>
+              <p>Like taking a <em>photo</em> of your stock only at year-end. You don't know how it changed day-to-day.</p>
+            </div>
+          </div>
+          <ul class="key-points">
+            <li>Physical counting of stock done only at the <strong>end of period</strong>.</li>
+            <li>COGS calculated only after physical verification.</li>
+            <li>Does NOT give day-to-day stock information.</li>
+            <li>Usually done <strong>annually</strong> (can be monthly, quarterly).</li>
+          </ul>
+          <div class="formula" style="margin-top:14px; font-size:12px">COGS = Beginning Inventory + Purchases − Ending Inventory</div>
+        </div>
+
+        <div class="card green">
+          <h3>🔄 <span class="badge green">System 2</span><br>Perpetual Inventory System</h3>
+          <div class="analogy" style="margin: 12px 0 12px">
+            <div class="analogy-icon" style="font-size:20px">📹</div>
+            <div class="analogy-body">
+              <strong>Analogy</strong>
+              <p>Like a <em>live CCTV camera</em> on your stock — records every receipt and issue in real time.</p>
+            </div>
+          </div>
+          <ul class="key-points">
+            <li>Also called <strong>Automatic Inventory System</strong>.</li>
+            <li>Stock balance updated after <strong>every receipt and issue</strong>.</li>
+            <li>Gives stock information on a <strong>continuous/real-time basis</strong>.</li>
+            <li>Provides rigid control over materials.</li>
+            <li>Used with <strong>Stores Ledger</strong> to track raw materials, WIP, finished goods.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:20px">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Periodic System</th><th>Perpetual System</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Stock Update</td><td>Only at period end</td><td>After every transaction</td></tr>
+            <tr><td>Physical Count</td><td>Mandatory at end</td><td>Less frequent</td></tr>
+            <tr><td>Real-time Info</td><td>❌ No</td><td>✅ Yes</td></tr>
+            <tr><td>COGS Calculation</td><td>After counting</td><td>Continuous</td></tr>
+            <tr><td>Control Over Stock</td><td>Weak</td><td>Strong (rigid)</td></tr>
+            <tr><td>Also Known As</td><td>—</td><td>Automatic Inventory System</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 10 -->
+    <section class="section" id="s10">
+      <div class="section-header">
+        <div class="section-icon icon-blue">1️⃣</div>
+        <h2>FIFO Method</h2>
+      </div>
+
+      <div class="method-card fifo">
+        <div class="m-badge">FIFO = First In, First Out</div>
+        <h3 style="color:#1a3a5c">The First goods BOUGHT are the First goods SOLD.</h3>
+
+        <div class="analogy" style="margin:16px 0">
+          <div class="analogy-icon">🥛</div>
+          <div class="analogy-body">
+            <strong>Real-Life Analogy</strong>
+            <p>Think of a milk cooler at a supermarket. The oldest milk is kept at the front and sold first. Newer milk goes behind. This is exactly FIFO — sell the oldest stock first!</p>
+          </div>
+        </div>
+
+        <div class="box box-def" style="margin-bottom:16px">
+          <span class="box-label" style="color:#1a3a5c">📖 Exam-Ready Definition</span>
+          <p><strong>FIFO</strong> assumes that goods purchased or produced first are sold or used first, so the <strong>closing stock consists of the most recently purchased goods</strong>.</p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-bottom:10px; color:#1a3a5c">✅ Advantages</h4>
+            <ul class="key-points">
+              <li>Most commonly used and widely accepted method.</li>
+              <li>Logical — matches natural flow of goods (old goods sold first).</li>
+              <li>Reduces risk of obsolescence (old goods are cleared first).</li>
+              <li>Closing stock values are more realistic (recent prices).</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin-bottom:10px; color:var(--accent)">❌ Disadvantages</h4>
+            <ul class="key-points">
+              <li>During inflation, FIFO shows HIGHER profits (old cheaper stock is COGS).</li>
+              <li>Higher tax liability during rising prices.</li>
+              <li>Complicated calculations when many different price batches exist.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-mem" style="margin-top:16px">
+          <span class="box-label" style="color:var(--accent4)">🧠 Memory Trick</span>
+          <p><strong>FIFO = Queue at a cinema counter</strong> → First person in the queue gets the ticket first. The person who joined FIRST leaves FIRST.</p>
+        </div>
+        <div class="box box-exam" style="margin-top:8px">
+          <span class="box-label" style="color:var(--accent)">🎯 Exam Key Point</span>
+          <p>In FIFO: <strong>Closing Stock = Most recent purchases at latest price</strong>. Issues use the oldest price first.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11 -->
+    <section class="section" id="s11">
+      <div class="section-header">
+        <div class="section-icon icon-red">2️⃣</div>
+        <h2>LIFO Method</h2>
+      </div>
+
+      <div class="method-card lifo">
+        <div class="m-badge">LIFO = Last In, First Out</div>
+        <h3 style="color:#c8431a">The LAST goods BOUGHT are the FIRST goods SOLD.</h3>
+
+        <div class="analogy" style="margin:16px 0">
+          <div class="analogy-icon">🪨</div>
+          <div class="analogy-body">
+            <strong>Real-Life Analogy</strong>
+            <p>Imagine a coal mine storing coal in a pile. The coal added LAST sits on top, so it gets used FIRST. The oldest coal stays at the bottom. That's LIFO — the newest purchase is used first.</p>
+          </div>
+        </div>
+
+        <div class="box box-def" style="margin-bottom:16px">
+          <span class="box-label" style="color:#1a3a5c">📖 Exam-Ready Definition</span>
+          <p><strong>LIFO</strong> is the opposite of FIFO. It assumes that the <strong>most recently purchased or produced goods are sold first</strong>, so the closing stock consists of the oldest stock at older prices.</p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-bottom:10px; color:var(--accent3)">✅ Advantages</h4>
+            <ul class="key-points">
+              <li>During inflation: LIFO shows LOWER profits (expensive new stock = higher COGS).</li>
+              <li>Lower tax liability during inflation.</li>
+              <li>COGS reflects current market prices — more realistic P&amp;L.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin-bottom:10px; color:var(--accent)">❌ Disadvantages</h4>
+            <ul class="key-points">
+              <li><strong>Rarely used in practice</strong> — old stock may become obsolete and unsellable.</li>
+              <li>Closing stock undervalued (old lower prices) — not realistic Balance Sheet.</li>
+              <li>Not accepted by <strong>AS-2</strong> (Indian Accounting Standard).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-mem" style="margin-top:16px">
+          <span class="box-label" style="color:var(--accent4)">🧠 Memory Trick</span>
+          <p><strong>LIFO = Stack of plates</strong> → You always pick from the top (the plate added LAST). The oldest plate stays at the bottom forever.</p>
+        </div>
+        <div class="box box-warn" style="margin-top:8px">
+          <span class="box-label" style="color:#b8700a">⚠️ Exam Alert</span>
+          <p>LIFO is <strong>NOT permitted</strong> under AS-2 (Indian GAAP). But it is still asked in theory exams for understanding purposes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 12 -->
+    <section class="section" id="s12">
+      <div class="section-header">
+        <div class="section-icon icon-green">3️⃣</div>
+        <h2>Weighted Average Method (WAM)</h2>
+      </div>
+
+      <div class="method-card wam">
+        <div class="m-badge">WAM = Weighted Average Cost</div>
+        <h3 style="color:#2d7d4a">All units of stock get the SAME average cost regardless of purchase date.</h3>
+
+        <div class="analogy" style="margin:16px 0">
+          <div class="analogy-icon">🍹</div>
+          <div class="analogy-body">
+            <strong>Real-Life Analogy</strong>
+            <p>You mix 3 bottles of mango juice of different brands into one big jug. Now you can't tell which is which — every glass from the jug has the same blend. WAM is like that — all stock is mixed, so every unit has the same average cost.</p>
+          </div>
+        </div>
+
+        <div class="box box-def" style="margin-bottom:16px">
+          <span class="box-label" style="color:#1a3a5c">📖 Exam-Ready Definition</span>
+          <p><strong>Weighted Average Method</strong> assigns the same average cost to all units of inventory. A new average is calculated after every receipt by dividing total cost by total units available.</p>
+        </div>
+
+        <div class="formula">Weighted Average Price = Total Cost of Stock Available ÷ Total Units Available</div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div>
+            <h4 style="margin-bottom:10px; color:var(--accent3)">✅ Advantages</h4>
+            <ul class="key-points">
+              <li>Smoothens out price fluctuations — avoids extremes of FIFO/LIFO.</li>
+              <li>Simple when products are identical and interchangeable.</li>
+              <li>Best suited when prices don't change much.</li>
+              <li>Accepted by AS-2.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin-bottom:10px; color:var(--accent)">❌ Disadvantages</h4>
+            <ul class="key-points">
+              <li>Average must be recalculated after every new purchase — slightly tedious.</li>
+              <li>The average price is often a decimal (₹3.56, ₹4.12) — rounding issues.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-mem" style="margin-top:16px">
+          <span class="box-label" style="color:var(--accent4)">🧠 Memory Trick</span>
+          <p><strong>WAM = School attendance average</strong> → Different students, same class average. All stock treated the same regardless of when it was bought.</p>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap compare-table inv" style="margin-top:28px">
+        <table>
+          <thead>
+            <tr><th>Criteria</th><th>FIFO</th><th>LIFO</th><th>WAM</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Full Form</strong></td><td>First In, First Out</td><td>Last In, First Out</td><td>Weighted Average Method</td></tr>
+            <tr><td><strong>Goods Sold First</strong></td><td>Oldest stock</td><td>Newest stock</td><td>Averaged stock</td></tr>
+            <tr><td><strong>Closing Stock Price</strong></td><td>Recent (high if inflation)</td><td>Old (low if inflation)</td><td>Average price</td></tr>
+            <tr><td><strong>COGS during Inflation</strong></td><td>LOWER (old cheap prices)</td><td>HIGHER (new high prices)</td><td>MIDDLE</td></tr>
+            <tr><td><strong>Profit during Inflation</strong></td><td>HIGHER</td><td>LOWER</td><td>MIDDLE</td></tr>
+            <tr><td><strong>Accepted by AS-2</strong></td><td>✅ Yes</td><td>❌ No</td><td>✅ Yes</td></tr>
+            <tr><td><strong>Commonly Used</strong></td><td>Most common</td><td>Rare in practice</td><td>Common</td></tr>
+            <tr><td><strong>Best For</strong></td><td>Perishable goods</td><td>Goods that don't expire</td><td>Identical interchangeable goods</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!--  QUICK REVISION SECTION                             -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section class="section" id="s13">
+      <div class="quick-rev">
+        <h2>⚡ Quick Revision Section</h2>
+        <p>Everything you need to remember — condensed for last-minute revision before the exam.</p>
+
+        <div class="qr-grid">
+          <div class="qr-item">
+            <div class="qr-num">Trial Balance — What</div>
+            <p>Statement with debit &amp; credit balances of ALL ledger accounts to check arithmetical accuracy.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">TB — Columns</div>
+            <p>4 columns: Particulars | L.F. | Debit ₹ | Credit ₹. Total Debit must = Total Credit.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">Objectives CSBL</div>
+            <p>Check accuracy → Summarise ledger → Basis for financial statements → Locate errors.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">TB Does NOT Guarantee</div>
+            <p>TB tallying does NOT mean zero errors. Omission, compensatory &amp; principle errors stay hidden.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">Methods of TB</div>
+            <p>Total Method (not preferred) vs Balance Method (commonly used — takes net balance).</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">Suspense Account</div>
+            <p>Temporary account for TB difference. Debit balance → Assets side. Credit balance → Liabilities side.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">Error Types</div>
+            <p>Commission | Omission | Principle | Compensatory. Compensatory errors = TB tallies but wrong.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">Inventory (AS-2)</div>
+            <p>Assets held for sale, in production, or as raw materials/supplies. Includes RM, WIP, Finished Goods.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">Periodic vs Perpetual</div>
+            <p>Periodic = count stock at period end. Perpetual = update after every transaction (real-time).</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">FIFO</div>
+            <p>First in, first out. Oldest sold first. Closing stock at recent prices. Higher profit in inflation.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">LIFO</div>
+            <p>Last in, first out. Newest sold first. Closing stock at old prices. NOT accepted by AS-2.</p>
+          </div>
+          <div class="qr-item">
+            <div class="qr-num">WAM Formula</div>
+            <p>Weighted Avg Price = Total Cost of Available Stock ÷ Total Units Available. New avg after each receipt.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revision Cards -->
+      <h3 style="margin: 0 0 20px; color:var(--primary); font-family:'DM Serif Display',serif; font-size:1.6rem">📌 Key Points to Write in Exam Answers</h3>
+
+      <div class="revision-grid">
+        <div class="rev-card">
+          <h4>🏦 Debit vs Credit — Quick Rule</h4>
+          <ul>
+            <li>Assets → Debit</li>
+            <li>Liabilities → Credit</li>
+            <li>Expenses / Losses → Debit</li>
+            <li>Income / Gains → Credit</li>
+            <li>Capital → Credit</li>
+            <li>Drawings → Debit</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>🔢 Inventory Formulas</h4>
+          <ul>
+            <li>COGS = Opening Stock + Purchases − Closing Stock</li>
+            <li>Gross Profit = Sales − COGS</li>
+            <li>WAM = Total Cost ÷ Total Units</li>
+            <li>Closing Stock is a Current Asset</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>🚨 Common Exam Mistakes</h4>
+          <ul>
+            <li>Sales Return → Debit (NOT Credit)</li>
+            <li>Purchase Return → Credit (NOT Debit)</li>
+            <li>Discount Received → Credit</li>
+            <li>Bank Overdraft → Credit (liability)</li>
+            <li>LIFO NOT permitted under AS-2</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>📐 Error Detection Rules</h4>
+          <ul>
+            <li>Casting error → TB disagrees</li>
+            <li>Complete omission → TB still agrees</li>
+            <li>Wrong side posting → TB disagrees</li>
+            <li>Compensatory error → TB agrees but books wrong</li>
+            <li>Error of principle → TB agrees</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>📦 Inventory Under AS-2</h4>
+          <ul>
+            <li>Held for sale in ordinary course</li>
+            <li>WIP for such sale</li>
+            <li>Raw materials for production</li>
+            <li>FIFO &amp; WAM → Allowed</li>
+            <li>LIFO → NOT Allowed</li>
+          </ul>
+        </div>
+        <div class="rev-card">
+          <h4>⚡ Memory Tricks Summary</h4>
+          <ul>
+            <li>CSBL = "Can Students Be Late?" (Objectives)</li>
+            <li>FIFO = Queue / Milk cooler / Perishables</li>
+            <li>LIFO = Stack of plates / Coal mine</li>
+            <li>WAM = Mixed juice / Blended average</li>
+            <li>Suspense = Parking slot for differences</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box box-exam" style="margin-top:20px">
+        <span class="box-label" style="color:var(--accent)">🎯 Last-Minute Exam Tips</span>
+        <ul class="key-points" style="margin-top:6px">
+          <li>Always state the <strong>method name</strong> clearly when showing stores ledger calculations (FIFO/LIFO/WAM).</li>
+          <li>In TB questions, always check: Total Debit = Total Credit. If not, create a Suspense Account.</li>
+          <li>When defining any method, always include <strong>which goods are sold first</strong> and <strong>what the closing stock represents</strong>.</li>
+          <li>Remember: <strong>AS-2</strong> is the accounting standard for inventory valuation — mention it in theory answers.</li>
+          <li>Advantages + Disadvantages of inventory methods are common theory questions — know 2–3 points each.</li>
+          <li>Periodic = <strong>Snapshot</strong> | Perpetual = <strong>Live Video</strong> — use these analogies in answers to impress.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<a href="#" class="scroll-top" title="Back to top">↑</a>
+
+<script>
+  // Smooth scroll highlight for TOC
+  const tocLinks = document.querySelectorAll('.toc a');
+  tocLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      tocLinks.forEach(l => l.style.background = '');
+      this.style.background = 'var(--surface3)';
+    });
+  });
+</script>
+</body>
+</html>

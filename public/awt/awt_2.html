@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 – State Management & Web Sockets Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:   #16a34a; --green-l: #dcfce7;
+    --blue:    #2563eb; --blue-l:  #dbeafe;
+    --amber:   #d97706; --amber-l: #fef3c7;
+    --red:     #dc2626; --red-l:   #fee2e2;
+    --purple:  #7c3aed; --purple-l:#ede9fe;
+    --teal:    #0d9488; --teal-l:  #ccfbf1;
+    --orange:  #ea580c; --orange-l:#ffedd5;
+    --pink:    #db2777; --pink-l:  #fce7f3;
+    --ink:     #0f172a; --muted:   #64748b;
+    --line:    #e2e8f0; --bg:      #f8fafc; --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.75; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1a1a4f 50%, #0f2d47 100%); color: white; padding: 60px 24px 50px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 60%, rgba(124,58,237,0.25) 0%, transparent 55%), radial-gradient(ellipse at 75% 25%, rgba(37,99,235,0.2) 0%, transparent 50%); }
+  .hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 6px 18px; font-size: 13px; letter-spacing: 0.05em; margin-bottom: 20px; backdrop-filter: blur(8px); }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem,6vw,3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 14px; }
+  .hero h1 span { color: #a78bfa; }
+  .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 540px; margin: 0 auto 28px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .hero-tag { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 4px 12px; font-size: 13px; color: rgba(255,255,255,0.85); }
+
+  /* TOC */
+  .toc { max-width: 880px; margin: 32px auto 0; padding: 0 20px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 10px; }
+  .toc-item { background: var(--white); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .toc-item:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(124,58,237,0.15); }
+  .toc-num { width: 26px; height: 26px; background: var(--purple-l); color: var(--purple); border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+  /* LAYOUT */
+  .page { max-width: 880px; margin: 0 auto; padding: 20px 20px 80px; }
+
+  /* SECTION HEADER */
+  .sec-header { display: flex; align-items: center; gap: 14px; margin: 52px 0 24px; padding-bottom: 16px; border-bottom: 2px solid var(--line); }
+  .sec-icon { font-size: 2rem; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+  .sec-header h2 { font-family: 'Syne', sans-serif; font-size: 1.55rem; font-weight: 800; line-height: 1.2; }
+  .sec-header p { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+  /* CARDS */
+  .card { background: var(--white); border: 1.5px solid var(--line); border-radius: 16px; padding: 24px 26px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card p { color: #334155; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* HIGHLIGHTS */
+  .hl { border-left: 4px solid; padding: 16px 20px; border-radius: 0 12px 12px 0; margin-bottom: 16px; }
+  .hl-green  { background: var(--green-l);  border-color: var(--green);  }
+  .hl-blue   { background: var(--blue-l);   border-color: var(--blue);   }
+  .hl-amber  { background: var(--amber-l);  border-color: var(--amber);  }
+  .hl-red    { background: var(--red-l);    border-color: var(--red);    }
+  .hl-purple { background: var(--purple-l); border-color: var(--purple); }
+  .hl-teal   { background: var(--teal-l);   border-color: var(--teal);   }
+  .hl-orange { background: var(--orange-l); border-color: var(--orange); }
+  .hl-pink   { background: var(--pink-l);   border-color: var(--pink);   }
+  .hl strong { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.95rem; }
+
+  /* GRIDS */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  @media(max-width:620px){ .grid2,.grid3 { grid-template-columns: 1fr; } }
+
+  /* PILLS */
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 600; margin-right: 4px; margin-bottom: 4px; }
+  .pill-green  { background: var(--green-l);  color: var(--green);  }
+  .pill-blue   { background: var(--blue-l);   color: var(--blue);   }
+  .pill-amber  { background: var(--amber-l);  color: var(--amber);  }
+  .pill-red    { background: var(--red-l);    color: var(--red);    }
+  .pill-purple { background: var(--purple-l); color: var(--purple); }
+  .pill-orange { background: var(--orange-l); color: var(--orange); }
+  .pill-teal   { background: var(--teal-l);   color: var(--teal);   }
+
+  /* CODE BLOCK */
+  .code-block { background: #0f172a; color: #e2e8f0; font-family: 'DM Mono', monospace; font-size: 0.83rem; padding: 18px 20px; border-radius: 12px; margin: 14px 0; overflow-x: auto; line-height: 1.7; white-space: pre; }
+  .code-block .kw  { color: #c084fc; }  /* keywords: import, const, function, return */
+  .code-block .fn  { color: #60a5fa; }  /* function names */
+  .code-block .str { color: #34d399; }  /* strings */
+  .code-block .cm  { color: #6b7280; }  /* comments */
+  .code-block .num { color: #f59e0b; }  /* numbers */
+  .code-block .tag { color: #f87171; }  /* JSX tags */
+
+  /* FORMULA / CONCEPT */
+  .concept { background: #0f172a; color: #e2e8f0; font-family: 'DM Mono', monospace; font-size: 0.88rem; padding: 14px 20px; border-radius: 10px; margin: 12px 0; }
+
+  /* TABLES */
+  .t-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1.5px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: #f1f5f9; }
+  th { padding: 11px 14px; text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: 0.03em; }
+  td { padding: 10px 14px; border-top: 1px solid var(--line); color: #334155; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .dark-head { background: var(--ink) !important; }
+  .dark-head th { color: white !important; }
+
+  /* STEP LIST */
+  .steps { list-style: none; }
+  .steps li { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+  .step-n { width: 30px; height: 30px; border-radius: 50%; background: var(--purple); color: white; font-size: 13px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+  .steps li p { margin: 0; }
+  .steps li strong { display: block; font-weight: 600; }
+
+  /* BULLET LIST */
+  .blist { list-style: none; }
+  .blist li { padding: 6px 0; padding-left: 22px; position: relative; color: #334155; }
+  .blist li::before { content: '→'; position: absolute; left: 0; color: var(--purple); font-weight: 700; }
+
+  /* MCQ / EXAM TIP BOX */
+  .tip-box { background: linear-gradient(135deg,#fef3c7,#fff7ed); border: 2px solid var(--amber); border-radius: 14px; padding: 18px 22px; margin: 20px 0; }
+  .tip-box .tip-title { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--amber); font-size: 0.95rem; margin-bottom: 8px; }
+  .tip-box p, .tip-box li { color: #92400e; font-size: 0.93rem; }
+
+  /* ANALOGY BOX */
+  .analogy-box { background: linear-gradient(135deg, #ede9fe, #dbeafe); border: 2px solid var(--purple); border-radius: 14px; padding: 18px 22px; margin: 16px 0; }
+  .analogy-box .analogy-title { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--purple); font-size: 0.95rem; margin-bottom: 8px; }
+  .analogy-box p { color: #3730a3; font-size: 0.93rem; }
+
+  /* STAT CARDS */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; margin: 16px 0; }
+  .stat-card { border-radius: 14px; padding: 18px 16px; text-align: center; }
+  .stat-card .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; display: block; }
+  .stat-card .stat-label { font-size: 13px; margin-top: 4px; display: block; }
+
+  /* FLOW */
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .flow-box { padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; text-align: center; min-width: 100px; }
+  .flow-arrow { font-size: 1.4rem; color: var(--muted); }
+
+  /* REVISION */
+  .revision-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 14px; }
+  .rev-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .rev-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 10px; font-size: 1rem; }
+
+  footer { text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">💻 Advanced Web Technologies · 2301CS511</div>
+    <h1>Unit 2 — <span>State Management & Web Sockets</span></h1>
+    <p>You're an ML/DL/Flutter dev — zero web background. No stress. This guide explains everything from scratch with real analogies 🎯</p>
+    <div class="hero-tags">
+      <span class="hero-tag">🧠 useState Hook</span>
+      <span class="hero-tag">🌐 Context API</span>
+      <span class="hero-tag">🏪 Redux Store</span>
+      <span class="hero-tag">⚡ Redux Toolkit</span>
+      <span class="hero-tag">📡 RTK Query</span>
+      <span class="hero-tag">🔌 Socket.io</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOC ════════════════════════════════════════════════ -->
+<div class="toc">
+  <div class="toc-grid">
+    <a href="#s1" class="toc-item"><div class="toc-num">1</div>What is State?</a>
+    <a href="#s2" class="toc-item"><div class="toc-num">2</div>Local State (useState)</a>
+    <a href="#s3" class="toc-item"><div class="toc-num">3</div>Context API</a>
+    <a href="#s4" class="toc-item"><div class="toc-num">4</div>Redux</a>
+    <a href="#s5" class="toc-item"><div class="toc-num">5</div>Redux Toolkit</a>
+    <a href="#s6" class="toc-item"><div class="toc-num">6</div>RTK Query</a>
+    <a href="#s7" class="toc-item"><div class="toc-num">7</div>Socket.io</a>
+    <a href="#s8" class="toc-item"><div class="toc-num">8</div>Quick Revision</a>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ══ SECTION 1: WHAT IS STATE MANAGEMENT ═══════════════ -->
+<div class="sec-header" id="s1">
+  <div class="sec-icon" style="background:#ede9fe;">🧠</div>
+  <div>
+    <h2>Section 1: What is State Management?</h2>
+    <p>The big picture — what problem are we actually solving?</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What even is "State"?</div>
+  <p>Think of <strong>state</strong> like a variable that React is "watching". Whenever that variable changes, React automatically re-draws (re-renders) the part of the screen that uses it.</p>
+
+  <div class="analogy-box">
+    <div class="analogy-title">🧩 ML Analogy — Think of it like a Model's Training Loop!</div>
+    <p>In ML, your model has <strong>weights</strong> that update each epoch and the loss curve changes. In React, your app has <strong>state</strong> that updates on user actions, and the UI re-renders. Same idea — data changes → output updates automatically!</p>
+  </div>
+
+  <p>For example: a counter that goes from 0 → 1 → 2 when you click a button. The number <code>count</code> is the <em>state</em>. React watches it and re-draws the screen every time it changes.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">📦 Why do we need "State Management"?</div>
+  <p>As your app grows, state gets complicated. You might have:</p>
+  <ul class="blist">
+    <li>A user logged in — many components need to know who the user is</li>
+    <li>A shopping cart — product page, cart page, and checkout all need the same data</li>
+    <li>A theme (dark/light mode) — every component needs to follow the theme</li>
+  </ul>
+  <p style="margin-top:12px;">Without state management, you'd have to pass this data manually from parent to child to grandchild (called <strong>"prop drilling"</strong> — painful and messy).</p>
+
+  <div class="hl hl-purple" style="margin-top:14px;">
+    <strong>The 4 Reasons State Management Matters:</strong>
+    <ul class="blist" style="margin-top:8px;">
+      <li><strong>Organization</strong> — Keep components predictable and modular</li>
+      <li><strong>Scalability</strong> — App can grow without becoming spaghetti code</li>
+      <li><strong>Data Sharing</strong> — Any component can access shared data easily</li>
+      <li><strong>Performance</strong> — Only re-render what actually changed</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🗺️ The 3 Approaches — Overview</div>
+
+  <div class="t-wrap">
+    <table>
+      <thead class="dark-head"><tr><th>Approach</th><th>What It Is</th><th>Use When...</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="pill pill-green">Local State</span><br><strong>useState Hook</strong></td>
+          <td>State lives inside ONE component only</td>
+          <td>A dropdown, a form input, a toggle button — stuff only ONE component cares about</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-blue">Global State</span><br><strong>Context API</strong></td>
+          <td>State shared across many components via a "broadcast"</td>
+          <td>Login info, dark/light theme, language preference — simple sharing across app</td>
+        </tr>
+        <tr>
+          <td><span class="pill pill-purple">Centralized State</span><br><strong>Redux / MobX</strong></td>
+          <td>One global store + strict rules for changing it</td>
+          <td>Large apps with complex logic, async operations, many components sharing + modifying data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-title">🎯 Exam Golden Rule</div>
+    <p><strong>Best Practices from the slides:</strong> 1) Lift state up to nearest common ancestor. 2) Use <code>useState</code> for isolated local state. 3) Use Context API for simple global scenarios. 4) Use Redux for advanced/complex requirements. 5) <strong>NEVER mutate state directly</strong> — always use setter functions!</p>
+  </div>
+</div>
+
+<!-- ══ SECTION 2: LOCAL STATE — useState ════════════════ -->
+<div class="sec-header" id="s2">
+  <div class="sec-icon" style="background:#dcfce7;">🪝</div>
+  <div>
+    <h2>Section 2: Local State with useState Hook</h2>
+    <p>The simplest and most used way to manage state in React</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔍 What is useState?</div>
+  <p><code>useState</code> is a React "Hook" (a special built-in function) that lets you add a reactive variable to any component. When that variable changes, React automatically re-renders just that component.</p>
+
+  <div class="analogy-box">
+    <div class="analogy-title">🎮 Flutter Analogy — You Already Know This!</div>
+    <p>In Flutter, when you call <code>setState(() {...})</code>, the widget rebuilds. <code>useState</code> in React is basically the same concept — you update the value, and the component re-draws itself. The mental model is identical!</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📋 How to Use useState — Step by Step</div>
+
+  <ul class="steps">
+    <li>
+      <div class="step-n">1</div>
+      <div>
+        <strong>Import useState from React</strong>
+        <div class="code-block"><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;</div>
+        <p style="font-size:14px;color:var(--muted);">Just like <code>import numpy as np</code> in Python — you import the tool before using it.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">2</div>
+      <div>
+        <strong>Initialize the state inside your component</strong>
+        <div class="code-block"><span class="kw">const</span> [ count , setCount ] = <span class="fn">useState</span>(<span class="num">0</span>);</div>
+        <p style="font-size:14px;color:var(--muted);">This uses <strong>array destructuring</strong>. <code>useState(0)</code> returns 2 things: the current value (<code>count</code>) and a function to update it (<code>setCount</code>). The <code>0</code> is the initial value.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">3</div>
+      <div>
+        <strong>Read the state — just use the variable</strong>
+        <div class="code-block"><span class="tag">&lt;h1&gt;</span>Count is: {count}<span class="tag">&lt;/h1&gt;</span></div>
+        <p style="font-size:14px;color:var(--muted);">Use <code>count</code> anywhere in your JSX (React's HTML-like syntax) to display its value.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">4</div>
+      <div>
+        <strong>Update the state — ONLY through the setter function</strong>
+        <div class="code-block"><span class="fn">setCount</span>(<span class="num">20</span>);  <span class="cm">// ✅ CORRECT — React will re-render</span>
+count = <span class="num">20</span>;       <span class="cm">// ❌ WRONG — React won't know it changed!</span></div>
+        <p style="font-size:14px;color:var(--muted);">Think of <code>setCount</code> as a "notifier". It updates the value AND tells React "hey, re-render now!"</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="tip-box">
+    <div class="tip-title">⚠️ Exam Trap — The Most Common Mistake!</div>
+    <p>Never do <code>count = 20</code> directly. React won't detect this change and the UI won't update. ALWAYS use the setter function (<code>setCount</code>). This is what the slide means by "never mutate state directly".</p>
+  </div>
+</div>
+
+<!-- ══ SECTION 3: CONTEXT API ════════════════════════════ -->
+<div class="sec-header" id="s3">
+  <div class="sec-icon" style="background:#dbeafe;">🌐</div>
+  <div>
+    <h2>Section 3: Global State with Context API</h2>
+    <p>Sharing data across many components — without the pain of prop drilling</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What Problem Does Context API Solve?</div>
+  <p>Imagine your app has this structure: <strong>App → A → B → C → D</strong></p>
+  <p>Component D needs the logged-in user's name. With normal React, you'd pass it as a "prop" from App → A → B → C → D. That's <strong>prop drilling</strong> — passing data through components that don't even need it!</p>
+
+  <div class="analogy-box">
+    <div class="analogy-title">📡 Analogy — Like a Wi-Fi Router!</div>
+    <p>Instead of running a physical cable from your router to every device (prop drilling), you set up Wi-Fi (Context API). Any device in the house can connect directly, without going through other devices. Context API is your app's Wi-Fi! 📶</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔧 The 3 Key Parts of Context API</div>
+
+  <div class="grid3">
+    <div class="hl hl-blue" style="margin:0">
+      <strong>1️⃣ createContext()</strong>
+      Creates the "broadcast channel". Like setting up the Wi-Fi router. Done once.
+    </div>
+    <div class="hl hl-green" style="margin:0">
+      <strong>2️⃣ Provider</strong>
+      Wraps the part of your app that should receive the data. The "signal broadcaster".
+    </div>
+    <div class="hl hl-purple" style="margin:0">
+      <strong>3️⃣ useContext()</strong>
+      Used inside any child component to "tune in" and receive the data. Like connecting to Wi-Fi.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">💻 Example from Slides — Read This Carefully!</div>
+  <div class="code-block"><span class="kw">import</span> { createContext, useContext } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="cm">// Step 1: Create the context (the Wi-Fi router)</span>
+<span class="kw">const</span> NameContext = <span class="fn">createContext</span>();
+
+<span class="cm">// Step 3: Component C is DEEP in the tree but can access data directly!</span>
+<span class="kw">function</span> <span class="fn">C</span>(){
+  <span class="kw">const</span> name = <span class="fn">useContext</span>(NameContext);   <span class="cm">// "tune in" to get the value</span>
+  <span class="kw">return</span>(<span class="tag">&lt;h1&gt;</span>Hello, {name}<span class="tag">&lt;/h1&gt;</span>);
+}
+
+<span class="cm">// Component B just renders C — it doesn't pass any props (no drilling!)</span>
+<span class="kw">function</span> <span class="fn">B</span>(){
+  <span class="kw">return</span>(<span class="tag">&lt;C /&gt;</span>);
+}
+
+<span class="cm">// Step 2: Component A is the Provider — it wraps and broadcasts the value</span>
+<span class="kw">function</span> <span class="fn">A</span>(){
+  <span class="kw">const</span> name = <span class="str">"arjun"</span>;
+  <span class="kw">return</span>(
+    <span class="tag">&lt;NameContext.Provider</span> value={name}<span class="tag">&gt;</span>
+      <span class="tag">&lt;B/&gt;</span>           <span class="cm">// B doesn't need 'name', but C (inside B) gets it!</span>
+    <span class="tag">&lt;/NameContext.Provider&gt;</span>
+  );
+}</div>
+  <p style="font-size:14px;color:var(--muted);margin-top:8px;">See how B doesn't need to touch <code>name</code> at all? C gets it directly from context. No prop drilling! 🎉</p>
+</div>
+
+<div class="card">
+  <div class="card-title">✅ When to Use Context API</div>
+  <div class="grid2">
+    <div class="hl hl-green" style="margin:0">
+      <strong>✅ Good Use Cases</strong>
+      <ul class="blist" style="margin-top:8px;">
+        <li>User authentication (who is logged in?)</li>
+        <li>Theme (dark/light mode)</li>
+        <li>Language / locale settings</li>
+        <li>Notification preferences</li>
+      </ul>
+    </div>
+    <div class="hl hl-red" style="margin:0">
+      <strong>❌ Not Good For</strong>
+      <ul class="blist" style="margin-top:8px;">
+        <li>Very large, complex apps</li>
+        <li>Frequently updating data (causes too many re-renders)</li>
+        <li>Complex async operations (API calls, etc.)</li>
+        <li>In these cases, use Redux instead!</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 4: REDUX ═══════════════════════════════════ -->
+<div class="sec-header" id="s4">
+  <div class="sec-icon" style="background:#ede9fe;">🏪</div>
+  <div>
+    <h2>Section 4: Centralized State with Redux</h2>
+    <p>The big gun — one global store for the whole app, with strict rules</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🏪 The Big Picture — Redux in One Analogy</div>
+  <div class="analogy-box">
+    <div class="analogy-title">🏦 Think of Redux Like a Bank!</div>
+    <p><strong>Store</strong> = The bank vault (holds all the money / state)<br>
+    <strong>Action</strong> = A withdrawal/deposit slip (describes WHAT you want to do)<br>
+    <strong>Reducer</strong> = The bank teller (reads the slip and updates the vault)<br>
+    <strong>Dispatch</strong> = You submitting the slip to the teller<br>
+    <strong>Selector</strong> = You checking your account balance (reading from vault)</p>
+    <br>
+    <p>You can't just walk into the vault and grab money yourself. You MUST go through the teller with a proper slip. Same with Redux — you can't change state directly, you must dispatch an action!</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🧩 The 5 Core Redux Concepts</div>
+
+  <div class="hl hl-purple">
+    <strong>1️⃣ Store — The Single Source of Truth 🏛️</strong>
+    <p style="margin-top:6px;color:#4c1d95">One big JavaScript object that holds the <em>entire</em> application's state. Every component reads from this ONE store. Like a database for your frontend.</p>
+  </div>
+
+  <div class="hl hl-blue">
+    <strong>2️⃣ Actions — The "What Happened" Message 📋</strong>
+    <p style="margin-top:6px;color:#1e3a8a">A plain JS object that describes an event. It must have a <code>type</code> field (like a label). Can also carry a <code>payload</code> with extra data.</p>
+    <div class="code-block" style="margin-top:8px;font-size:0.8rem;">{ type: <span class="str">'student/addStudent'</span>, payload: <span class="str">'Rahul Sharma'</span> }</div>
+  </div>
+
+  <div class="hl hl-green">
+    <strong>3️⃣ Reducers — The "How to Update" Function ⚙️</strong>
+    <p style="margin-top:6px;color:#14532d">A pure function. Takes (currentState + action) → returns newState. Like a switch statement: "if the action is X, do Y to the state". Never modifies the old state, always returns a new one.</p>
+  </div>
+
+  <div class="hl hl-orange">
+    <strong>4️⃣ Dispatch — The "Send the Request" Function 📤</strong>
+    <p style="margin-top:6px;color:#7c2d12">Components call <code>dispatch(action)</code> to trigger a state change. It's the ONLY way to change Redux state. Like calling the bank teller.</p>
+  </div>
+
+  <div class="hl hl-teal">
+    <strong>5️⃣ Selectors — The "Read the Data" Function 👁️</strong>
+    <p style="margin-top:6px;color:#134e4a">Functions that extract specific pieces of data from the store. Instead of grabbing the whole store, you pick just what you need. Used with <code>useSelector</code> hook in React.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔄 Redux Data Flow — The Cycle</div>
+  <div class="flow">
+    <div class="flow-box" style="background:var(--purple-l);color:var(--purple);">👤 User Action<br><small>clicks button</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:var(--blue-l);color:var(--blue);">📤 dispatch()<br><small>sends action</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:var(--green-l);color:var(--green);">⚙️ Reducer<br><small>updates state</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:var(--orange-l);color:var(--orange);">🏪 Store<br><small>new state saved</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box" style="background:var(--teal-l);color:var(--teal);">🖥️ UI Re-renders<br><small>shows new data</small></div>
+  </div>
+  <p style="font-size:14px;color:var(--muted);">This is a strict one-way data flow. State only flows in one direction, which makes bugs easy to find and fix!</p>
+</div>
+
+<!-- ══ SECTION 5: REDUX TOOLKIT ════════════════════════ -->
+<div class="sec-header" id="s5">
+  <div class="sec-icon" style="background:#ffedd5;">⚡</div>
+  <div>
+    <h2>Section 5: Redux Toolkit (RTK)</h2>
+    <p>Redux — but without the pain. The modern, recommended way to use Redux.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">😤 Why Redux Toolkit? — The 3 Problems It Fixes</div>
+  <div class="grid3">
+    <div class="hl hl-red" style="margin:0">
+      <strong>Problem 1</strong>
+      Configuring a Redux store was too complicated and confusing
+    </div>
+    <div class="hl hl-red" style="margin:0">
+      <strong>Problem 2</strong>
+      You needed to install MANY extra packages to do anything useful
+    </div>
+    <div class="hl hl-red" style="margin:0">
+      <strong>Problem 3</strong>
+      Way too much boilerplate code (repetitive, tedious code)
+    </div>
+  </div>
+  <p style="margin-top:14px;">Redux Toolkit solves all 3. Think of it as "Redux + batteries included" 🔋</p>
+
+  <div class="analogy-box">
+    <div class="analogy-title">🤖 ML Analogy — Like PyTorch Lightning vs Raw PyTorch!</div>
+    <p>Raw Redux = Writing raw PyTorch training loops from scratch (lots of boilerplate). Redux Toolkit = PyTorch Lightning (handles all the repetitive stuff, you just write the important parts). Same power, way less code!</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🏗️ Full Redux Toolkit Example — Step by Step</div>
+  <p>We're building a Student Manager app. Follow each step:</p>
+
+  <ul class="steps">
+    <li>
+      <div class="step-n">1</div>
+      <div>
+        <strong>Install Redux Toolkit and React-Redux</strong>
+        <div class="code-block">npm i @reduxjs/toolkit
+npm i react-redux</div>
+        <p style="font-size:14px;color:var(--muted);">Two packages: the toolkit itself + the React bindings (to use it inside React components).</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">2</div>
+      <div>
+        <strong>Create store.js — The Global Store</strong>
+        <div class="code-block"><span class="kw">import</span> { configureStore } <span class="kw">from</span> <span class="str">"@reduxjs/toolkit"</span>;
+
+<span class="kw">export const</span> store = <span class="fn">configureStore</span>({});</div>
+        <p style="font-size:14px;color:var(--muted);">This creates the central "bank vault". Empty for now — we'll connect reducers next.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">3</div>
+      <div>
+        <strong>Create studentSlice.js — The Reducer + Actions in ONE place</strong>
+        <div class="code-block"><span class="kw">import</span> { createSlice, nanoid } <span class="kw">from</span> <span class="str">"@reduxjs/toolkit"</span>
+
+<span class="cm">// Initial state — like a default value</span>
+<span class="kw">const</span> initialState = { students: [{ id:<span class="num">1</span>, name:<span class="str">"arjun bala"</span> }] }
+
+<span class="kw">export const</span> studentSlice = <span class="fn">createSlice</span>({
+  name: <span class="str">'student'</span>,
+  initialState,
+  reducers: {
+    <span class="cm">// Action 1: Add a student</span>
+    addStudent: (state, action) => {
+      <span class="kw">const</span> tmpStu = { id: <span class="fn">nanoid</span>(), name: action.payload }
+      state.students.<span class="fn">push</span>(tmpStu);
+    },
+    <span class="cm">// Action 2: Remove a student by id</span>
+    removeStudent: (state, action) => {
+      state.students = state.students.<span class="fn">filter</span>((stu) => stu.id !== action.payload);
+    }
+  }
+})
+
+<span class="kw">export const</span> { addStudent, removeStudent } = studentSlice.actions
+<span class="kw">export default</span> studentSlice.reducer</div>
+        <p style="font-size:14px;color:var(--muted);">A "slice" = one slice of the state (like one table in a database). It bundles the initial state + all actions + reducers together. <code>nanoid()</code> generates a unique ID automatically.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">4</div>
+      <div>
+        <strong>Update store.js — Connect the reducer to the store</strong>
+        <div class="code-block"><span class="kw">import</span> { configureStore } <span class="kw">from</span> <span class="str">"@reduxjs/toolkit"</span>;
+<span class="kw">import</span> studentReducer <span class="kw">from</span> <span class="str">'./features/studentSlice'</span>
+
+<span class="kw">export const</span> store = <span class="fn">configureStore</span>({
+  reducer: studentReducer   <span class="cm">// link our slice to the store</span>
+});</div>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">5</div>
+      <div>
+        <strong>Wrap your App with Provider in index.js</strong>
+        <div class="code-block"><span class="kw">import</span> { Provider } <span class="kw">from</span> <span class="str">'react-redux'</span>;
+<span class="kw">import</span> { store } <span class="kw">from</span> <span class="str">'./store'</span>;
+
+root.<span class="fn">render</span>(
+  <span class="tag">&lt;Provider</span> store={store}<span class="tag">&gt;</span>    <span class="cm">{/* Like giving everyone access to the vault */}</span>
+    <span class="tag">&lt;App /&gt;</span>
+  <span class="tag">&lt;/Provider&gt;</span>
+);</div>
+        <p style="font-size:14px;color:var(--muted);">Provider makes the store available to every component in the entire app. Think of it like "opening the bank for business".</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">6</div>
+      <div>
+        <strong>Use the store in a Component — useSelector + useDispatch</strong>
+        <div class="code-block"><span class="kw">import</span> { useDispatch, useSelector } <span class="kw">from</span> <span class="str">'react-redux'</span>
+<span class="kw">import</span> { removeStudent } <span class="kw">from</span> <span class="str">'../features/studentSlice'</span>;
+
+<span class="kw">export default function</span> <span class="fn">Students</span>() {
+  <span class="cm">// useSelector = READ from the store (like checking bank balance)</span>
+  <span class="kw">const</span> students = <span class="fn">useSelector</span>(state => state.students);
+
+  <span class="cm">// useDispatch = WRITE to the store (like submitting a bank slip)</span>
+  <span class="kw">const</span> dispatch = <span class="fn">useDispatch</span>();
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;ul&gt;</span>
+      { students.<span class="fn">map</span>((stu) => (
+        <span class="tag">&lt;li&gt;</span>
+          {stu.name}
+          <span class="tag">&lt;button</span> onClick={() => { <span class="fn">dispatch</span>(<span class="fn">removeStudent</span>(stu.id)) }}<span class="tag">&gt;</span>X<span class="tag">&lt;/button&gt;</span>
+        <span class="tag">&lt;/li&gt;</span>
+      ))}
+    <span class="tag">&lt;/ul&gt;</span>
+  )
+}</div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="tip-box">
+    <div class="tip-title">🎯 Two Key Hooks to Remember!</div>
+    <p><strong>useSelector</strong> = reading from store. <strong>useDispatch</strong> = writing to store (by dispatching actions). These are the only two ways to interact with Redux state from a component!</p>
+  </div>
+</div>
+
+<!-- ══ SECTION 6: RTK QUERY ═══════════════════════════════ -->
+<div class="sec-header" id="s6">
+  <div class="sec-icon" style="background:#ccfbf1;">📡</div>
+  <div>
+    <h2>Section 6: RTK Query</h2>
+    <p>Redux Toolkit's built-in tool for fetching data from APIs — automatically!</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🤔 What is RTK Query?</div>
+  <p>RTK Query is like having a <strong>supercharged API client + cache manager</strong> built right into Redux. Instead of manually writing fetch calls + loading states + error handling + caching, RTK Query does it all for you.</p>
+
+  <div class="analogy-box">
+    <div class="analogy-title">🤖 ML Analogy — Like a Dataset Cache!</div>
+    <p>In ML, you download a dataset once and cache it locally. Next time you run training, it loads from cache (fast!). RTK Query does the same for API responses — fetches once, caches it, and serves the cached version to any component that asks. No unnecessary re-fetching!</p>
+  </div>
+
+  <div class="hl hl-teal" style="margin-top:14px;">
+    <strong>What RTK Query gives you automatically:</strong>
+    <ul class="blist" style="margin-top:8px;">
+      <li>Caching of API responses</li>
+      <li>Loading state (<code>isLoading</code>)</li>
+      <li>Error state (<code>error</code>)</li>
+      <li>Auto-generated React hooks for each endpoint</li>
+      <li>Cache invalidation and refetching</li>
+      <li>Works with WebSockets too!</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">💻 RTK Query Example — 2 Steps</div>
+
+  <ul class="steps">
+    <li>
+      <div class="step-n">1</div>
+      <div>
+        <strong>Create an API service (facultyApi.js)</strong>
+        <div class="code-block"><span class="kw">import</span> { createApi, fetchBaseQuery } <span class="kw">from</span> <span class="str">'@reduxjs/toolkit/query/react'</span>
+
+<span class="kw">export const</span> facultyApi = <span class="fn">createApi</span>({
+  reducerPath: <span class="str">'facultyApi'</span>,
+  baseQuery: <span class="fn">fetchBaseQuery</span>({ baseUrl: <span class="str">'https://baseAPIUrlHere'</span> }),
+  endpoints: (builder) => ({
+    getFacultyByID: builder.<span class="fn">query</span>({
+      query: (id) => <span class="str">`faculties/${id}`</span>,   <span class="cm">// builds the URL</span>
+    }),
+  }),
+})
+
+<span class="cm">// RTK auto-generates a hook! Name = use + EndpointName + Query</span>
+<span class="kw">export const</span> { useGetFacultyByIDQuery } = facultyApi</div>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px;">⚠️ Important: The exported hook name must follow the pattern: <strong>use + EndpointName + Query</strong>. So <code>getFacultyByID</code> becomes <code>useGetFacultyByIDQuery</code>.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-n">2</div>
+      <div>
+        <strong>Use the hook in a component</strong>
+        <div class="code-block"><span class="kw">import</span> { useGetAllFacultyQuery } <span class="kw">from</span> <span class="str">'../services/student'</span>
+
+<span class="kw">function</span> <span class="fn">Students</span>() {
+  <span class="cm">// One line replaces: fetch() + useState(loading) + try/catch + caching!</span>
+  <span class="kw">const</span> { data, error, isLoading } = <span class="fn">useGetAllFacultyQuery</span>()
+
+  <span class="kw">if</span> (isLoading) <span class="kw">return</span> <span class="tag">&lt;div&gt;</span>Loading...<span class="tag">&lt;/div&gt;</span>
+  <span class="kw">if</span> (error) <span class="kw">return</span> <span class="tag">&lt;div&gt;</span>Error!<span class="tag">&lt;/div&gt;</span>
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;ul&gt;</span>
+      { data?.<span class="fn">map</span>((stu) => (
+        <span class="tag">&lt;li&gt;</span>{stu.subjectName}<span class="tag">&lt;/li&gt;</span>
+      ))}
+    <span class="tag">&lt;/ul&gt;</span>
+  )
+}</div>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px;">Three magical variables: <code>data</code> (the API response), <code>error</code> (if something went wrong), <code>isLoading</code> (true while fetching). RTK Query handles all three automatically!</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="tip-box">
+    <div class="tip-title">🎯 RTK Query is Inspired By</div>
+    <p>The slides mention RTK Query takes inspiration from <strong>Apollo Client</strong> (for GraphQL), <strong>React Query</strong>, <strong>Urql</strong>, and <strong>SWR</strong>. These are all popular data-fetching libraries. RTK Query just bakes this power into Redux directly!</p>
+  </div>
+</div>
+
+<!-- ══ SECTION 7: SOCKET.IO ════════════════════════════ -->
+<div class="sec-header" id="s7">
+  <div class="sec-icon" style="background:#fce7f3;">🔌</div>
+  <div>
+    <h2>Section 7: Socket.io — Real-Time Communication</h2>
+    <p>When HTTP is too slow — instant two-way messaging between server and browser</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🌐 First — Why Not Just Use Normal HTTP?</div>
+  <p>Normal HTTP works like this: You ask → Server answers → Connection closes. Done.</p>
+  <p>This is fine for loading a webpage. But what about a <strong>live chat app</strong>? You'd have to keep asking "any new messages?" every second. That's wasteful and slow.</p>
+
+  <div class="analogy-box">
+    <div class="analogy-title">📞 Analogy — HTTP vs WebSocket</div>
+    <p><strong>HTTP</strong> = Sending a letter. You write it, post it, wait for a reply. Slow. One message at a time.<br><br>
+    <strong>WebSocket</strong> = A phone call. Once connected, both sides can talk any time, instantly! The line stays open until you hang up.<br><br>
+    <strong>Socket.io</strong> = A really reliable phone system that automatically switches to a walkie-talkie if the phone line drops 📻</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">⚡ Key Features of Socket.io</div>
+  <div class="t-wrap">
+    <table>
+      <thead class="dark-head"><tr><th>Feature</th><th>What It Means</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>🔁 Bi-directional</strong></td>
+          <td>Both server AND client can send messages at any time. Not just request-response.</td>
+        </tr>
+        <tr>
+          <td><strong>🎯 Event-based</strong></td>
+          <td>You name events (like <code>'welcome'</code>, <code>'newMessage'</code>) and listen for them. Like Flutter's event streams!</td>
+        </tr>
+        <tr>
+          <td><strong>🔄 Auto-reconnection</strong></td>
+          <td>If the connection drops (bad wifi), Socket.io automatically tries to reconnect.</td>
+        </tr>
+        <tr>
+          <td><strong>🌍 Works Everywhere</strong></td>
+          <td>Falls back to long-polling if WebSockets aren't supported. Cross-browser compatibility.</td>
+        </tr>
+        <tr>
+          <td><strong>📡 Multiplexing</strong></td>
+          <td>Multiple "channels" (namespaces) over ONE connection. Efficient!</td>
+        </tr>
+        <tr>
+          <td><strong>💾 Binary Support</strong></td>
+          <td>Can send images, files, raw data — not just text.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🖥️ Socket.io Example — Server Side (Node.js)</div>
+  <div class="code-block"><span class="kw">import</span> { Server } <span class="kw">from</span> <span class="str">"socket.io"</span>;
+<span class="kw">import</span> express <span class="kw">from</span> <span class="str">'express'</span>;
+
+<span class="kw">const</span> app = <span class="fn">express</span>();
+<span class="kw">const</span> httpServer = app.<span class="fn">listen</span>(<span class="num">2000</span>, () => { console.<span class="fn">log</span>(<span class="str">"Server started @ 2000"</span>) });
+
+<span class="cm">// Attach Socket.io to the HTTP server</span>
+<span class="kw">const</span> io = <span class="kw">new</span> <span class="fn">Server</span>(httpServer, {
+  cors: { origin: <span class="str">"*"</span> }    <span class="cm">// allow any client to connect</span>
+});
+
+<span class="cm">// Listen for new connections</span>
+io.<span class="fn">on</span>(<span class="str">'connect'</span>, (socket) => {
+  console.<span class="fn">log</span>(<span class="str">"Someone connected with id = "</span>, socket.id);
+
+  <span class="cm">// Server SENDS an event called 'welcome' to THIS client</span>
+  socket.<span class="fn">emit</span>(<span class="str">'welcome'</span>, <span class="str">"welcome to our site"</span>);
+
+  <span class="cm">// Server LISTENS for event called 'thanksForWelcome' from client</span>
+  socket.<span class="fn">on</span>(<span class="str">'thanksForWelcome'</span>, (data) => {
+    console.<span class="fn">log</span>(<span class="str">"Msg from the client = "</span>, data)
+  })
+});</div>
+
+  <div class="grid2" style="margin-top:14px;">
+    <div class="hl hl-blue" style="margin:0">
+      <strong>📤 socket.emit(event, data)</strong>
+      Sends an event. Like "broadcasting" a message to the other side.
+    </div>
+    <div class="hl hl-green" style="margin:0">
+      <strong>👂 socket.on(event, callback)</strong>
+      Listens for an event. Like setting up a listener/handler.
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">💻 Socket.io Example — Client Side (React)</div>
+  <div class="code-block"><span class="kw">import</span> React, { useEffect, useMemo, useState } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { io } <span class="kw">from</span> <span class="str">"socket.io-client"</span>;
+
+<span class="kw">function</span> <span class="fn">ChatApp</span>() {
+  <span class="cm">// useMemo makes sure we create the socket ONLY ONCE (not on every render!)</span>
+  <span class="kw">const</span> socket = <span class="fn">useMemo</span>(() => <span class="fn">io</span>(<span class="str">"http://localhost:2000"</span>), []);
+
+  <span class="fn">useEffect</span>(() => {
+    <span class="cm">// Client LISTENS for 'welcome' event from server</span>
+    socket.<span class="fn">on</span>(<span class="str">'welcome'</span>, (data) => {
+      console.<span class="fn">log</span>(<span class="str">"Data from the server = "</span>, data);
+
+      <span class="cm">// Client SENDS back a 'thanksForWelcome' event</span>
+      socket.<span class="fn">emit</span>(<span class="str">'thanksForWelcome'</span>, <span class="str">"Thank you for letting me in the server"</span>)
+    });
+  }, [])   <span class="cm">// [] = run once when component mounts</span>
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;h6&gt;</span>My Socket ID = {socket.id}<span class="tag">&lt;/h6&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}</div>
+
+  <div class="tip-box" style="margin-top:14px;">
+    <div class="tip-title">⚠️ Why useMemo here?</div>
+    <p>Without <code>useMemo</code>, every time the component re-renders, it would create a NEW socket connection. That means hundreds of connections! <code>useMemo</code> with an empty <code>[]</code> dependency array means "create this socket once and reuse it". This is a common exam/interview question!</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🔄 Full Socket.io Flow — What Happens When You Open the App?</div>
+  <div class="flow" style="flex-direction:column;align-items:flex-start;gap:6px;">
+    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+      <div class="flow-box" style="background:var(--blue-l);color:var(--blue);min-width:130px;">1. Client opens app</div>
+      <div class="flow-arrow">→</div>
+      <span style="font-size:14px;color:#334155;">Socket connects to <code>http://localhost:2000</code></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+      <div class="flow-box" style="background:var(--green-l);color:var(--green);min-width:130px;">2. Server sees it</div>
+      <div class="flow-arrow">→</div>
+      <span style="font-size:14px;color:#334155;">Fires <code>'connect'</code> event, gets unique <code>socket.id</code></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+      <div class="flow-box" style="background:var(--purple-l);color:var(--purple);min-width:130px;">3. Server emits</div>
+      <div class="flow-arrow">→</div>
+      <span style="font-size:14px;color:#334155;">Sends <code>'welcome'</code> event with message "welcome to our site"</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+      <div class="flow-box" style="background:var(--orange-l);color:var(--orange);min-width:130px;">4. Client receives</div>
+      <div class="flow-arrow">→</div>
+      <span style="font-size:14px;color:#334155;">Logs the message, then emits <code>'thanksForWelcome'</code> back</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;width:100%;">
+      <div class="flow-box" style="background:var(--teal-l);color:var(--teal);min-width:130px;">5. Server receives</div>
+      <div class="flow-arrow">→</div>
+      <span style="font-size:14px;color:#334155;">Logs "Msg from the client = Thank you for letting me in..."</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 8: QUICK REVISION ════════════════════════ -->
+<div class="sec-header" id="s8">
+  <div class="sec-icon" style="background:#fef3c7;">⚡</div>
+  <div>
+    <h2>Section 8: Quick Revision — Last Night Cheat Sheet</h2>
+    <p>Everything important in one place. Read this right before the exam!</p>
+  </div>
+</div>
+
+<div class="revision-grid">
+  <div class="rev-card">
+    <h4>🧠 State Management — 3 Types</h4>
+    <ul class="blist">
+      <li><strong>Local</strong> → useState Hook (one component)</li>
+      <li><strong>Global</strong> → Context API (small/medium app)</li>
+      <li><strong>Centralized</strong> → Redux (large/complex app)</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>🪝 useState — Key Rules</h4>
+    <ul class="blist">
+      <li>Returns [currentValue, setterFunction]</li>
+      <li>NEVER mutate state directly</li>
+      <li>Always use the setter function</li>
+      <li>Updating state triggers re-render</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>🌐 Context API — 3 Parts</h4>
+    <ul class="blist">
+      <li>createContext() → create the channel</li>
+      <li>Provider → wrap + broadcast value</li>
+      <li>useContext() → receive the value</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>🏪 Redux — 5 Concepts</h4>
+    <ul class="blist">
+      <li>Store → one global state object</li>
+      <li>Action → {type, payload} object</li>
+      <li>Reducer → pure function, returns new state</li>
+      <li>Dispatch → only way to change state</li>
+      <li>Selector → reads data from store</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>⚡ Redux Toolkit — Key APIs</h4>
+    <ul class="blist">
+      <li>configureStore() → create the store</li>
+      <li>createSlice() → reducers + actions together</li>
+      <li>useSelector() → read from store</li>
+      <li>useDispatch() → write to store</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>📡 RTK Query — Key Points</h4>
+    <ul class="blist">
+      <li>createApi() → define endpoints</li>
+      <li>Hook name = use + Name + Query</li>
+      <li>Returns: data, error, isLoading</li>
+      <li>Built-in caching, no manual fetch!</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>🔌 Socket.io — Key Points</h4>
+    <ul class="blist">
+      <li>Bi-directional, real-time communication</li>
+      <li>emit() → send an event</li>
+      <li>on() → listen for an event</li>
+      <li>useMemo() → create socket only once!</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>🎯 Common Exam Traps</h4>
+    <ul class="blist">
+      <li>count = 20 → WRONG (direct mutation)</li>
+      <li>setCount(20) → CORRECT</li>
+      <li>RTK hook: useGetXQuery, not getXQuery</li>
+      <li>Without useMemo → creates new socket every render!</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" style="margin-top:28px;">
+  <div class="card-title">🗺️ The Big Picture — How Everything Connects</div>
+  <div class="flow" style="flex-wrap:wrap;justify-content:center;gap:10px;">
+    <div class="flow-box" style="background:var(--green-l);color:var(--green);">useState<br><small>Local State</small></div>
+    <div class="flow-arrow">→ grows into →</div>
+    <div class="flow-box" style="background:var(--blue-l);color:var(--blue);">Context API<br><small>Global State</small></div>
+    <div class="flow-arrow">→ scales into →</div>
+    <div class="flow-box" style="background:var(--purple-l);color:var(--purple);">Redux + RTK<br><small>Centralized State</small></div>
+    <div class="flow-arrow">+</div>
+    <div class="flow-box" style="background:var(--pink-l);color:var(--pink);">Socket.io<br><small>Real-time Data</small></div>
+  </div>
+  <p style="text-align:center;color:var(--muted);margin-top:12px;font-size:14px;">You start simple, and graduate to more powerful tools as your app grows 🚀</p>
+</div>
+
+<div class="tip-box" style="margin-top:20px;">
+  <div class="tip-title">🏆 Final Pep Talk — You've Got This!</div>
+  <p>You already know how to manage state in Flutter with <code>setState()</code> and providers — React's concepts are the same ideas in a different syntax. State = data that triggers UI updates. useState = setState. Context = InheritedWidget. Redux = a super-strict Provider pattern. Socket.io = streams. You're not learning new concepts — just new names! Go crush that exam 💪</p>
+</div>
+
+</div><!-- end .page -->
+
+<footer>
+  📚 Unit 2 — State Management & Web Sockets · Advanced Web Technologies (2301CS511) · Study guide made with ❤️ for your exam tomorrow · Good luck! 🎯
+</footer>
+
+</body>
+</html>

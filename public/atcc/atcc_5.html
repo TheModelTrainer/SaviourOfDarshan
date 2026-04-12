@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unit 5 – PDA, Turing Machine & Computability | Exam Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --bg4: #30363d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #f78166;
+    --accent3: #3fb950;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --yellow: #e3b341;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #0f2232 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(63,185,80,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(88,166,255,0.12);
+    border: 1px solid rgba(88,166,255,0.3);
+    color: var(--accent);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #e6edf3 0%, #58a6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tag.blue { color: var(--accent); border-color: rgba(88,166,255,0.3); background: rgba(88,166,255,0.06); }
+  .tag.green { color: var(--accent3); border-color: rgba(63,185,80,0.3); background: rgba(63,185,80,0.06); }
+  .tag.orange { color: var(--accent5); border-color: rgba(255,166,87,0.3); background: rgba(255,166,87,0.06); }
+  .tag.purple { color: var(--accent4); border-color: rgba(210,168,255,0.3); background: rgba(210,168,255,0.06); }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .main { display: flex; gap: 0; }
+
+  /* ===== TOC SIDEBAR ===== */
+  .toc-wrap {
+    width: 260px;
+    flex-shrink: 0;
+    padding: 30px 0 30px 20px;
+  }
+  .toc {
+    position: sticky;
+    top: 20px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .toc a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+  }
+  .toc a:hover { background: var(--bg3); color: var(--text); }
+  .toc a.active { background: rgba(88,166,255,0.12); color: var(--accent); }
+  .toc-num {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: var(--bg3);
+    border-radius: 4px;
+    text-align: center;
+    line-height: 18px;
+    font-size: 10px;
+    margin-right: 7px;
+    font-weight: 700;
+  }
+
+  /* ===== CONTENT ===== */
+  .content { flex: 1; min-width: 0; padding: 30px 20px 60px; }
+
+  /* ===== SECTION ===== */
+  .section { margin-bottom: 60px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), #1f6feb);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: white; flex-shrink: 0;
+  }
+  .section-num.g { background: linear-gradient(135deg, var(--accent3), #238636); }
+  .section-num.o { background: linear-gradient(135deg, var(--accent5), #b45309); }
+  .section-num.p { background: linear-gradient(135deg, var(--accent4), #6e40c9); }
+  .section-num.r { background: linear-gradient(135deg, var(--accent2), #b22222); }
+  .section h2 { font-size: 22px; font-weight: 700; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 14px 0 6px;
+  }
+
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 700px) { .card-grid { grid-template-columns: 1fr; } .toc-wrap { display: none; } .hero { padding: 30px 20px; } }
+
+  /* ===== BOXES ===== */
+  .box {
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 14px 0;
+    border-left: 4px solid;
+  }
+  .box-def { background: rgba(88,166,255,0.07); border-color: var(--accent); }
+  .box-tip { background: rgba(63,185,80,0.07); border-color: var(--accent3); }
+  .box-warn { background: rgba(247,129,102,0.07); border-color: var(--accent2); }
+  .box-mem { background: rgba(210,168,255,0.07); border-color: var(--accent4); }
+  .box-analogy { background: rgba(255,166,87,0.07); border-color: var(--accent5); }
+  .box-exam { background: rgba(227,179,65,0.08); border-color: var(--yellow); }
+
+  .box-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .box-def .box-label { color: var(--accent); }
+  .box-tip .box-label { color: var(--accent3); }
+  .box-warn .box-label { color: var(--accent2); }
+  .box-mem .box-label { color: var(--accent4); }
+  .box-analogy .box-label { color: var(--accent5); }
+  .box-exam .box-label { color: var(--yellow); }
+
+  /* ===== KEYWORD ===== */
+  .kw { color: var(--accent); font-weight: 700; }
+  .kw-g { color: var(--accent3); font-weight: 700; }
+  .kw-o { color: var(--accent5); font-weight: 700; }
+  .kw-p { color: var(--accent4); font-weight: 700; }
+  .kw-r { color: var(--accent2); font-weight: 700; }
+  .kw-y { color: var(--yellow); font-weight: 700; }
+
+  /* ===== CODE ===== */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: var(--accent4);
+  }
+  pre {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 12px 0;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #e2c08d;
+  }
+
+  /* ===== TABLE ===== */
+  .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: var(--bg3);
+    color: var(--accent);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* ===== STEPS ===== */
+  .steps { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    padding: 10px 14px 10px 48px;
+    position: relative;
+    margin-bottom: 8px;
+    background: var(--bg2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    width: 22px; height: 22px;
+    background: var(--accent);
+    color: #0d1117;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== BULLET LIST ===== */
+  .blist { list-style: none; padding: 0; }
+  .blist li { padding: 5px 0 5px 22px; position: relative; }
+  .blist li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  /* ===== EXAM Q BADGES ===== */
+  .q-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .q3 { background: rgba(63,185,80,0.15); color: var(--accent3); border: 1px solid rgba(63,185,80,0.3); }
+  .q4 { background: rgba(255,166,87,0.15); color: var(--accent5); border: 1px solid rgba(255,166,87,0.3); }
+  .q7 { background: rgba(247,129,102,0.15); color: var(--accent2); border: 1px solid rgba(247,129,102,0.3); }
+
+  .exam-q { margin: 8px 0; font-size: 14px; }
+
+  /* ===== REVISION CARDS ===== */
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .rev-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border-top: 3px solid;
+  }
+  .rev-card.blue { border-top-color: var(--accent); }
+  .rev-card.green { border-top-color: var(--accent3); }
+  .rev-card.orange { border-top-color: var(--accent5); }
+  .rev-card.purple { border-top-color: var(--accent4); }
+  .rev-card.red { border-top-color: var(--accent2); }
+  .rev-card.yellow { border-top-color: var(--yellow); }
+
+  .rev-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .rev-card ul { list-style: none; padding: 0; }
+  .rev-card ul li { font-size: 12.5px; color: var(--muted); padding: 3px 0 3px 16px; position: relative; }
+  .rev-card ul li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
+
+  /* ===== 7-MARK ANSWER BOX ===== */
+  .ans-7 {
+    background: var(--bg2);
+    border: 1px solid rgba(247,129,102,0.4);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 14px 0;
+  }
+  .ans-7-header {
+    background: rgba(247,129,102,0.1);
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent2);
+    border-bottom: 1px solid rgba(247,129,102,0.2);
+  }
+  .ans-7-body { padding: 16px 18px; }
+  .ans-part { margin-bottom: 14px; }
+  .ans-part-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent5);
+    margin-bottom: 6px;
+  }
+
+  /* ===== COMPARISON TABLE ===== */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+  @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .compare-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; text-align: center; }
+
+  /* ===== SCROLL TO TOP ===== */
+  #topBtn {
+    position: fixed; bottom: 30px; right: 30px;
+    background: var(--accent); color: #0d1117;
+    width: 42px; height: 42px; border-radius: 50%;
+    border: none; cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(88,166,255,0.3);
+    transition: transform 0.2s;
+    z-index: 999;
+  }
+  #topBtn:hover { transform: scale(1.1); }
+
+  /* ===== PROGRESS ===== */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent4));
+    z-index: 1000; width: 0%;
+    transition: width 0.1s;
+  }
+
+  p { margin-bottom: 10px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  .highlight-row { background: rgba(88,166,255,0.06) !important; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">DU # 2501CS602 · ATCC</div>
+    <h1>Unit 5: PDA, Turing Machine<br>& Computability Theory</h1>
+    <p class="hero-sub">Complete exam preparation — from zero to exam-ready in one file</p>
+    <div class="hero-tags">
+      <span class="tag blue">Pushdown Automata</span>
+      <span class="tag green">Turing Machine</span>
+      <span class="tag orange">Decidability</span>
+      <span class="tag purple">Halting Problem</span>
+      <span class="tag">Theory Exam</span>
+      <span class="tag">3/4/7 Mark Questions</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="main">
+
+<!-- TOC -->
+<div class="toc-wrap">
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <a href="#s1"><span class="toc-num">1</span>Why PDA?</a>
+    <a href="#s2"><span class="toc-num">2</span>PDA Basics</a>
+    <a href="#s3"><span class="toc-num">3</span>Types of PDA</a>
+    <a href="#s4"><span class="toc-num">4</span>PDA Designs</a>
+    <a href="#s5"><span class="toc-num">5</span>Turing Machine</a>
+    <a href="#s6"><span class="toc-num">6</span>TM as Acceptor</a>
+    <a href="#s7"><span class="toc-num">7</span>TM Designs</a>
+    <a href="#s8"><span class="toc-num">8</span>Recursive Languages</a>
+    <a href="#s9"><span class="toc-num">9</span>Decidability</a>
+    <a href="#s10"><span class="toc-num">10</span>Halting Problem</a>
+    <a href="#s11"><span class="toc-num">★</span>Quick Revision</a>
+  </nav>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ===== SECTION 1 ===== -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>Why Pushdown Automata?</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Problem with Finite Automata</h3>
+    <p>A <span class="kw">Finite Automaton (FA)</span> has only a fixed finite number of states and no memory. It can recognize <span class="kw">Regular Languages</span>, but it cannot count!</p>
+    <div class="box box-analogy">
+      <span class="box-label">🎒 Real-Life Analogy</span>
+      Imagine a bouncer at a club who can only remember the last person he saw. If you tell him "let in exactly as many red-shirt people as blue-shirt people", he can't — he has no memory of how many came before. That's FA. Now give him a <strong>notepad (stack)</strong> — problem solved!
+    </div>
+    <p>FA cannot recognize the language <code>L = {aⁿbⁿ | n ≥ 0}</code> (equal number of a's and b's). This needs <span class="kw-g">counting ability</span>, which requires a stack → hence <span class="kw">Pushdown Automata (PDA)</span>.</p>
+  </div>
+
+  <div class="box box-def">
+    <span class="box-label">📖 Key Concept</span>
+    <strong>Context-Free Languages (CFL)</strong> are languages that FA cannot handle but PDA can. PDA = FA + Stack.
+  </div>
+</div>
+
+<!-- ===== SECTION 2 ===== -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>Pushdown Automata — Basics</h2>
+  </div>
+
+  <div class="card">
+    <h3>What is a PDA?</h3>
+    <p>A <span class="kw">Pushdown Automaton</span> is essentially a <span class="kw-g">Finite Automaton with a Stack</span> data structure attached to it. The stack gives it unlimited memory (one-directional).</p>
+    <div class="box box-analogy">
+      <span class="box-label">🍽️ Stack Analogy</span>
+      A stack is like a plate dispenser in a cafeteria. You can only add (PUSH) on top or remove (POP) from the top. You can't access the bottom plate without removing all plates above it.
+    </div>
+    <h4>Two Key Stack Operations:</h4>
+    <ul class="blist">
+      <li><span class="kw">PUSH</span> — Writing a symbol onto the stack (adding to top)</li>
+      <li><span class="kw">POP</span> — Removing a symbol from the stack (removing from top)</li>
+    </ul>
+  </div>
+
+  <div class="box box-def">
+    <span class="box-label">📖 Formal Definition</span>
+    A PDA is a 7-tuple: <code>M = (Q, Σ, Γ, δ, q₀, Z₀, F)</code><br><br>
+    <ul class="blist" style="margin-top:8px">
+      <li><span class="kw">Q</span> — Finite set of states</li>
+      <li><span class="kw">Σ</span> — Input alphabet (symbols we read)</li>
+      <li><span class="kw">Γ</span> — Stack alphabet (symbols we can push)</li>
+      <li><span class="kw">δ</span> — Transition function: δ(state, input, stack_top) → (new_state, new_stack)</li>
+      <li><span class="kw">q₀</span> — Initial state</li>
+      <li><span class="kw">Z₀</span> — Initial stack symbol (bottom marker)</li>
+      <li><span class="kw">F</span> — Set of final/accepting states</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>How to Read Transition Notation</h3>
+    <p>A PDA transition is written as: <code>input, stack_top | new_stack</code></p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Notation</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><code>a, Z₀ | aZ₀</code></td><td>Read 'a', top is Z₀ → PUSH 'a' (Z₀ stays)</td><td>Push 'a' onto empty stack</td></tr>
+        <tr><td><code>b, a | ^</code></td><td>Read 'b', top is 'a' → POP 'a' (^ = empty)</td><td>Cancel one 'b' with one 'a'</td></tr>
+        <tr><td><code>a, a | aa</code></td><td>Read 'a', top is 'a' → PUSH another 'a'</td><td>Stack grows</td></tr>
+        <tr><td><code>^, Z₀ | Z₀</code></td><td>No input (ε-move), top is Z₀ → keep Z₀</td><td>Accept if stack empty</td></tr>
+      </table>
+    </div>
+    <div class="box box-tip">
+      <span class="box-label">💡 Memory Trick</span>
+      <strong>"Input, What I See on Stack → What I Put Back"</strong><br>
+      <code>a, z0 | az0</code> = "I read 'a', I see 'z0' on top, I put back 'az0'" (i.e., z0 stays + 'a' is pushed on top)
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Applications of PDA</h3>
+    <ul class="blist">
+      <li>PDA is used to <span class="kw">implement Context-Free Grammars (CFG)</span></li>
+      <li>Used in <span class="kw">parser design</span> for syntactic analysis in compilers</li>
+      <li>Used in <span class="kw">expression evaluation</span> (balanced brackets, arithmetic)</li>
+    </ul>
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q3">3 Marks</span> What is a Pushdown Automata? How is it different from FA?</div>
+    <div class="exam-q"><span class="q3">3 Marks</span> What are the applications of PDA?</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Define PDA formally with all components and explain each.</div>
+    <div class="exam-q"><span class="q7">7 Marks</span> Explain PDA in detail. Compare FA vs PDA. Include formal definition, operations, and applications.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3 ===== -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num g">3</div>
+    <h2>Types of PDA</h2>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4 style="color:var(--accent)">DPDA — Deterministic</h4>
+      <ul class="blist">
+        <li>At each configuration, <strong>at most one</strong> valid transition</li>
+        <li>No guessing — exactly one path</li>
+        <li>More restrictive but simpler</li>
+        <li>Accepts a subset of CFL</li>
+        <li><em>Example:</em> L = {aⁿbⁿ}</li>
+      </ul>
+    </div>
+    <div class="compare-card">
+      <h4 style="color:var(--accent3)">NPDA — Non-deterministic</h4>
+      <ul class="blist">
+        <li>Can have <strong>multiple transitions</strong> from same config</li>
+        <li>Can "guess" the right path</li>
+        <li>More powerful than DPDA</li>
+        <li>Accepts all CFLs</li>
+        <li><em>Example:</em> Palindromes</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box box-def">
+    <span class="box-label">📖 Configuration</span>
+    A <span class="kw">configuration</span> of a PDA is the triple: <code>(current_state, remaining_input, current_stack)</code>. It fully describes the PDA at any point in time.
+  </div>
+
+  <div class="box box-mem">
+    <span class="box-label">🧠 Memory Trick</span>
+    <strong>D</strong>eterministic = <strong>D</strong>efinite (one choice) | <strong>N</strong>on-deterministic = <strong>N</strong>umerous choices (can guess!)
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q3">3 Marks</span> Differentiate between DPDA and NPDA.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Explain DPDA and NPDA with examples.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4 ===== -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num o">4</div>
+    <h2>Design of PDA — Key Problems</h2>
+  </div>
+
+  <div class="box box-tip">
+    <span class="box-label">💡 General Strategy for PDA Design</span>
+    <ol class="steps" style="margin-top:8px">
+      <li>Identify the <strong>pattern</strong> (what needs to be counted or matched)</li>
+      <li>Use the stack to <strong>remember</strong> first-half symbols</li>
+      <li>Use POP to <strong>match</strong> second-half symbols</li>
+      <li>Accept when stack has only Z₀ (bottom marker)</li>
+    </ol>
+  </div>
+
+  <!-- PDA 1: anbn -->
+  <div class="card">
+    <h3>📌 Design 1: L = {aⁿbⁿ | n ≥ 0}</h3>
+    <p><em>"Equal number of a's followed by equal number of b's"</em></p>
+    <p><strong>Example strings:</strong> ε, ab, aabb, aaabbb</p>
+    <div class="box box-analogy">
+      <span class="box-label">🎯 Intuition</span>
+      For every 'a' we read, push it on the stack. When we start seeing 'b's, pop one 'a' for each 'b'. If stack is empty exactly when input ends → Accept!
+    </div>
+    <h4>Step-by-step Logic:</h4>
+    <ol class="steps">
+      <li>Read 'a' → PUSH 'a' onto stack</li>
+      <li>Switch to state where we process b's</li>
+      <li>Read 'b' → POP 'a' from stack</li>
+      <li>Accept when stack contains only Z₀ and input is done</li>
+    </ol>
+    <h4>Key Transitions:</h4>
+    <pre>a, Z₀ → a Z₀    (first 'a': push on empty stack)
+a, a  → a a     (more a's: keep pushing)
+b, a  → ^       (match 'b' with 'a': POP)
+^, Z₀ → Z₀     (empty input, Z₀ on top: ACCEPT)</pre>
+  </div>
+
+  <!-- PDA 2: same a's and b's -->
+  <div class="card">
+    <h3>📌 Design 2: Same Number of a's and b's (any order)</h3>
+    <p><em>"a's and b's can be mixed but count must be equal"</em></p>
+    <p><strong>Example strings:</strong> ab, ba, abba, aabb, baba</p>
+    <div class="box box-analogy">
+      <span class="box-label">🎯 Intuition</span>
+      When you see an 'a', if there's already a 'b' on top, cancel them (POP b). Otherwise push 'a'. Vice versa for 'b'. If stack only has Z₀ at end → Accept!
+    </div>
+    <h4>Key Transitions:</h4>
+    <pre>a, Z₀ → a Z₀    (push 'a' on empty stack)
+b, Z₀ → b Z₀    (push 'b' on empty stack)
+a, b  → ^        (cancel: 'a' meets 'b' on top)
+b, a  → ^        (cancel: 'b' meets 'a' on top)
+a, a  → a a      (two a's: push)
+b, b  → b b      (two b's: push)
+^, Z₀ → Z₀      (accept)</pre>
+  </div>
+
+  <!-- PDA 3: anbn+m cm -->
+  <div class="card">
+    <h3>📌 Design 3: L = {aⁿbⁿ⁺ᵐcᵐ | n,m ≥ 1}</h3>
+    <p><em>Trick: Decompose as aⁿbⁿbᵐcᵐ</em></p>
+    <div class="box box-tip">
+      <span class="box-label">💡 Key Trick</span>
+      <strong>bⁿ⁺ᵐ = bⁿ · bᵐ</strong> — First n b's cancel n a's; remaining m b's cancel m c's!
+    </div>
+    <p><strong>Example:</strong> n=2, m=3 → aa bb bbb ccc</p>
+    <ol class="steps">
+      <li>Push all a's onto stack</li>
+      <li>For each 'b': if 'a' on top → POP a (cancelling first n b's)</li>
+      <li>Once a's are done, start pushing b's for remaining m b's</li>
+      <li>For each 'c': POP one 'b'</li>
+      <li>Accept when stack = Z₀</li>
+    </ol>
+  </div>
+
+  <!-- PDA 4: Palindrome with c -->
+  <div class="card">
+    <h3>📌 Design 4: Palindrome with Middle Marker 'c'</h3>
+    <p><em>L = {w c w<sup>R</sup> | w ∈ {a,b}*}</em> — e.g., abacaba</p>
+    <div class="box box-analogy">
+      <span class="box-label">🎯 Intuition</span>
+      Push all symbols before 'c' onto the stack. When you see 'c', switch to matching mode. Then for each symbol after 'c', POP from stack and verify it matches.
+    </div>
+    <ol class="steps">
+      <li>Read symbols before 'c' → PUSH each onto stack</li>
+      <li>Read 'c' → switch to matching state (don't push)</li>
+      <li>Read symbols after 'c' → POP from stack, must match</li>
+      <li>When input ends and stack = Z₀ → Accept</li>
+    </ol>
+  </div>
+
+  <!-- PDA 5: Even/Odd Palindrome NPDA -->
+  <div class="card">
+    <h3>📌 Design 5: Even & Odd Length Palindrome (NPDA)</h3>
+    <p><em>L = {w | w = w<sup>R</sup>, w ∈ {a,b}*}</em> — Needs NPDA because no middle marker!</p>
+    <div class="box box-warn">
+      <span class="box-label">⚠️ Why NPDA?</span>
+      Without a middle marker, the PDA must <strong>guess</strong> the middle point. This non-determinism is why we need NPDA, not DPDA. A DPDA cannot solve this!
+    </div>
+    <ol class="steps">
+      <li>Push input symbols one by one (building first half)</li>
+      <li>Non-deterministically guess the middle — switch to matching mode (ε-transition)</li>
+      <li>For even palindrome: immediately start matching</li>
+      <li>For odd palindrome: skip one symbol (middle char), then match</li>
+      <li>Pop and match remaining input with stack</li>
+    </ol>
+  </div>
+
+  <!-- PDA 6: anb2n -->
+  <div class="card">
+    <h3>📌 Design 6: L = {aⁿb²ⁿ | n ≥ 0}</h3>
+    <p><em>"For each 'a', there must be exactly 2 b's"</em></p>
+    <div class="box box-tip">
+      <span class="box-label">💡 Key Trick</span>
+      Push <strong>2 symbols</strong> for each 'a' you read. Then each 'b' pops one. Since you pushed 2 per 'a', you need exactly 2 b's per 'a'.
+    </div>
+    <pre>a, Z₀ → a a Z₀    (push TWO a's for first 'a')
+a, a  → a a a      (push two more for each 'a')
+b, a  → ^          (each 'b' pops one 'a')
+^, Z₀ → Z₀        (accept)</pre>
+  </div>
+
+  <!-- PDA 7: More a's than b's -->
+  <div class="card">
+    <h3>📌 Design 7: Strings with More a's than b's</h3>
+    <p><em>#a > #b in any arrangement</em></p>
+    <div class="box box-analogy">
+      <span class="box-label">🎯 Intuition</span>
+      Push a's, cancel with b's. Accept whenever stack still has a's left (not just Z₀), meaning we had extra a's.
+    </div>
+    <pre>a, Z₀ → a Z₀    (push 'a')
+a, a  → a a      (keep pushing a's)
+b, a  → ^        ('b' cancels an 'a')
+b, Z₀ → b Z₀    (extra b's push themselves)
+b, b  → b b
+^, a  → a        (accept: extra a remains)</pre>
+  </div>
+
+  <!-- Balanced Brackets -->
+  <div class="card">
+    <h3>📌 Design 8: Grammar SSS | [S] | {S} | ˄</h3>
+    <p><em>Balanced parentheses using [ ] and { }</em></p>
+    <div class="box box-analogy">
+      <span class="box-label">🎯 Intuition</span>
+      Like your code editor checking bracket matching! Push opening brackets, pop when you see closing bracket. Accept when stack empty.
+    </div>
+    <pre>[ , * → push [    { , * → push {
+] , [ → pop [     } , { → pop {
+^, Z₀ → Z₀  (accept)</pre>
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q4">4 Marks</span> Design a PDA for L = {aⁿbⁿ | n ≥ 0} with transition table.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Design a PDA for L = {aⁿb²ⁿ | n ≥ 0}.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Design a PDA for palindrome with middle marker 'c'.</div>
+    <div class="exam-q"><span class="q7">7 Marks</span> Design a DPDA for L = {aⁿbⁿ⁺ᵐcᵐ | n,m ≥ 1}. Show transition table and trace a string.</div>
+    <div class="exam-q"><span class="q7">7 Marks</span> Design an NPDA for even and odd length palindromes. Explain why NPDA is needed.</div>
+  </div>
+
+  <!-- 7-mark model answer -->
+  <div class="ans-7">
+    <div class="ans-7-header">📝 Model 7-Mark Answer: DPDA for L = {aⁿbⁿ | n ≥ 0}</div>
+    <div class="ans-7-body">
+      <div class="ans-part">
+        <div class="ans-part-label">Introduction (1 mark)</div>
+        <p>A <span class="kw">Pushdown Automaton (PDA)</span> is a finite automaton augmented with a stack for memory. It is used to accept Context-Free Languages (CFL). The language L = {aⁿbⁿ | n ≥ 0} consists of strings with equal number of 'a's followed by equal number of 'b's. This cannot be recognized by FA but can be recognized by a DPDA.</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Explanation — Logic (3 marks)</div>
+        <p><strong>Idea:</strong> For each 'a' read, push onto stack. Then for each 'b', pop an 'a'. If stack contains only Z₀ when input ends, accept.</p>
+        <p><strong>States:</strong> q₀ (initial, reading a's), q₁ (reading b's), q₂ (accepting)</p>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>#</th><th>State</th><th>Input</th><th>Stack Top</th><th>Move</th><th>Action</th></tr>
+            <tr><td>1</td><td>q₀</td><td>a</td><td>Z₀</td><td>q₀</td><td>Push: a Z₀</td></tr>
+            <tr><td>2</td><td>q₀</td><td>a</td><td>a</td><td>q₀</td><td>Push: aa</td></tr>
+            <tr><td>3</td><td>q₀</td><td>b</td><td>a</td><td>q₁</td><td>Pop: ^</td></tr>
+            <tr><td>4</td><td>q₁</td><td>b</td><td>a</td><td>q₁</td><td>Pop: ^</td></tr>
+            <tr class="highlight-row"><td>5</td><td>q₁</td><td>^</td><td>Z₀</td><td>q₂</td><td>Accept: Z₀</td></tr>
+          </table>
+        </div>
+        <p><strong>String trace for "aabb":</strong></p>
+        <pre>(q₀, aabb, Z₀) ├─ (q₀, abb, aZ₀) ├─ (q₀, bb, aaZ₀)
+├─ (q₁, b, aZ₀) ├─ (q₁, ^, Z₀) ├─ ACCEPT ✓</pre>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Conclusion (1 mark)</div>
+        <p>The DPDA correctly accepts all strings in L = {aⁿbⁿ | n ≥ 0} by using the stack to count a's and then match them with b's. The language is Context-Free and can be expressed by the grammar S → aSb | ε.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 5 ===== -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num p">5</div>
+    <h2>Introduction to Turing Machine</h2>
+  </div>
+
+  <div class="card">
+    <h3>What is a Turing Machine?</h3>
+    <p>A <span class="kw">Turing Machine (TM)</span> is the most powerful computational model. It can simulate any algorithm. It consists of:</p>
+    <div class="card-grid">
+      <div>
+        <div class="box box-def" style="margin:0">
+          <span class="box-label">📼 Infinite Tape</span>
+          An infinite tape divided into cells. Each cell holds one symbol. The tape is the TM's memory — it can read AND write on it.
+        </div>
+      </div>
+      <div>
+        <div class="box box-def" style="margin:0">
+          <span class="box-label">🖱️ Tape Head</span>
+          A head that reads/writes one cell at a time. Can move Left (L), Right (R), or Stay (S).
+        </div>
+      </div>
+      <div>
+        <div class="box box-def" style="margin:0">
+          <span class="box-label">⚙️ Control Portion</span>
+          A finite set of states (like FA). Rules specify: for each (state, symbol) → (new symbol, direction, new state).
+        </div>
+      </div>
+      <div>
+        <div class="box box-def" style="margin:0">
+          <span class="box-label">△ Blank Symbol (Δ)</span>
+          Represents empty tape cells. Input string is surrounded by blanks on both sides.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <span class="box-label">🤖 Real-Life Analogy</span>
+    A Turing Machine is like a <strong>very patient student</strong> with a very long piece of paper and a pencil+eraser. They read one character at a time, can erase and rewrite, and can move forward or backward on the paper. They have a rulebook (transition function) that tells them exactly what to do in each situation.
+  </div>
+
+  <div class="card">
+    <h3>TM Operations (3 things a TM can do)</h3>
+    <ol class="steps">
+      <li><span class="kw">READ</span> — Read the symbol above (current position of) the tape head</li>
+      <li><span class="kw">WRITE (UPDATE)</span> — Modify/replace the symbol at current head position</li>
+      <li><span class="kw">MOVE</span> — Shift the head to Previous (L) or Next (R) square, or Stay (S)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>TM Transition Notation</h3>
+    <p>Written as: <code>current_symbol | new_symbol, Direction</code></p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Notation</th><th>Meaning</th></tr>
+        <tr><td><code>a | b, R</code></td><td>Read 'a', write 'b', move Right</td></tr>
+        <tr><td><code>a | Δ, R</code></td><td>Read 'a', erase (write blank), move Right</td></tr>
+        <tr><td><code>a | A, S</code></td><td>Read 'a', write 'A' (uppercase mark), Stay</td></tr>
+        <tr><td><code>Δ | Δ, S</code></td><td>Read blank, stay (halt or accept)</td></tr>
+      </table>
+    </div>
+    <div class="box box-tip">
+      <span class="box-label">💡 Memory Trick</span>
+      <strong>"What I See | What I Write, Where I Go"</strong>
+    </div>
+  </div>
+
+  <div class="box box-def">
+    <span class="box-label">📖 Formal Definition</span>
+    A Turing Machine is a 7-tuple: <code>M = (Q, Σ, Γ, δ, q₀, B, F)</code><br><br>
+    <ul class="blist" style="margin-top:8px">
+      <li><span class="kw">Q</span> — Finite set of states</li>
+      <li><span class="kw">Σ</span> — Input alphabet</li>
+      <li><span class="kw">Γ</span> — Tape alphabet (Γ ⊇ Σ, includes blank B/Δ)</li>
+      <li><span class="kw">δ</span> — Transition function: δ(q, symbol) → (new_q, new_symbol, direction)</li>
+      <li><span class="kw">q₀</span> — Initial state</li>
+      <li><span class="kw">B/Δ</span> — Blank symbol</li>
+      <li><span class="kw">F</span> — Accepting (halting) states</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Hierarchy of Automata & Languages</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Machine</th><th>Language Type</th><th>Memory</th><th>Power</th></tr>
+        <tr><td>Finite Automaton (FA)</td><td>Regular Language</td><td>None (only states)</td><td>Lowest</td></tr>
+        <tr><td>Pushdown Automaton (PDA)</td><td>Context-Free Language (CFL)</td><td>Stack (LIFO)</td><td>Medium</td></tr>
+        <tr class="highlight-row"><td>Turing Machine (TM)</td><td>Recursively Enumerable</td><td>Infinite Tape (R/W)</td><td>Highest</td></tr>
+      </table>
+    </div>
+    <div class="box box-mem">
+      <span class="box-label">🧠 Memory Trick</span>
+      <strong>FA → PDA → TM</strong> = going UP the language hierarchy.<br>
+      Think: <strong>"From Regular to Free to Everything"</strong>
+    </div>
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q3">3 Marks</span> What is a Turing Machine? State its components.</div>
+    <div class="exam-q"><span class="q3">3 Marks</span> Compare FA, PDA, and TM.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Give the formal definition of TM with explanation of each component.</div>
+    <div class="exam-q"><span class="q7">7 Marks</span> Explain Turing Machine in detail with its formal definition, operations, and how it differs from FA and PDA. Include a hierarchy diagram description.</div>
+  </div>
+
+  <!-- 7-mark model answer TM -->
+  <div class="ans-7">
+    <div class="ans-7-header">📝 Model 7-Mark Answer: Explain Turing Machine in Detail</div>
+    <div class="ans-7-body">
+      <div class="ans-part">
+        <div class="ans-part-label">Introduction (1 mark)</div>
+        <p>A <span class="kw">Turing Machine (TM)</span>, proposed by Alan Turing in 1936, is the most powerful theoretical computational model. It can simulate any algorithm and serves as the foundation for understanding computability. Unlike FA or PDA, a TM has an <strong>infinite read/write tape</strong> giving it unlimited memory.</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Formal Definition (2 marks)</div>
+        <p>A TM is a 7-tuple <code>M = (Q, Σ, Γ, δ, q₀, B, F)</code> where Q = states, Σ = input alphabet, Γ = tape alphabet, δ = transition function, q₀ = start state, B = blank symbol, F = final states. The transition function is: <code>δ: Q × Γ → Q × Γ × {L, R, S}</code></p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Components & Operations (2 marks)</div>
+        <p>The TM has two key parts: <strong>Control Portion</strong> (finite state machine) and <strong>Infinite Tape</strong> (memory). The tape head can: (1) Read a symbol, (2) Write/Update a symbol, (3) Move Left, Right, or Stay. Transitions are written as <code>current | new, Direction</code>.</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Hierarchy Comparison (1 mark)</div>
+        <p>FA accepts Regular Languages, PDA accepts Context-Free Languages, and TM accepts Recursively Enumerable Languages — the broadest class. Every problem solvable by a computer can be modeled by a TM (Church-Turing Thesis).</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Conclusion (1 mark)</div>
+        <p>The Turing Machine is the theoretical basis of all modern computers. Its importance lies in defining the limits of what is <span class="kw">computable</span> vs <span class="kw">uncomputable</span>. Problems that a TM cannot solve are called undecidable, like the famous Halting Problem.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 6 ===== -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num r">6</div>
+    <h2>TM as a Language Acceptor</h2>
+  </div>
+
+  <div class="box box-def">
+    <span class="box-label">📖 Definition</span>
+    A TM <span class="kw">accepts a language L</span> if: for every string w ∈ L, the TM halts in an <span class="kw-g">accepting state</span>. For strings NOT in L, the TM either halts in a <span class="kw-r">rejecting state</span> OR runs forever (loops).
+  </div>
+
+  <div class="card">
+    <h3>Three Possible Outcomes of Running TM on Input w:</h3>
+    <div class="card-grid">
+      <div class="box box-tip" style="margin:0">
+        <span class="box-label">✅ ACCEPT</span>
+        TM halts in final/accepting state (hₐ). String w IS in L.
+      </div>
+      <div class="box box-warn" style="margin:0">
+        <span class="box-label">❌ REJECT</span>
+        TM halts in rejecting state (hᵣ). String w is NOT in L.
+      </div>
+      <div class="box box-mem" style="margin:0" style="grid-column:span 2">
+        <span class="box-label">∞ LOOP</span>
+        TM never halts! Runs forever. This is the dangerous case — we can't always predict it (→ Halting Problem).
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <span class="box-label">🎯 Analogy</span>
+    Imagine checking if a movie has an even number of scenes. You start from the beginning, mark each scene, go back, mark again — if you end with all marked = accept. If something breaks = reject. If the movie has no end = loop forever!
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q3">3 Marks</span> Explain how a Turing Machine works as a language acceptor.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> What are the three possible outcomes when a TM processes a string? Explain each with examples.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION 7 ===== -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2>Design of Turing Machines</h2>
+  </div>
+
+  <!-- TM for ab*a -->
+  <div class="card">
+    <h3>📌 TM Design 1: L = {ab*a} (accepting ab*a)</h3>
+    <p><em>Strings: aa, aba, abba, abbba...</em></p>
+    <div class="box box-tip">
+      <span class="box-label">💡 Logic</span>
+      Read 'a' → replace with 'A' (mark it). Read all 'b's → replace with 'B'. Read final 'a' → replace with 'A'. If this completes correctly → ACCEPT.
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Symbol Read</th><th>Replace With</th><th>Action</th></tr>
+        <tr><td>a (first)</td><td>A</td><td>Move R</td></tr>
+        <tr><td>b</td><td>B</td><td>Move R</td></tr>
+        <tr><td>a (last)</td><td>A</td><td>Move R</td></tr>
+        <tr><td>Δ</td><td>Δ</td><td>Stay → ACCEPT</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TM for anbn -->
+  <div class="card">
+    <h3>📌 TM Design 2: L = {aⁿbⁿ}</h3>
+    <p><em>Strings: ab, aabb, aaabbb...</em></p>
+    <div class="box box-tip">
+      <span class="box-label">💡 Logic — The Scan-and-Mark Method</span>
+      Mark one 'a' as 'A'. Scan right to first 'b', mark as 'B'. Scan back left to next 'a'. Repeat until all a's marked. Then verify no b's remain. Accept!
+    </div>
+    <ol class="steps">
+      <li>From leftmost: replace first 'a' with 'A', move RIGHT</li>
+      <li>Skip any 'a's and 'B's (already processed), look for first 'b'</li>
+      <li>Replace that 'b' with 'B', move LEFT</li>
+      <li>Move LEFT back to find next unmarked 'a'</li>
+      <li>Repeat steps 1-4 until no more 'a's</li>
+      <li>Scan right: if only A's, B's, and Δ → ACCEPT</li>
+    </ol>
+    <div class="box box-warn">
+      <span class="box-label">⚠️ Reject Conditions</span>
+      Reject if: you find a 'b' before any 'a', OR after all a's are marked, there are still unmarked b's remaining.
+    </div>
+  </div>
+
+  <!-- TM for Palindrome -->
+  <div class="card">
+    <h3>📌 TM Design 3: Palindrome Recognition</h3>
+    <p><em>Strings: aa, bab, abba, baab...</em></p>
+    <div class="box box-tip">
+      <span class="box-label">💡 Logic — Outside-In Matching</span>
+      Read leftmost symbol, erase (Δ), move to rightmost symbol, check if they match. If yes, erase rightmost too. Repeat from outside in. Accept when tape is all Δ.
+    </div>
+    <ol class="steps">
+      <li>Read leftmost symbol (say 'a'), replace with Δ, move RIGHT</li>
+      <li>Scan all the way to the rightmost non-Δ symbol</li>
+      <li>If it matches ('a'): replace with Δ, move LEFT</li>
+      <li>If it doesn't match: REJECT</li>
+      <li>Repeat until tape is all Δ → ACCEPT</li>
+    </ol>
+    <p><strong>For odd palindromes:</strong> When only one symbol remains in the middle, it automatically accepts (middle char doesn't need a match).</p>
+  </div>
+
+  <!-- TM for same 0's and 1's -->
+  <div class="card">
+    <h3>📌 TM Design 4: Same Number of 0's and 1's</h3>
+    <p><em>Strings: 01, 10, 0101, 1100, 100011...</em></p>
+    <div class="box box-tip">
+      <span class="box-label">💡 Logic — Pair Cancellation</span>
+      Find a '0', replace with 'X'. Scan to find a '1', replace with 'X'. Repeat. Accept when only X's and Δ remain. Reject if you find one without the other.
+    </div>
+    <ol class="steps">
+      <li>Move right, find first '0', replace with 'X', move left to find start</li>
+      <li>Move right, find first '1', replace with 'X', move left</li>
+      <li>Repeat pairing until no 0's or 1's remain</li>
+      <li>Scan: if only X's and Δ → ACCEPT</li>
+    </ol>
+  </div>
+
+  <!-- TM Delete symbol -->
+  <div class="card">
+    <h3>📌 TM Design 5: Delete a Symbol</h3>
+    <p><em>Shift all symbols left to fill the gap</em></p>
+    <div class="box box-tip">
+      <span class="box-label">💡 Logic</span>
+      Replace target symbol with Δ. Then shift all symbols to the right of it, one step LEFT (copy next symbol to current position). Repeat until Δ.
+    </div>
+    <ol class="steps">
+      <li>Find the symbol to delete, replace it with Δ</li>
+      <li>Read the NEXT symbol (right of Δ)</li>
+      <li>Write that symbol at current Δ position</li>
+      <li>Move right, repeat — shifting all symbols left by one</li>
+      <li>Stop when you reach trailing Δ</li>
+    </ol>
+  </div>
+
+  <!-- TM Copy -->
+  <div class="card">
+    <h3>📌 TM Design 6: Copy a String</h3>
+    <p><em>Input: Δ w → Output: Δ w Δ w (copy after a gap)</em></p>
+    <div class="box box-tip">
+      <span class="box-label">💡 Logic</span>
+      Process each symbol one by one: mark it (a→A, b→B), jump to end of tape, write a copy there, jump back. After all symbols are copied, restore markings.
+    </div>
+    <ol class="steps">
+      <li>Read leftmost symbol 'a' → replace with 'A' (mark)</li>
+      <li>Jump to end of tape past existing content</li>
+      <li>Write 'a' at the end (the copy)</li>
+      <li>Return to find next unmarked symbol</li>
+      <li>Repeat until all copied. Then restore A→a, B→b</li>
+    </ol>
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q4">4 Marks</span> Design a TM for L = {aⁿbⁿ | n ≥ 1} with transition diagram and logic.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Design a TM for palindrome strings. Give logic and trace a string.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Design a TM for accepting same number of 0's and 1's.</div>
+    <div class="exam-q"><span class="q7">7 Marks</span> Design a Turing Machine for L = {aⁿbⁿ}. Include formal logic, step-by-step explanation, transition table, and trace for "aabb".</div>
+  </div>
+
+  <div class="ans-7">
+    <div class="ans-7-header">📝 Model 7-Mark Answer: TM for L = {aⁿbⁿ}</div>
+    <div class="ans-7-body">
+      <div class="ans-part">
+        <div class="ans-part-label">Introduction (1 mark)</div>
+        <p>The language L = {aⁿbⁿ | n ≥ 1} = {ab, aabb, aaabbb, ...} consists of strings with equal number of a's followed by equal number of b's. This is a Context-Free Language. A Turing Machine can accept this language using a <strong>scan-and-mark</strong> approach.</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Logic (2 marks)</div>
+        <ol class="steps">
+          <li>Replace leftmost 'a' with 'A', move RIGHT</li>
+          <li>Skip A's and B's, go to first 'b'</li>
+          <li>Replace 'b' with 'B', move LEFT</li>
+          <li>Go back to find next unmarked 'a'</li>
+          <li>Repeat until no 'a' left</li>
+          <li>Scan full tape: if only A,B,Δ → <strong>ACCEPT</strong></li>
+        </ol>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Transition Table (2 marks)</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>State</th><th>Read</th><th>Write</th><th>Move</th><th>Next State</th></tr>
+            <tr><td>q₀</td><td>a</td><td>A</td><td>R</td><td>q₁</td></tr>
+            <tr><td>q₁</td><td>a</td><td>a</td><td>R</td><td>q₁</td></tr>
+            <tr><td>q₁</td><td>B</td><td>B</td><td>R</td><td>q₁</td></tr>
+            <tr><td>q₁</td><td>b</td><td>B</td><td>L</td><td>q₂</td></tr>
+            <tr><td>q₂</td><td>a</td><td>a</td><td>L</td><td>q₂</td></tr>
+            <tr><td>q₂</td><td>B</td><td>B</td><td>L</td><td>q₂</td></tr>
+            <tr><td>q₂</td><td>A</td><td>A</td><td>R</td><td>q₀</td></tr>
+            <tr><td>q₀</td><td>B</td><td>B</td><td>R</td><td>q₃</td></tr>
+            <tr class="highlight-row"><td>q₃</td><td>Δ</td><td>Δ</td><td>S</td><td>hₐ (ACCEPT)</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">String Trace for "aabb" (1 mark)</div>
+        <pre>(q₀, aabb) → (q₁, Abbb) [a→A, move R]
+→ (q₂, ABbb) [b→B, move L]
+→ (q₀, ABbb) [back to A, move R]
+→ (q₁, AABb) [a→A, move R]
+→ (q₂, AABB) [b→B, move L]
+→ (q₀, AABB) [back, move R]
+→ (q₃, AABB) [no more a's, skip B's]
+→ hₐ ACCEPT ✓</pre>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Conclusion (1 mark)</div>
+        <p>The TM successfully accepts all strings of the form aⁿbⁿ by repeatedly marking one 'a' and one 'b' until both are exhausted. If the counts differ, the TM reaches a reject configuration (no matching symbol found).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 8 ===== -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num g">8</div>
+    <h2>Recursive & Recursively Enumerable Languages</h2>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4 style="color:var(--accent3)">✅ Recursive Language</h4>
+      <ul class="blist">
+        <li>There exists a TM that <strong>always halts</strong></li>
+        <li>TM gives <strong>Accept OR Reject</strong> for EVERY input</li>
+        <li>Also called: <span class="kw-g">Decidable</span> language</li>
+        <li>TM is a <strong>decider</strong> (always answers)</li>
+        <li><em>Example:</em> L = {aⁿbⁿ}</li>
+      </ul>
+    </div>
+    <div class="compare-card">
+      <h4 style="color:var(--accent5)">⚠️ Recursively Enumerable Language</h4>
+      <ul class="blist">
+        <li>TM halts and <strong>accepts if w ∈ L</strong></li>
+        <li>For w ∉ L: TM may halt (reject) OR <strong>loop forever</strong></li>
+        <li>Also called: <span class="kw-o">Partially Decidable</span></li>
+        <li>TM is a <strong>recognizer</strong> (not always a decider)</li>
+        <li><em>Example:</em> Halting Problem (partially)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box box-analogy">
+    <span class="box-label">🎯 Analogy</span>
+    <strong>Recursive:</strong> A teacher who always gives you a score (pass or fail) — definitive answer.<br>
+    <strong>Recursively Enumerable:</strong> A teacher who gives you a score only if you pass. If you fail, they just stop responding. You never know if they're still grading or if you failed!
+  </div>
+
+  <div class="box box-mem">
+    <span class="box-label">🧠 Memory Trick</span>
+    <strong>R</strong>ecursive = <strong>R</strong>eliable (always halts) &nbsp;|&nbsp; <strong>RE</strong> = <strong>RE</strong>sponsive only for positives
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Language Type</th><th>TM Behavior</th><th>w ∈ L</th><th>w ∉ L</th></tr>
+      <tr><td><span class="kw-g">Recursive</span></td><td>Always halts</td><td>Accept</td><td>Reject</td></tr>
+      <tr><td><span class="kw-o">Recursively Enumerable</span></td><td>May not halt</td><td>Accept (halt)</td><td>Reject OR Loop</td></tr>
+      <tr><td><span class="kw-r">Not RE</span></td><td>No TM exists</td><td>—</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q3">3 Marks</span> Define Recursive Language and Recursively Enumerable Language.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Differentiate between Recursive and Recursively Enumerable Languages with examples.</div>
+    <div class="exam-q"><span class="q7">7 Marks</span> Explain Recursive Language and Recursively Enumerable Language. Compare their TM behavior. Include: definitions, examples, TM behavior table, and relationship to decidability.</div>
+  </div>
+
+  <div class="ans-7">
+    <div class="ans-7-header">📝 Model 7-Mark Answer: Recursive vs RE Languages</div>
+    <div class="ans-7-body">
+      <div class="ans-part">
+        <div class="ans-part-label">Introduction (1 mark)</div>
+        <p>In computability theory, languages are classified based on whether a Turing Machine can decide membership. Two important classes are <span class="kw-g">Recursive Languages</span> (decidable) and <span class="kw-o">Recursively Enumerable Languages</span> (only semi-decidable).</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Recursive Language (2 marks)</div>
+        <p>A language L is <span class="kw-g">Recursive</span> if there exists a TM that: (1) <strong>Always halts</strong> for all inputs, (2) Accepts if w ∈ L, (3) Rejects if w ∉ L. Such a TM is called a <strong>Decider</strong>. Every input gets a definitive answer (yes/no). Example: L = {aⁿbⁿ | n ≥ 0}.</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Recursively Enumerable Language (2 marks)</div>
+        <p>A language L is <span class="kw-o">Recursively Enumerable (RE)</span> if there exists a TM that: (1) Halts and accepts if w ∈ L, (2) Either rejects OR <strong>loops forever</strong> if w ∉ L. Such a TM is called a <strong>Recognizer</strong>. It may never terminate for non-members. Example: Halting Problem (accepts halting programs, may loop for non-halting ones).</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Comparison Table (1 mark)</div>
+        <div class="tbl-wrap"><table>
+          <tr><th>Feature</th><th>Recursive</th><th>Recursively Enumerable</th></tr>
+          <tr><td>Also called</td><td>Decidable</td><td>Partially Decidable</td></tr>
+          <tr><td>TM halts on w ∈ L</td><td>Yes (Accept)</td><td>Yes (Accept)</td></tr>
+          <tr><td>TM halts on w ∉ L</td><td>Yes (Reject)</td><td>Maybe (or loops)</td></tr>
+          <tr><td>Power</td><td>Subset of RE</td><td>Larger class</td></tr>
+        </table></div>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Conclusion (1 mark)</div>
+        <p>All Recursive languages are also RE (since accepting ⊆ always halting). But not all RE languages are Recursive — the Halting Problem is RE but not Recursive. Languages that are not even RE have no TM at all.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 9 ===== -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num o">9</div>
+    <h2>Decidability and Undecidability</h2>
+  </div>
+
+  <div class="card">
+    <h3>Three Categories of Languages</h3>
+    <div class="box box-def" style="margin-bottom:10px">
+      <span class="box-label">✅ Decidable Language</span>
+      A language is <span class="kw-g">decidable</span> if it is <strong>Recursive</strong>. A TM always halts and gives Accept or Reject. Synonyms: Recursive = Decidable.
+    </div>
+    <div class="box box-warn" style="margin-bottom:10px">
+      <span class="box-label">⚠️ Partially Decidable Language</span>
+      A language is <span class="kw-o">partially decidable</span> if it is <strong>Recursively Enumerable</strong>. TM accepts for members, but may loop for non-members. You get an answer only half the time.
+    </div>
+    <div class="box box-warn" style="margin-bottom:0">
+      <span class="box-label">❌ Undecidable Language</span>
+      A language is <span class="kw-r">undecidable</span> if it is <strong>NOT decidable</strong> (not Recursive). It may be partially decidable (RE) or not even RE. The <span class="kw-r">Halting Problem</span> is the classic undecidable problem.
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Type</th><th>TM Behavior</th><th>Example</th></tr>
+      <tr><td><span class="kw-g">Decidable (Recursive)</span></td><td>TM always halts (accept/reject)</td><td>L = {aⁿbⁿ}</td></tr>
+      <tr><td><span class="kw-o">Partially Decidable (RE)</span></td><td>TM halts for accepted strings, may loop otherwise</td><td>Halting Problem</td></tr>
+      <tr><td><span class="kw-r">Undecidable (Not RE)</span></td><td>No TM exists at all</td><td>Non-RE languages</td></tr>
+    </table>
+  </div>
+
+  <div class="box box-mem">
+    <span class="box-label">🧠 Memory Trick</span>
+    <strong>D</strong>ecidable = <strong>D</strong>efinite answer always<br>
+    <strong>P</strong>artially Decidable = answer only if <strong>P</strong>ositive<br>
+    <strong>U</strong>ndecidable = <strong>U</strong>nknowable (no TM can solve it)
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q3">3 Marks</span> Define decidable and undecidable languages.</div>
+    <div class="exam-q"><span class="q3">3 Marks</span> What is a partially decidable language? Give an example.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Explain the three types of languages: Decidable, Partially Decidable, Undecidable with TM behavior.</div>
+    <div class="exam-q"><span class="q7">7 Marks</span> Explain Decidability and Undecidability in detail. Include definitions, TM behavior, relationship with Recursive/RE languages, and examples.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION 10 ===== -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num r">10</div>
+    <h2>The Halting Problem</h2>
+  </div>
+
+  <div class="card">
+    <h3>What is the Halting Problem?</h3>
+    <div class="box box-def">
+      <span class="box-label">📖 Statement</span>
+      <strong>Given a program P and an input I, does the program P halt (terminate) when run on input I, or does it loop forever?</strong>
+    </div>
+    <div class="box box-analogy">
+      <span class="box-label">💻 Real-Life Analogy</span>
+      You write a Java/C program. Sometimes it has an infinite loop bug. Can you write another program that can <em>always correctly predict</em> whether any given program will eventually finish or loop forever? <strong>The answer is NO — and that's the Halting Problem!</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Why is it Undecidable?</h3>
+    <ol class="steps">
+      <li>Assume a machine H exists that correctly answers "halt" or "loop" for any program P on input I</li>
+      <li>Build a new machine D that: takes program P, feeds P itself as input to H, then does the opposite of what H says</li>
+      <li>Ask: what does H say when we run D on D itself?</li>
+      <li>If H says "halt" → D loops (contradiction!)</li>
+      <li>If H says "loop" → D halts (contradiction!)</li>
+      <li>Contradiction means H <strong>cannot exist</strong> → Halting Problem is Undecidable!</li>
+    </ol>
+    <div class="box box-warn">
+      <span class="box-label">⚠️ Key Result</span>
+      The Halting Problem is <span class="kw-r">Undecidable</span> — no Turing Machine (= no program/algorithm) can always correctly determine if an arbitrary program halts. This is one of the most important results in theoretical computer science.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Practical Implications</h3>
+    <ul class="blist">
+      <li>We cannot write a perfect <span class="kw">infinite-loop detector</span> for all programs</li>
+      <li>For many specific programs we CAN tell, but <span class="kw-r">not for all</span></li>
+      <li>This is why static analysis tools in IDEs catch <em>some</em> but not all issues</li>
+      <li>It defines the <span class="kw">boundary of computation</span> — what computers can/cannot solve</li>
+    </ul>
+  </div>
+
+  <div class="box box-mem">
+    <span class="box-label">🧠 Memory Trick</span>
+    <strong>"The program that checks all programs"</strong> — if it could exist, it would contradict itself when checking itself. So it can't exist!
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Exam Questions</span>
+    <div class="exam-q"><span class="q3">3 Marks</span> State the Halting Problem and explain why it is undecidable.</div>
+    <div class="exam-q"><span class="q4">4 Marks</span> Explain the Halting Problem with an example. Why can't we solve it in general?</div>
+    <div class="exam-q"><span class="q7">7 Marks</span> Explain the Halting Problem in detail. What is it? Why is it undecidable? What are the implications? Include the proof by contradiction argument.</div>
+  </div>
+
+  <div class="ans-7">
+    <div class="ans-7-header">📝 Model 7-Mark Answer: The Halting Problem</div>
+    <div class="ans-7-body">
+      <div class="ans-part">
+        <div class="ans-part-label">Introduction (1 mark)</div>
+        <p>The <span class="kw-r">Halting Problem</span>, introduced by Alan Turing in 1936, asks: Given any program P and input I, will P eventually terminate or run forever? This is one of the most fundamental results in computer science, showing that <strong>not all problems are solvable by computers</strong>.</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Formal Statement (1 mark)</div>
+        <p>HP = {⟨P, I⟩ | P is a program that halts when given input I}. The question is: can we build a TM (algorithm) H that always correctly decides membership in HP?</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Proof of Undecidability — By Contradiction (3 marks)</div>
+        <p><strong>Assume</strong> a TM H exists that solves HP: H(P, I) = "halt" if P halts on I, else "loop".</p>
+        <p><strong>Construct</strong> TM D as follows: D(P) = if H(P,P) = "halt" then loop forever, else halt.</p>
+        <p><strong>Run D on D itself:</strong></p>
+        <ul class="blist">
+          <li>If D(D) halts → H said "loop" → but D halted! <span class="kw-r">Contradiction</span></li>
+          <li>If D(D) loops → H said "halt" → but D looped! <span class="kw-r">Contradiction</span></li>
+        </ul>
+        <p>In both cases, H makes a wrong prediction. Therefore <strong>H cannot exist</strong>.</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Implications (1 mark)</div>
+        <p>The Halting Problem is <span class="kw-o">Partially Decidable (RE)</span> — we can confirm a program halts by running it, but we can never confirm it will run forever. It is NOT Recursive (not decidable). This proves there are problems that no computer can ever solve completely.</p>
+      </div>
+      <div class="ans-part">
+        <div class="ans-part-label">Conclusion (1 mark)</div>
+        <p>The undecidability of the Halting Problem is a fundamental limit of computation. It shows that perfect program analysis is impossible. Many other undecidable problems are shown to be undecidable by reducing the Halting Problem to them.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUICK REVISION ===== -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num" style="background:linear-gradient(135deg,var(--yellow),#b45309)">★</div>
+    <h2>⚡ Quick Revision — Night Before Exam</h2>
+  </div>
+
+  <div class="rev-grid">
+    <div class="rev-card blue">
+      <h4>🔷 PDA Basics</h4>
+      <ul>
+        <li>PDA = FA + Stack</li>
+        <li>PUSH = add to top</li>
+        <li>POP = remove from top</li>
+        <li>Accepts Context-Free Languages</li>
+        <li>Z₀ = bottom-of-stack marker</li>
+        <li>^ = empty/pop (no push)</li>
+      </ul>
+    </div>
+    <div class="rev-card green">
+      <h4>🟢 PDA Types</h4>
+      <ul>
+        <li>DPDA: at most 1 transition per config</li>
+        <li>NPDA: multiple transitions possible</li>
+        <li>NPDA more powerful than DPDA</li>
+        <li>Palindrome (no marker) needs NPDA</li>
+        <li>aⁿbⁿ → DPDA suffices</li>
+      </ul>
+    </div>
+    <div class="rev-card orange">
+      <h4>🟠 PDA Notation</h4>
+      <ul>
+        <li>a, Z₀ | aZ₀ → push 'a'</li>
+        <li>b, a | ^ → pop 'a'</li>
+        <li>^, Z₀ | Z₀ → ε-accept</li>
+        <li>"Input, Stack | New Stack"</li>
+        <li>Accept when stack = Z₀</li>
+      </ul>
+    </div>
+    <div class="rev-card purple">
+      <h4>🟣 Turing Machine</h4>
+      <ul>
+        <li>TM = Control + Infinite Tape</li>
+        <li>Head moves L, R, or S</li>
+        <li>Can READ, WRITE, MOVE</li>
+        <li>Δ = blank symbol</li>
+        <li>Notation: old | new, Dir</li>
+        <li>Most powerful model</li>
+      </ul>
+    </div>
+    <div class="rev-card red">
+      <h4>🔴 TM Outcomes</h4>
+      <ul>
+        <li>Accept: halts in final state</li>
+        <li>Reject: halts in reject state</li>
+        <li>Loop: never halts (danger!)</li>
+        <li>Recursive = always halts</li>
+        <li>RE = halts only if accepted</li>
+      </ul>
+    </div>
+    <div class="rev-card yellow">
+      <h4>⭐ Decidability</h4>
+      <ul>
+        <li>Decidable = Recursive language</li>
+        <li>Partially decidable = RE language</li>
+        <li>Undecidable = not Recursive</li>
+        <li>Halting Problem = Undecidable</li>
+        <li>RE ⊃ Recursive (superset)</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr style="margin: 30px 0"/>
+
+  <h3 style="margin-bottom:16px; font-size:18px">🎯 Key Formulas & Quick Facts</h3>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Language</th><th>Machine</th><th>TM Halts?</th><th>Decidable?</th></tr>
+      <tr><td>Regular</td><td>FA</td><td>Always</td><td>Yes</td></tr>
+      <tr><td>Context-Free</td><td>PDA</td><td>Always</td><td>Yes</td></tr>
+      <tr><td>Recursive</td><td>TM (decider)</td><td>Always</td><td>✅ Yes</td></tr>
+      <tr><td>Rec. Enumerable</td><td>TM (recognizer)</td><td>Only on Accept</td><td>⚠️ Partially</td></tr>
+      <tr><td>Non-RE</td><td>None</td><td>—</td><td>❌ No</td></tr>
+    </table>
+  </div>
+
+  <hr style="margin: 30px 0"/>
+
+  <h3 style="margin-bottom:16px; font-size:18px">🧠 All Memory Tricks Together</h3>
+  <div class="box box-mem">
+    <span class="box-label">Mega Memory Card</span>
+    <ul class="blist">
+      <li><strong>PDA notation:</strong> "Input, What I See | What I Put Back"</li>
+      <li><strong>TM notation:</strong> "What I See | What I Write, Where I Go"</li>
+      <li><strong>Hierarchy:</strong> FA → PDA → TM (power increases with each arrow)</li>
+      <li><strong>Languages:</strong> Regular ⊂ CFL ⊂ Recursive ⊂ RE ⊂ All Languages</li>
+      <li><strong>DPDA vs NPDA:</strong> D=Definite (one choice), N=Numerous choices</li>
+      <li><strong>Decidable = D = Definite (always answers)</strong></li>
+      <li><strong>Halting Problem:</strong> "Self-contradiction" — the checker can't check itself</li>
+      <li><strong>Recursive = Reliable (always halts), RE = Responsive only for positives</strong></li>
+    </ul>
+  </div>
+
+  <hr style="margin: 30px 0"/>
+
+  <h3 style="margin-bottom:16px; font-size:18px">📋 All Important Keywords for Exam</h3>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px">
+    <span class="kw" style="background:rgba(88,166,255,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Pushdown Automata</span>
+    <span class="kw" style="background:rgba(88,166,255,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Stack</span>
+    <span class="kw" style="background:rgba(88,166,255,0.1);padding:4px 10px;border-radius:6px;font-size:13px">PUSH/POP</span>
+    <span class="kw-g" style="background:rgba(63,185,80,0.1);padding:4px 10px;border-radius:6px;font-size:13px">DPDA</span>
+    <span class="kw-g" style="background:rgba(63,185,80,0.1);padding:4px 10px;border-radius:6px;font-size:13px">NPDA</span>
+    <span class="kw-o" style="background:rgba(255,166,87,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Context-Free Language</span>
+    <span class="kw-o" style="background:rgba(255,166,87,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Transition Function</span>
+    <span class="kw-p" style="background:rgba(210,168,255,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Turing Machine</span>
+    <span class="kw-p" style="background:rgba(210,168,255,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Infinite Tape</span>
+    <span class="kw-p" style="background:rgba(210,168,255,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Tape Head</span>
+    <span class="kw-p" style="background:rgba(210,168,255,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Blank Symbol Δ</span>
+    <span class="kw-r" style="background:rgba(247,129,102,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Accept/Reject/Loop</span>
+    <span class="kw-g" style="background:rgba(63,185,80,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Recursive Language</span>
+    <span class="kw-o" style="background:rgba(255,166,87,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Recursively Enumerable</span>
+    <span class="kw-g" style="background:rgba(63,185,80,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Decidable</span>
+    <span class="kw-o" style="background:rgba(255,166,87,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Partially Decidable</span>
+    <span class="kw-r" style="background:rgba(247,129,102,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Undecidable</span>
+    <span class="kw-r" style="background:rgba(247,129,102,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Halting Problem</span>
+    <span class="kw-y" style="background:rgba(227,179,65,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Z₀ (bottom marker)</span>
+    <span class="kw-y" style="background:rgba(227,179,65,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Configuration</span>
+    <span class="kw-y" style="background:rgba(227,179,65,0.1);padding:4px 10px;border-radius:6px;font-size:13px">Decider vs Recognizer</span>
+  </div>
+
+  <div class="box box-exam">
+    <span class="box-label">🎯 Most Likely Exam Questions Summary</span>
+    <div style="margin-top:8px">
+      <p style="font-weight:700; color:var(--accent3); margin-bottom:6px">3-Mark Questions:</p>
+      <div class="exam-q"><span class="q3">3M</span> Define PDA. How is it different from FA?</div>
+      <div class="exam-q"><span class="q3">3M</span> Differentiate DPDA and NPDA.</div>
+      <div class="exam-q"><span class="q3">3M</span> Define Turing Machine with its components.</div>
+      <div class="exam-q"><span class="q3">3M</span> Define Recursive and Recursively Enumerable Languages.</div>
+      <div class="exam-q"><span class="q3">3M</span> State the Halting Problem.</div>
+      <p style="font-weight:700; color:var(--accent5); margin-bottom:6px; margin-top:14px">4-Mark Questions (with internal choice):</p>
+      <div class="exam-q"><span class="q4">4M</span> Design DPDA for L = {aⁿbⁿ} / L = {aⁿb²ⁿ} / Balanced brackets</div>
+      <div class="exam-q"><span class="q4">4M</span> Explain TM as a language acceptor with examples.</div>
+      <div class="exam-q"><span class="q4">4M</span> Explain Decidability vs Undecidability with table.</div>
+      <p style="font-weight:700; color:var(--accent2); margin-bottom:6px; margin-top:14px">7-Mark Questions (with internal choice):</p>
+      <div class="exam-q"><span class="q7">7M</span> Design PDA for L = {aⁿbⁿ⁺ᵐcᵐ} with trace.</div>
+      <div class="exam-q"><span class="q7">7M</span> Design NPDA for palindrome (even & odd).</div>
+      <div class="exam-q"><span class="q7">7M</span> Explain Turing Machine in detail with definition and hierarchy.</div>
+      <div class="exam-q"><span class="q7">7M</span> Design TM for L = {aⁿbⁿ} with transitions and trace.</div>
+      <div class="exam-q"><span class="q7">7M</span> Explain Recursive vs RE languages + Decidability + Halting Problem.</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px; padding: 30px; background:var(--bg2); border-radius:var(--radius); border: 1px solid var(--border)">
+    <div style="font-size:28px; margin-bottom:10px">🎓</div>
+    <div style="font-size:18px; font-weight:700; color:var(--accent); margin-bottom:8px">You've got this!</div>
+    <div style="color:var(--muted); font-family:'Crimson Pro',serif; font-style:italic">Good luck on your exam tomorrow. Remember: PDA = FA + Stack, TM = most powerful, Halting = Undecidable!</div>
+  </div>
+</div>
+
+</div><!-- end content -->
+</div><!-- end main -->
+</div><!-- end container -->
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const p = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progressBar').style.width = p + '%';
+  });
+
+  // TOC active state
+  const sections = document.querySelectorAll('.section');
+  const tocLinks = document.querySelectorAll('.toc a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        tocLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.toc a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

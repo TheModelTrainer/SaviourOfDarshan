@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 CFG & Parsing — MCQ Study Guide</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d2e;
+    --card2: #1e2235;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --accent4: #f7971e;
+    --text: #e8eaf6;
+    --muted: #9e9fc4;
+    --border: #2e3150;
+    --highlight: #2d2f4e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1d2e 0%, #2d2f5e 50%, #1a1d2e 100%);
+    padding: 50px 20px 40px;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(108,99,255,0.15) 0%, transparent 70%);
+  }
+  .hero h1 { font-size: 2.4rem; font-weight: 800; color: #fff; position: relative; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); margin-top: 10px; font-size: 1.05rem; position: relative; }
+  .badge {
+    display: inline-block; background: var(--accent2); color: #fff;
+    padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+    margin-top: 14px; position: relative;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 30px auto;
+    max-width: 900px;
+  }
+  .toc h2 { font-size: 1.1rem; color: var(--accent); margin-bottom: 14px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .toc-item {
+    background: var(--highlight);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid transparent;
+  }
+  .toc-item:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Main layout */
+  .container { max-width: 900px; margin: 0 auto; padding: 10px 20px 60px; }
+
+  /* Section cards */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 28px;
+    scroll-margin-top: 20px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
+  .section-subtitle { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+  /* Color themes per section */
+  .theme-purple .section-icon { background: rgba(108,99,255,0.2); }
+  .theme-red .section-icon { background: rgba(255,101,132,0.2); }
+  .theme-green .section-icon { background: rgba(67,233,123,0.2); }
+  .theme-orange .section-icon { background: rgba(247,151,30,0.2); }
+  .theme-blue .section-icon { background: rgba(79,195,247,0.2); }
+  .theme-pink .section-icon { background: rgba(240,98,146,0.2); }
+  .theme-teal .section-icon { background: rgba(38,198,218,0.2); }
+  .theme-yellow .section-icon { background: rgba(255,202,40,0.2); }
+  .theme-indigo .section-icon { background: rgba(92,107,192,0.2); }
+  .theme-lime .section-icon { background: rgba(174,213,129,0.2); }
+
+  .theme-purple .section-title { color: #a29bfe; }
+  .theme-red .section-title { color: #ff6584; }
+  .theme-green .section-title { color: #43e97b; }
+  .theme-orange .section-title { color: #f7971e; }
+  .theme-blue .section-title { color: #4fc3f7; }
+  .theme-pink .section-title { color: #f06292; }
+  .theme-teal .section-title { color: #26c6da; }
+  .theme-yellow .section-title { color: #ffca28; }
+  .theme-indigo .section-title { color: #5c6bc0; }
+  .theme-lime .section-title { color: #aed581; }
+
+  /* Text elements */
+  p { color: #c5c7e0; margin-bottom: 10px; font-size: 0.96rem; }
+  .subsection { margin-top: 18px; }
+  .subsection-title {
+    font-size: 1rem; font-weight: 700; color: #fff;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* Key boxes */
+  .key-box {
+    background: var(--highlight);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 0.93rem;
+  }
+  .key-box.green { border-color: var(--accent3); }
+  .key-box.orange { border-color: var(--accent4); }
+  .key-box.red { border-color: var(--accent2); }
+  .key-box.blue { border-color: #4fc3f7; }
+  .key-box.yellow { border-color: #ffca28; }
+  .key-box.teal { border-color: #26c6da; }
+
+  /* Chips / Tags */
+  .chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 2px;
+  }
+  .chip-purple { background: rgba(108,99,255,0.25); color: #a29bfe; }
+  .chip-green { background: rgba(67,233,123,0.2); color: #43e97b; }
+  .chip-orange { background: rgba(247,151,30,0.2); color: #f7971e; }
+  .chip-red { background: rgba(255,101,132,0.25); color: #ff6584; }
+  .chip-blue { background: rgba(79,195,247,0.2); color: #4fc3f7; }
+  .chip-teal { background: rgba(38,198,218,0.2); color: #26c6da; }
+
+  /* Tables */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.88rem;
+  }
+  .styled-table th {
+    background: rgba(108,99,255,0.2);
+    color: #a29bfe;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid var(--border);
+  }
+  .styled-table td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    color: #c5c7e0;
+  }
+  .styled-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .styled-table tr:hover td { background: rgba(108,99,255,0.08); }
+
+  /* Steps */
+  .steps { list-style: none; padding: 0; margin: 10px 0; }
+  .steps li {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-num.green { background: var(--accent3); color: #111; }
+  .step-num.orange { background: var(--accent4); color: #111; }
+  .step-num.red { background: var(--accent2); }
+  .step-num.blue { background: #4fc3f7; color: #111; }
+
+  /* Alert / tip boxes */
+  .tip {
+    background: rgba(67,233,123,0.08);
+    border: 1px solid rgba(67,233,123,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+  .warning {
+    background: rgba(247,151,30,0.08);
+    border: 1px solid rgba(247,151,30,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+  .alert {
+    background: rgba(255,101,132,0.08);
+    border: 1px solid rgba(255,101,132,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+
+  /* Code */
+  code {
+    background: rgba(108,99,255,0.15);
+    color: #a29bfe;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.88em;
+  }
+
+  /* Grid layouts */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 12px; }
+  @media (max-width: 600px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.7rem; }
+  }
+
+  .mini-card {
+    background: var(--highlight);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .mini-card-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+
+  /* Hierarchy */
+  .hierarchy {
+    background: var(--highlight);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    line-height: 2;
+    color: #c5c7e0;
+  }
+
+  /* Progress bar decorative */
+  .progress-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    margin: 8px 0 16px;
+  }
+
+  ul.bullet-list { padding-left: 20px; margin: 8px 0; }
+  ul.bullet-list li { margin-bottom: 6px; color: #c5c7e0; font-size: 0.94rem; }
+
+  strong { color: #fff; }
+
+  .scroll-top {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--accent); color: #fff;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(108,99,255,0.5);
+    text-decoration: none;
+    z-index: 100;
+  }
+  .scroll-top:hover { transform: scale(1.1); }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+
+  .formula-box {
+    background: rgba(108,99,255,0.1);
+    border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #a29bfe;
+    line-height: 1.9;
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>📖 <span>CFG & Parsing</span> — MCQ Prep Guide</h1>
+  <p>ATCC (DU #2501CS602) · Unit 2 · Complete Study Notes</p>
+  <div class="badge">⏰ Exam in 2 Hours — Let's Go!</div>
+</div>
+
+<!-- TOC -->
+<div class="toc" style="max-width:900px; padding: 24px 28px; margin: 30px auto;">
+  <h2>📋 Table of Contents</h2>
+  <div class="toc-grid">
+    <a class="toc-item" href="#role-parser">🔍 Role of Parser</a>
+    <a class="toc-item" href="#grammar">📝 Grammar Basics</a>
+    <a class="toc-item" href="#chomsky">🏛️ Chomsky Hierarchy</a>
+    <a class="toc-item" href="#derivation">🌳 Derivations</a>
+    <a class="toc-item" href="#ambiguity">⚠️ Ambiguity</a>
+    <a class="toc-item" href="#parsing">🔧 Parsing Overview</a>
+    <a class="toc-item" href="#backtracking">↩️ Backtracking</a>
+    <a class="toc-item" href="#left-recursion">🔄 Left Recursion</a>
+    <a class="toc-item" href="#left-factoring">✂️ Left Factoring</a>
+    <a class="toc-item" href="#ll1">📊 LL(1) Parser</a>
+    <a class="toc-item" href="#first-follow">🔢 FIRST & FOLLOW</a>
+    <a class="toc-item" href="#recursive-descent">🔁 Recursive Descent</a>
+    <a class="toc-item" href="#shift-reduce">⬆️ Shift-Reduce</a>
+    <a class="toc-item" href="#operator-prec">🧮 Operator Precedence</a>
+    <a class="toc-item" href="#lr-parsing">🤖 LR Parsing</a>
+    <a class="toc-item" href="#slr">📐 SLR Parser</a>
+    <a class="toc-item" href="#clr">🎯 CLR Parser</a>
+    <a class="toc-item" href="#lalr">🔗 LALR Parser</a>
+    <a class="toc-item" href="#pumping">💪 Pumping Lemma</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ======================== ROLE OF PARSER ======================== -->
+<div class="section theme-purple" id="role-parser">
+  <div class="section-header">
+    <div class="section-icon">🔍</div>
+    <div>
+      <div class="section-title">Role of Parser</div>
+      <div class="section-subtitle">The gateway between lexical analysis and the rest of the compiler</div>
+    </div>
+  </div>
+  <p>The parser sits between the <strong>Lexical Analyzer</strong> and the <strong>Rest of the Front End</strong> (semantic analysis, code generation).</p>
+
+  <div class="key-box">
+    🎯 <strong>What a Parser Does:</strong> Takes a <em>string of tokens</em> from the lexical analyzer, checks syntax, and either:
+    <ul class="bullet-list" style="margin-top:6px">
+      <li>Generates a <strong>Parse Tree</strong> ✅ (if valid)</li>
+      <li>Reports a <strong>Syntax Error</strong> ❌ (if invalid)</li>
+    </ul>
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#43e97b">⬆️ Top-Down Parser</div>
+      <p style="font-size:0.88rem">Builds parse tree from <strong>root → leaves</strong>. Starts with the start symbol and works down.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#ff6584">⬇️ Bottom-Up Parser</div>
+      <p style="font-size:0.88rem">Builds parse tree from <strong>leaves → root</strong>. Starts with input tokens and works up to start symbol.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:14px">
+    <strong>Data Flow:</strong><br>
+    <code>Source Program → Lexical Analyzer → [Tokens] → Parser → Parse Tree → Rest of Front End → IR</code>
+  </div>
+</div>
+
+<!-- ======================== GRAMMAR ======================== -->
+<div class="section theme-green" id="grammar">
+  <div class="section-header">
+    <div class="section-icon">📝</div>
+    <div>
+      <div class="section-title">Grammar Basics</div>
+      <div class="section-subtitle">Building blocks of any grammar</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#a29bfe">🏷️ Nonterminal Symbol</div>
+      <p style="font-size:0.88rem">Names of syntax categories. Written as <strong>capital letters</strong> or <code>&lt;Name&gt;</code>. E.g., <code>A</code>, <code>&lt;Noun&gt;</code></p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#4fc3f7">🔤 Terminal Symbol</div>
+      <p style="font-size:0.88rem">Actual symbols in the alphabet. Written as <strong>lowercase letters</strong> or punctuation. E.g., <code>a</code>, <code>+</code>, <code>id</code></p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#43e97b">🚀 Start Symbol</div>
+      <p style="font-size:0.88rem">The <strong>first nonterminal</strong> in the grammar. Derivation always begins here.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#f7971e">⚙️ Production</div>
+      <p style="font-size:0.88rem">Also called a <em>rewriting rule</em>. A rule of grammar, e.g. <code>A → α</code></p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">📌 Example Grammar</div>
+    <div class="formula-box">
+E → E O E | (E) | id<br>
+O → + | - | * | / | ↑<br><br>
+Non-terminals: E, O<br>
+Terminals: id, +, -, *, /, ↑, (, )<br>
+Start symbol: E
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHOMSKY HIERARCHY ======================== -->
+<div class="section theme-orange" id="chomsky">
+  <div class="section-header">
+    <div class="section-icon">🏛️</div>
+    <div>
+      <div class="section-title">Chomsky Hierarchy</div>
+      <div class="section-subtitle">Classification of all grammars (Types 0–3)</div>
+    </div>
+  </div>
+
+  <div class="tip">💡 <strong>Remember:</strong> Every inner type is a <em>subset</em> of the outer type. Regular ⊂ Context-Free ⊂ Context-Sensitive ⊂ Unrestricted</div>
+
+  <table class="styled-table" style="margin-top:14px">
+    <tr>
+      <th>Type</th>
+      <th>Name</th>
+      <th>Production Form</th>
+      <th>Recognizer</th>
+    </tr>
+    <tr>
+      <td><span class="chip chip-red">Type 0</span></td>
+      <td>Unrestricted / Phrase Structure</td>
+      <td>No restrictions (α → β)</td>
+      <td>Turing Machine</td>
+    </tr>
+    <tr>
+      <td><span class="chip chip-orange">Type 1</span></td>
+      <td>Context Sensitive (CSG)</td>
+      <td>|α| ≤ |β| (length non-decreasing)</td>
+      <td>Linear Bounded Automata</td>
+    </tr>
+    <tr>
+      <td><span class="chip chip-purple">Type 2</span></td>
+      <td>Context Free (CFG)</td>
+      <td>A → α (single nonterminal on left)</td>
+      <td>Pushdown Automata (PDA)</td>
+    </tr>
+    <tr>
+      <td><span class="chip chip-green">Type 3</span></td>
+      <td>Regular / Linear</td>
+      <td>A → aB or A → a (right-linear)</td>
+      <td>Finite Automata (FA)</td>
+    </tr>
+  </table>
+
+  <div class="key-box orange" style="margin-top:14px">
+    🧠 <strong>MCQ Tip:</strong> CFG (Type 2) is what parsers use! It's the most important type for compiler construction.
+  </div>
+</div>
+
+<!-- ======================== DERIVATIONS ======================== -->
+<div class="section theme-blue" id="derivation">
+  <div class="section-header">
+    <div class="section-icon">🌳</div>
+    <div>
+      <div class="section-title">Derivations & Parse Trees</div>
+      <div class="section-subtitle">How strings are generated from grammars</div>
+    </div>
+  </div>
+
+  <p>A <strong>derivation</strong> determines whether a string belongs to a given grammar.</p>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#4fc3f7">⬅️ Leftmost Derivation</div>
+      <p style="font-size:0.88rem">Always expand the <strong>leftmost nonterminal</strong> first.</p>
+      <div class="key-box blue" style="margin-top:8px; font-size:0.83rem">
+        S → S-S → a-S → a-S*S → a-a*S → a-a*a
+      </div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#43e97b">➡️ Rightmost Derivation</div>
+      <p style="font-size:0.88rem">Always expand the <strong>rightmost nonterminal</strong> first.</p>
+      <div class="key-box green" style="margin-top:8px; font-size:0.83rem">
+        S → S*S → S*a → S-S*a → S-a*a → a-a*a
+      </div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:14px">🌲 A <strong>Parse Tree</strong> is a tree that represents the structure of the derivation. The root is the start symbol, internal nodes are nonterminals, and leaves are terminals.</div>
+</div>
+
+<!-- ======================== AMBIGUITY ======================== -->
+<div class="section theme-red" id="ambiguity">
+  <div class="section-header">
+    <div class="section-icon">⚠️</div>
+    <div>
+      <div class="section-title">Ambiguous Grammar</div>
+      <div class="section-subtitle">When a string has multiple parse trees</div>
+    </div>
+  </div>
+
+  <div class="key-box red">
+    🚨 <strong>Definition:</strong> A grammar is <strong>ambiguous</strong> if it produces <em>more than one leftmost derivation</em> OR <em>more than one rightmost derivation</em> for the same sentence.
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">📌 Classic Example</div>
+    <div class="formula-box">
+Grammar: S → S+S | S*S | (S) | a<br>
+String: a+a*a<br><br>
+Two different leftmost derivations exist → Grammar is AMBIGUOUS ⚠️
+    </div>
+  </div>
+
+  <div class="tip">💡 <strong>Key:</strong> Ambiguity = Multiple parse trees for the same string. Each parse tree implies a different meaning/evaluation order!</div>
+
+  <div class="warning">⚡ <strong>MCQ Trap:</strong> A grammar where only one derivation exists is <em>unambiguous</em>. Always try to find 2 different parse trees to prove ambiguity.</div>
+</div>
+
+<!-- ======================== PARSING OVERVIEW ======================== -->
+<div class="section theme-teal" id="parsing">
+  <div class="section-header">
+    <div class="section-icon">🔧</div>
+    <div>
+      <div class="section-title">Parsing — Overview</div>
+      <div class="section-subtitle">Classification of all parser types</div>
+    </div>
+  </div>
+
+  <p><strong>Parsing</strong> takes an input string and produces a parse tree (if valid) or an error message.</p>
+
+  <div class="hierarchy">
+    📦 Parsing<br>
+    ├── ⬆️ Top-Down Parsing<br>
+    │   ├── ↩️ Backtracking<br>
+    │   └── 🎯 Without Backtracking (Predictive)<br>
+    │       ├── 📊 LL(1)<br>
+    │       └── 🔁 Recursive Descent<br>
+    └── ⬇️ Bottom-Up Parsing (Shift-Reduce)<br>
+        ├── 🧮 Operator Precedence<br>
+        └── 🤖 LR Parsing<br>
+            ├── 📐 SLR<br>
+            ├── 🎯 CLR (Canonical LR)<br>
+            └── 🔗 LALR
+  </div>
+</div>
+
+<!-- ======================== BACKTRACKING ======================== -->
+<div class="section theme-pink" id="backtracking">
+  <div class="section-header">
+    <div class="section-icon">↩️</div>
+    <div>
+      <div class="section-title">Backtracking</div>
+      <div class="section-subtitle">Try, fail, go back, try again</div>
+    </div>
+  </div>
+
+  <p>In backtracking, when expanding a nonterminal we <strong>choose one alternative</strong>. If a mismatch occurs, we <strong>backtrack</strong> and try the next alternative.</p>
+
+  <div class="subsection">
+    <div class="subsection-title">📌 Example</div>
+    <div class="formula-box">
+Grammar: S → cAd,  A → ab | a<br>
+Input: cad<br><br>
+Step 1: S → cAd (match 'c', need A then 'd')<br>
+Step 2: Try A → ab → gives 'cab d' — mismatch on 'b' ❌ BACKTRACK<br>
+Step 3: Try A → a  → gives 'cad'  — MATCH ✅ Parsing done!
+    </div>
+  </div>
+
+  <div class="alert">🐢 <strong>Disadvantage:</strong> Backtracking is slow due to retrying alternatives. That's why predictive parsers (no backtracking) are preferred!</div>
+</div>
+
+<!-- ======================== LEFT RECURSION ======================== -->
+<div class="section theme-yellow" id="left-recursion">
+  <div class="section-header">
+    <div class="section-icon">🔄</div>
+    <div>
+      <div class="section-title">Left Recursion Elimination</div>
+      <div class="section-subtitle">A major problem in top-down parsing</div>
+    </div>
+  </div>
+
+  <div class="alert">🚨 <strong>Problem:</strong> If a grammar has left recursion (e.g., <code>A → Aα</code>), a top-down parser enters an <strong>infinite loop</strong>!</div>
+
+  <div class="key-box">
+    🔧 <strong>Elimination Formula:</strong><br>
+    Given: <code>A → Aα | β</code><br>
+    Replace with: <code>A → βA'</code> and <code>A' → αA' | ε</code>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">📌 Examples</div>
+    <div class="formula-box">
+E → E+T | T   ⟹   E → TE',  E' → +TE' | ε<br>
+T → T*F | F   ⟹   T → FT',  T' → *FT' | ε<br>
+X → X%Y | Z   ⟹   X → ZX',  X' → %YX' | ε
+    </div>
+  </div>
+
+  <div class="tip">💡 <strong>Pattern:</strong> Left-recursive part becomes a new nonterminal with <code>'</code> (prime). It recurses on the right instead.</div>
+</div>
+
+<!-- ======================== LEFT FACTORING ======================== -->
+<div class="section theme-indigo" id="left-factoring">
+  <div class="section-header">
+    <div class="section-icon">✂️</div>
+    <div>
+      <div class="section-title">Left Factoring</div>
+      <div class="section-subtitle">Resolve ambiguity caused by common prefixes</div>
+    </div>
+  </div>
+
+  <div class="key-box">
+    🎯 <strong>When needed:</strong> When multiple alternatives share a common prefix, the parser doesn't know which to choose without looking ahead further.
+  </div>
+
+  <div class="key-box blue">
+    🔧 <strong>Formula:</strong><br>
+    Given: <code>A → αβ | αγ</code><br>
+    Replace with: <code>A → αA'</code> and <code>A' → β | γ</code>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">📌 Examples</div>
+    <div class="formula-box">
+S → aAB | aCD<br>
+⟹  S → aS',   S' → AB | CD<br><br>
+A → xByA | xByAzA | a<br>
+⟹  A → xByAA' | a,   A' → ε | zA
+    </div>
+  </div>
+</div>
+
+<!-- ======================== LL(1) PARSER ======================== -->
+<div class="section theme-green" id="ll1">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div>
+      <div class="section-title">LL(1) Parser (Predictive Parser)</div>
+      <div class="section-subtitle">Non-recursive, table-driven top-down parsing</div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#a29bfe">L</div>
+      <p style="font-size:0.85rem"><strong>Left-to-right</strong> scanning of input</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#43e97b">L</div>
+      <p style="font-size:0.85rem"><strong>Leftmost</strong> derivation</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#f7971e">1</div>
+      <p style="font-size:0.85rem"><strong>1 lookahead</strong> symbol for decisions</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">🪜 Steps to Build LL(1) Parser</div>
+    <ul class="steps">
+      <li><span class="step-num">1</span><div>Remove <strong>left recursion</strong> / Perform <strong>left factoring</strong> (if any)</div></li>
+      <li><span class="step-num green">2</span><div>Compute <strong>FIRST</strong> and <strong>FOLLOW</strong> of all nonterminals</div></li>
+      <li><span class="step-num orange">3</span><div>Construct <strong>Predictive Parsing Table</strong> M[A, a]</div></li>
+      <li><span class="step-num red">4</span><div>Parse the input string using the table and a <strong>stack</strong></div></li>
+    </ul>
+  </div>
+
+  <div class="key-box green">
+    📋 <strong>Table Construction Rules:</strong><br>
+    • For production <code>A → α</code>: for each terminal <code>a</code> in FIRST(α), add A → α to M[A, a]<br>
+    • If <code>ε</code> ∈ FIRST(α): for each terminal <code>b</code> in FOLLOW(A), add A → α to M[A, b]<br>
+    • If <code>ε</code> ∈ FIRST(α) and <code>$</code> ∈ FOLLOW(A): add A → α to M[A, $]<br>
+    • All undefined entries = <strong>Error</strong>
+  </div>
+</div>
+
+<!-- ======================== FIRST & FOLLOW ======================== -->
+<div class="section theme-purple" id="first-follow">
+  <div class="section-header">
+    <div class="section-icon">🔢</div>
+    <div>
+      <div class="section-title">FIRST & FOLLOW Sets</div>
+      <div class="section-subtitle">Essential for building LL(1) parsing tables</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="subsection-title" style="color:#a29bfe">📌 FIRST(A) Rules</div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><div>If <code>A → aα</code>, then <code>a ∈ FIRST(A)</code></div></li>
+        <li><span class="step-num">2</span><div>If <code>A → ε</code>, then <code>ε ∈ FIRST(A)</code></div></li>
+        <li><span class="step-num">3</span><div>If <code>A → Y₁Y₂…Yₙ</code>, add FIRST(Y₁) − {ε}; if Y₁ ⟹* ε, also add FIRST(Y₂), and so on</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="subsection-title" style="color:#43e97b">📌 FOLLOW(A) Rules</div>
+      <ul class="steps">
+        <li><span class="step-num green">1</span><div>If A is start symbol, place <code>$</code> in FOLLOW(A)</div></li>
+        <li><span class="step-num green">2</span><div>If <code>B → αAβ</code>, add FIRST(β) − {ε} to FOLLOW(A)</div></li>
+        <li><span class="step-num green">3</span><div>If <code>B → αA</code> or <code>B → αAβ</code> and ε ∈ FIRST(β), add FOLLOW(B) to FOLLOW(A)</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="subsection">
+    <div class="subsection-title">📌 Key Example: E → TE', E' → +TE' | ε, T → FT', T' → *FT' | ε, F → (E) | id</div>
+    <table class="styled-table">
+      <tr><th>Non-Terminal</th><th>FIRST</th><th>FOLLOW</th></tr>
+      <tr><td><code>E</code></td><td><code>{ (, id }</code></td><td><code>{ $, ) }</code></td></tr>
+      <tr><td><code>E'</code></td><td><code>{ +, ε }</code></td><td><code>{ $, ) }</code></td></tr>
+      <tr><td><code>T</code></td><td><code>{ (, id }</code></td><td><code>{ +, $, ) }</code></td></tr>
+      <tr><td><code>T'</code></td><td><code>{ *, ε }</code></td><td><code>{ +, $, ) }</code></td></tr>
+      <tr><td><code>F</code></td><td><code>{ (, id }</code></td><td><code>{ *, +, $, ) }</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================== RECURSIVE DESCENT ======================== -->
+<div class="section theme-lime" id="recursive-descent">
+  <div class="section-header">
+    <div class="section-icon">🔁</div>
+    <div>
+      <div class="section-title">Recursive Descent Parsing</div>
+      <div class="section-subtitle">Top-down parsing with recursive procedures</div>
+    </div>
+  </div>
+
+  <div class="key-box green">
+    🎯 <strong>Definition:</strong> A top-down parser that executes a set of <em>recursive procedures</em> to process input — <strong>without backtracking</strong>.<br>
+    • One procedure per nonterminal<br>
+    • RHS of production = definition of procedure<br>
+    • Uses a <strong>lookahead</strong> token to decide
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">📌 Structure</div>
+    <div class="formula-box">
+Procedure Match(token t):<br>
+  if lookahead == t → advance input<br>
+  else → Error()<br><br>
+Procedure E:<br>
+  if lookahead == num → Match(num); T();<br>
+  if lookahead == $ → Success!<br>
+  else → Error()
+    </div>
+  </div>
+
+  <div class="tip">💡 Each nonterminal = one function. The function looks at the current token (lookahead) and applies the matching rule.</div>
+</div>
+
+<!-- ======================== SHIFT REDUCE ======================== -->
+<div class="section theme-red" id="shift-reduce">
+  <div class="section-header">
+    <div class="section-icon">⬆️</div>
+    <div>
+      <div class="section-title">Shift-Reduce Parsing</div>
+      <div class="section-subtitle">The foundation of all bottom-up parsers</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#4fc3f7">⬆️ SHIFT</div>
+      <p style="font-size:0.88rem">Move a symbol from <strong>input buffer → stack</strong></p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#43e97b">⬇️ REDUCE</div>
+      <p style="font-size:0.88rem">A <strong>handle</strong> appears on top of stack → replace it using a grammar rule</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#ffca28">✅ ACCEPT</div>
+      <p style="font-size:0.88rem">Stack has only <strong>start symbol</strong> and input is <strong>empty ($)</strong></p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#ff6584">❌ ERROR</div>
+      <p style="font-size:0.88rem">Cannot shift, reduce, or accept</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">📌 Example: String id+id*id</div>
+    <table class="styled-table">
+      <tr><th>Stack</th><th>Input Buffer</th><th>Action</th></tr>
+      <tr><td>$</td><td>id+id*id$</td><td>Shift</td></tr>
+      <tr><td>$id</td><td>+id*id$</td><td>Reduce F→id</td></tr>
+      <tr><td>$F</td><td>+id*id$</td><td>Reduce T→F</td></tr>
+      <tr><td>$T</td><td>+id*id$</td><td>Reduce E→T</td></tr>
+      <tr><td>$E</td><td>+id*id$</td><td>Shift</td></tr>
+      <tr><td>$E+T*F</td><td>$</td><td>Reduce T→T*F</td></tr>
+      <tr><td>$E+T</td><td>$</td><td>Reduce E→E+T</td></tr>
+      <tr><td>$E</td><td>$</td><td>✅ Accept</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================== OPERATOR PRECEDENCE ======================== -->
+<div class="section theme-orange" id="operator-prec">
+  <div class="section-header">
+    <div class="section-icon">🧮</div>
+    <div>
+      <div class="section-title">Operator Precedence Parsing</div>
+      <div class="section-subtitle">Relations between operators guide parsing</div>
+    </div>
+  </div>
+
+  <div class="key-box orange">
+    📖 <strong>Operator Grammar:</strong> A grammar where the RHS of no production has <code>ε</code>, and no two adjacent nonterminals appear. Used for operator precedence parsing.
+  </div>
+
+  <div class="two-col" style="margin-top:14px">
+    <div>
+      <div class="subsection-title">⚖️ Three Precedence Relations</div>
+      <table class="styled-table">
+        <tr><th>Relation</th><th>Meaning</th></tr>
+        <tr><td><code>a &lt;. b</code></td><td>a "yields precedence to" b</td></tr>
+        <tr><td><code>a =. b</code></td><td>a "same precedence as" b</td></tr>
+        <tr><td><code>a .> b</code></td><td>a "takes precedence over" b</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="subsection-title">🏆 Operator Precedence Table</div>
+      <table class="styled-table">
+        <tr><th>Op</th><th>Precedence</th><th>Associativity</th></tr>
+        <tr><td><code>↑</code></td><td>Highest (1)</td><td>Right</td></tr>
+        <tr><td><code>*, /</code></td><td>Medium (2)</td><td>Left</td></tr>
+        <tr><td><code>+, -</code></td><td>Lowest (3)</td><td>Left</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">🪜 Steps for Operator Precedence Parsing</div>
+    <ul class="steps">
+      <li><span class="step-num">1</span><div>Find <strong>Leading</strong> and <strong>Trailing</strong> of each nonterminal</div></li>
+      <li><span class="step-num green">2</span><div>Establish <strong>precedence relations</strong> between terminals</div></li>
+      <li><span class="step-num orange">3</span><div>Create the <strong>precedence table</strong></div></li>
+      <li><span class="step-num red">4</span><div>Parse the string using the table</div></li>
+    </ul>
+  </div>
+
+  <div class="key-box teal">
+    📌 <strong>Leading:</strong> First terminal in productions of a nonterminal<br>
+    📌 <strong>Trailing:</strong> Last terminal in productions of a nonterminal
+  </div>
+</div>
+
+<!-- ======================== LR PARSING ======================== -->
+<div class="section theme-blue" id="lr-parsing">
+  <div class="section-header">
+    <div class="section-icon">🤖</div>
+    <div>
+      <div class="section-title">LR Parsing</div>
+      <div class="section-subtitle">Most powerful bottom-up parser family</div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#4fc3f7">L</div>
+      <p style="font-size:0.85rem"><strong>Left-to-right</strong> scanning of input</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#43e97b">R</div>
+      <p style="font-size:0.85rem"><strong>Rightmost</strong> derivation in reverse</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#f7971e">k</div>
+      <p style="font-size:0.85rem"><strong>k lookahead</strong> symbols for decisions (usually k=1)</p>
+    </div>
+  </div>
+
+  <div class="key-box" style="margin-top:14px">
+    🏆 <strong>Why LR?</strong> Most efficient bottom-up parser. Can parse a large class of CFGs. Uses a <strong>Parsing Table</strong> with two parts:
+    <ul class="bullet-list" style="margin-top:6px">
+      <li><strong>Action table:</strong> Shift, Reduce, Accept, Error</li>
+      <li><strong>Goto table:</strong> State transitions on nonterminals</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">🔑 Closure & Goto Functions (Key Concepts)</div>
+    <div class="key-box blue">
+      <strong>LR(0) Item:</strong> A production with a dot (•) marking the current position<br>
+      e.g., <code>A → α•β</code> means we've parsed α and are looking for β<br><br>
+      <strong>Closure(I):</strong> Expand all items in I by adding new items for nonterminals after the dot<br>
+      <strong>Goto(I, X):</strong> Move the dot past symbol X in all items of I
+    </div>
+  </div>
+</div>
+
+<!-- ======================== SLR ======================== -->
+<div class="section theme-teal" id="slr">
+  <div class="section-header">
+    <div class="section-icon">📐</div>
+    <div>
+      <div class="section-title">SLR(1) — Simple LR</div>
+      <div class="section-subtitle">Simplest LR parser — uses FOLLOW sets for reductions</div>
+    </div>
+  </div>
+
+  <div class="key-box teal">
+    🎯 <strong>SLR</strong> = LR(0) items + FOLLOW sets to decide when to reduce
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">🪜 Steps to Build SLR Parser</div>
+    <ul class="steps">
+      <li><span class="step-num">1</span><div>Add augmented production: <code>S' → S</code></div></li>
+      <li><span class="step-num green">2</span><div>Construct the <strong>Canonical Collection of LR(0) items</strong> (using Closure & Goto)</div></li>
+      <li><span class="step-num orange">3</span><div>Build <strong>SLR parsing table</strong> (Action + Goto)</div></li>
+      <li><span class="step-num red">4</span><div>Parse the input string</div></li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">📋 Table Construction Rules</div>
+    <div class="key-box">
+      • If <code>[A → α•aβ]</code> in state i and Goto(i,a)=j → Action[i,a] = Shift j (S<sub>j</sub>)<br>
+      • If <code>[A → α•]</code> in state i and A≠S' → for all a in FOLLOW(A): Action[i,a] = Reduce (A→α)<br>
+      • If <code>[S' → S•]</code> in state i → Action[i,$] = Accept<br>
+      • Goto[i,A] = j if Goto(state i, nonterminal A) = state j
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CLR ======================== -->
+<div class="section theme-purple" id="clr">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div>
+      <div class="section-title">CLR(1) — Canonical LR</div>
+      <div class="section-subtitle">Most powerful LR parser — uses LR(1) items with lookaheads</div>
+    </div>
+  </div>
+
+  <div class="key-box">
+    🎯 <strong>CLR</strong> uses <strong>LR(1) items</strong> = LR(0) item + <em>lookahead symbol</em><br>
+    Format: <code>[A → α•β, a]</code> where <code>a</code> is the lookahead
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#a29bfe">✅ Advantage</div>
+      <p style="font-size:0.88rem">More precise than SLR. Fewer reduce-reduce conflicts because lookaheads are more specific.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#ff6584">❌ Disadvantage</div>
+      <p style="font-size:0.88rem">Produces a <strong>large number of states</strong> (many distinct LR(1) item sets). More memory needed.</p>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:12px">💡 CLR is the <strong>most powerful</strong> of the LR family, but LALR is usually preferred because it has fewer states while still being powerful enough for most languages.</div>
+</div>
+
+<!-- ======================== LALR ======================== -->
+<div class="section theme-orange" id="lalr">
+  <div class="section-header">
+    <div class="section-icon">🔗</div>
+    <div>
+      <div class="section-title">LALR(1) — Look-Ahead LR</div>
+      <div class="section-subtitle">Best balance between power and efficiency</div>
+    </div>
+  </div>
+
+  <div class="key-box orange">
+    🔗 <strong>LALR = CLR with merged states</strong><br>
+    States with the same LR(0) core (ignoring lookaheads) are <strong>merged together</strong>, combining their lookahead sets.
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#43e97b">✅ Advantage</div>
+      <p style="font-size:0.88rem"><strong>Fewer states</strong> than CLR (same as SLR in count). More memory efficient.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-title" style="color:#ff6584">❌ Disadvantage</div>
+      <p style="font-size:0.88rem">Merging can cause <strong>reduce-reduce conflicts</strong> that CLR doesn't have.</p>
+    </div>
+  </div>
+
+  <table class="styled-table" style="margin-top:14px">
+    <tr><th>Parser</th><th>Power</th><th>States</th><th>Used in Practice?</th></tr>
+    <tr><td><span class="chip chip-green">SLR</span></td><td>Weakest LR</td><td>Fewest</td><td>Rarely</td></tr>
+    <tr><td><span class="chip chip-orange">LALR</span></td><td>Medium</td><td>Same as SLR</td><td>✅ Most common (yacc/bison)</td></tr>
+    <tr><td><span class="chip chip-purple">CLR</span></td><td>Strongest</td><td>Most</td><td>Less common</td></tr>
+  </table>
+
+  <div class="tip">💡 <strong>MCQ Key:</strong> LALR has the <em>same number of states</em> as SLR but is <em>more powerful</em> (fewer conflicts). CLR is most powerful but largest.</div>
+</div>
+
+<!-- ======================== PUMPING LEMMA ======================== -->
+<div class="section theme-pink" id="pumping">
+  <div class="section-header">
+    <div class="section-icon">💪</div>
+    <div>
+      <div class="section-title">Pumping Lemma for CFL</div>
+      <div class="section-subtitle">Proving a language is NOT context-free</div>
+    </div>
+  </div>
+
+  <div class="key-box red">
+    🎯 <strong>Purpose:</strong> Used to <em>prove</em> that a language is <strong>NOT</strong> a Context-Free Language (CFL).
+  </div>
+
+  <div class="key-box">
+    📜 <strong>The Lemma:</strong> If L is a CFL, then there exists a constant <code>n</code> such that for any string <code>z ∈ L</code> with <code>|z| ≥ n</code>, we can write:<br><br>
+    <code>z = uvwxy</code> where:<br>
+    1. <code>|vwx| ≤ n</code><br>
+    2. <code>|vx| ≥ 1</code> (v and x are not both empty)<br>
+    3. <code>uv<sup>i</sup>wx<sup>i</sup>y ∈ L</code> for all <code>i ≥ 0</code>
+  </div>
+
+  <div class="warning">⚡ <strong>How to use it:</strong> Assume the language IS a CFL → find a string that cannot be pumped → contradiction → language is NOT CFL.</div>
+
+  <div class="tip">💡 <strong>MCQ Tip:</strong> The Pumping Lemma for CFL has <strong>5 parts</strong> (uvwxy), unlike the one for Regular Languages which has 3 parts (uvw).</div>
+</div>
+
+<!-- ======================== QUICK REFERENCE ======================== -->
+<div class="section theme-green" id="quick-ref">
+  <div class="section-header">
+    <div class="section-icon">⚡</div>
+    <div>
+      <div class="section-title">⚡ Quick MCQ Reference</div>
+      <div class="section-subtitle">Key facts to remember for your exam</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="key-box green">
+        🌳 <strong>Parse Tree Facts</strong><br>
+        • Leftmost derivation ↔ Left parse<br>
+        • Rightmost derivation ↔ Right parse<br>
+        • Both give same parse tree for unambiguous grammars
+      </div>
+      <div class="key-box" style="margin-top:10px">
+        📊 <strong>LL vs LR</strong><br>
+        • LL = Top-Down | LR = Bottom-Up<br>
+        • LL(1) uses FIRST+FOLLOW tables<br>
+        • LR uses Action+Goto tables<br>
+        • LR parsers are more powerful than LL
+      </div>
+    </div>
+    <div>
+      <div class="key-box orange">
+        🤖 <strong>LR Parser Comparison</strong><br>
+        • SLR: uses FOLLOW for reductions<br>
+        • CLR: uses exact lookaheads (LR(1) items)<br>
+        • LALR: merge CLR states with same core<br>
+        • Power: SLR &lt; LALR &lt; CLR
+      </div>
+      <div class="key-box blue" style="margin-top:10px">
+        🔢 <strong>FIRST/FOLLOW Tips</strong><br>
+        • FIRST: look at what terminals can start<br>
+        • FOLLOW: look at what comes AFTER a nonterminal<br>
+        • Always put $ in FOLLOW(Start Symbol)<br>
+        • ε ∈ FIRST → look at FOLLOW for table entry
+      </div>
+    </div>
+  </div>
+
+  <div class="warning" style="margin-top:16px">
+    🎓 <strong>Common MCQ Traps:</strong><br>
+    • Ambiguous grammar ≠ Ambiguous language (language might still be unambiguous via another grammar)<br>
+    • All regular grammars are CFGs, but not vice versa<br>
+    • LL(1) requires removal of left recursion AND left factoring<br>
+    • LALR has same number of states as SLR, not CLR<br>
+    • Operator grammar: no ε in RHS, no adjacent nonterminals
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<a class="scroll-top" href="#" title="Back to top">⬆</a>
+
+</body>
+</html>
